@@ -119,46 +119,10 @@ window.COURSE_MAT203 = {
     {
       id: 'step-1',
       stepLabel: 'Adım 1',
-      title: 'Reel Vektör Uzayları & Alt Uzaylar',
+      title: 'Alt Uzaylar & Reel Vektör Uzayları',
       priority: 'high',
       priorityLabel: 'Yüksek Olasılık',
       lessons: [
-        {
-          id: 'mat203-1-1',
-          title: 'Reel Vektör Uzayı ve 8 Aksiyom Testi',
-          subtitle: 'Vektör uzayı olmayan bir yapı verildiğinde hangi aksiyomun bozulduğunu hızlıca tespit edeceksin.',
-          priority: 'high',
-          priorityLabel: 'Kesin Tip',
-          mainVideo: {
-            id: '-z3hEh5HwRg',
-            title: 'Lineer Cebir : Vektör Uzayı (Vector Space)',
-            duration: '28:56'
-          },
-          extraVideos: [],
-          hints: [
-            'Sınavda reel vektör uzayı olmayan bir küme verilip hangi aksiyomdan dolayı olmadığı sorulabilir.',
-            'Özel toplama (⊕) veya skaler çarpma (⊙) tanımlandığında önce <strong>1·u = u</strong>, <strong>dağılma</strong>, <strong>sıfır vektörü</strong> ve <strong>kapalılık</strong> aksiyomlarını kontrol et.'
-          ],
-          resources: [
-            { name: '9 Kas — Lineer bilgisayar.pdf (s. 5–10) & copy.pdf', tag: 'Teorik' },
-            { name: '18 Kas — Lineer bilgisayar 1.pdf (Temel teoremler)', tag: 'Teorik' },
-            { name: 'Uygulama 7.pdf — Vektör Uzayları Soruları', tag: 'Uygulama' }
-          ],
-          summary: `
-            <p>Bir kümenin reel vektör uzayı olması için toplama ile skaler çarpmaya göre kapalı olması ve aşağıdaki <strong>8 aksiyomu</strong> sağlaması gerekir.</p>
-            <div class="formula-box formula-stack">
-              <div><strong>1) Değişme:</strong> $u + v = v + u$</div>
-              <div><strong>2) Birleşme:</strong> $(u + v) + w = u + (v + w)$</div>
-              <div><strong>3) Sıfır elemanı:</strong> $u + \\mathbf{0} = u$</div>
-              <div><strong>4) Toplamsal ters:</strong> $u + (-u) = \\mathbf{0}$</div>
-              <div><strong>5) Skaler dağılma:</strong> $c(u + v) = cu + cv$</div>
-              <div><strong>6) Vektör dağılma:</strong> $(c + d)u = cu + du$</div>
-              <div><strong>7) Skaler birleşme:</strong> $c(du) = (cd)u$</div>
-              <div><strong>8) Birim skaler:</strong> $1 \\cdot u = u$</div>
-            </div>
-            <p>Vektör uzayı olmadığını göstermek için aksiyomu bozan <strong>tek bir somut sayısal örnek</strong> vermek yeterlidir.</p>
-          `
-        },
         {
           id: 'mat203-1-2',
           title: 'Alt Uzay (Subspace) Testi ve Örnekler',
@@ -177,7 +141,7 @@ window.COURSE_MAT203 = {
           ],
           hints: [
             'Her zaman önce <strong>sıfır vektörünün kümede olup olmadığına</strong> bak; kümede yoksa tek satırda alt uzay değildir diyebilirsin.',
-            'Kareli terimler (x²), sıfırdan farklı sabitler (x + y = 1) veya eşitsizlikler (x ≥ 0) neredeyse her zaman alt uzaylığı bozar.'
+            'Kareli terimler ($x^2$), sıfırdan farklı sabitler ($x + y = 1$) veya eşitsizlikler ($x \\ge 0$) neredeyse her zaman alt uzaylığı bozar.'
           ],
           resources: [
             { name: '9 Kas — Lineer bilgisayar.pdf (Alt uzay örnekleri)', tag: 'Teorik' },
@@ -190,6 +154,44 @@ window.COURSE_MAT203 = {
               <div><strong>2)</strong> $u, v \\in W \\implies u + v \\in W$ (toplamaya kapalıdır)</div>
               <div><strong>3)</strong> $u \\in W,\\; k \\in \\mathbb{R} \\implies k u \\in W$ (skaler çarpmaya kapalıdır)</div>
             </div>
+          `
+        },
+        {
+          id: 'mat203-1-1',
+          title: 'Reel Vektör Uzayı ve 10 Aksiyom Testi',
+          subtitle: 'Vektör uzayı olmayan bir yapı verildiğinde hangi aksiyomun bozulduğunu hızlıca tespit edeceksin.',
+          priority: 'high',
+          priorityLabel: 'Kesin Tip',
+          mainVideo: {
+            id: '-z3hEh5HwRg',
+            title: 'Lineer Cebir : Vektör Uzayı (Vector Space)',
+            duration: '28:56'
+          },
+          extraVideos: [],
+          hints: [
+            'Sınavda reel vektör uzayı olmayan bir küme verilip 10 aksiyomdan hangisinin bozulduğu sorulabilir.',
+            'Soruda alışılmışın dışında bir toplama veya çarpma kuralı (örneğin $k(x,y) = (kx, 0)$) verilirse önce <strong>toplama/çarpma kapalılığı</strong>, <strong>$1 \\cdot u = u$</strong>, <strong>dağılma</strong> ve <strong>sıfır vektörü</strong> aksiyomlarını kontrol et.'
+          ],
+          resources: [
+            { name: '9 Kas — Lineer bilgisayar.pdf (s. 5–10) & copy.pdf', tag: 'Teorik' },
+            { name: '18 Kas — Lineer bilgisayar 1.pdf (Temel teoremler)', tag: 'Teorik' },
+            { name: 'Uygulama 7.pdf — Vektör Uzayları Soruları', tag: 'Uygulama' }
+          ],
+          summary: `
+            <p>Bir $V$ kümesinin reel vektör uzayı olması için aşağıdaki <strong>10 aksiyomun</strong> (2 kapalılık + 8 işlem kuralı) tamamını sağlaması gerekir.</p>
+            <div class="formula-box formula-stack">
+              <div><strong>1) Toplamaya kapalılık:</strong> $u, v \\in V \\implies u + v \\in V$</div>
+              <div><strong>2) Değişme:</strong> $u + v = v + u$</div>
+              <div><strong>3) Birleşme:</strong> $(u + v) + w = u + (v + w)$</div>
+              <div><strong>4) Sıfır elemanı:</strong> $u + \\mathbf{0} = u$</div>
+              <div><strong>5) Toplamsal ters:</strong> $u + (-u) = \\mathbf{0}$</div>
+              <div><strong>6) Skaler çarpmaya kapalılık:</strong> $u \\in V,\\; k \\in \\mathbb{R} \\implies k u \\in V$</div>
+              <div><strong>7) Skaler dağılma:</strong> $k(u + v) = ku + kv$</div>
+              <div><strong>8) Vektör dağılma:</strong> $(k + m)u = ku + mu$</div>
+              <div><strong>9) Skaler birleşme:</strong> $k(mu) = (km)u$</div>
+              <div><strong>10) Birim skaler:</strong> $1 \\cdot u = u$</div>
+            </div>
+            <p>Vektör uzayı olmadığını göstermek için aksiyomu bozan <strong>tek bir somut sayısal örnek</strong> vermek yeterlidir.</p>
           `
         }
       ]

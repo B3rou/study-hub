@@ -29,11 +29,11 @@ window.MAT203_NOTES = {
 
   'mat203-1-1': `
     <h4>Vektör Uzayı Kavramı</h4>
-    <p>Lineer cebirde vektör uzayı yalnızca $\\mathbb{R}^2$ veya $\\mathbb{R}^3$'teki oklarla sınırlı değildir. Üzerinde bir toplama ($\\oplus$) ve bir reel sayıyla çarpma ($\\odot$) işlemi tanımlı olan ve bu işlemler altında <strong>kapalılık</strong> ile <strong>8 temel aksiyomu</strong> sağlayan her küme bir reel vektör uzayıdır.</p>
+    <p>Lineer cebirde vektör uzayı yalnızca $\\mathbb{R}^2$ veya $\\mathbb{R}^3$'teki oklarla sınırlı değildir. Üzerinde bir toplama ve bir reel sayıyla çarpma kuralı tanımlı olan ve <strong>2 kapalılık + 8 işlem kuralı olmak üzere toplam 10 aksiyomu</strong> sağlayan her küme bir reel vektör uzayıdır.</p>
     <p>Bu nedenle $n$. dereceden polinomlar kümesi $P_n$ ve $m\\times n$ matrisler kümesi $M_{m\\times n}$ standart toplama ve skaler çarpma işlemleriyle birer reel vektör uzayıdır.</p>
 
     <h4>Sınavda Karşılaşılan Tipik Soru</h4>
-    <p>Sınavda genellikle standart dışı bir $\\oplus$ veya $\\odot$ işlemi tanımlanır ve bu yapının neden vektör uzayı <em>olmadığı</em> sorulur. Bir yapının vektör uzayı olmadığını göstermek için 8 aksiyomun tümünü incelemeye gerek yoktur; bozulan tek bir aksiyomu tespit edip bunu çürüten <strong>tek bir sayısal karşı örnek</strong> vermek tam ispat için yeterlidir.</p>
+    <p>Sınavda genellikle standart dışı bir toplama ya da skaler çarpma kuralı (örneğin $k(x,y) = (kx, 0)$ veya $(x_1,y_1)+(x_2,y_2)=(x_1+x_2, y_1+y_2+1)$) verilir ve bu yapının neden vektör uzayı <em>olmadığı</em> sorulur. Bir yapının vektör uzayı olmadığını göstermek için 10 aksiyomun tümünü incelemeye gerek yoktur; bozulan tek bir aksiyomu tespit edip bunu çürüten <strong>tek bir sayısal karşı örnek</strong> vermek tam ispat için yeterlidir.</p>
   `,
 
   'mat203-1-2': `

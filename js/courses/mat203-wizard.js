@@ -126,41 +126,41 @@ window.MAT203_WIZARD = {
 
   'mat203-1-1': [
     {
-      topic: 'Soyut Vektör & Özel İşlemler (⊕, ⊙)',
-      desc: 'Polinom, matris ve alışılmadık toplama tanımları',
+      topic: 'Soyut Vektör & Standart Dışı İşlemler',
+      desc: 'Polinom, matris ve farklı toplama/çarpma kuralları',
       issues: [
         {
           q: 'Polinom veya matris nasıl "vektör" oluyor, kafamda oturmuyor',
           answer: `
-            <p>Lineer cebirde "vektör" sadece ok demek değildir; <strong>toplanabilen ve sayıyla çarpılabilen</strong> ve bu işlemler 8 temel kurala uyan her nesne vektördür.</p>
+            <p>Lineer cebirde "vektör" sadece ok demek değildir; <strong>toplanabilen ve sayıyla çarpılabilen</strong> ve bu işlemler 10 temel aksiyoma uyan her nesne vektördür.</p>
             <p>Örneğin $p(x) = 3 + 2x - x^2$ polinomunu katsayılarından dolayı $(3, 2, -1)$ vektörü gibi düşünebilirsin; toplarken aynı dereceli terimler toplanır, sayıyla çarparken tüm katsayılar çarpılır.</p>
           `,
           aiPrompt: 'Polinomların (P_n) ve matrislerin (M_mxn) neden birer vektör uzayı sayıldığını günlük hayattan bir benzetmeyle ve somut örneklerle anlat.'
         },
         {
-          q: 'Özel tanımlı ⊕ ve ⊙ işlemlerinde sıfır vektörü nasıl bulunur?',
+          q: 'Alışılmışın dışında toplama kuralı verilirse sıfır vektörü nasıl bulunur?',
           answer: `
-            <p>Sıfır vektörü her zaman $(0,0)$ olmak zorunda <strong>değildir!</strong> Sıfır vektörü, hangi eleman $\\mathbf{0}$ için $u \\oplus \\mathbf{0} = u$ eşitliğinin sağlandığı elemandır.</p>
-            <div class="formula-box">Örnek: $u \\oplus v = u + v + 1$ tanımlanmışsa:<br>
-$u \\oplus \\mathbf{0} = u \\implies u + \\mathbf{0} + 1 = u \\implies \\mathbf{0} = -1$ olur!</div>
+            <p>Sıfır vektörü her zaman $(0,0)$ olmak zorunda <strong>değildir!</strong> Sıfır vektörü, hangi eleman $\\mathbf{0}$ için $u + \\mathbf{0} = u$ eşitliğinin sağlandığı elemandır.</p>
+            <div class="formula-box">Örnek: Yeni toplama kuralı $u + v = u + v + 1$ olarak verilmişse:<br>
+$u + \\mathbf{0} = u \\implies u + \\mathbf{0} + 1 = u \\implies \\mathbf{0} = -1$ olur!</div>
           `,
-          aiPrompt: 'Özel tanımlı toplama (u ⊕ v) ve skaler çarpma (k ⊙ u) işlemlerinde sıfır vektörünün ve toplamsal tersin nasıl bulunduğunu 2 farklı sınav tipi örnekle adım adım çöz.'
+          aiPrompt: 'Standart dışı toplama ve skaler çarpma kuralları verildiğinde sıfır vektörünün ve toplamsal tersin nasıl bulunduğunu 2 farklı sınav tipi örnekle adım adım çöz.'
         }
       ]
     },
     {
-      topic: 'Bozulan Aksiyomu Yakalama',
+      topic: 'Bozulan Aksiyomu Yakalama (10 Aksiyom)',
       desc: 'Sınavda en sık çıkan "vektör uzayı değildir" soruları',
       issues: [
         {
-          q: '8 aksiyomun hepsini tek tek denemek çok uzun, kısayolu yok mu?',
+          q: '10 aksiyomun hepsini tek tek denemek çok uzun, kısayolu yok mu?',
           answer: `
             <p>Vektör uzayı <strong>olmayan</strong> sınav sorularının %90'ı şu 4 yerden birinde patlar — bunları en önce kontrol et:</p>
-            <div class="formula-box">1) <strong>$1 \\odot u = u$</strong> (özellikle bir bileşen 0'a gidiyorsa: $k(x,y)=(kx,0)$ → $1(x,y)=(x,0)\\neq(x,y)$).<br>
-2) <strong>Dağılma:</strong> $(c+d)\\odot u = c\\odot u \\oplus d\\odot u$ veya $c\\odot(u\\oplus v) = c\\odot u \\oplus c\\odot v$.<br>
-3) <strong>Kapalılık:</strong> Negatif skalerle ($k=-1$) çarpınca kümeden çıkıyor mu? (Örn. $x>0$ kümesi).<br>
-4) <strong>Sıfır / Ters eleman:</strong> $u \\oplus (-u) = \\mathbf{0}$ sağlanıyor mu?</div>
-            <p>Bir aksiyomun bozulduğunu göstermek için harflerle uğraşmak yerine <strong>$u=(1,2)$, $c=2, d=3$ gibi somut sayılar koy</strong>; sol taraf $\\neq$ sağ taraf çıkınca ispat biter.</p>
+            <div class="formula-box">1) <strong>Kapalılık (Aksiyom 1 &amp; 6):</strong> İki elemanı toplayınca veya negatif skalerle ($k=-1$) çarpınca kümeden çıkıyor mu? (Örn. $x>0$ kümesi).<br>
+2) <strong>Birim skaler (Aksiyom 10):</strong> $1 \\cdot u = u$ sağlanıyor mu? (Örn. $k(x,y)=(kx,0)$ ise $1(x,y)=(x,0)\\neq(x,y)$).<br>
+3) <strong>Dağılma (Aksiyom 7 &amp; 8):</strong> $(k+m)u = ku + mu$ veya $k(u+v) = ku + kv$ bozuluyor mu?<br>
+4) <strong>Sıfır / Ters eleman (Aksiyom 4 &amp; 5):</strong> $u + \\mathbf{0} = u$ ve $u + (-u) = \\mathbf{0}$ sağlanıyor mu?</div>
+            <p>Bir aksiyomun bozulduğunu göstermek için harflerle uğraşmak yerine <strong>$u=(1,2)$, $k=2, m=3$ gibi somut sayılar koy</strong>; sol taraf $\\neq$ sağ taraf çıkınca ispat biter.</p>
           `,
           aiPrompt: 'Reel vektör uzayı OLMAYAN 4 farklı sınav sorusu örneği yaz (biri kapalılık, biri 1·u=u, biri dağılma, biri ters eleman aksiyomunu bozsun) ve her birini tek somut karşı örnekle nasıl hızlıca çürüteceğimi göster.'
         }
@@ -171,14 +171,14 @@ $u \\oplus \\mathbf{0} = u \\implies u + \\mathbf{0} + 1 = u \\implies \\mathbf{
   'mat203-1-2': [
     {
       topic: 'Alt Uzay 3 Şart Testi',
-      desc: 'Neden 8 değil 3 şart yetiyor ve nasıl uygulanır?',
+      desc: 'Neden 10 değil 3 şart yetiyor ve nasıl uygulanır?',
       issues: [
         {
-          q: 'Neden 8 aksiyom yerine sadece 3 şarta bakıyoruz?',
+          q: 'Neden 10 aksiyom yerine sadece 3 şarta bakıyoruz?',
           answer: `
-            <p>Çünkü $W$ zaten büyük bir vektör uzayı $V$'nin (ör. $\\mathbb{R}^3$ veya $P_3$) içindedir ve aynı toplama-çarpma işlemlerini miras alır. Değişme, birleşme, dağılma gibi kurallar büyük uzayda zaten doğrudur; tek risk <strong>$W$'nin dışına taşmaktır</strong>. Kapalılık şartları dışarı taşmadığını garantiler.</p>
+            <p>Çünkü $W$ zaten büyük bir vektör uzayı $V$'nin (ör. $\\mathbb{R}^3$ veya $P_3$) içindedir ve aynı toplama-çarpma işlemlerini miras alır. Değişme, birleşme, dağılma gibi 8 kural büyük uzayda zaten doğrudur; tek risk <strong>$W$'nin dışına taşmaktır</strong>. Sıfır vektörü ve iki kapalılık şartı bunu garantiler.</p>
           `,
-          aiPrompt: 'Alt uzay testinde neden sadece 0∈W, toplama kapalılığı ve skaler çarpma kapalılığına bakmanın yeterli olduğunu sezgisel olarak anlat.'
+          aiPrompt: 'Alt uzay testinde neden 10 aksiyom yerine sadece 0∈W, toplama kapalılığı ve skaler çarpma kapalılığına bakmanın yeterli olduğunu sezgisel olarak anlat.'
         },
         {
           q: 'Bir kümenin alt uzay olmadığını ilk bakışta nasıl anlarım?',
