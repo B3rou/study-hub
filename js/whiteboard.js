@@ -364,14 +364,14 @@ window.StudyWhiteboard = (() => {
     ];
   }
 
-  function showToast(msg) {
+  function showToast(msg, duration = 900) {
     if (!toastEl) return;
     clearTimeout(toastTimer);
     toastEl.textContent = msg;
     toastEl.classList.remove('hidden');
     toastTimer = setTimeout(() => {
       toastEl.classList.add('hidden');
-    }, 900);
+    }, duration);
   }
 
   function onPointerDown(e) {
@@ -515,6 +515,276 @@ window.StudyWhiteboard = (() => {
     }, 3000);
   }
 
+  function htmlToCleanMathText(html) {
+    if (!html) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html.replace(/<br\s*\/?>/gi, '\n');
+    return (tmp.textContent || tmp.innerText || '')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n{2,}/g, '\n')
+      .trim();
+  }
+
+  function wrapCanvasLines(c, text, maxWidth) {
+    const paragraphs = String(text || '').split('\n');
+    const lines = [];
+    paragraphs.forEach((para) => {
+      const words = para.split(' ');
+      let current = '';
+      words.forEach((word) => {
+        const test = current ? `${current} ${word}` : word;
+        if (c.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      });
+      if (current) lines.push(current);
+    });
+    return lines;
+  }
+
+  function renderStrokesToContext(targetCtx, strokeList, offsetX, offsetY, scale = 1) {
+    targetCtx.save();
+    targetCtx.scale(scale, scale);
+    targetCtx.translate(offsetX, offsetY);
+    targetCtx.lineCap = 'round';
+    targetCtx.lineJoin = 'round';
+
+    for (let sIdx = 0; sIdx < strokeList.length; sIdx++) {
+      const st = strokeList[sIdx];
+      if (!st || !st.p || st.p.length === 0) continue;
+      targetCtx.save();
+      if (st.t === 'eraser') {
+        targetCtx.globalCompositeOperation = 'source-over';
+        targetCtx.strokeStyle = '#ffffff';
+        targetCtx.lineWidth = st.w || 28;
+      } else {
+        // Always export crisp high-contrast ink on pure white for maximum AI readability
+        const col = PEN_PALETTE_LIGHT[st.c] || st.c || '#111827';
+        targetCtx.globalCompositeOperation = 'source-over';
+        targetCtx.strokeStyle = col;
+        targetCtx.lineWidth = st.w || 2.8;
+      }
+
+      const pts = st.p;
+      targetCtx.beginPath();
+      if (pts.length === 1) {
+        targetCtx.arc(pts[0][0], pts[0][1], (st.w || 2.8) / 2, 0, Math.PI * 2);
+        targetCtx.fillStyle = st.t === 'eraser' ? '#ffffff' : (PEN_PALETTE_LIGHT[st.c] || st.c || '#111827');
+        targetCtx.fill();
+        targetCtx.restore();
+        continue;
+      }
+      targetCtx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const midX = (pts[i][0] + pts[i + 1][0]) / 2;
+        const midY = (pts[i][1] + pts[i + 1][1]) / 2;
+        targetCtx.quadraticCurveTo(pts[i][0], pts[i][1], midX, midY);
+      }
+      const last = pts[pts.length - 1];
+      targetCtx.lineTo(last[0], last[1]);
+      targetCtx.stroke();
+      targetCtx.restore();
+    }
+    targetCtx.restore();
+  }
+
+  function buildFullCaptureCanvas() {
+    const pg = pages[activePageIdx];
+    const hasStrokes = strokes.some((s) => s.t !== 'eraser' && s.p && s.p.length > 0);
+    if (!hasStrokes) return null;
+
+    // Compute full bounding box across all strokes (including scrolled/extended areas)
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    strokes.forEach((st) => {
+      if (!st.p) return;
+      st.p.forEach(([x, y]) => {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      });
+    });
+
+    const boardPad = 40;
+    const drawW = Math.max(920, Math.ceil(maxX - Math.min(0, minX) + boardPad * 2));
+    const drawMinY = Math.max(0, Math.floor(minY - boardPad));
+    const drawH = Math.max(360, Math.ceil(maxY - drawMinY + boardPad * 2));
+
+    // Measure dedicated non-overlapping top header band (Prompt + Question)
+    const measureCanvas = document.createElement('canvas');
+    const mCtx = measureCanvas.getContext('2d');
+    const padX = 28;
+    const textMaxW = drawW - padX * 2;
+
+    const promptText =
+      'GÖREV: Aşağıdaki soruyu ve öğrencinin el yazısı çözümünü adım adım kontrol et. Çözüm doğruysa onayla; yanlışsa tam olarak hangi adımda hata yapıldığını açıkla ve doğru çözümü göster.';
+    const cleanQ = pg && pg.questionHtml ? htmlToCleanMathText(pg.questionHtml) : '';
+
+    mCtx.font = '600 15px "Source Sans 3", "Segoe UI", sans-serif';
+    const promptLines = wrapCanvasLines(mCtx, promptText, textMaxW);
+
+    mCtx.font = '500 15px "JetBrains Mono", Consolas, monospace';
+    const qLines = cleanQ ? wrapCanvasLines(mCtx, `SORU (${pg.label}): ${cleanQ}`, textMaxW) : [];
+
+    const lineH = 22;
+    let headerH = 24 + 24 + promptLines.length * lineH + 14;
+    if (qLines.length > 0) {
+      headerH += qLines.length * lineH + 18;
+    }
+    headerH += 14; // Bottom breathing room before divider
+
+    const totalH = headerH + drawH;
+    const out = document.createElement('canvas');
+    out.width = drawW;
+    out.height = totalH;
+    const oCtx = out.getContext('2d');
+
+    // 1. Pure white background for entire image
+    oCtx.fillStyle = '#ffffff';
+    oCtx.fillRect(0, 0, drawW, totalH);
+
+    // 2. Dedicated top header band (strictly ABOVE the drawing — zero overlap)
+    oCtx.fillStyle = '#f5f8fc';
+    oCtx.fillRect(0, 0, drawW, headerH);
+
+    let y = 26;
+    oCtx.fillStyle = '#0056d2';
+    oCtx.font = '700 14px "Source Sans 3", "Segoe UI", sans-serif';
+    oCtx.fillText(`StudyHub · ${currentLessonTitle} · ${pg ? pg.label : 'Çözüm'}`, padX, y);
+    y += 24;
+
+    oCtx.fillStyle = '#1f2937';
+    oCtx.font = '600 15px "Source Sans 3", "Segoe UI", sans-serif';
+    promptLines.forEach((line) => {
+      oCtx.fillText(line, padX, y);
+      y += lineH;
+    });
+
+    if (qLines.length > 0) {
+      y += 10;
+      oCtx.fillStyle = '#0f172a';
+      oCtx.font = '500 15px "JetBrains Mono", Consolas, monospace';
+      qLines.forEach((line) => {
+        oCtx.fillText(line, padX, y);
+        y += lineH;
+      });
+    }
+
+    // Crisp divider separating Question/Prompt from Student Solution
+    oCtx.strokeStyle = '#cbd5e1';
+    oCtx.lineWidth = 2;
+    oCtx.beginPath();
+    oCtx.moveTo(0, headerH - 1);
+    oCtx.lineTo(drawW, headerH - 1);
+    oCtx.stroke();
+
+    // 3. Draw full whiteboard solution strictly BELOW headerH (zero overlap!)
+    const offsetX = minX < 0 ? -minX + boardPad : 0;
+    const offsetY = headerH - drawMinY;
+    renderStrokesToContext(oCtx, strokes, offsetX, offsetY, 1);
+
+    return out;
+  }
+
+  let lastExportBlob = null;
+  let lastExportDataUrl = '';
+  let lastPromptText = '';
+
+  function setAiModalStatus(type, msg) {
+    const el = document.getElementById('wbAiStatus');
+    if (!el) return;
+    if (!msg) {
+      el.classList.add('hidden');
+      return;
+    }
+    el.className = `feedback-box ${type}`;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  function tryWriteBlobToClipboard(blob) {
+    if (!blob || !navigator.clipboard || !window.ClipboardItem) {
+      return Promise.resolve(false);
+    }
+    return navigator.clipboard
+      .write([new ClipboardItem({ 'image/png': blob })])
+      .then(() => true)
+      .catch(() => false);
+  }
+
+  function copyBoardForAI() {
+    const modal = document.getElementById('wbAiModal');
+    const previewWrap = document.getElementById('wbAiPreviewWrap');
+    const previewImg = document.getElementById('wbAiPreviewImg');
+    const copyImgBtn = document.getElementById('wbAiCopyImgBtn');
+    const dlBtn = document.getElementById('wbAiDownloadBtn');
+    const pg = pages[activePageIdx];
+
+    const cleanQ = pg && pg.questionHtml ? htmlToCleanMathText(pg.questionHtml) : '';
+    lastPromptText = cleanQ
+      ? `Aşağıdaki soruyu ve çözümümü adım adım kontrol et. Doğruysa onayla; yanlışsa hangi adımda hata yaptığımı göster.\n\nSORU (${pg.label}): ${cleanQ}`
+      : `Aşağıdaki el yazısı çözümümü adım adım kontrol et. Doğruysa onayla; yanlışsa hangi adımda hata yaptığımı göster.`;
+
+    const outCanvas = buildFullCaptureCanvas();
+    if (!outCanvas) {
+      lastExportBlob = null;
+      lastExportDataUrl = '';
+      previewWrap.classList.add('hidden');
+      copyImgBtn.classList.add('hidden');
+      dlBtn.classList.add('hidden');
+      setAiModalStatus(
+        'error',
+        'Tahtada henüz dahili kalemle yazılmış bir çizim yok. Önce tahtanın Kalem aracıyla çözümünü yaz; istersen şimdilik sadece soru promptunu kopyalayabilirsin.'
+      );
+      modal.classList.remove('hidden');
+      return;
+    }
+
+    previewWrap.classList.remove('hidden');
+    copyImgBtn.classList.remove('hidden');
+    dlBtn.classList.remove('hidden');
+
+    lastExportDataUrl = outCanvas.toDataURL('image/png');
+    previewImg.src = lastExportDataUrl;
+    modal.classList.remove('hidden');
+    setAiModalStatus('success', 'Görsel hazırlandı! Panoya kopyalanıyor...');
+
+    // Keep ClipboardItem created synchronously inside the click handler using a Blob Promise
+    const blobPromise = new Promise((resolve) => {
+      outCanvas.toBlob((b) => {
+        lastExportBlob = b;
+        resolve(b);
+      }, 'image/png');
+    });
+
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard
+        .write([new ClipboardItem({ 'image/png': blobPromise })])
+        .then(() => {
+          setAiModalStatus(
+            'success',
+            '✓ Görsel panoya otomatik kopyalandı! Şimdi AI sohbetini açıp Ctrl+V + Enter yapabilirsin.'
+          );
+        })
+        .catch(() => {
+          setAiModalStatus(
+            'error',
+            'Tarayıcı otomatik kopyalamayı engelledi. Aşağıdaki "Görseli Panoya Kopyala" butonuna bas, görsele sağ tıklayıp "Resmi Kopyala" de veya PNG olarak indir.'
+          );
+        });
+    } else {
+      blobPromise.then(() => {
+        setAiModalStatus(
+          'error',
+          'Bu tarayıcı tek tık görsel panosunu desteklemiyor. Görsele sağ tıklayıp "Resmi Kopyala" diyebilir veya "PNG Olarak İndir" butonunu kullanabilirsin.'
+        );
+      });
+    }
+  }
+
   function extendPage() {
     canvasHeight += EXTEND_STEP;
     resizeCanvas();
@@ -616,7 +886,52 @@ window.StudyWhiteboard = (() => {
     }, { passive: true });
 
     // Header actions
+    document.getElementById('wbAiCheckBtn').addEventListener('click', copyBoardForAI);
     document.getElementById('wbCloseBtn').addEventListener('click', close);
+
+    // AI Solution Check Modal actions
+    const aiModal = document.getElementById('wbAiModal');
+    const closeAiBtn = document.getElementById('closeWbAiModal');
+    if (aiModal && closeAiBtn) {
+      closeAiBtn.addEventListener('click', () => aiModal.classList.add('hidden'));
+      aiModal.addEventListener('click', (e) => {
+        if (e.target.id === 'wbAiModal') aiModal.classList.add('hidden');
+      });
+    }
+    const aiCopyImgBtn = document.getElementById('wbAiCopyImgBtn');
+    if (aiCopyImgBtn) {
+      aiCopyImgBtn.addEventListener('click', async () => {
+        if (!lastExportBlob) return;
+        const ok = await tryWriteBlobToClipboard(lastExportBlob);
+        if (ok) {
+          setAiModalStatus('success', '✓ Görsel panoya kopyalandı! AI sohbetine Ctrl+V + Enter yap.');
+        } else {
+          setAiModalStatus('error', 'Panoya doğrudan yazılamadı — aşağıdaki görsele sağ tıklayıp "Resmi Kopyala" de veya PNG indir.');
+        }
+      });
+    }
+    const aiDlBtn = document.getElementById('wbAiDownloadBtn');
+    if (aiDlBtn) {
+      aiDlBtn.addEventListener('click', () => {
+        if (!lastExportDataUrl) return;
+        const a = document.createElement('a');
+        a.href = lastExportDataUrl;
+        a.download = `studyhub-cozum-${activePageIdx + 1}.png`;
+        a.click();
+        setAiModalStatus('success', '✓ PNG dosyası indirildi; AI sohbetine sürükleyip bırakabilirsin.');
+      });
+    }
+    const aiCopyTextBtn = document.getElementById('wbAiCopyTextBtn');
+    if (aiCopyTextBtn) {
+      aiCopyTextBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastPromptText);
+          setAiModalStatus('success', '✓ Soru promptu metin olarak panoya kopyalandı!');
+        } catch (_) {
+          setAiModalStatus('error', 'Metin kopyalanamadı.');
+        }
+      });
+    }
     document.getElementById('wbFullscreenBtn').addEventListener('click', toggleFullscreen);
     document.getElementById('wbLockBtn').addEventListener('click', toggleLockMode);
 

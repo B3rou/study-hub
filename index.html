@@ -232,6 +232,7 @@
         <strong id="wbTitle">Temiz Tahta</strong>
       </div>
       <div class="wb-header-actions">
+        <button type="button" id="wbAiCheckBtn" class="wb-chip wb-ai-btn" title="Soruyu ve tüm çözümünü tek görsel olarak panoya kopyala (AI sohbetine Ctrl+V yap)">AI'ya Kontrol Ettir</button>
         <button type="button" id="wbLockBtn" class="wb-chip" title="Harici ekran kalemi kullanırken tarayıcı çizimini kilitle">Sadece Tahta</button>
         <button type="button" id="wbFullscreenBtn" class="wb-chip">Tam Ekran</button>
         <button type="button" id="wbCloseBtn" class="wb-chip wb-close" title="Tahtayı Kapat (Esc)">✕ Kapat</button>
@@ -297,6 +298,37 @@
     </div>
     <div class="wb-toast hidden" id="wbToast" aria-live="polite"></div>
   </section>
+
+  <!-- Whiteboard AI Solution Check Modal -->
+  <div class="modal-overlay hidden" id="wbAiModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2>AI'ya Çözümünü Kontrol Ettir</h2>
+          <p class="muted" id="wbAiSubtitle">Sorun ve tahtadaki tüm çözümün tek bir yüksek çözünürlüklü görselde birleştirildi.</p>
+        </div>
+        <button class="icon-btn" id="closeWbAiModal" aria-label="Kapat">✕</button>
+      </div>
+
+      <div id="wbAiStatus" class="feedback-box hidden" style="margin-top:0;margin-bottom:12px;"></div>
+
+      <ol class="wb-ai-steps" id="wbAiSteps">
+        <li>Aşağıdaki <strong>Görseli Panoya Kopyala</strong> butonuna bas (veya önizleme görseline sağ tıklayıp <em>Resmi Kopyala</em> de).</li>
+        <li>Kişisel yapay zeka sohbetini aç.</li>
+        <li><strong>Ctrl + V</strong> ile görseli yapıştırıp <strong>Enter</strong>'a bas — soru ve talimat görselin en üstünde hazır olduğu için ekstra bir şey yazmana gerek yok.</li>
+      </ol>
+
+      <div class="wb-ai-actions">
+        <button type="button" id="wbAiCopyImgBtn" class="btn btn-primary btn-sm">Görseli Panoya Kopyala</button>
+        <button type="button" id="wbAiDownloadBtn" class="btn btn-outline btn-sm">PNG Olarak İndir</button>
+        <button type="button" id="wbAiCopyTextBtn" class="btn btn-outline btn-sm">Sadece Soru Promptunu Kopyala</button>
+      </div>
+
+      <div class="wb-ai-preview-wrap" id="wbAiPreviewWrap">
+        <img id="wbAiPreviewImg" alt="Tahta çözümü önizlemesi" />
+      </div>
+    </div>
+  </div>
 
   <!-- Discreet "?" Replay Tour Button -->
   <button type="button" id="tourReplayBtn" class="tour-help-fab" title="Hızlı Rehber Turunu Tekrar Başlat" aria-label="Rehber Turunu Başlat">?</button>

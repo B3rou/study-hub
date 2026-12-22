@@ -1295,6 +1295,15 @@ body.focus-mode .wb-drawer {
   cursor: pointer;
 }
 .wb-chip:hover { border-color: var(--primary); color: var(--primary); }
+.wb-chip.wb-ai-btn {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.wb-chip.wb-ai-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
 .wb-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 .wb-chip.wb-close:hover { border-color: var(--danger); color: var(--danger); }
 
@@ -1512,6 +1521,37 @@ body.focus-mode .wb-drawer {
 [data-theme="dark"] .wb-toast {
   background: rgba(241, 245, 249, 0.92);
   color: #0f172a;
+}
+
+/* Whiteboard AI Check Preview Modal */
+.wb-ai-steps {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.wb-ai-steps strong { color: var(--text-main); }
+.wb-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.wb-ai-preview-wrap {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #ffffff;
+  max-height: 46vh;
+  overflow: auto;
+  padding: 8px;
+  text-align: center;
+}
+.wb-ai-preview-wrap img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 /* ---------------- Discreet "?" Replay Button & Spotlight Tour ---------------- */
