@@ -38,9 +38,14 @@ window.StudyWhiteboard = (() => {
   let drawing = false;
   let currentStroke = null;
   let clearConfirmTimer = null;
+  let toastTimer = null;
+  let lastTap = { time: 0, x: 0, y: 0, addedStroke: false };
+  let touchGesture = { maxFingers: 0, startTime: 0, moved: false, lastY: 0 };
+  let activeDownTime = 0;
+  let activeDownPt = null;
 
   // DOM refs
-  let drawerEl, scrollEl, canvasEl, ctx, titleEl, eraserCursorEl;
+  let drawerEl, scrollEl, canvasEl, ctx, titleEl, eraserCursorEl, toastEl;
   let pageBarEl, pageLabelEl, pagePrevBtn, pageNextBtn, questionBannerEl, questionBodyEl, toggleQBtn;
 
   const PEN_PALETTE_LIGHT = {
@@ -359,8 +364,20 @@ window.StudyWhiteboard = (() => {
     ];
   }
 
+  function showToast(msg) {
+    if (!toastEl) return;
+    clearTimeout(toastTimer);
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    toastTimer = setTimeout(() => {
+      toastEl.classList.add('hidden');
+    }, 900);
+  }
+
   function onPointerDown(e) {
     if (isLockedMode) return;
+    if (touchGesture.maxFingers >= 2) return;
+
     if (activeTool === 'hand') {
       // Allow native touch scrolling on tablets; enable drag-panning for mouse & stylus
       if (e.pointerType === 'touch') return;
@@ -373,15 +390,23 @@ window.StudyWhiteboard = (() => {
       try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
       return;
     }
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+    // Support hardware stylus eraser / side barrel button (button 5 or buttons bitmask 32)
+    const isStylusEraser = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
+    if (!isStylusEraser && e.button !== 0 && e.pointerType === 'mouse') return;
+
     e.preventDefault();
-    canvasEl.setPointerCapture(e.pointerId);
+    try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
     drawing = true;
+    activeDownTime = Date.now();
     const pt = getPoint(e);
+    activeDownPt = pt;
+    const toolForStroke = isStylusEraser ? 'eraser' : activeTool;
+
     currentStroke = {
-      t: activeTool,
+      t: toolForStroke,
       c: penColor,
-      w: activeTool === 'eraser' ? eraserSize : PEN_SIZES[penSizeKey],
+      w: toolForStroke === 'eraser' ? eraserSize : PEN_SIZES[penSizeKey],
       p: [pt]
     };
     redoStack = [];
@@ -390,6 +415,7 @@ window.StudyWhiteboard = (() => {
 
   function onPointerMove(e) {
     if (isLockedMode) return;
+    if (touchGesture.maxFingers >= 2) return;
     if (panning && activeTool === 'hand') {
       e.preventDefault();
       const dy = e.clientY - panStartY;
@@ -418,24 +444,56 @@ window.StudyWhiteboard = (() => {
     if (!drawing || !currentStroke) return;
     drawing = false;
     try { canvasEl.releasePointerCapture(e.pointerId); } catch (_) {}
+
+    const now = Date.now();
+    const tapDur = now - activeDownTime;
+    const isTinyTap = currentStroke.p.length <= 2 && tapDur < 190;
+
+    // Quick double-tap in place toggles Pen <-> Eraser (tablet/touch friendly)
+    if (isTinyTap && e.pointerType !== 'mouse' && activeDownPt) {
+      const dist = Math.hypot(activeDownPt[0] - lastTap.x, activeDownPt[1] - lastTap.y);
+      if (now - lastTap.time < 300 && dist < 24) {
+        // Cancel current stray dot + remove previous stray tap dot if one was added
+        currentStroke = null;
+        if (lastTap.addedStroke && strokes.length > 0) {
+          strokes.pop();
+        }
+        lastTap = { time: 0, x: 0, y: 0, addedStroke: false };
+        redraw();
+        persistCurrentPage();
+        selectTool(activeTool === 'eraser' ? 'pen' : 'eraser', true);
+        return;
+      }
+      strokes.push(currentStroke);
+      currentStroke = null;
+      lastTap = { time: now, x: activeDownPt[0], y: activeDownPt[1], addedStroke: true };
+      persistCurrentPage();
+      return;
+    }
+
+    lastTap = { time: 0, x: 0, y: 0, addedStroke: false };
     strokes.push(currentStroke);
     currentStroke = null;
     persistCurrentPage();
   }
 
-  function undo() {
+  function undo(notify = false) {
     if (strokes.length === 0) return;
     redoStack.push(strokes.pop());
     redraw();
     persistCurrentPage();
+    if (notify) showToast('↶ Geri Alındı');
   }
 
-  function redo() {
+  function redo(notify = false) {
     if (redoStack.length === 0) return;
     strokes.push(redoStack.pop());
     redraw();
     persistCurrentPage();
+    if (notify) showToast('↷ İleri Alındı');
   }
+
+  let selectTool = () => {};
 
   function handleClearClick(btn) {
     if (strokes.length === 0) return;
@@ -472,6 +530,7 @@ window.StudyWhiteboard = (() => {
     canvasEl = document.getElementById('wbCanvas');
     titleEl = document.getElementById('wbTitle');
     eraserCursorEl = document.getElementById('wbEraserCursor');
+    toastEl = document.getElementById('wbToast');
     pageBarEl = document.getElementById('wbPageBar');
     pageLabelEl = document.getElementById('wbPageLabel');
     pagePrevBtn = document.getElementById('wbPrevPageBtn');
@@ -512,6 +571,49 @@ window.StudyWhiteboard = (() => {
     canvasEl.addEventListener('pointerleave', () => {
       if (eraserCursorEl) eraserCursorEl.classList.add('hidden');
     });
+
+    // Multi-touch tablet gestures:
+    // - 2-finger quick tap -> Undo
+    // - 3-finger quick tap -> Redo
+    // - 2-finger vertical drag -> Smooth page scroll without leaving Pen mode
+    canvasEl.addEventListener('touchstart', (e) => {
+      if (isLockedMode) return;
+      const count = e.touches.length;
+      if (count >= 2) {
+        // Cancel any accidental 1-finger stroke that just started
+        if (drawing) {
+          drawing = false;
+          currentStroke = null;
+          redraw();
+        }
+        touchGesture.maxFingers = Math.max(touchGesture.maxFingers, count);
+        if (!touchGesture.startTime) touchGesture.startTime = Date.now();
+        touchGesture.moved = false;
+        touchGesture.lastY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      }
+    }, { passive: true });
+
+    canvasEl.addEventListener('touchmove', (e) => {
+      if (isLockedMode || e.touches.length < 2 || touchGesture.maxFingers < 2) return;
+      const avgY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      const dy = avgY - touchGesture.lastY;
+      if (Math.abs(dy) > 3) {
+        touchGesture.moved = true;
+        scrollEl.scrollTop -= dy;
+        touchGesture.lastY = avgY;
+      }
+    }, { passive: true });
+
+    canvasEl.addEventListener('touchend', (e) => {
+      if (touchGesture.maxFingers >= 2 && e.touches.length === 0) {
+        const dur = Date.now() - touchGesture.startTime;
+        if (!touchGesture.moved && dur < 320) {
+          if (touchGesture.maxFingers === 2) undo(true);
+          else if (touchGesture.maxFingers >= 3) redo(true);
+        }
+        touchGesture = { maxFingers: 0, startTime: 0, moved: false, lastY: 0 };
+      }
+    }, { passive: true });
 
     // Header actions
     document.getElementById('wbCloseBtn').addEventListener('click', close);
@@ -587,12 +689,20 @@ window.StudyWhiteboard = (() => {
       });
     }
 
-    drawerEl.querySelectorAll('[data-wbtool]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeTool = btn.dataset.wbtool;
-        drawerEl.querySelectorAll('[data-wbtool]').forEach((b) => b.classList.toggle('active', b === btn));
-        syncToolControls();
+    selectTool = (toolName, notify = false) => {
+      activeTool = toolName;
+      drawerEl.querySelectorAll('[data-wbtool]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.wbtool === activeTool);
       });
+      syncToolControls();
+      if (notify) {
+        const labels = { pen: 'Kalem', eraser: 'Silgi', hand: 'El (Kaydır)' };
+        showToast(labels[activeTool] || activeTool);
+      }
+    };
+
+    drawerEl.querySelectorAll('[data-wbtool]').forEach((btn) => {
+      btn.addEventListener('click', () => selectTool(btn.dataset.wbtool, false));
     });
 
     drawerEl.querySelectorAll('[data-wbcolor]').forEach((btn) => {
@@ -639,15 +749,20 @@ window.StudyWhiteboard = (() => {
     document.addEventListener('keydown', (e) => {
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'textarea' || tag === 'input') return;
-      if (isOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      if (!isOpen) return;
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === 'z') {
         e.preventDefault();
-        if (e.shiftKey) redo();
-        else undo();
-      } else if (isOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        if (e.shiftKey) redo(true);
+        else undo(true);
+      } else if ((e.ctrlKey || e.metaKey) && k === 'y') {
         e.preventDefault();
-        redo();
-      } else if (isOpen && e.key === 'Escape') {
-        close();
+        redo(true);
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (k === 'p' || k === 'b') selectTool('pen', true);
+        else if (k === 'e') selectTool('eraser', true);
+        else if (k === 'h') selectTool('hand', true);
+        else if (e.key === 'Escape') close();
       }
     });
   }
