@@ -974,6 +974,183 @@ body.focus-mode .main-pane {
 .reading-article p { margin: 0 0 12px; }
 .reading-article strong { color: var(--text-main); }
 
+/* Final Practice Exam Simulator */
+.exam-disclaimer {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.exam-set-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.exam-set-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exam-set-tab {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exam-set-tab:hover { border-color: var(--primary); color: var(--primary); }
+.exam-set-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.exam-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exam-q-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-page);
+  padding: 18px;
+}
+.exam-q-card.is-correct { border-left: 4px solid var(--success); }
+.exam-q-card.is-wrong { border-left: 4px solid var(--danger); }
+
+.exam-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.exam-q-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.exam-q-stem {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.exam-answer-wrap {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  padding: 14px 16px;
+  overflow: hidden;
+}
+.exam-answer-body {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  transition: filter 0.2s ease;
+}
+.exam-answer-body p { margin: 0 0 8px; }
+.exam-answer-body p:last-child { margin-bottom: 0; }
+.exam-answer-body strong { color: var(--text-main); }
+
+.exam-answer-wrap.blurred .exam-answer-body {
+  filter: blur(8px);
+  user-select: none;
+  pointer-events: none;
+}
+.exam-blur-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.exam-grade-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.exam-grade-btns {
+  display: flex;
+  gap: 8px;
+}
+.grade-btn {
+  padding: 6px 13px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.grade-btn.correct:hover, .grade-btn.correct.selected {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+.grade-btn.wrong:hover, .grade-btn.wrong.selected {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.exam-report-card {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+}
+.exam-report-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  color: var(--text-main);
+}
+.weak-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.weak-topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-page);
+  flex-wrap: wrap;
+}
+
 @media (max-width: 720px) {
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

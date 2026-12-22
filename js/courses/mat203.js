@@ -783,31 +783,23 @@ window.COURSE_MAT203 = {
       lessons: [
         {
           id: 'mat203-7-1',
-          title: 'Sınav Öncesi Son Kontrol Listesi ve Karma Pratik',
-          subtitle: 'Uygulama 7–10 ve son hafta sorularını bakmadan çözerek işlem hızını sabitleyeceksin.',
+          title: 'Final Provası — Karma Soru Simülatörü (Set A & Set B)',
+          subtitle: 'Uygulama ve sınav kalıplarına benzer soruları önce kendin çöz, blurlu cevabı açıp kontrol et ve eksik konularını anında gör.',
           priority: 'guaranteed',
           priorityLabel: 'Sınav Provası',
+          isPracticeExam: true,
           mainVideo: null,
           extraVideos: [],
           hints: [
-            'P₃ üzerinde integral iç çarpımıyla Gram-Schmidt ve W⊥ tabanı bulma sorusunu mutlaka bakmadan bir kez çöz.',
-            'En Küçük Kareler ve 3×3 Köşegenleştirme işlemlerinde hız kazanmak için en az ikişer soruyu süre tutarak dene.',
-            'Sınavda her soruda kısa sağlama yap: ters almada A·A⁻¹ = I, özdeğerde ∑λ = iz(A), Gram-Schmidt\'te ⟨v_i, v_j⟩ = 0.'
+            'Her soruyu kağıt-kalemle çözdükten sonra <strong>Cevabı Göster</strong> butonuna bas ve dürüstçe <strong>Doğru / Yanlış</strong> işaretle.',
+            'Set bittiğinde aşağıda eksik olduğun konular listelenir ve tek tıkla ilgili derse dönebilirsin.',
+            '1. turu bitirdiğinde <strong>Set B (2. Tur)</strong> sekmesine geçip benzer soru tiplerini farklı sayılarla tekrar deneyebilirsin.'
           ],
           resources: [
             { name: 'Uygulama 7, 8, 9, 10 — Tüm Sorular (Bakmadan Tekrar)', tag: 'Prova' },
             { name: '14 Ara, 16 Ara ve 20 Ara Teorik Ders Örnekleri', tag: 'Prova' }
           ],
-          summary: `
-            <div class="formula-box formula-stack">
-              <div><strong>Sınav Sabahı 5 Altın Kontrol:</strong></div>
-              <div><strong>1)</strong> $\\dim(P_n) = n + 1$ eşitliğini unutma ($P_3$ boyutu $4$'tür).</div>
-              <div><strong>2)</strong> $\\operatorname{Col}(A)$ tabanında orijinal $A$ sütunlarını seç.</div>
-              <div><strong>3)</strong> Ek matris alırken kofaktör matrisinin transpozunu ($C^T$) al.</div>
-              <div><strong>4)</strong> En Küçük Kareler için $(A^T A)\\hat{x} = A^T b$ normal denklemini kur.</div>
-              <div><strong>5)</strong> Köşegenleştirmede $P$ sütun sırası ile $D$ köşegen sırasını eşle.</div>
-            </div>
-          `
+          summary: ''
         }
       ]
     }

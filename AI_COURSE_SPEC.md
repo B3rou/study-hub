@@ -31,9 +31,11 @@ study-hub/
 │       ├── mat203.js             # Örnek yerleşik ders paketi
 │       ├── mat203-wizard.js      # Örnek teşhis sihirbazı veri tabanı
 │       ├── mat203-notes.js       # Örnek metin konu özeti veri tabanı
+│       ├── mat203-exam.js        # Örnek interaktif final provası (Set A & Set B)
 │       ├── <ders_id>.js          # <-- YENİ DERS BURAYA
 │       ├── <ders_id>-wizard.js   # <-- YENİ DERSİN SİHİRBAZI BURAYA
-│       └── <ders_id>-notes.js    # <-- YENİ DERSİN METİN KONU ÖZETİ BURAYA
+│       ├── <ders_id>-notes.js    # <-- YENİ DERSİN METİN KONU ÖZETİ BURAYA
+│       └── <ders_id>-exam.js     # <-- YENİ DERSİN FİNAL PROVASI (OPSİYONEL)
 ├── AI_COURSE_SPEC.md             # Bu şartname
 ├── LICENSE                       # MIT Lisansı
 └── README.md

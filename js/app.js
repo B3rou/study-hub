@@ -14,6 +14,8 @@
   let noteSaveTimer = null;
   let preferredSpeed = 1.5;
   let wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
+  let activeExamSetId = 'set-a';
+  let revealedExamQuestions = new Set();
 
   // DOM References
   const $ = (id) => document.getElementById(id);
@@ -412,6 +414,171 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     });
   }
 
+  function renderPracticeExam() {
+    const examData = (window.STUDYHUB_EXAMS && window.STUDYHUB_EXAMS[currentCourse.id]) || null;
+    const container = $('lessonSummary');
+    if (!examData || !Array.isArray(examData.sets) || examData.sets.length === 0) {
+      container.innerHTML = '<p class="muted">Bu ders için pratik sınav seti eklenmemiş.</p>';
+      return;
+    }
+
+    const cs = getCourseState();
+    cs.examResults = cs.examResults || {};
+
+    const currentSet = examData.sets.find((s) => s.id === activeExamSetId) || examData.sets[0];
+    activeExamSetId = currentSet.id;
+    const setResults = cs.examResults[currentSet.id] || {};
+
+    const setTabsHtml = examData.sets
+      .map((s) => {
+        const res = cs.examResults[s.id] || {};
+        const okCount = s.questions.filter((q) => res[q.id] === 'correct').length;
+        const ansCount = s.questions.filter((q) => res[q.id]).length;
+        const badge = ansCount > 0 ? ` (${okCount}/${s.questions.length})` : '';
+        return `<button type="button" class="exam-set-tab${s.id === currentSet.id ? ' active' : ''}" data-examset="${s.id}">${s.title}${badge}</button>`;
+      })
+      .join('');
+
+    const qCardsHtml = currentSet.questions
+      .map((q, idx) => {
+        const grade = setResults[q.id] || null;
+        const isRevealed = revealedExamQuestions.has(q.id) || grade !== null;
+        const cardCls = grade === 'correct' ? ' is-correct' : grade === 'wrong' ? ' is-wrong' : '';
+
+        return `
+          <div class="exam-q-card${cardCls}" data-qid="${q.id}">
+            <div class="exam-q-head">
+              <span class="exam-q-num">Soru ${idx + 1} / ${currentSet.questions.length}</span>
+              <span class="res-tag">${q.topic}</span>
+            </div>
+            <div class="exam-q-stem">${q.question}</div>
+
+            <div class="exam-answer-wrap${isRevealed ? '' : ' blurred'}">
+              <div class="exam-answer-body">${q.solution}</div>
+              ${
+                isRevealed
+                  ? ''
+                  : `<div class="exam-blur-overlay"><button type="button" class="btn btn-primary btn-sm reveal-answer-btn" data-qid="${q.id}">Cevabı Göster</button></div>`
+              }
+            </div>
+
+            ${
+              isRevealed
+                ? `<div class="exam-grade-row">
+                    <span class="muted" style="margin:0;">Kendini değerlendir:</span>
+                    <div class="exam-grade-btns">
+                      <button type="button" class="grade-btn correct${grade === 'correct' ? ' selected' : ''}" data-qid="${q.id}" data-grade="correct">✓ Doğru Yaptım</button>
+                      <button type="button" class="grade-btn wrong${grade === 'wrong' ? ' selected' : ''}" data-qid="${q.id}" data-grade="wrong">✕ Yanlış Yaptım</button>
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      })
+      .join('');
+
+    // Build Weak-Topic Diagnostic Report
+    const total = currentSet.questions.length;
+    const correctQs = currentSet.questions.filter((q) => setResults[q.id] === 'correct');
+    const wrongQs = currentSet.questions.filter((q) => setResults[q.id] === 'wrong');
+    const answeredCount = correctQs.length + wrongQs.length;
+    const pct = total ? Math.round((correctQs.length / total) * 100) : 0;
+
+    let reportInner = '';
+    if (answeredCount === 0) {
+      reportInner = `<h4>Sınav Analizi &amp; Eksik Konu Tespiti</h4><p class="muted">Soruları çözdükçe <strong>Doğru / Yanlış</strong> işaretle; set tamamlandığında eksik olduğun konular ve ilgili ders bağlantıları burada görünecek.</p>`;
+    } else {
+      const doneNote = answeredCount === total
+        ? `<strong>${currentSet.title} tamamlandı!</strong> Skorun: <strong>${correctQs.length} / ${total} (%${pct})</strong>`
+        : `İlerleme: <strong>${answeredCount} / ${total}</strong> soru değerlendirildi (${correctQs.length} Doğru · ${wrongQs.length} Yanlış)`;
+
+      if (wrongQs.length > 0) {
+        const weakRows = wrongQs
+          .map(
+            (q) => `
+              <div class="weak-topic-row">
+                <div><strong>${q.topic}</strong><div class="muted" style="margin:0;">Tekrar etmen önerilen ders</div></div>
+                <button type="button" class="btn btn-outline-primary btn-sm goto-lesson-btn" data-lesson="${q.lessonId}">Derse Git →</button>
+              </div>
+            `
+          )
+          .join('');
+        reportInner = `
+          <h4>Sınav Analizi &amp; Eksik Olduğun Konular</h4>
+          <p class="muted">${doneNote}</p>
+          <div class="weak-topic-list">${weakRows}</div>
+        `;
+      } else if (answeredCount === total) {
+        reportInner = `
+          <h4>Sınav Analizi — Tam Puan!</h4>
+          <p class="muted">${doneNote}. Bu sette eksik konun görünmüyor — hazırsan diğer setle hızını test edebilirsin.</p>
+        `;
+      } else {
+        reportInner = `
+          <h4>Sınav Analizi</h4>
+          <p class="muted">${doneNote}. Şu ana kadar tüm işaretlediklerin doğru, devam et!</p>
+        `;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="exam-disclaimer">${examData.disclaimer}</div>
+      <div class="exam-set-bar">
+        <div class="exam-set-tabs">${setTabsHtml}</div>
+        <button type="button" class="btn btn-outline btn-sm" id="resetExamSetBtn">Bu Seti Sıfırla</button>
+      </div>
+      <p class="panel-intro">${currentSet.subtitle}</p>
+      <div class="exam-q-list">${qCardsHtml}</div>
+      <div class="exam-report-card">${reportInner}</div>
+    `;
+
+    renderMathIn(container);
+
+    // Event handlers
+    container.querySelectorAll('.exam-set-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeExamSetId = btn.dataset.examset;
+        renderPracticeExam();
+      });
+    });
+
+    container.querySelectorAll('.reveal-answer-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        revealedExamQuestions.add(btn.dataset.qid);
+        renderPracticeExam();
+      });
+    });
+
+    container.querySelectorAll('.grade-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.qid;
+        const grade = btn.dataset.grade;
+        cs.examResults[currentSet.id] = cs.examResults[currentSet.id] || {};
+        cs.examResults[currentSet.id][qid] = grade;
+        revealedExamQuestions.add(qid);
+        StudyStorage.saveState(state);
+        renderPracticeExam();
+      });
+    });
+
+    container.querySelectorAll('.goto-lesson-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectLesson(btn.dataset.lesson);
+      });
+    });
+
+    container.querySelector('#resetExamSetBtn').addEventListener('click', () => {
+      if (!confirm(`${currentSet.title} içindeki işaretlemeler sıfırlansın mı?`)) return;
+      if (cs.examResults[currentSet.id]) {
+        delete cs.examResults[currentSet.id];
+      }
+      currentSet.questions.forEach((q) => revealedExamQuestions.delete(q.id));
+      StudyStorage.saveState(state);
+      renderPracticeExam();
+    });
+  }
+
   function selectLesson(lessonId) {
     const lesson = flatLessons.find((l) => l.id === lessonId);
     if (!lesson) return;
@@ -464,11 +631,14 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       ? resources.map((r) => `<li><span>${r.name}</span><span class="res-tag">${r.tag}</span></li>`).join('')
       : '<li><span>Bu ders için ek PDF belirtilmemiş.</span></li>';
 
-    // Quick Summary / Formulas (or Interactive Pre-Course Overview)
+    // Quick Summary / Formulas (or Interactive Pre-Course Overview / Practice Exam)
     const formulaHeading = $('formulaCard').querySelector('h3');
     if (lesson.isOverviewWidget) {
       formulaHeading.textContent = 'Kurs Özeti & Süre Hesaplayıcı';
       renderPreCourseOverview(lesson);
+    } else if (lesson.isPracticeExam) {
+      formulaHeading.textContent = 'İnteraktif Final Provası';
+      renderPracticeExam();
     } else {
       formulaHeading.textContent = 'Özet & Kritik Formüller';
       $('lessonSummary').innerHTML = lesson.summary || '<p class="muted">Özet eklenmemiş.</p>';

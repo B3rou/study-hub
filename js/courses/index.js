@@ -22,6 +22,13 @@ window.STUDYHUB_NOTES = Object.assign(
   window.MAT203_NOTES || {}
 );
 
+/**
+ * Built-in Final Practice Exam Registry (courseId -> exam sets object)
+ */
+window.STUDYHUB_EXAMS = {
+  mat203: window.MAT203_EXAM
+};
+
 window.STUDYHUB_UPCOMING = [
   {
     code: '+ YENİ',
