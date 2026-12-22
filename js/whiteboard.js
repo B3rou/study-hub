@@ -17,7 +17,9 @@ window.StudyWhiteboard = (() => {
   let paperStyle = 'grid'; // 'plain' | 'dots' | 'grid'
   let activeTool = 'pen'; // 'pen' | 'eraser'
   let penColor = '#111827';
-  let penSize = 2.5;
+  const PEN_SIZES = { sm: 1.8, md: 2.8, lg: 5 };
+  let penSizeKey = 'md';
+  let eraserSize = 28;
 
   let currentKey = 'global';
   let allBoards = {};
@@ -29,7 +31,7 @@ window.StudyWhiteboard = (() => {
   let currentStroke = null;
 
   // DOM refs
-  let drawerEl, scrollEl, canvasEl, ctx, titleEl, toolbarEl;
+  let drawerEl, scrollEl, canvasEl, ctx, titleEl, toolbarEl, eraserCursorEl;
 
   function loadAll() {
     try {
@@ -208,7 +210,7 @@ window.StudyWhiteboard = (() => {
     currentStroke = {
       t: activeTool,
       c: penColor,
-      w: activeTool === 'eraser' ? 24 : penSize,
+      w: activeTool === 'eraser' ? eraserSize : PEN_SIZES[penSizeKey],
       p: [pt]
     };
     redoStack = [];
@@ -275,28 +277,68 @@ window.StudyWhiteboard = (() => {
     canvasEl = document.getElementById('wbCanvas');
     titleEl = document.getElementById('wbTitle');
     toolbarEl = document.getElementById('wbTools');
+    eraserCursorEl = document.getElementById('wbEraserCursor');
     if (!drawerEl || !canvasEl) return;
 
     ctx = canvasEl.getContext('2d');
     setPaperStyle('grid');
 
+    function updateEraserCursor(e) {
+      if (!eraserCursorEl) return;
+      if (activeTool !== 'eraser' || isLockedMode) {
+        eraserCursorEl.classList.add('hidden');
+        return;
+      }
+      const pt = getPoint(e);
+      eraserCursorEl.style.width = `${eraserSize}px`;
+      eraserCursorEl.style.height = `${eraserSize}px`;
+      eraserCursorEl.style.left = `${pt[0]}px`;
+      eraserCursorEl.style.top = `${pt[1]}px`;
+      eraserCursorEl.classList.remove('hidden');
+    }
+
     // Pointer listeners
-    canvasEl.addEventListener('pointerdown', onPointerDown);
-    canvasEl.addEventListener('pointermove', onPointerMove);
+    canvasEl.addEventListener('pointerdown', (e) => {
+      updateEraserCursor(e);
+      onPointerDown(e);
+    });
+    canvasEl.addEventListener('pointermove', (e) => {
+      updateEraserCursor(e);
+      onPointerMove(e);
+    });
     canvasEl.addEventListener('pointerup', onPointerUp);
     canvasEl.addEventListener('pointercancel', onPointerUp);
+    canvasEl.addEventListener('pointerleave', () => {
+      if (eraserCursorEl) eraserCursorEl.classList.add('hidden');
+    });
 
     // Header actions
     document.getElementById('wbCloseBtn').addEventListener('click', close);
     document.getElementById('wbFullscreenBtn').addEventListener('click', toggleFullscreen);
     document.getElementById('wbLockBtn').addEventListener('click', toggleLockMode);
 
+    const penSizeGroup = document.getElementById('wbPenSizeGroup');
+    const eraserSizeGroup = document.getElementById('wbEraserSizeGroup');
+    const eraserRange = document.getElementById('wbEraserRange');
+    const eraserVal = document.getElementById('wbEraserVal');
+
+    function syncToolControls() {
+      const isEraser = activeTool === 'eraser';
+      penSizeGroup.classList.toggle('hidden', isEraser);
+      eraserSizeGroup.classList.toggle('hidden', !isEraser);
+      canvasEl.style.cursor = isEraser ? 'none' : 'crosshair';
+      if (!isEraser && eraserCursorEl) eraserCursorEl.classList.add('hidden');
+      drawerEl.querySelectorAll('[data-wbsize]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.wbsize === penSizeKey);
+      });
+    }
+
     // Tool selection
     drawerEl.querySelectorAll('[data-wbtool]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTool = btn.dataset.wbtool;
         drawerEl.querySelectorAll('[data-wbtool]').forEach((b) => b.classList.toggle('active', b === btn));
-        canvasEl.style.cursor = activeTool === 'eraser' ? 'cell' : 'crosshair';
+        syncToolControls();
       });
     });
 
@@ -307,17 +349,25 @@ window.StudyWhiteboard = (() => {
         activeTool = 'pen';
         drawerEl.querySelectorAll('[data-wbcolor]').forEach((b) => b.classList.toggle('active', b === btn));
         drawerEl.querySelectorAll('[data-wbtool]').forEach((b) => b.classList.toggle('active', b.dataset.wbtool === 'pen'));
-        canvasEl.style.cursor = 'crosshair';
+        syncToolControls();
       });
     });
 
-    // Pen size
+    // Pen size buttons
     drawerEl.querySelectorAll('[data-wbsize]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        penSize = parseFloat(btn.dataset.wbsize);
-        drawerEl.querySelectorAll('[data-wbsize]').forEach((b) => b.classList.toggle('active', b === btn));
+        penSizeKey = btn.dataset.wbsize;
+        syncToolControls();
       });
     });
+
+    // Adjustable Eraser slider (8px - 180px)
+    if (eraserRange) {
+      eraserRange.addEventListener('input', (e) => {
+        eraserSize = parseInt(e.target.value, 10) || 28;
+        if (eraserVal) eraserVal.textContent = `${eraserSize}px`;
+      });
+    }
 
     // Paper background
     drawerEl.querySelectorAll('[data-wbpaper]').forEach((btn) => {

@@ -1330,6 +1330,38 @@ body.focus-mode .wb-drawer {
   cursor: crosshair;
 }
 
+.wb-eraser-slider-group {
+  gap: 6px;
+}
+.wb-slider-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+#wbEraserRange {
+  width: 110px;
+  accent-color: #0056d2;
+  cursor: pointer;
+}
+.wb-slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #475569;
+  min-width: 40px;
+}
+
+.wb-eraser-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  border: 1.5px dashed #334155;
+  background: rgba(148, 163, 184, 0.14);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
 @media (max-width: 960px) {
   body.wb-open .main-pane { margin-right: 0; }
   .wb-drawer { width: 100vw; min-width: 0; }

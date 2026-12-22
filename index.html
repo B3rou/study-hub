@@ -250,10 +250,15 @@
         <button type="button" class="wb-swatch" data-wbcolor="#0e7c4d" style="background:#0e7c4d" title="Yeşil"></button>
       </div>
       <span class="wb-sep"></span>
-      <div class="wb-group">
-        <button type="button" class="wb-tool" data-wbsize="1.8" title="İnce">İnce</button>
-        <button type="button" class="wb-tool active" data-wbsize="2.8" title="Orta">Orta</button>
-        <button type="button" class="wb-tool" data-wbsize="5" title="Kalın">Kalın</button>
+      <div class="wb-group" id="wbPenSizeGroup">
+        <button type="button" class="wb-tool" data-wbsize="sm" title="İnce">İnce</button>
+        <button type="button" class="wb-tool active" data-wbsize="md" title="Orta">Orta</button>
+        <button type="button" class="wb-tool" data-wbsize="lg" title="Kalın">Kalın</button>
+      </div>
+      <div class="wb-group wb-eraser-slider-group hidden" id="wbEraserSizeGroup">
+        <label for="wbEraserRange" class="wb-slider-label">Silgi:</label>
+        <input type="range" id="wbEraserRange" min="8" max="180" step="2" value="28" />
+        <span id="wbEraserVal" class="wb-slider-val">28px</span>
       </div>
       <span class="wb-sep"></span>
       <div class="wb-group">
@@ -272,6 +277,7 @@
 
     <div class="wb-scroll-area" id="wbScrollArea" data-paper="grid">
       <canvas id="wbCanvas"></canvas>
+      <div class="wb-eraser-cursor hidden" id="wbEraserCursor"></div>
     </div>
   </section>
 
