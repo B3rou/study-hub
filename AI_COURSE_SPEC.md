@@ -103,6 +103,9 @@ Kullanıcı yeni bir ders için kaynaklar (ders platformu linki, PDF klasörü, 
   - Geometrik veya yapısal sezgi gerektiren (örn. dönüşüm, izdüşüm, veri yapısı, devre, akış, durum diyagramı gibi) konularda `.diagram-box` içine sade, temiz inline `<svg>` diyagramları ekle.
   - SVG renklerinde sabit hex yerine yalnızca CSS değişkenlerini kullan ki hem **Açık** hem **Koyu** temada kusursuz görünsün:
     - `var(--primary)`, `var(--primary-soft)`, `var(--text-main)`, `var(--text-secondary)`, `var(--text-muted)`, `var(--border)`, `var(--border-strong)`, `var(--bg-page)`, `var(--success)`, `var(--danger)`.
+- **Mobil ve Tablet Uyumluluğu (ZORUNLU):**
+  - Eklenen tüm yeni bileşenler, tablolar, formül kutuları (`overflow-x: auto`), SVG diyagramlar (`viewBox` + `max-width: 100%; height: auto`) ve tahta araçları mobil (`<= 520px`) ve tablet (`<= 960px`) ekranlarda yatay taşma yapmadan ve dokunmatik hedef boyutlarını (`>= 34px`) koruyarak çalışmalıdır.
+  - Dokunmatik cihazlarda çizim/tahta alanlarında `El` (kaydırma) aracı gibi kaydırmayı kolaylaştıran kontroller korunmalı ve test aşamasında hem masaüstü hem mobil görünüm doğrulanmalıdır.
 
 ### Aşama 5: İnteraktif Takılma Teşhis Sihirbazı (`<ders_id>-wizard.js`)
 - `step-pre` ve `step-final` dışındaki **HER ana ders** için öğrencinin nerede takılabileceğini düşünerek konuyu **en küçük yapıtaşlarına** indirge.

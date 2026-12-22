@@ -1187,6 +1187,9 @@ body.wb-open .main-pane {
 body.wb-full-open .main-pane {
   margin-right: 0;
 }
+body.wb-full-open .video-frame {
+  visibility: hidden;
+}
 
 .wb-drawer {
   position: fixed;
@@ -1217,9 +1220,9 @@ body.focus-mode .wb-drawer {
   left: 0;
   right: 0;
   bottom: 0;
-  width: 100vw !important;
-  max-width: 100vw;
-  height: 100vh;
+  width: 100% !important;
+  max-width: 100%;
+  height: 100%;
   border-left: none;
   z-index: 95;
 }
@@ -1596,7 +1599,124 @@ body.wb-open .tour-help-fab {
 
 @media (max-width: 960px) {
   body.wb-open .main-pane { margin-right: 0; }
-  .wb-drawer { width: 100vw; min-width: 0; }
+  body.wb-open .video-frame { visibility: hidden; }
+  .wb-drawer {
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-left: none;
+  }
+  .wb-resize-handle { display: none; }
+}
+
+/* ---------------- Mobile & Tablet Polish ---------------- */
+.content-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.content-tabs::-webkit-scrollbar { display: none; }
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 12px;
+    overflow: hidden;
+  }
+  .topbar-left, .topbar-right {
+    gap: 6px;
+  }
+  .brand-name {
+    font-size: 0.96rem;
+  }
+  .topbar-sep { display: none; }
+  .course-selector {
+    padding: 4px 8px;
+    font-size: 0.84rem;
+    max-width: 150px;
+  }
+  .course-short {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lesson-heading-row h1 {
+    font-size: 1.32rem;
+  }
+  .ctab {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+  .formula-box {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  /* Compact single-row horizontal-scroll whiteboard toolbar on phones/tablets */
+  .wb-header {
+    padding: 8px 10px;
+  }
+  .wb-header-left strong {
+    max-width: 150px;
+    font-size: 0.84rem;
+  }
+  .wb-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 8px 10px;
+  }
+  .wb-toolbar::-webkit-scrollbar { display: none; }
+  .wb-tool, .wb-chip {
+    min-height: 34px;
+    white-space: nowrap;
+  }
+  .wb-swatch {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .wb-page-bar {
+    padding: 6px 10px;
+  }
+  .wb-question-banner {
+    padding: 10px 12px;
+    max-height: 170px;
+  }
+  .modal-card {
+    padding: 18px 16px;
+    max-height: 90vh;
+  }
+}
+
+@media (max-width: 520px) {
+  .lesson-heading-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lesson-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lesson-footer-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .exam-grade-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .exam-grade-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .player-bar {
+    padding: 8px 10px;
+  }
+  .video-name {
+    max-width: 200px;
+  }
 }
 
 @media (max-width: 720px) {

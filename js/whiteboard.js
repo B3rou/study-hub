@@ -16,11 +16,14 @@ window.StudyWhiteboard = (() => {
   let isLockedMode = false;
   let isQuestionHidden = false;
   let paperStyle = 'grid'; // 'plain' | 'dots' | 'grid'
-  let activeTool = 'pen'; // 'pen' | 'eraser'
+  let activeTool = 'pen'; // 'pen' | 'eraser' | 'hand'
   let penColor = '#111827';
   const PEN_SIZES = { sm: 1.8, md: 2.8, lg: 5 };
   let penSizeKey = 'md';
   let eraserSize = 28;
+  let panning = false;
+  let panStartY = 0;
+  let panStartScroll = 0;
 
   let currentLessonId = 'global';
   let currentLessonTitle = 'Temiz Tahta';
@@ -358,6 +361,18 @@ window.StudyWhiteboard = (() => {
 
   function onPointerDown(e) {
     if (isLockedMode) return;
+    if (activeTool === 'hand') {
+      // Allow native touch scrolling on tablets; enable drag-panning for mouse & stylus
+      if (e.pointerType === 'touch') return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      panning = true;
+      panStartY = e.clientY;
+      panStartScroll = scrollEl.scrollTop;
+      canvasEl.style.cursor = 'grabbing';
+      try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+      return;
+    }
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     e.preventDefault();
     canvasEl.setPointerCapture(e.pointerId);
@@ -374,7 +389,14 @@ window.StudyWhiteboard = (() => {
   }
 
   function onPointerMove(e) {
-    if (!drawing || !currentStroke || isLockedMode) return;
+    if (isLockedMode) return;
+    if (panning && activeTool === 'hand') {
+      e.preventDefault();
+      const dy = e.clientY - panStartY;
+      scrollEl.scrollTop = panStartScroll - dy;
+      return;
+    }
+    if (!drawing || !currentStroke) return;
     e.preventDefault();
     const pt = getPoint(e);
     const prev = currentStroke.p[currentStroke.p.length - 1];
@@ -387,6 +409,12 @@ window.StudyWhiteboard = (() => {
   }
 
   function onPointerUp(e) {
+    if (panning) {
+      panning = false;
+      canvasEl.style.cursor = activeTool === 'hand' ? 'grab' : 'crosshair';
+      try { canvasEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      return;
+    }
     if (!drawing || !currentStroke) return;
     drawing = false;
     try { canvasEl.releasePointerCapture(e.pointerId); } catch (_) {}
@@ -548,9 +576,11 @@ window.StudyWhiteboard = (() => {
 
     function syncToolControls() {
       const isEraser = activeTool === 'eraser';
-      penSizeGroup.classList.toggle('hidden', isEraser);
+      const isHand = activeTool === 'hand';
+      penSizeGroup.classList.toggle('hidden', isEraser || isHand);
       eraserSizeGroup.classList.toggle('hidden', !isEraser);
-      canvasEl.style.cursor = isEraser ? 'none' : 'crosshair';
+      canvasEl.style.touchAction = isHand ? 'pan-y' : 'none';
+      canvasEl.style.cursor = isHand ? 'grab' : (isEraser ? 'none' : 'crosshair');
       if (!isEraser && eraserCursorEl) eraserCursorEl.classList.add('hidden');
       drawerEl.querySelectorAll('[data-wbsize]').forEach((b) => {
         b.classList.toggle('active', b.dataset.wbsize === penSizeKey);
