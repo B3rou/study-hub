@@ -61,10 +61,11 @@ window.COURSE_MAT203 = {
             duration: '29:30'
           },
           extraVideos: [
-            { id: 'h4cCHKI-e8k', title: 'Minör ve Kofaktör Hesaplama (Hızlı Giriş)', duration: '9:42', type: 'lecture' },
-            { id: 'DlwYWA0P7lY', title: 'Determinant Özellikleri', duration: '27:37', type: 'practice' }
+            { id: 'h4cCHKI-e8k', title: 'Ön Bilgi: Minör ve Kofaktör Hesaplama', duration: '9:42', type: 'lecture' },
+            { id: 'DlwYWA0P7lY', title: 'Determinant Özellikleri', duration: '27:37', type: 'lecture' }
           ],
           hints: [
+            'Minör ve kofaktör tanımını tam hatırlamıyorsan önce <em>Soru Çözümleri</em> sekmesindeki 9 dakikalık <strong>Ön Bilgi: Minör ve Kofaktör</strong> videosunu izle.',
             '<strong>Cramer kuralı sınavda yoktur;</strong> bu konuya vakit ayırmana gerek yok.',
             '<strong>Sarrus ($3\\times 3$)</strong> ve <strong>Kofaktör açılımı</strong>, özdeğer bulurken $\\det(A - \\lambda I) = 0$ denkleminde doğrudan kullanılır.',
             'En çok sıfır bulunan satır veya sütundan kofaktör açmak işlem hatasını ciddi ölçüde azaltır.'
@@ -86,19 +87,19 @@ window.COURSE_MAT203 = {
           priority: 'high',
           priorityLabel: 'Aktif Kullanım',
           mainVideo: {
-            id: 'EWqj9telgQ8',
-            title: 'Lineer Cebir : Ek Matris Yardımıyla Ters Matris Bulma',
-            duration: '14:48'
+            id: 'R0NibwbtJJ0',
+            title: 'Lineer Cebir : Ek Matris (Adjoint Matrix)',
+            duration: '13:20'
           },
           extraVideos: [
-            { id: 'R0NibwbtJJ0', title: 'Ek Matris (Adjoint Matrix) Konu Anlatımı', duration: '13:20', type: 'lecture' },
+            { id: 'EWqj9telgQ8', title: 'Devam Dersi: Ek Matris Yardımıyla Ters Matris Bulma', duration: '14:48', type: 'lecture' },
             { id: 'eoEA6KMc6Xw', title: 'Ek Matris ile Ters Matris Bulma Örnek Soru-1', duration: '6:38', type: 'practice' },
-            { id: 'LJ3WzHna3SM', title: 'Elementer Satır İşlemleri (Gauss-Jordan) ile Ters Bulma', duration: '22:39', type: 'practice' }
+            { id: 'LJ3WzHna3SM', title: 'Elementer Satır İşlemleri (Gauss-Jordan) ile Ters Bulma', duration: '22:39', type: 'lecture' }
           ],
           hints: [
-            'Ters alma işlemlerinde kofaktör ve ek matris çok aktif kullanıldığı için bu adımı hızlandırmalısın.',
-            'Kofaktör matrisi C\'yi bulduktan sonra <strong>transpozunu (Cᵀ) almayı unutma;</strong> en sık yapılan hata budur.',
-            '2×2 matrisin tersini ezbere ve tereddütsüz yazabilmelisin.'
+            'Önce yukarıdaki <strong>Ek Matris</strong> videosunu izle, hemen ardından <em>Soru Çözümleri</em> sekmesindeki <strong>Ek Matris ile Ters Bulma</strong> devam dersine geç.',
+            'Kofaktör matrisi $C$\'yi bulduktan sonra <strong>transpozunu ($C^T$) almayı unutma;</strong> en sık yapılan hata budur.',
+            '$2\\times 2$ matrisin tersini ezbere ve tereddütsüz yazabilmelisin.'
           ],
           resources: [
             { name: 'Uygulama 3.pdf — Gauss & Gauss-Jordan (RREF)', tag: 'Uygulama' },
@@ -215,6 +216,7 @@ window.COURSE_MAT203 = {
             duration: '18:34'
           },
           extraVideos: [
+            { id: 'n_y-c671Yjk', title: 'Ön Bilgi: Lineer Birleşim (Linear Combination)', duration: '14:45', type: 'lecture' },
             { id: 'J4lua43M0ac', title: 'Uzayı Germe (Span) Örnek Soru-1', duration: '5:59', type: 'practice' },
             { id: '2-ZXocK5yeA', title: 'Uzayı Germe (Span) Örnek Soru-2', duration: '8:39', type: 'practice' },
             { id: 'GKgPODiexTg', title: 'Uzayı Germe (Span) Örnek Soru-3', duration: '7:32', type: 'practice' },
@@ -245,14 +247,14 @@ window.COURSE_MAT203 = {
             duration: '32:22'
           },
           extraVideos: [
+            { id: 'Ou3XFGNG42M', title: 'Ek Ders: Wronskian Nedir? (24 Kas Notundaki Konu)', duration: '17:16', type: 'lecture' },
             { id: 'LVOEIluhJzE', title: 'Lineer Bağımsızlık Örnek Soru-1', duration: '13:06', type: 'practice' },
             { id: '4Jfbq3fZWd0', title: 'Lineer Bağımsızlık Örnek Soru-4', duration: '3:35', type: 'practice' },
-            { id: 'Un44xnmxZww', title: 'Lineer Bağımsızlık Örnek Soru-5', duration: '6:16', type: 'practice' },
-            { id: 'Ou3XFGNG42M', title: 'Wronskian Nedir? (24 Kas Notundaki Konu)', duration: '17:16', type: 'practice' }
+            { id: 'Un44xnmxZww', title: 'Lineer Bağımsızlık Örnek Soru-5', duration: '6:16', type: 'practice' }
           ],
           hints: [
-            '24 Kasım notunda <strong>Wronskian</strong> ile P₃ içinde lineer bağımsızlık işlenmiştir; determinantın sıfırdan farklı olması bağımsızlık için yeterlidir.',
-            'Boyutu n olan bir uzayda n\'den fazla vektör varsa işlem yapmadan <strong>lineer bağımlıdır</strong> diyebilirsin.'
+            '24 Kasım ders notunda <strong>Wronskian</strong> ile $P_3$ içinde lineer bağımsızlık işlenmiştir; determinantın sıfırdan farklı olması bağımsızlık için yeterlidir.',
+            'Boyutu $n$ olan bir uzayda $n$\'den fazla vektör varsa işlem yapmadan <strong>lineer bağımlıdır</strong> diyebilirsin.'
           ],
           resources: [
             { name: '24 Kas — Lineer bilgisayar 2.pdf (Wronskian & P₃)', tag: 'Teorik' },
@@ -315,17 +317,18 @@ window.COURSE_MAT203 = {
           priority: 'critical',
           priorityLabel: 'Kesin Tip',
           mainVideo: {
-            id: 'YfS5_dOEI0M',
-            title: 'Lineer Cebir : Bir Matrisin Sütun Uzayının Bazı (Column Space)',
-            duration: '11:38'
+            id: 'AJwXf8STtmI',
+            title: 'Lineer Cebir : Bir Matrisin Satır Uzayının Bazı (Row Space)',
+            duration: '12:36'
           },
           extraVideos: [
-            { id: 'AJwXf8STtmI', title: 'Bir Matrisin Satır Uzayının Bazı (Row Space)', duration: '12:36', type: 'lecture' },
+            { id: 'YfS5_dOEI0M', title: 'Devam Dersi: Bir Matrisin Sütun Uzayının Bazı (Column Space)', duration: '11:38', type: 'lecture' },
             { id: '49dAoVf28_8', title: 'Sütun Uzayının Boyutu & Determinant Örnek Soru', duration: '2:56', type: 'practice' }
           ],
           hints: [
-            'Orijinal vektörlerden taban bulma soruları doğrudan sütun uzayı (Col(A)) ile ilgilidir.',
-            'Satır uzayı tabanı için RREF\'teki sıfır olmayan satırları alabilirsin; ancak <strong>sütun uzayı tabanı için RREF\'te pivot bulunan sütunların ORİJİNAL A matrisindeki hallerini seçmelisin.</strong>'
+            'Önce Satır Uzayı videosunu izle, ardından <em>Soru Çözümleri</em> sekmesindeki <strong>Sütun Uzayı</strong> devam dersine geç.',
+            'Orijinal vektörlerden taban bulma soruları doğrudan sütun uzayı ($\\operatorname{Col}(A)$) ile ilgilidir.',
+            'Satır uzayı tabanı için RREF\'teki sıfır olmayan satırları alabilirsin; ancak <strong>sütun uzayı tabanı için RREF\'te pivot bulunan sütunların orijinal $A$ matrisindeki hallerini seçmelisin.</strong>'
           ],
           resources: [
             { name: '30 Kas — Lineer bilgisayar.pdf & 2.pdf', tag: 'Teorik' },
@@ -351,9 +354,9 @@ window.COURSE_MAT203 = {
           },
           extraVideos: [],
           hints: [
-            'Bir A matrisinin 4 temel alt uzayı Row(A), Col(A), Null(A) ve <strong>Left Null(A) = Null(Aᵀ)</strong> olarak adlandırılır.',
-            'Sol sıfır uzayı yalnızca Aᵀ matrisinin sıfır uzayıdır (Aᵀy = 0) ve aynı RREF yöntemiyle çözülür.',
-            'Diklik ilişkilerini ezbere bil: <strong>Row(A) ⊥ Null(A)</strong> ve <strong>Col(A) ⊥ Left Null(A)</strong>.'
+            'Bir $A$ matrisinin 4 temel alt uzayı $\\operatorname{Row}(A)$, $\\operatorname{Col}(A)$, $\\operatorname{Null}(A)$ ve <strong>$\\operatorname{Left\\,Null}(A) = \\operatorname{Null}(A^T)$</strong> olarak adlandırılır.',
+            'Sol sıfır uzayı yalnızca $A^T$ matrisinin sıfır uzayıdır ($A^T y = \\mathbf{0}$) ve aynı RREF yöntemiyle çözülür.',
+            'Diklik ve direkt toplam ilişkilerini ezbere bil: <strong>$\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$</strong> ve <strong>$\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$</strong>.'
           ],
           resources: [
             { name: '30 Kas — Lineer bilgisayar.pdf (Row ⊥ Null)', tag: 'Teorik' },
@@ -404,14 +407,14 @@ window.COURSE_MAT203 = {
     {
       id: 'step-4',
       stepLabel: 'Adım 4',
-      title: 'İç Çarpım, Polinom Dikliği, Gram-Schmidt, İzdüşüm & QR',
+      title: 'İç Çarpım, İzdüşüm, Gram-Schmidt, W⊥ & QR',
       priority: 'critical',
       priorityLabel: 'Vurucu Bölüm',
       lessons: [
         {
           id: 'mat203-4-1',
           title: 'İç Çarpım Uzayları, Uzunluk, Açı ve Polinomlarda Diklik',
-          subtitle: 'İç çarpım, norm ve diklik kavramlarını özellikle polinom uzayındaki integral iç çarpımıyla uygulayacaksın.',
+          subtitle: 'İç çarpım aksiyomlarını, norm ve diklik kavramlarını özellikle polinom uzayındaki integral iç çarpımıyla uygulayacaksın.',
           priority: 'critical',
           priorityLabel: 'Buradan Vurabilir',
           mainVideo: {
@@ -420,9 +423,10 @@ window.COURSE_MAT203 = {
             duration: '25:34'
           },
           extraVideos: [
-            { id: 'vyIQa7N7KtU', title: 'İç Çarpım Uzaylarında Uzunluk ve Birim Vektör', duration: '12:42', type: 'lecture' },
-            { id: 'Z7aCN5dl1Ag', title: 'İç Çarpım Uzaylarında Diklik (Orthogonality)', duration: '5:38', type: 'lecture' },
-            { id: 'Q-Yt4z1siGc', title: 'İki Girdi Arasındaki Açı', duration: '7:36', type: 'practice' },
+            { id: 'gqIYDLcnKkw', title: 'Ön Bilgi: Standart İç Çarpım (Dot Product)', duration: '6:01', type: 'lecture' },
+            { id: 'vyIQa7N7KtU', title: 'Devam: İç Çarpım Uzaylarında Uzunluk ve Birim Vektör', duration: '12:42', type: 'lecture' },
+            { id: 'Z7aCN5dl1Ag', title: 'Devam: İç Çarpım Uzaylarında Diklik (Orthogonality)', duration: '5:38', type: 'lecture' },
+            { id: 'Q-Yt4z1siGc', title: 'İki Girdi Arasındaki Açı', duration: '7:36', type: 'lecture' },
             { id: 'jvsZN6dLhKo', title: 'İç Çarpım Uzayları Örnek Soru-1', duration: '10:29', type: 'practice' },
             { id: '_O6ocC54VY0', title: 'İç Çarpıma Ait Ek Özellikler', duration: '4:22', type: 'practice' }
           ],
@@ -437,6 +441,13 @@ window.COURSE_MAT203 = {
             { name: 'Uygulama 10.pdf — C[0,1] İntegral İç Çarpımı (M_nn hariç)', tag: 'Uygulama' }
           ],
           summary: `
+            <p>Bir $\\langle u, v\\rangle$ işleminin iç çarpım olması için şu <strong>4 aksiyomu</strong> sağlaması gerekir:</p>
+            <div class="formula-box formula-stack">
+              <div><strong>1) Simetri:</strong> $\\langle u, v\\rangle = \\langle v, u\\rangle$</div>
+              <div><strong>2) Toplamsallık:</strong> $\\langle u + v, w\\rangle = \\langle u, w\\rangle + \\langle v, w\\rangle$</div>
+              <div><strong>3) Homojenlik:</strong> $\\langle ku, v\\rangle = k\\langle u, v\\rangle$</div>
+              <div><strong>4) Pozitif tanımlılık:</strong> $\\langle u, u\\rangle \\ge 0$ ve $\\langle u, u\\rangle = 0 \\iff u = \\mathbf{0}$</div>
+            </div>
             <div class="formula-box formula-stack">
               <div><strong>Norm (Uzunluk):</strong> $\\|u\\| = \\sqrt{\\langle u, u\\rangle}$</div>
               <div><strong>Uzaklık:</strong> $d(u, v) = \\|u - v\\|$</div>
@@ -447,43 +458,9 @@ window.COURSE_MAT203 = {
           `
         },
         {
-          id: 'mat203-4-2',
-          title: 'Gram-Schmidt Yöntemi ve Dik Tümleyen (W⊥)',
-          subtitle: 'Rⁿ ve polinom uzaylarında ortogonal/ortonormal taban kurmayı ve W⊥ tabanı bulmayı öğreneceksin.',
-          priority: 'critical',
-          priorityLabel: 'Kritik',
-          mainVideo: {
-            id: 'tZpr56ZlsPo',
-            title: 'Lineer Cebir : Gram-Schmidt Metodu',
-            duration: '35:00'
-          },
-          extraVideos: [
-            { id: 'a2NhOg5j6as', title: 'Gram-Schmidt Metodu Örnek Soru-1', duration: '14:55', type: 'practice' },
-            { id: 'MpQ0GXEZh4A', title: 'Ortonormal Baz (Taban) Nedir?', duration: '3:56', type: 'lecture' },
-            { id: '4rWTpLg-Ssk', title: 'Ortogonal Tümleyen (W⊥) Konu & Örnek', duration: '15:19', type: 'practice' }
-          ],
-          hints: [
-            '14 Aralık ders notlarındaki <strong>$P_3$ polinom uzayında $W^\\perp$ tabanı bulma</strong> örneklerini mutlaka elinle çöz.',
-            'Ortonormal taban istendiğinde son adımda her dik vektörü kendi normuna ($q_i = v_i / \\|v_i\\|$) bölmeyi unutma.'
-          ],
-          resources: [
-            { name: '14 Ara — Lineer bilgisayar.pdf (s. 6–7 & 10: Gram-Schmidt & W⊥)', tag: 'Teorik' },
-            { name: '14 Ara — Lineer bilgisayar 2.pdf (s. 1–3: P₃ içinde W⊥)', tag: 'Teorik' },
-            { name: 'Uygulama 10.pdf — Gram-Schmidt Soruları', tag: 'Uygulama' }
-          ],
-          summary: `
-            <div class="formula-box formula-stack">
-              <div>$$v_1 = u_1$$</div>
-              <div>$$v_2 = u_2 - \\frac{\\langle u_2, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1$$</div>
-              <div>$$v_3 = u_3 - \\frac{\\langle u_3, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1 - \\frac{\\langle u_3, v_2\\rangle}{\\langle v_2, v_2\\rangle} v_2$$</div>
-              <div><strong>Ortonormalleştirme:</strong> $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
-            </div>
-          `
-        },
-        {
           id: 'mat203-4-3',
-          title: 'Altuzay Üzerine Dik İzdüşüm (Projection)',
-          subtitle: 'Bir vektörün bir alt uzaya dik izdüşümünü bulacak ve b = w + u dik ayrışımını yazacaksın.',
+          title: 'Dik İzdüşüm (Vektöre ve Altuzaya İzdüşüm)',
+          subtitle: 'Gram-Schmidt öncesi izdüşüm mantığını kavrayacak ve b = w + u dik ayrışımını yazacaksın.',
           priority: 'high',
           priorityLabel: 'Yüksek Olasılık',
           mainVideo: {
@@ -492,10 +469,12 @@ window.COURSE_MAT203 = {
             duration: '10:22'
           },
           extraVideos: [
+            { id: 'TR_h4Rs4T-4', title: 'Ön Bilgi: Bir Vektörün Diğer Vektöre Dik İzdüşümü', duration: '7:27', type: 'lecture' },
             { id: 'rBgEACmyi84', title: 'Dik İzdüşüm Yardımıyla Katsayı Bulma Örnek', duration: '12:56', type: 'practice' }
           ],
           hints: [
-            'Alt uzaya izdüşüm formülünü uygulamadan önce elindeki tabanın <strong>dik</strong> olduğundan emin ol; dik değilse önce Gram-Schmidt uygula.',
+            'Vektörün vektöre izdüşümünü hatırlamıyorsan önce 7 dakikalık <strong>Ön Bilgi</strong> videosunu aç; bir sonraki Gram-Schmidt adımı doğrudan bu formülü kullanır.',
+            'Alt uzaya izdüşüm formülünü uygulamadan önce elindeki tabanın <strong>dik</strong> olduğundan emin ol; dik değilse bir sonraki dersteki Gram-Schmidt yöntemini uygula.',
             '$b = w + u$ ayrışımında $w = \\operatorname{izd}_W(b) \\in W$ ve $u = b - w \\in W^\\perp$ olarak elde edilir.'
           ],
           resources: [
@@ -532,6 +511,40 @@ window.COURSE_MAT203 = {
           `
         },
         {
+          id: 'mat203-4-2',
+          title: 'Gram-Schmidt Yöntemi ve Dik Tümleyen (W⊥)',
+          subtitle: 'Rⁿ ve polinom uzaylarında ortogonal/ortonormal taban kurmayı ve W⊥ tabanı bulmayı öğreneceksin.',
+          priority: 'critical',
+          priorityLabel: 'Kritik',
+          mainVideo: {
+            id: 'tZpr56ZlsPo',
+            title: 'Lineer Cebir : Gram-Schmidt Metodu',
+            duration: '35:00'
+          },
+          extraVideos: [
+            { id: 'MpQ0GXEZh4A', title: 'Ön Bilgi: Ortonormal Baz (Taban) Nedir?', duration: '3:56', type: 'lecture' },
+            { id: 'a2NhOg5j6as', title: 'Gram-Schmidt Metodu Örnek Soru-1', duration: '14:55', type: 'practice' },
+            { id: '4rWTpLg-Ssk', title: 'Devam: Ortogonal Tümleyen (W⊥) Konu & Örnek', duration: '15:19', type: 'lecture' }
+          ],
+          hints: [
+            '14 Aralık ders notlarındaki <strong>$P_3$ polinom uzayında $W^\\perp$ tabanı bulma</strong> örneklerini mutlaka elinle çöz.',
+            'Ortonormal taban istendiğinde son adımda her dik vektörü kendi normuna ($q_i = v_i / \\|v_i\\|$) bölmeyi unutma.'
+          ],
+          resources: [
+            { name: '14 Ara — Lineer bilgisayar.pdf (s. 6–7 & 10: Gram-Schmidt & W⊥)', tag: 'Teorik' },
+            { name: '14 Ara — Lineer bilgisayar 2.pdf (s. 1–3: P₃ içinde W⊥)', tag: 'Teorik' },
+            { name: 'Uygulama 10.pdf — Gram-Schmidt Soruları', tag: 'Uygulama' }
+          ],
+          summary: `
+            <div class="formula-box formula-stack">
+              <div>$$v_1 = u_1$$</div>
+              <div>$$v_2 = u_2 - \\frac{\\langle u_2, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1$$</div>
+              <div>$$v_3 = u_3 - \\frac{\\langle u_3, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1 - \\frac{\\langle u_3, v_2\\rangle}{\\langle v_2, v_2\\rangle} v_2$$</div>
+              <div><strong>Ortonormalleştirme:</strong> $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
+            </div>
+          `
+        },
+        {
           id: 'mat203-4-4',
           title: 'A = QR Ayrışımı',
           subtitle: 'Gram-Schmidt çıktısından Q ve üst üçgensel R matrisini hızlıca kurmayı öğreneceksin.',
@@ -543,13 +556,13 @@ window.COURSE_MAT203 = {
             duration: '24:43'
           },
           extraVideos: [
+            { id: 'k-bhAxIAOc8', title: 'Kısayol: QR Ayrışımında R Bulmada Qᵀ Kullanma', duration: '26:33', type: 'lecture' },
             { id: 'pwnjWSY0b1c', title: 'QR Ayrışımı Örnek Soru-1', duration: '7:51', type: 'practice' },
-            { id: 'BaE5LPtiaqs', title: 'QR Ayrışımı Örnek Soru-2', duration: '7:42', type: 'practice' },
-            { id: 'k-bhAxIAOc8', title: 'QR Ayrışımında R Bulmada Qᵀ Kullanma (Kısayol)', duration: '26:33', type: 'practice' }
+            { id: 'BaE5LPtiaqs', title: 'QR Ayrışımı Örnek Soru-2', duration: '7:42', type: 'practice' }
           ],
           hints: [
-            'A = QR ayrışımı tek soruda hem Gram-Schmidt hem dik taban hem matris ayrışımı ölçtüğü için orta düzeyde sorulabilir.',
-            'Q matrisini Gram-Schmidt ile bulduktan sonra <code>R = Qᵀ · A</code> çarpımıyla R\'yi saniyeler içinde hesaplayabilirsin.'
+            '$A = QR$ ayrışımı tek soruda hem Gram-Schmidt hem dik taban hem matris ayrışımı ölçtüğü için orta düzeyde sorulabilir.',
+            '$Q$ matrisini Gram-Schmidt ile bulduktan sonra $R = Q^T A$ çarpımıyla $R$\'yi saniyeler içinde hesaplayabilirsin.'
           ],
           resources: [
             { name: '14 Ara — Lineer bilgisayar.pdf (s. 8: QR Tanımı & 4×3 Örnek)', tag: 'Teorik' }
@@ -589,8 +602,8 @@ window.COURSE_MAT203 = {
           ],
           hints: [
             'Sınavda yüksek olasılıkla sorulan, mekaniği net ve puan getiren bir konudur; kesinlikle kaçırma.',
-            'Ders notlarındaki veri setine doğru uydurma (y = c₀ + c₁t) örneğini mutlaka incele.',
-            'Adımlar sabittir: A ve b\'yi yaz, AᵀA ile Aᵀb\'yi hesapla ve oluşan küçük sistemi çöz.'
+            '16 Aralık ders notundaki veri setine doğru uydurma ($y = c_0 + c_1 t$) örneğini mutlaka incele.',
+            'Adımlar sabittir: $A$ ve $b$\'yi yaz, $A^T A$ ile $A^T b$\'yi hesapla ve oluşan küçük sistemi çöz.'
           ],
           resources: [
             { name: '16 Ara — Teorik Ders Notu (Normal Denklemler & Veri Uydurma)', tag: 'Teorik' },
@@ -655,8 +668,8 @@ window.COURSE_MAT203 = {
             { id: 'v9GpJSlQqHY', title: 'Özdeğer ve Özvektör Örnek Soru-5', duration: '5:56', type: 'practice' }
           ],
           hints: [
-            'Bir A matrisinin tersinin alınabilmesi için <strong>λ = 0</strong> sayısının özdeğer olmaması gerekir.',
-            'Hızlı sağlama yap: Özdeğerlerin toplamı <strong>iz(A)</strong> (köşegen toplamı), çarpımı ise <strong>det(A)</strong> değerine eşittir.'
+            'Bir $A$ matrisinin tersinin alınabilmesi için <strong>$\\lambda = 0$</strong> sayısının özdeğer olmaması gerekir.',
+            'Hızlı sağlama yap: Özdeğerlerin toplamı <strong>$\\operatorname{tr}(A)$</strong> (köşegen toplamı), çarpımı ise <strong>$\\det(A)$</strong> değerine eşittir.'
           ],
           resources: [
             { name: '16 Ara — Lineer bilgisayar 2.pdf (Özdeğer, Özuzay, Katlılık)', tag: 'Teorik' },
@@ -713,7 +726,7 @@ window.COURSE_MAT203 = {
           ],
           hints: [
             '16 ve 20 Aralık notlarında <strong>Cebirsel Katlılık (CK)</strong> ve <strong>Geometrik Katlılık (GK)</strong> ayrımı özellikle vurgulanmıştır.',
-            'Çift katlı özdeğer (CK = 2) için (A - λI)x = 0 sisteminden 2 serbest değişken çıkarsa GK = 2 olur ve matris köşegenleştirilebilir; 1 serbest değişken çıkarsa köşegenleştirilemez.'
+            'Çift katlı özdeğer ($\\text{CK} = 2$) için $(A - \\lambda I)x = \\mathbf{0}$ sisteminden 2 serbest değişken çıkarsa $\\text{GK} = 2$ olur ve matris köşegenleştirilebilir; 1 serbest değişken çıkarsa köşegenleştirilemez.'
           ],
           resources: [
             { name: '16 Ara — Lineer bilgisayar 2.pdf (CK & GK)', tag: 'Teorik' },
@@ -744,8 +757,8 @@ window.COURSE_MAT203 = {
           ],
           hints: [
             'Köşegenleştirme son haftanın ana konusudur ve finalde doğrudan soru olarak gelebilir.',
-            'P\'nin sütunlarına özvektörleri hangi sırayla koyduysan, D\'nin köşegenine özdeğerleri de <strong>aynı sırayla</strong> yerleştirmelisin.',
-            '<strong>λ = 0</strong> özdeğerine sahip (tersi olmayan) bir matris yine de köşegenleştirilebilir.'
+            '$P$\'nin sütunlarına özvektörleri hangi sırayla koyduysan, $D$\'nin köşegenine özdeğerleri de <strong>aynı sırayla</strong> yerleştirmelisin.',
+            '<strong>$\\lambda = 0$</strong> özdeğerine sahip (tersi olmayan) bir matris yine de köşegenleştirilebilir.'
           ],
           resources: [
             { name: '20 Ara — Lineer bilgisayar 2.pdf (Köşegenleştirme & λ=0 örneği)', tag: 'Teorik' }

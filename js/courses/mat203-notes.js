@@ -1,171 +1,202 @@
 /**
  * MAT203 — Lineer Cebir - Final: Konu Özeti (Okuma Notları)
- * Her dersin video izlemeden veya video sonrası hızlıca okunabilecek
- * öz, anlaşılır, KaTeX destekli metin özetini içerir.
+ * Ders notları ile video anlatımlarının sentezlenmiş, KaTeX destekli
+ * metin özetlerini ve Classroom takip yönlendirmelerini içerir.
  */
 window.MAT203_NOTES = {
   'mat203-0-1': `
-    <h4>Determinant Neyi Ölçer?</h4>
-    <p>Kare bir $A$ matrisinin determinantı $\\det(A)$, bu matrisin tanımladığı lineer dönüşümün alanı (2B'de) veya hacmi (3B'de) kaç kat büyüttüğünü gösteren tek bir sayıdır. Eğer $\\det(A) = 0$ çıkarsa dönüşüm uzayı daha düşük bir boyuta ezer ve bu yüzden matrisin tersi yoktur.</p>
+    <h4>Determinant, Minör ve Kofaktör</h4>
+    <p>Kare bir $A$ matrisinin determinantı $\\det(A)$, dönüşümün alan/hacim ölçeğini verir; $\\det(A) = 0$ ise matrisin tersi yoktur. Herhangi bir $a_{ij}$ elemanı için $i$. satır ve $j$. sütun silindiğinde kalan alt matrisin determinantına <strong>minör ($M_{ij}$)</strong>, buna $(-1)^{i+j}$ dama tahtası işareti eklendiğinde ise <strong>kofaktör ($C_{ij}$)</strong> denir.</p>
+    <p>Seçilen herhangi bir satır veya sütundaki elemanları kendi kofaktörleriyle çarpıp topladığında $\\det(A)$ elde edilir. En çok sıfır içeren satır/sütundan açmak işlemi büyük ölçüde kısaltır.</p>
 
-    <h4>Minör ve Kofaktör Nasıl Çalışır?</h4>
-    <p>Büyük bir matrisin determinantını bulmanın en genel yolu kofaktör açılımıdır. Herhangi bir $a_{ij}$ elemanı için $i$. satır ve $j$. sütun silindiğinde kalan alt matrisin determinantına <strong>minör ($M_{ij}$)</strong> denir. Buna dama tahtası işareti $(-1)^{i+j}$ eklendiğinde <strong>kofaktör ($C_{ij}$)</strong> elde edilir.</p>
-    <p>Seçtiğin herhangi bir satır veya sütundaki her elemanı kendi kofaktörüyle çarpıp topladığında $\\det(A)$ değerini bulursun. Sıfır sayısı en fazla olan satır veya sütunu seçmek hem hız kazandırır hem de işaret hatasını azaltır.</p>
+    <h4>Sarrus vs. Kofaktör</h4>
+    <p>Sarrus kuralı yalnızca $3\\times 3$ matrislerde geçerlidir ve sıfırsız sayısal matrislerde pratiktir. Ancak özdeğer bulurken ($\\det(A - \\lambda I) = 0$) ve $4\\times 4$ matrislerde sıfırlı satır/sütundan kofaktör açmak çarpanı doğrudan görmeni sağlar. Cramer kuralı sınav kapsamı dışındadır.</p>
 
-    <h4>Sarrus Ne Zaman Kullanılır?</h4>
-    <p>Sarrus kuralı yalnızca $3\\times 3$ matrislerde geçerlidir. Sayısal ve sıfırsız $3\\times 3$ matrislerde pratiktir; ancak içinde $\\lambda$ bulunan karakteristik denklemlerde ve $4\\times 4$ matrislerde mutlaka kofaktör açılımı kullanılmalıdır.</p>
+    <h4>Classroom Takip Notu</h4>
+    <p>Temel determinant özellikleri için <code>Uygulama 5.pdf</code>, kofaktör açılımı alıştırmaları için <code>Uygulama 6.pdf</code> (Cramer soruları hariç) dosyalarını inceleyebilirsin.</p>
   `,
 
   'mat203-0-2': `
-    <h4>Ters Matris Ne İşe Yarar?</h4>
-    <p>Bir $A$ matrisinin tersi $A^{-1}$, $A \\cdot A^{-1} = A^{-1} \\cdot A = I$ eşitliğini sağlayan matristir. Yalnızca $\\det(A) \\neq 0$ olan kare matrislerin tersi vardır.</p>
+    <h4>Ek Matris (Adjoint) ile Ters Alma</h4>
+    <p>$\\det(A) \\neq 0$ olan bir kare matrisin tersi iki aşamada kurulur: önce her elemanın kofaktörü hesaplanıp kofaktör matrisi $C$ yazılır, ardından bu matrisin <strong>transpozu</strong> alınarak ek matris elde edilir ($\\operatorname{adj}(A) = C^T$). Son olarak $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$ hesaplanır.</p>
+    <p>Sınavda $2\\times 2$ matrisler için köşegenlerin yerini değiştirip yan köşegenin işaretini tersine çevirerek $\\det(A)$'ya bölmek en hızlı yoldur.</p>
 
-    <h4>Ek Matris (Adjoint) Yöntemi</h4>
-    <p>Matrisin tüm elemanlarının $C_{ij} = (-1)^{i+j} M_{ij}$ kofaktörleri hesaplanıp kofaktör matrisi $C$ kurulur. Ardından bu matrisin <strong>transpozu</strong> alınarak ek matris elde edilir: $\\operatorname{adj}(A) = C^T$. Son adımda her eleman $\\det(A)$'ya bölünerek $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$ bulunur.</p>
+    <h4>Gauss-Jordan Yöntemi ve Sağlama</h4>
+    <p>$3\\times 3$ matrislerde $[A \\mid I]$ genişletilmiş matrisini elementer satır işlemleriyle $[I \\mid A^{-1}]$ formuna getirmek de eşdeğer bir yöntemdir. İşlem bitince $A \\cdot A^{-1} = I$ çarpımının en azından ilk satırını kontrol ederek hatasızlığından emin olabilirsin.</p>
 
-    <h4>Gauss-Jordan Yöntemi</h4>
-    <p>Alternatif olarak $[A \\mid I]$ genişletilmiş matrisi kurulur ve elementer satır işlemleriyle sol taraf birim matris $I$ haline getirilir. Sol taraf $I$ olduğunda sağ tarafta oluşan matris doğrudan $A^{-1}$ olur. İşlem sonunda $A \\cdot A^{-1}$ çarpımının ilk satırını kontrol etmek olası bir işaret hatasını anında yakalar.</p>
-  `,
-
-  'mat203-1-1': `
-    <h4>Vektör Uzayı Kavramı</h4>
-    <p>Lineer cebirde vektör uzayı yalnızca $\\mathbb{R}^2$ veya $\\mathbb{R}^3$'teki oklarla sınırlı değildir. Üzerinde bir toplama ve bir reel sayıyla çarpma kuralı tanımlı olan ve <strong>2 kapalılık + 8 işlem kuralı olmak üzere toplam 10 aksiyomu</strong> sağlayan her küme bir reel vektör uzayıdır.</p>
-    <p>Bu nedenle $n$. dereceden polinomlar kümesi $P_n$ ve $m\\times n$ matrisler kümesi $M_{m\\times n}$ standart toplama ve skaler çarpma işlemleriyle birer reel vektör uzayıdır.</p>
-
-    <h4>Sınavda Karşılaşılan Tipik Soru</h4>
-    <p>Sınavda genellikle standart dışı bir toplama ya da skaler çarpma kuralı (örneğin $k(x,y) = (kx, 0)$ veya $(x_1,y_1)+(x_2,y_2)=(x_1+x_2, y_1+y_2+1)$) verilir ve bu yapının neden vektör uzayı <em>olmadığı</em> sorulur. Bir yapının vektör uzayı olmadığını göstermek için 10 aksiyomun tümünü incelemeye gerek yoktur; bozulan tek bir aksiyomu tespit edip bunu çürüten <strong>tek bir sayısal karşı örnek</strong> vermek tam ispat için yeterlidir.</p>
+    <h4>Classroom Takip Notu</h4>
+    <p>Gauss-Jordan ve RREF pratiği için <code>Uygulama 3.pdf</code> ve <code>Uygulama 4.pdf</code>, ek matrisle ters alma soruları için <code>Uygulama 6.pdf</code> dosyalarına bakabilirsin.</p>
   `,
 
   'mat203-1-2': `
     <h4>Alt Uzay Nedir?</h4>
-    <p>Bir $V$ vektör uzayının boş olmayan bir $W$ alt kümesi, $V$'nin kendi toplama ve skaler çarpma işlemleri altında tek başına bir vektör uzayı oluşturuyorsa $W$'ye $V$'nin <strong>alt uzayı</strong> denir.</p>
+    <p>Bir $V$ vektör uzayının boş olmayan bir $W$ alt kümesi, $V$'nin toplama ve skaler çarpma işlemleri altında tek başına bir vektör uzayı oluşturuyorsa $W$'ye $V$'nin <strong>alt uzayı</strong> denir.</p>
 
-    <h4>Neden 3 Şart Yeterlidir?</h4>
-    <p>$W$ kümesi $V$'nin işlemlerini miras aldığı için değişme, birleşme ve dağılma gibi kurallar kendiliğinden geçerlidir. Kontrol edilmesi gereken yalnızca üç durum vardır: sıfır vektörü $W$'de bulunmalıdır ($\\mathbf{0} \\in W$), $W$'den alınan iki elemanın toplamı yine $W$'de olmalıdır ve $W$'den alınan bir elemanın herhangi bir reel sayı katı yine $W$'de olmalıdır.</p>
+    <h4>3 Şart Testi ve Geometri</h4>
+    <p>$W$, büyük uzay $V$'deki işlem kurallarını miras aldığı için 10 aksiyomun tümünü kontrol etmeye gerek yoktur. Yalnızca şu 3 şartın sağlanması yeterlidir: sıfır vektörü kümede olmalıdır ($\\mathbf{0} \\in W$), toplamaya kapalı olmalıdır ($u, v \\in W \\implies u+v \\in W$) ve skaler çarpmaya kapalı olmalıdır ($u \\in W, k \\in \\mathbb{R} \\implies ku \\in W$).</p>
+    <p>Geometrik olarak $\\mathbb{R}^2$ ve $\\mathbb{R}^3$'te yalnızca orijinden geçen doğrular ve düzlemler alt uzaydır. Sabit terimli denklemler ($x+y=1$), kareli terimler ($x^2$) veya eşitsizlikler ($x \\ge 0$) alt uzaylığı bozar.</p>
 
-    <h4>Hızlı Sezgi</h4>
-    <p>Geometrik olarak $\\mathbb{R}^3$'ün alt uzayları yalnızca orijinden geçen doğrular, orijinden geçen düzlemler, $\\{\\mathbf{0}\\}$ ve $\\mathbb{R}^3$'ün kendisidir. Homojen lineer denklemler ($ax+by+cz=0$) daima alt uzay tanımlar; sabit terimli, kareli veya eşitsizlik içeren koşullar ise alt uzaylığı bozar.</p>
+    <h4>Classroom Takip Notu</h4>
+    <p>Alt uzay örnekleri için <code>9 Kas — Lineer bilgisayar.pdf</code> (s. 5–10) ve polinom/matris alt uzay soruları için <code>Uygulama 7.pdf</code> dosyalarını çözebilirsin.</p>
+  `,
+
+  'mat203-1-1': `
+    <h4>Reel Vektör Uzayı ve 10 Aksiyom</h4>
+    <p>Üzerinde toplama ve reel skalerle çarpma tanımlı olan bir $V$ kümesinin reel vektör uzayı sayılması için <strong>2 kapalılık aksiyomu</strong> (toplama ve skaler çarpma kümenin dışına taşmamalı) ve <strong>8 işlem aksiyomu</strong> (değişme, birleşme, sıfır elemanı, ters eleman, iki dağılma, skaler birleşme, $1\\cdot u = u$) dahil toplam <strong>10 aksiyomu</strong> sağlaması gerekir.</p>
+    <p>Standart işlemlerle $\\mathbb{R}^n$, $P_n$ polinom uzayı ve $M_{m\\times n}$ matris uzayı birer reel vektör uzayıdır. Ayrıca her vektör uzayında şu 3 temel teorem geçerlidir: $0 \\cdot u = \\mathbf{0}$, $k \\cdot \\mathbf{0} = \\mathbf{0}$ ve $(-1)u = -u$.</p>
+
+    <h4>"Vektör Uzayı Değildir" Sorularında Taktik</h4>
+    <p>Sınavda alışılmışın dışında bir toplama veya skaler çarpma kuralı (örneğin $k(x,y) = (kx, 0)$) verilip hangi aksiyomun bozulduğu sorulabilir. İlk olarak kapalılık, $1\\cdot u = u$, dağılma ve sıfır elemanı aksiyomlarını kontrol et; bozulan aksiyom için <strong>tek bir somut sayısal karşı örnek</strong> göstermek tam puan için yeterlidir.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Aksiyom kontrolleri için <code>9 Kas — Lineer bilgisayar.pdf</code> ve <code>copy.pdf</code>, temel teorem ispatları için <code>18 Kas — Lineer bilgisayar 1.pdf</code>, soru pratiği için <code>Uygulama 7.pdf</code> dosyalarına bakabilirsin.</p>
   `,
 
   'mat203-2-1': `
-    <h4>Lineer Birleşim ve Germe (Span)</h4>
-    <p>Verilen $S = \\{v_1, v_2, \\dots, v_k\\}$ vektörlerinin reel katsayılarla çarpılıp toplanmasıyla elde edilebilen tüm vektörlerin kümesine $S$'nin <strong>gerdiği uzay</strong> denir ve $\\operatorname{span}(S)$ şeklinde gösterilir.</p>
-    <p>Eğer $\\operatorname{span}(S) = V$ ise, yani uzaydaki her keyfi $b \\in V$ vektörü $c_1 v_1 + \\dots + c_k v_k = b$ biçiminde yazılabiliyorsa, $S$ kümesi $V$'yi gerer.</p>
+    <h4>Lineer Birleşim ve Uzayı Germe (Span)</h4>
+    <p>$S = \\{v_1, v_2, \\dots, v_k\\}$ kümesinin elemanlarını reel katsayılarla çarpıp toplayarak elde edilen tüm vektörlerin kümesine $S$'nin <strong>gerdiği uzay</strong> denir ve $\\operatorname{span}(S)$ ile gösterilir. Uzaydaki keyfi her $b \\in V$ vektörü $c_1 v_1 + \\dots + c_k v_k = b$ biçiminde yazılabiliyorsa $S$ kümesi $V$'yi gerer.</p>
 
-    <h4>Pratik Test Yöntemi</h4>
-    <p>Verilen vektörleri (polinom veya matris ise standart tabana göre katsayı vektörlerini) bir $A$ matrisinin sütunlarına yerleştir. $[A \\mid b]$ sistemi her $b$ için tutarlıysa, yani $A$'nın eşelon formunda <strong>her satırda pivot bulunuyorsa</strong> küme uzayı gerer. Sıfır satırı oluşursa her $b$ için çözüm bulunamayacağından uzayı germez.</p>
+    <h4>RREF ve Determinant Testi</h4>
+    <p>Vektörleri (polinom veya matris ise katsayı vektörlerini) bir $A$ matrisinin sütunlarına yazıp $[A \\mid b]$ sistemini eşelon forma getir. $A$'nın <strong>her satırında pivot varsa</strong> (sıfır satırı oluşmuyorsa) sistem her $b$ için tutarlıdır ve küme uzayı gerer. $n$ boyutlu uzayda tam $n$ vektör varsa kare matriste $\\det(A) \\neq 0$ şartı germe için tek başına yeterlidir.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>$M_{2\\times 3}$ üzerinde germe örneği için <code>24 Kas — Lineer bilgisayar.pdf</code> ve alıştırmalar için <code>Uygulama 8.pdf</code> dosyalarını inceleyebilirsin.</p>
   `,
 
   'mat203-2-2': `
-    <h4>Lineer Bağımsızlık Nedir?</h4>
-    <p>Bir $S = \\{v_1, \\dots, v_k\\}$ kümesindeki hiçbir vektör diğerlerinin lineer birleşimi olarak yazılamıyorsa bu küme <strong>lineer bağımsızdır</strong>. Matematiksel testi $c_1 v_1 + \\dots + c_k v_k = \\mathbf{0}$ homojen sisteminin yalnızca aşikar çözüme ($c_1 = \\dots = c_k = 0$) sahip olmasıdır.</p>
-    <p>Vektörler sütunlara yazılıp RREF alındığında her sütunda pivot varsa (serbest değişken yoksa) küme bağımsızdır; en az bir serbest değişken varsa küme lineer bağımlıdır.</p>
+    <h4>Lineer Bağımlılık ve Bağımsızlık</h4>
+    <p>Bir $S = \\{v_1, \\dots, v_k\\}$ kümesinde hiçbir vektör diğerlerinin lineer birleşimi olarak yazılamıyorsa küme <strong>lineer bağımsızdır</strong>. Testi $c_1 v_1 + \\dots + c_k v_k = \\mathbf{0}$ homojen sisteminin yalnızca $c_1 = \\dots = c_k = 0$ çözümüne sahip olmasıdır.</p>
+    <p>Vektörler sütunlara yazılıp RREF alındığında her sütunda pivot varsa (serbest değişken yoksa) küme bağımsızdır; serbest değişken çıkarsa bağımlıdır. Ayrıca $n$ boyutlu bir uzayda $n$'den fazla vektör varsa işlem yapmadan doğrudan lineer bağımlı olduğu söylenebilir.</p>
 
-    <h4>Wronskian ile Bağımsızlık</h4>
-    <p>Türevlenebilir fonksiyonların veya polinomların bağımsızlığını kontrol etmek için fonksiyonların kendisi ve ardışık türevlerinden oluşan $W(x)$ determinantı (Wronskian) kurulur. Tanım aralığında en az bir noktada $W(x_0) \\neq 0$ elde edilmesi fonksiyonların lineer bağımsız olduğunu kanıtlar.</p>
+    <h4>Wronskian Yöntemi</h4>
+    <p>Polinomlar ve türevlenebilir fonksiyonlar için fonksiyonların kendisi, 1. türevleri, 2. türevleri... satırlara yazılarak $W(x)$ determinantı (Wronskian) kurulur. En az bir noktada $W(x_0) \\neq 0$ elde edilmesi kümenin lineer bağımsız olduğunu kanıtlar.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>$P_3$'te Wronskian uygulaması için <code>24 Kas — Lineer bilgisayar 2.pdf</code> (s. 1–2) ve $P_3, P_2, \\mathbb{R}^4, M_{2\\times 2}$ soruları için <code>Uygulama 8.pdf</code> dosyalarına bakabilirsin.</p>
   `,
 
   'mat203-2-3': `
     <h4>Taban (Baz) ve Boyut</h4>
-    <p>Bir $V$ vektör uzayının <strong>tabanı</strong>, hem lineer bağımsız olan hem de $V$'yi geren en sade vektör kümesidir. Uzaydaki her vektör seçilen taban cinsinden <strong>tek bir şekilde</strong> yazılabilir. Bir uzayın tüm tabanları aynı sayıda eleman içerir ve bu eleman sayısına uzayın <strong>boyutu ($\\dim V$)</strong> denir.</p>
+    <p>Bir $V$ uzayının <strong>tabanı</strong>, hem lineer bağımsız olan hem de $V$'yi geren vektör kümesidir. Uzayın tüm tabanları aynı sayıda eleman taşır ve bu sayıya <strong>boyut ($\\dim V$)</strong> denir.</p>
 
-    <h4>Sık Kullanılan Standart Boyutlar</h4>
-    <p>$\\mathbb{R}^n$ uzayının boyutu $n$, en fazla $n$. dereceden polinomlar uzayı $P_n$'in boyutu sabit terim nedeniyle $n + 1$, $m\\times n$ matrisler uzayı $M_{m\\times n}$'in boyutu $m \\cdot n$ olur. $n\\times n$ simetrik matrislerin boyutu ise $\\frac{n(n+1)}{2}$ değerine eşittir ($3\\times 3$ için $6$).</p>
+    <h4>Standart Tabanlar ve Boyutlar</h4>
+    <p>$\\mathbb{R}^n$ için standart taban $\\{e_1,\\dots,e_n\\}$ ($\\dim = n$), polinom uzayı $P_n$ için standart taban $\\{1, x, x^2, \\dots, x^n\\}$ ($\\dim = n + 1$), $M_{m\\times n}$ matris uzayı için standart taban tek bir elemanı $1$ diğerleri $0$ olan matrislerdir ($\\dim = m \\cdot n$). $3\\times 3$ simetrik matrislerin boyutu ise $6$'dır.</p>
 
-    <h4>Tabana Tamamlama ve Kısayol</h4>
-    <p>Boyutu $n$ olan bir uzayda elinde tam $n$ vektör varsa, yalnızca lineer bağımsızlığı (veya kare matriste $\\det(A) \\neq 0$ şartını) göstermek taban olması için yeterlidir. Eksik sayıdaki bağımsız vektörü tabana tamamlamak için yanlarına standart taban vektörleri eklenip RREF'teki pivot sütunları seçilir.</p>
+    <h4>Kısayol Teoremi ve Tabana Tamamlama</h4>
+    <p>Boyutu $n$ olan bir uzayda elinde tam $n$ vektör varsa yalnızca lineer bağımsız olduğunu göstermek taban olması için yeterlidir. Eksik sayıdaki bağımsız vektörü tabana tamamlamak için yanlarına standart taban vektörleri eklenip RREF'teki pivot sütunları seçilir.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Standart tabanlar için <code>18 Kas — Lineer bilgisayar 2.pdf</code> (s. 1), $M_{2\\times 3}$ taban/boyut için <code>24 Kas — Lineer bilgisayar.pdf</code> ve $P_3$ tabana tamamlama ile simetrik $M_{3\\times 3}$ soruları için <code>Uygulama 9.pdf</code> dosyalarını çözebilirsin.</p>
   `,
 
   'mat203-3-1': `
     <h4>Satır Uzayı ve Sütun Uzayı</h4>
-    <p>Bir $A$ matrisinin satırlarının gerdiği uzaya <strong>satır uzayı ($\\operatorname{Row}(A)$)</strong>, sütunlarının gerdiği uzaya ise <strong>sütun uzayı ($\\operatorname{Col}(A)$)</strong> denir. Her iki uzayın boyutu her zaman birbirine eşittir ve matrisin <strong>rankı ($r$)</strong> olarak adlandırılır.</p>
+    <p>Bir $A$ matrisinin satırlarının gerdiği uzaya <strong>satır uzayı ($\\operatorname{Row}(A)$)</strong>, sütunlarının gerdiği uzaya ise <strong>sütun uzayı ($\\operatorname{Col}(A)$)</strong> denir. İki uzayın boyutu her zaman birbirine eşittir ve matrisin <strong>rankı ($r$)</strong> olarak adlandırılır.</p>
 
-    <h4>Orijinal Sütun Seçme Kuralı</h4>
-    <p>Elementer satır işlemleri satırların lineer birleşimlerini oluşturduğu için $\\operatorname{Row}(A)$'yı değiştirmez; bu nedenle RREF'teki sıfır olmayan satırlar doğrudan $\\operatorname{Row}(A)$ için bir taban verir.</p>
-    <p>Buna karşın satır işlemleri $\\operatorname{Col}(A)$'yı değiştirir, ancak sütunlar arasındaki bağımlılık ilişkilerini korur. Dolayısıyla $\\operatorname{Col}(A)$ tabanı oluşturmak için RREF'te pivot bulunan sütun indeksleri belirlenir ve <strong>orijinal $A$ matrisindeki</strong> karşılık gelen sütunlar seçilir.</p>
+    <h4>Orijinal Sütun Kuralı</h4>
+    <p>Elementer satır işlemleri satır uzayını değiştirmez; dolayısıyla RREF'teki sıfır olmayan satırlar doğrudan $\\operatorname{Row}(A)$ tabanı oluşturur. Buna karşılık satır işlemleri sütun uzayını değiştirir ancak sütunlar arasındaki bağımlılık ilişkilerini korur. Bu yüzden $\\operatorname{Col}(A)$ için <strong>orijinal vektörlerden taban</strong> bulurken RREF'te pivot bulunan sütun indeksleri tespit edilir ve <strong>orijinal $A$ matrisindeki</strong> o sütunlar alınır.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Satır ve sütun uzayı örnekleri için <code>30 Kas — Lineer bilgisayar.pdf</code>, <code>30 Kas — Lineer bilgisayar 2.pdf</code> ve <code>14 Ara — Lineer bilgisayar 2.pdf</code> notlarına bakabilirsin.</p>
   `,
 
   'mat203-3-2': `
     <h4>Sıfır Uzayı ve Sol Sıfır Uzayı</h4>
-    <p>$Ax = \\mathbf{0}$ homojen sisteminin çözüm kümesi <strong>sıfır uzayı ($\\operatorname{Null}(A)$)</strong> olarak adlandırılır ve $\\mathbb{R}^n$ içinde yaşar. Boyutu serbest değişken sayısına, yani $n - r$ değerine eşittir (Rank-Sıfırlık Teoremi: $\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$).</p>
-    <p>Benzer biçimde $A^T y = \\mathbf{0}$ sisteminin çözüm kümesine <strong>sol sıfır uzayı ($\\operatorname{Null}(A^T)$)</strong> denir; $\\mathbb{R}^m$ içinde yaşar ve boyutu $m - r$ olur.</p>
+    <p>$Ax = \\mathbf{0}$ homojen sisteminin çözüm uzayına <strong>sıfır uzayı ($\\operatorname{Null}(A)$)</strong> denir; $\\mathbb{R}^n$ içinde yaşar ve boyutu $n - r$ (serbest değişken sayısı) olur. Benzer şekilde $A^T y = \\mathbf{0}$ sisteminin çözüm uzayı <strong>sol sıfır uzayı ($\\operatorname{Null}(A^T)$)</strong> olarak adlandırılır; $\\mathbb{R}^m$ içinde yaşar ve boyutu $m - r$ değerine eşittir.</p>
 
-    <h4>4 Temel Alt Uzayın Diklik Yapısı</h4>
-    <p>$Ax = \\mathbf{0}$ ifadesi, $x$ vektörünün $A$'nın tüm satırlarına dik olduğunu gösterir; dolayısıyla $\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$ ve $\\operatorname{Row}(A) \\oplus \\operatorname{Null}(A) = \\mathbb{R}^n$ elde edilir. Aynı mantıkla $A^T y = \\mathbf{0}$ eşitliği $\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$ ve $\\operatorname{Col}(A) \\oplus \\operatorname{Null}(A^T) = \\mathbb{R}^m$ ilişkisini verir.</p>
+    <h4>4 Temel Alt Uzayın Diklik ve Direkt Toplam Yapısı</h4>
+    <p>$Ax = \\mathbf{0}$ olması $x$'in $A$'nın her satırına dik olduğunu gösterir; dolayısıyla $\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$ ve $\\operatorname{Row}(A) \\oplus \\operatorname{Null}(A) = \\mathbb{R}^n$ elde edilir. Aynı mantıkla $A^T y = \\mathbf{0}$ eşitliği $\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$ ve $\\operatorname{Col}(A) \\oplus \\operatorname{Null}(A^T) = \\mathbb{R}^m$ sonucunu verir.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Dört temel alt uzay, sol sıfır uzayı ve direkt toplam ($V = U \\oplus W$) için <code>30 Kas — Lineer bilgisayar.pdf</code> ile <code>30 Kas — Lineer bilgisayar 2.pdf</code> (s. 1–4), homojen çözüm uzayı soruları için <code>Uygulama 9.pdf</code> dosyalarına bakabilirsin.</p>
   `,
 
   'mat203-4-1': `
-    <h4>İç Çarpım Uzayı Nedir?</h4>
-    <p>İç çarpım, $\\mathbb{R}^n$'deki standart nokta çarpımın soyut vektör uzaylarına (özellikle polinomlara ve fonksiyonlara) genelleştirilmiş halidir. Bir $\\langle u, v\\rangle$ eşlemesinin iç çarpım sayılması için simetri, toplamsallık, homojenlik ve pozitif tanımlılık ($\\langle u,u\\rangle \\ge 0$ ve $\\langle u,u\\rangle = 0 \\iff u=\\mathbf{0}$) aksiyomlarını sağlaması gerekir.</p>
+    <h4>İç Çarpım Uzayı ve 4 Aksiyom</h4>
+    <p>İç çarpım, $\\mathbb{R}^n$'deki nokta çarpımın soyut uzaylara (özellikle polinomlara) genelleştirilmiş halidir. Bir $\\langle u, v\\rangle$ işleminin iç çarpım olması için simetri, toplamsallık, homojenlik ve pozitif tanımlılık ($\\langle u, u\\rangle \\ge 0$ ve $\\langle u, u\\rangle = 0 \\iff u = \\mathbf{0}$) aksiyomlarını sağlaması gerekir.</p>
 
-    <h4>Uzunluk, Açı ve Diklik</h4>
-    <p>İç çarpım tanımlandığı anda uzayda geometri yapılabilir: bir vektörün uzunluğu (normu) $\\|u\\| = \\sqrt{\\langle u, u\\rangle}$, iki vektör arası uzaklık $\\|u-v\\|$ ve aralarındaki açı $\\cos\\theta = \\frac{\\langle u, v\\rangle}{\\|u\\|\\|v\\|}$ ile hesaplanır. İki vektörün veya polinomun dik olması ise $\\langle u, v\\rangle = 0$ demektir.</p>
+    <h4>Norm, Uzaklık, Açı ve Polinomlarda Diklik</h4>
+    <p>İç çarpım tanımlandığında uzunluk $\\|u\\| = \\sqrt{\\langle u, u\\rangle}$, uzaklık $d(u,v) = \\|u-v\\|$, açı $\\cos\\theta = \\frac{\\langle u,v\\rangle}{\\|u\\|\\|v\\|}$ ve diklik $\\langle u, v\\rangle = 0$ ile hesaplanır. Ders kapsamındaki en önemli uygulama $P_n$ polinom uzayında tanımlanan $\\langle p(t), q(t)\\rangle = \\int_0^1 p(t)q(t)\\,dt$ integral iç çarpımıdır. Matrislerin iç çarpımı ders kapsamı dışındadır.</p>
 
-    <h4>Polinomlarda İntegral İç Çarpımı</h4>
-    <p>$P_n$ polinom uzayında en sık kullanılan iç çarpım $\\langle p(t), q(t)\\rangle = \\int_0^1 p(t)q(t)\\,dt$ integralidir. İki polinomun dikliği veya bir polinomun normu doğrudan bu belirli integral hesaplanarak bulunur.</p>
-  `,
-
-  'mat203-4-2': `
-    <h4>Gram-Schmidt Dikleştirme Süreci</h4>
-    <p>Herhangi bir lineer bağımsız $\\{u_1, u_2, \\dots, u_k\\}$ tabanını, aynı alt uzayı geren <strong>dik (ortogonal)</strong> bir $\\{v_1, v_2, \\dots, v_k\\}$ tabanına dönüştürmek için Gram-Schmidt algoritması kullanılır. İlk vektör olduğu gibi alınır ($v_1 = u_1$); sonraki her vektörden, kendisinden önce bulunan dik vektörler üzerindeki izdüşümleri çıkarılır.</p>
-    <p>Eğer <strong>ortonormal</strong> (birim dik) taban isteniyorsa, işlem bittikten sonra her dik vektör kendi normuna bölünür: $q_i = v_i / \\|v_i\\|$.</p>
-
-    <h4>Dik Tümleyen ($W^\\perp$)</h4>
-    <p>Bir $W$ alt uzayındaki tüm vektörlere dik olan vektörlerin kümesine $W$'nin <strong>dik tümleyeni ($W^\\perp$)</strong> denir. $W^\\perp$ tabanını bulmak için genel bir $v$ vektörünün $W$'nin her taban vektörüyle iç çarpımı sıfıra eşitlenir ve elde edilen homojen sistem çözülür. Boyut sağlaması daima $\\dim(W) + \\dim(W^\\perp) = \\dim(V)$ olmalıdır.</p>
+    <h4>Classroom Takip Notu</h4>
+    <p>İç çarpım ve diklik teorisi için <code>30 Kas — Lineer bilgisayar.pdf</code>, polinom integral iç çarpımı için <code>14 Ara — Lineer bilgisayar.pdf</code> (s. 10) ve <code>Uygulama 10.pdf</code> ($M_{nn}$ sorusu hariç) dosyalarına bakabilirsin.</p>
   `,
 
   'mat203-4-3': `
-    <h4>Bir Alt Uzaya Dik İzdüşüm</h4>
-    <p>Bir $b$ vektörünün bir $W$ alt uzayına dik izdüşümü $\\operatorname{izd}_W(b)$, $W$ içinde $b$'ye en yakın olan vektördür. Eğer $W$'nin <strong>dik bir tabanı</strong> $\\{v_1, \\dots, v_k\\}$ biliniyorsa, $b$'nin her taban vektörü üzerindeki izdüşümleri toplanarak $\\operatorname{izd}_W(b)$ tek adımda bulunur.</p>
-    <p>Taban dik değilse bu toplama formülü geçersizdir; önce Gram-Schmidt ile dik tabana geçilmelidir.</p>
+    <h4>Vektöre ve Alt Uzaya Dik İzdüşüm</h4>
+    <p>Bir $b$ vektörünün bir $v$ vektörü üzerindeki izdüşümü $\\operatorname{izd}_v(b) = \\frac{\\langle b, v\\rangle}{\\langle v, v\\rangle} v$ formülüyle bulunur. Bir $W$ alt uzayının <strong>dik tabanı</strong> $\\{v_1, \\dots, v_k\\}$ biliniyorsa $b$'nin $W$ üzerindeki dik izdüşümü, her taban vektörü üzerindeki izdüşümlerinin toplamıdır.</p>
+    <p>Taban dik değilse bu formül doğrudan uygulanamaz; önce bir sonraki dersteki Gram-Schmidt yöntemiyle dik taban oluşturulmalıdır.</p>
 
     <h4>Dik Ayrışım Teoremi ($b = w + u$)</h4>
-    <p>Her $b \\in V$ vektörü tek bir biçimde $b = w + u$ olarak yazılabilir; burada $w = \\operatorname{izd}_W(b) \\in W$ ve $u = b - w \\in W^\\perp$ olur. $u$ vektörünün normu $\\|u\\|$, $b$ noktasının $W$ alt uzayına olan en kısa (dik) uzaklığını verir.</p>
+    <p>Her $b \\in V$ vektörü tek bir biçimde $b = w + u$ olarak parçalanır; burada $w = \\operatorname{izd}_W(b) \\in W$ ve $u = b - w \\in W^\\perp$ olur. $u$'nun normu $\\|u\\|$, $b$'nin $W$'ye en kısa uzaklığını verir.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Vektöre izdüşüm için <code>30 Kas — Lineer bilgisayar 2.pdf</code> (s. 4–5), alt uzaya dik izdüşüm ve $b = w + u$ ayrışımı için <code>14 Ara — Lineer bilgisayar.pdf</code> (s. 3) sayfalarına bakabilirsin.</p>
+  `,
+
+  'mat203-4-2': `
+    <h4>Gram-Schmidt Dikleştirme Yöntemi</h4>
+    <p>Lineer bağımsız $\\{u_1, u_2, \\dots, u_k\\}$ tabanını dik (ortogonal) bir $\\{v_1, v_2, \\dots, v_k\\}$ tabanına çevirmek için ilk vektör aynen alınır ($v_1 = u_1$), ardından her yeni vektörden önceki dik vektörler üzerindeki izdüşümleri çıkarılır. Ortonormal (birim dik) taban isteniyorsa en sonda her vektör kendi normuna bölünür: $q_i = v_i / \\|v_i\\|$.</p>
+
+    <h4>Dik Tümleyen ($W^\\perp$) — Özellikle $P_3$ Polinomları</h4>
+    <p>$W$'deki tüm vektörlere dik vektörlerin kümesine $W^\\perp$ denir. $P_3$ gibi bir polinom uzayında $W^\\perp$ tabanı bulmak için genel polinom $p(t) = a + bt + ct^2 + dt^3$'ün $W$'nin her taban elemanıyla integral iç çarpımı sıfıra eşitlenir ve elde edilen homojen sistem RREF ile çözülür. Boyut sağlaması daima $\\dim(W) + \\dim(W^\\perp) = \\dim(V)$ olmalıdır.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Gram-Schmidt ve $P_3$ içinde $W^\\perp$ örnekleri için <code>14 Ara — Lineer bilgisayar.pdf</code> (s. 6–7, 10) ile <code>14 Ara — Lineer bilgisayar 2.pdf</code> (s. 1–3) ve <code>Uygulama 10.pdf</code> dosyalarına bakabilirsin.</p>
   `,
 
   'mat203-4-4': `
-    <h4>A = QR Ayrışımı Nedir?</h4>
-    <p>Sütunları lineer bağımsız olan her $m\\times n$ boyutlu $A$ matrisi, $A = QR$ biçiminde iki özel matrisin çarpımı olarak yazılabilir. Burada $Q$ ($m\\times n$), sütunları $A$'nın sütunlarına Gram-Schmidt uygulanarak elde edilmiş <strong>ortonormal</strong> vektörlerden oluşan matristir; $R$ ($n\\times n$) ise köşegen elemanları pozitif, <strong>üst üçgensel</strong> ve tersinir bir matristir.</p>
+    <h4>A = QR Ayrışımı</h4>
+    <p>Sütunları lineer bağımsız olan $m\\times n$ boyutlu her $A$ matrisi $A = QR$ biçiminde ayrıştırılabilir. $Q$ ($m\\times n$) matrisinin sütunları $A$'nın sütunlarına Gram-Schmidt uygulanarak elde edilmiş <strong>ortonormal</strong> vektörlerdir; $R$ ($n\\times n$) ise köşegen elemanları pozitif, <strong>üst üçgensel</strong> ve tersinir bir matristir.</p>
 
-    <h4>R Matrisini Bulmanın En Hızlı Yolu</h4>
-    <p>$Q$ matrisinin sütunları ortonormal olduğundan $Q^T Q = I$ eşitliği sağlanır. $A = QR$ ifadesi soldan $Q^T$ ile çarpıldığında doğrudan $R = Q^T A$ elde edilir. Çarpım sonucunda köşegen altının tamamen sıfır çıkması, Gram-Schmidt hesabının doğru yapıldığını teyit eder.</p>
+    <h4>R = QᵀA Kısayolu ve Kontrol</h4>
+    <p>$Q$'nun sütunları ortonormal olduğundan $Q^T Q = I$ eşitliği sağlanır ve $A = QR$ ifadesi soldan $Q^T$ ile çarpıldığında doğrudan $R = Q^T A$ elde edilir. Çarpım sonucunda köşegen altındaki tüm elemanların $0$ çıkması Gram-Schmidt işlemlerinin doğruluğunu teyit eder.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>QR ayrışımı tanımı, ortogonal matris ($Q^{-1}=Q^T$) özelliği ve $4\\times 3$ çözümlü örnek için <code>14 Ara — Lineer bilgisayar.pdf</code> (s. 8) sayfasını inceleyebilirsin.</p>
   `,
 
   'mat203-5-1': `
-    <h4>Çözümsüz Sistemlere En İyi Yaklaşım</h4>
-    <p>Gerçek verilerle kurulan $Ax = b$ sistemlerinde genellikle denklem sayısı bilinmeyen sayısından fazladır ve tam çözüm yoktur ($b \\notin \\operatorname{Col}(A)$). En Küçük Kareler yöntemi, $\\|b - Ax\\|^2$ hata karesini en küçük yapan $\\hat{x}$ çözümünü bulur.</p>
+    <h4>Çözümsüz Sistemler ve Normal Denklemleri</h4>
+    <p>Ölçüm verileriyle kurulan $Ax = b$ sistemlerinde genellikle tam çözüm yoktur ($b \\notin \\operatorname{Col}(A)$). En Küçük Kareler yöntemi, $\\|b - Ax\\|^2$ hata karesini en küçükleyen $\\hat{x}$ vektörünü bulur. Hata vektörü $b - A\\hat{x}$ sütun uzayına dik olacağından $A^T A \\hat{x} = A^T b$ normal denklemleri elde edilir.</p>
 
-    <h4>Normal Denklemleri</h4>
-    <p>Hata vektörü $e = b - A\\hat{x}$ sütun uzayına dik olacağından $A^T(b - A\\hat{x}) = \\mathbf{0}$, yani $A^T A \\hat{x} = A^T b$ normal denklemleri elde edilir. $A$'nın sütunları bağımsızsa $A^T A$ simetrik ve tersinirdir; sistem tek bir $\\hat{x}$ çözümü verir.</p>
+    <h4>Veri Setine Doğru / Model Uydurma</h4>
+    <p>Verilen $(x_i, y_i)$ noktalarına $y = c_0 + c_1 x$ doğrusu uydurmak için $A$ matrisinin 1. sütunu hep $1$, 2. sütunu $x_i$ değerleri ve $b$ vektörü $y_i$ değerleri olacak şekilde sistem kurulur. Parabol ($y = c_0 + c_1 x + c_2 x^2$) istendiğinde $A$'ya $x_i^2$ değerlerinden oluşan 3. bir sütun eklenir; ardından normal denklem çözülür.</p>
 
-    <h4>Veri Noktalarına Doğru ve Eğri Uydurma</h4>
-    <p>Verilen $(x_i, y_i)$ noktalarına $y = c_0 + c_1 x$ doğrusu uydurmak için her nokta denklemde yerine yazılarak $A$ (1. sütunu $1$, 2. sütunu $x_i$) ve $b$ ($y_i$ değerleri) kurulur; ardından $A^T A \\hat{x} = A^T b$ çözülerek $c_0$ ve $c_1$ katsayıları bulunur.</p>
+    <h4>Classroom Takip Notu</h4>
+    <p>Normal denklemler ve veri setine doğrusal model uydurma örneği için <code>16 Ara — Lineer bilgisayar.pdf</code> dosyasına ve Classroom Akış'taki <code>16 Ara</code> ders video kaydına bakabilirsin.</p>
   `,
 
   'mat203-6-1': `
-    <h4>Özdeğer ve Özvektörün Anlamı</h4>
-    <p>Kare bir $A$ matrisi sıradan vektörlerin yönünü değiştirir. Ancak $Ax = \\lambda x$ ($x \\neq \\mathbf{0}$) eşitliğini sağlayan özel vektörlerin doğrultusu değişmez; yalnızca $\\lambda$ skaler katı kadar uzar, kısalır veya ters yöne döner. Bu özel vektöre <strong>özvektör</strong>, $\\lambda$ sayısına <strong>özdeğer</strong> denir.</p>
+    <h4>Özdeğer, Özvektör ve Karakteristik Polinom</h4>
+    <p>Kare bir $A$ matrisi için $Ax = \\lambda x$ ($x \\neq \\mathbf{0}$) eşitliğini sağlayan $\\lambda$ sayısına <strong>özdeğer</strong>, $x$ vektörüne ise <strong>özvektör</strong> denir. Özdeğerler $\\det(A - \\lambda I) = 0$ karakteristik denkleminden bulunur; her $\\lambda$ için $(A - \\lambda I)x = \\mathbf{0}$ homojen sistemi çözülerek o özdeğerin <strong>özuzay</strong> tabanı çıkarılır.</p>
 
-    <h4>Hesaplama Adımları</h4>
-    <p>Önce $\\det(A - \\lambda I) = 0$ karakteristik denklemi çözülerek özdeğerler bulunur. Ardından bulunan her $\\lambda$ için $(A - \\lambda I)x = \\mathbf{0}$ homojen sistemi çözülerek o özdeğere ait özuzay (eigenspace) tabanı elde edilir.</p>
-    <p>Sıfırın bir özdeğer olması $\\det(A) = 0$ anlamına gelir; dolayısıyla $A$ tersinirdir $\\iff$ $\\lambda = 0$ özdeğer değildir.</p>
+    <h4>Ters Alınabilirlik ve Hızlı Sağlama</h4>
+    <p>$A$ matrisinin tersinin alınabilmesi için $\\lambda = 0$ sayısının özdeğer olmaması gerek ve yeter şarttır ($\\det A \\neq 0$). İşlem sonunda özdeğerlerin toplamının $\\operatorname{tr}(A)$'ya (köşegen toplamı), çarpımının ise $\\det(A)$'ya eşit olduğunu kontrol etmek hataları anında yakalar.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Özdeğer, özuzay ve ters alınabilirlik teoremi için <code>16 Ara — Lineer bilgisayar 2.pdf</code> ve <code>20 Ara — Lineer bilgisayar 1.pdf</code> dosyalarını inceleyebilirsin.</p>
   `,
 
   'mat203-6-2': `
-    <h4>3×3 Matrislerde Özdeğerler</h4>
-    <p>$3\\times 3$ matrislerde karakteristik polinom 3. derecedendir. Dağıtıp kübik denklem çözmeye çalışmak yerine, sıfır içeren bir satır veya sütundan kofaktör açmak çarpanlardan birini doğrudan yakalamanı sağlar.</p>
+    <h4>3×3 Matrisler ve Blok Matris Kısayolu</h4>
+    <p>$3\\times 3$ matrislerde karakteristik polinomu dağıtmadan, sıfır içeren bir satır veya sütundan kofaktör açmak çarpanlardan birini doğrudan dışarıda yakalamanı sağlar. Üçgensel veya blok üçgensel ($4\\times 4$ gibi) matrislerde ise özdeğerler doğrudan köşegendeki alt blokların özdeğerlerinin birleşimidir.</p>
 
-    <h4>Cebirsel Katlılık vs. Geometrik Katlılık</h4>
-    <p>Bir $\\lambda$ özdeğerinin karakteristik polinomda kök olarak tekrar etme sayısına <strong>Cebirsel Katlılık (CK)</strong>, $(A - \\lambda I)x = \\mathbf{0}$ özuzayının boyutuna (yani o özdeğerden çıkan bağımsız özvektör sayısına) <strong>Geometrik Katlılık (GK)</strong> denir.</p>
-    <p>Her özdeğer için $1 \\le \\text{GK} \\le \\text{CK}$ eşitsizliği geçerlidir. Çift katlı bir özdeğerde ($\\text{CK} = 2$) sistem 2 serbest değişken veriyorsa $\\text{GK} = 2$, tek serbest değişken veriyorsa $\\text{GK} = 1$ olur.</p>
+    <h4>Cebirsel Katlılık (CK) vs. Geometrik Katlılık (GK)</h4>
+    <p>Bir $\\lambda$ kökünün karakteristik polinomdaki tekrar sayısına <strong>Cebirsel Katlılık (CK)</strong>, $(A - \\lambda I)x = \\mathbf{0}$ sisteminden çıkan bağımsız özvektör (serbest değişken) sayısına <strong>Geometrik Katlılık (GK)</strong> denir. Daima $1 \\le \\text{GK} \\le \\text{CK}$ geçerlidir.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Cebirsel/geometrik katlılık ve $3\\times 3$–$4\\times 4$ blok matris örnekleri için <code>16 Ara — Lineer bilgisayar 2.pdf</code> ve <code>20 Ara — Lineer bilgisayar 1.pdf</code> notlarına bakabilirsin.</p>
   `,
 
   'mat203-6-3': `
-    <h4>Köşegenleştirme Ne Demektir?</h4>
-    <p>Kare bir $A$ matrisi, tersinir bir $P$ matrisi ve köşegen bir $D$ matrisi için $P^{-1} A P = D$ (eşdeğer olarak $A = P D P^{-1}$) biçiminde yazılabiliyorsa <strong>köşegenleştirilebilir</strong> denir. Bu form sayesinde $A$'nın yüksek kuvvetleri $A^k = P D^k P^{-1}$ ile yalnızca köşegen elemanlarının $k$. kuvveti alınarak hesaplanır.</p>
+    <h4>Köşegenleştirme ($P^{-1} A P = D$)</h4>
+    <p>Bir $n\\times n$ matris, sütunları lineer bağımsız özvektörlerden oluşan tersinir $P$ matrisi ve köşegeninde aynı sırayla özdeğerlerin bulunduğu $D$ matrisi için $P^{-1} A P = D$ (yani $A = P D P^{-1}$) şeklinde yazılabiliyorsa <strong>köşegenleştirilebilir</strong>. Bu form sayesinde $A^k = P D^k P^{-1}$ ile matris kuvvetleri kolayca alınır.</p>
 
-    <h4>Ne Zaman Köşegenleştirilebilir?</h4>
-    <p>$n\\times n$ bir matrisin köşegenleştirilebilir olması için toplamda $n$ tane lineer bağımsız özvektöre sahip olması (yani her özdeğer için $\\text{GK} = \\text{CK}$ olması) gerek ve yeter şarttır. Tüm özdeğerleri birbirinden farklı olan her matris otomatik olarak köşegenleştirilebilir.</p>
-    <p>$P$'nin sütunlarına özvektörler hangi sırayla yerleştirildiyse, $D$'nin köşegenine ilgili özdeğerler aynı sırayla yazılır. $\\lambda = 0$ özdeğerinin varlığı matrisin tersinin olmadığını gösterir ama köşegenleştirilmesine engel değildir.</p>
+    <h4>Köşegenleştirilebilirlik Şartı ve $\\lambda = 0$ Tuzağı</h4>
+    <p>Bir matrisin köşegenleştirilebilmesi için toplamda $n$ tane lineer bağımsız özvektöre sahip olması (her özdeğer için $\\text{GK} = \\text{CK}$) şarttır. Tüm özdeğerleri farklı olan her matris köşegenleştirilebilir. $\\lambda = 0$ özdeğerine sahip bir matrisin tersi yoktur, ancak özvektör matrisi $P$ tersinir olduğu sürece <strong>yine de köşegenleştirilebilir</strong>.</p>
+
+    <h4>Classroom Takip Notu</h4>
+    <p>Köşegenleştirme adımları ve $\\lambda = 0$ içeren çözümlü örnek için son hafta notu olan <code>20 Ara — Lineer bilgisayar 2.pdf</code> (s. 1) dosyasına bakabilirsin.</p>
   `
 };
