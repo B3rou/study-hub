@@ -34,6 +34,7 @@
 
   function init() {
     applyTheme(state.theme || 'light');
+    if (window.StudyWhiteboard) StudyWhiteboard.init();
     bindGlobalEvents();
     loadCourse(state.activeCourseId || 'mat203');
     // Re-render math once deferred KaTeX scripts finish loading
@@ -573,7 +574,10 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       <div class="exam-disclaimer">${examData.disclaimer}</div>
       <div class="exam-set-bar">
         <div class="exam-set-tabs">${setTabsHtml}</div>
-        <button type="button" class="btn btn-outline btn-sm" id="resetExamSetBtn">Bu Seti Sıfırla</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline-primary btn-sm open-wb-inline-btn">Temiz Tahta Aç</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetExamSetBtn">Bu Seti Sıfırla</button>
+        </div>
       </div>
       <p class="panel-intro">${currentSet.subtitle}</p>
       <div class="exam-q-list">${qCardsHtml}</div>
@@ -623,6 +627,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       currentSet.questions.forEach((q) => revealedExamQuestions.delete(q.id));
       StudyStorage.saveState(state);
       renderPracticeExam();
+    });
+
+    container.querySelectorAll('.open-wb-inline-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.StudyWhiteboard) StudyWhiteboard.open(false);
+      });
     });
   }
 
@@ -693,8 +703,9 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
     renderMathIn($('panelOverview'));
 
-    // Reset to Overview tab, fresh wizard state, lesson quiz, and text reading summary
+    // Reset to Overview tab, fresh wizard state, lesson quiz, whiteboard lesson sync, and text reading summary
     wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
+    if (window.StudyWhiteboard) StudyWhiteboard.setLesson(lesson.id, lesson.title);
     const wizardTopics = getWizardTopics(lesson);
     $('wizardTeaser').classList.toggle('hidden', !!lesson.isOverviewWidget || !!lesson.isPracticeExam);
     renderWizard(lesson, wizardTopics);
@@ -812,7 +823,10 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       <div class="exam-disclaimer">Bu bölümdeki sorular ve çözümler yapay zeka desteğiyle hazırlanmıştır. Bir çözümde hata olduğunu düşünüyorsan lütfen ayrıca kontrol et.</div>
       <div class="exam-set-bar">
         <span class="muted" style="margin:0;">Önce kağıt-kalemle çöz, sonra cevabı açıp kendini değerlendir (${okCount}/${questions.length} doğru).</span>
-        <button type="button" class="btn btn-outline btn-sm" id="resetLessonQuizBtn">Soruları Sıfırla</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline-primary btn-sm open-wb-inline-btn">Temiz Tahta Aç</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetLessonQuizBtn">Soruları Sıfırla</button>
+        </div>
       </div>
       <div class="exam-q-list">${qHtml}</div>
     `;
@@ -843,6 +857,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       questions.forEach((q) => revealedQuizQuestions.delete(q.id));
       StudyStorage.saveState(state);
       renderLessonQuiz(lesson);
+    });
+
+    body.querySelectorAll('.open-wb-inline-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.StudyWhiteboard) StudyWhiteboard.open(false);
+      });
     });
   }
 
@@ -1362,18 +1382,26 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     $('sidebarToggle').addEventListener('click', toggleSidebar);
     $('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
 
+    // Whiteboard toggle (Topbar button & W shortcut)
+    const wbBtn = $('whiteboardToggleBtn');
+    if (wbBtn && window.StudyWhiteboard) {
+      wbBtn.addEventListener('click', () => StudyWhiteboard.toggle());
+    }
+
     // Focus Mode (hides both topbar and sidebar)
     $('focusToggleBtn').addEventListener('click', () => {
       setFocusMode(!document.body.classList.contains('focus-mode'));
     });
     $('exitFocusBtn').addEventListener('click', () => setFocusMode(false));
 
-    // Keyboard shortcuts: F = Focus Mode, S = Sidebar toggle, Esc = Exit Focus Mode
+    // Keyboard shortcuts: W = Whiteboard, F = Focus Mode, S = Sidebar toggle, Esc = Exit Focus Mode
     document.addEventListener('keydown', (e) => {
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'textarea' || tag === 'input') return;
-      if (e.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+      if (e.key === 'Escape' && document.body.classList.contains('focus-mode') && !(window.StudyWhiteboard && StudyWhiteboard.isOpen())) {
         setFocusMode(false);
+      } else if (e.key.toLowerCase() === 'w' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (window.StudyWhiteboard) StudyWhiteboard.toggle();
       } else if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         setFocusMode(!document.body.classList.contains('focus-mode'));
       } else if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey && !e.altKey) {

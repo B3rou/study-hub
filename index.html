@@ -36,6 +36,9 @@
         <div class="mini-track"><div class="mini-fill" id="topbarProgressFill" style="width:0%"></div></div>
         <strong id="topbarProgressPct">%0</strong>
       </div>
+      <button id="whiteboardToggleBtn" class="btn btn-outline btn-sm" title="Temiz Tahta Aç / Kapat (W)">
+        Tahta
+      </button>
       <button id="focusToggleBtn" class="icon-btn" title="Odak Modu — Üst ve Sol Menüyü Gizle (F)">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
       </button>
@@ -221,6 +224,57 @@
     </button>
   </div>
 
+  <!-- Interactive Scratchpad / Whiteboard Drawer ("Temiz Tahta") -->
+  <section class="wb-drawer hidden" id="whiteboardDrawer" aria-label="Temiz Tahta">
+    <div class="wb-header">
+      <div class="wb-header-left">
+        <strong id="wbTitle">Temiz Tahta</strong>
+      </div>
+      <div class="wb-header-actions">
+        <button type="button" id="wbLockBtn" class="wb-chip" title="Harici ekran kalemi kullanırken tarayıcı çizimini kilitle">Sadece Tahta</button>
+        <button type="button" id="wbFullscreenBtn" class="wb-chip">Tam Ekran</button>
+        <button type="button" id="wbCloseBtn" class="wb-chip wb-close" title="Tahtayı Kapat (Esc)">✕ Kapat</button>
+      </div>
+    </div>
+
+    <div class="wb-toolbar" id="wbTools">
+      <div class="wb-group">
+        <button type="button" class="wb-tool active" data-wbtool="pen" title="Kalem">Kalem</button>
+        <button type="button" class="wb-tool" data-wbtool="eraser" title="Silgi">Silgi</button>
+      </div>
+      <span class="wb-sep"></span>
+      <div class="wb-group">
+        <button type="button" class="wb-swatch active" data-wbcolor="#111827" style="background:#111827" title="Siyah"></button>
+        <button type="button" class="wb-swatch" data-wbcolor="#0056d2" style="background:#0056d2" title="Mavi"></button>
+        <button type="button" class="wb-swatch" data-wbcolor="#dc2626" style="background:#dc2626" title="Kırmızı"></button>
+        <button type="button" class="wb-swatch" data-wbcolor="#0e7c4d" style="background:#0e7c4d" title="Yeşil"></button>
+      </div>
+      <span class="wb-sep"></span>
+      <div class="wb-group">
+        <button type="button" class="wb-tool" data-wbsize="1.8" title="İnce">İnce</button>
+        <button type="button" class="wb-tool active" data-wbsize="2.8" title="Orta">Orta</button>
+        <button type="button" class="wb-tool" data-wbsize="5" title="Kalın">Kalın</button>
+      </div>
+      <span class="wb-sep"></span>
+      <div class="wb-group">
+        <button type="button" class="wb-tool" data-wbpaper="plain">Düz</button>
+        <button type="button" class="wb-tool" data-wbpaper="dots">Noktalı</button>
+        <button type="button" class="wb-tool active" data-wbpaper="grid">Kareli</button>
+      </div>
+      <span class="wb-sep"></span>
+      <div class="wb-group">
+        <button type="button" class="wb-tool" id="wbUndoBtn" title="Geri Al (Ctrl+Z)">↶</button>
+        <button type="button" class="wb-tool" id="wbRedoBtn" title="İleri Al (Ctrl+Y)">↷</button>
+        <button type="button" class="wb-tool" id="wbExtendBtn" title="Sayfayı aşağı uzat">+ Uzat</button>
+        <button type="button" class="wb-tool wb-danger" id="wbClearBtn" title="Tahtayı Temizle">Temizle</button>
+      </div>
+    </div>
+
+    <div class="wb-scroll-area" id="wbScrollArea" data-paper="grid">
+      <canvas id="wbCanvas"></canvas>
+    </div>
+  </section>
+
   <!-- Course Hub Modal -->
   <div class="modal-overlay hidden" id="courseModal">
     <div class="modal-card modal-lg">
@@ -310,6 +364,7 @@
   </div>
 
   <script src="js/storage.js"></script>
+  <script src="js/whiteboard.js"></script>
   <script src="js/courses/mat203-wizard.js"></script>
   <script src="js/courses/mat203-notes.js"></script>
   <script src="js/courses/mat203-practice.js"></script>

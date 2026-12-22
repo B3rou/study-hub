@@ -118,6 +118,7 @@ Bu repo public GitHub Pages için tasarlandığından **commit öncesi mutlaka d
 - ❌ Özel Google Classroom sınıf ID'si (`classroom.google.com/c/...`) **KOYMA**; yalnızca genel `https://classroom.google.com/` kullan.
 - ❌ Üniversite, bölüm, öğretim üyesi tam adı veya özel sohbet/WhatsApp alıntısı **KOYMA**.
 - ❌ Telifli PDF, slayt veya sınav kağıdı dosyasını repoya **KOYMA** (yalnızca dosya adı referansı verilebilir).
+- ❌ **Marka ve Ürün Tarafsızlığı:** Arayüz etiketlerinde, kod yorumlarında, `README.md`'de ve git commit mesajlarında üçüncü parti platform, uygulama veya ürün marka adları (ör. rakip eğitim platformları, ekran kalemi uygulamaları vb.) **KULLANMA**; daima genel ve tarafsız işlev adları kullan (ör. *"Sadece Tahta"*, *"Kişisel Yapay Zeka"*, *"Minimalist Eğitim Arayüzü"*).
 - ✅ Yalnızca herkese açık YouTube videolarının resmi `youtube-nocookie.com/embed` ID'lerini kullan.
 
 ### Aşama 7: Otomatik Doğrulama ve Test
