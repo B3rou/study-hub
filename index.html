@@ -295,6 +295,26 @@
     </div>
   </section>
 
+  <!-- Discreet "?" Replay Tour Button -->
+  <button type="button" id="tourReplayBtn" class="tour-help-fab" title="Hızlı Rehber Turunu Tekrar Başlat" aria-label="Rehber Turunu Başlat">?</button>
+
+  <!-- First-Visit Spotlight Onboarding Tour Overlay -->
+  <div class="tour-overlay hidden" id="tourOverlay" role="dialog" aria-modal="true" aria-label="Hızlı Rehber Turu">
+    <div class="tour-spotlight" id="tourSpotlight"></div>
+    <div class="tour-card" id="tourCard">
+      <div class="tour-card-top">
+        <span class="tour-counter" id="tourCounter">1 / 5</span>
+        <button type="button" id="tourSkipBtn" class="tour-skip-btn">Turu Atla</button>
+      </div>
+      <h3 id="tourTitle">Hoş Geldin</h3>
+      <p id="tourText"></p>
+      <div class="tour-card-actions">
+        <button type="button" id="tourPrevBtn" class="btn btn-outline btn-sm hidden">← Geri</button>
+        <button type="button" id="tourNextBtn" class="btn btn-primary btn-sm">İleri →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Course Hub Modal -->
   <div class="modal-overlay hidden" id="courseModal">
     <div class="modal-card modal-lg">
@@ -385,6 +405,7 @@
 
   <script src="js/storage.js"></script>
   <script src="js/whiteboard.js"></script>
+  <script src="js/tour.js"></script>
   <script src="js/courses/mat203-wizard.js"></script>
   <script src="js/courses/mat203-notes.js"></script>
   <script src="js/courses/mat203-practice.js"></script>

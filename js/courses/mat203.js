@@ -791,7 +791,7 @@ window.COURSE_MAT203 = {
         {
           id: 'mat203-7-1',
           title: 'Final Provası — Karma Soru Simülatörü (Set A & Set B)',
-          subtitle: 'Uygulama ve sınav kalıplarına benzer soruları önce kendin çöz, blurlu cevabı açıp kontrol et ve eksik konularını anında gör.',
+          subtitle: 'Uygulama ve sınav kalıplarına benzer soruları önce kendin çöz, cevabı açıp kontrol et ve eksik konularını anında gör.',
           priority: 'guaranteed',
           priorityLabel: 'Sınav Provası',
           isPracticeExam: true,

@@ -40,6 +40,40 @@ window.StudyWhiteboard = (() => {
   let drawerEl, scrollEl, canvasEl, ctx, titleEl, eraserCursorEl;
   let pageBarEl, pageLabelEl, pagePrevBtn, pageNextBtn, questionBannerEl, questionBodyEl, toggleQBtn;
 
+  const PEN_PALETTE_LIGHT = {
+    '#111827': '#111827',
+    '#0056d2': '#0056d2',
+    '#dc2626': '#dc2626',
+    '#0e7c4d': '#0e7c4d'
+  };
+  const PEN_PALETTE_DARK = {
+    '#111827': '#f1f5f9',
+    '#0056d2': '#60a5fa',
+    '#dc2626': '#f87171',
+    '#0e7c4d': '#34d399'
+  };
+
+  function isDarkTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
+  function resolveStrokeColor(baseColor) {
+    const map = isDarkTheme() ? PEN_PALETTE_DARK : PEN_PALETTE_LIGHT;
+    return map[baseColor] || baseColor || (isDarkTheme() ? '#f1f5f9' : '#111827');
+  }
+
+  function syncSwatchColors() {
+    if (!drawerEl) return;
+    drawerEl.querySelectorAll('[data-wbcolor]').forEach((btn) => {
+      const base = btn.dataset.wbcolor;
+      btn.style.background = resolveStrokeColor(base);
+    });
+  }
+
+  function onThemeChange() {
+    syncSwatchColors();
+    if (isOpen) redraw();
+  }
   function loadAll() {
     try {
       const raw = localStorage.getItem(WB_LS_KEY);
@@ -286,8 +320,9 @@ window.StudyWhiteboard = (() => {
       ctx.strokeStyle = 'rgba(0,0,0,1)';
       ctx.lineWidth = st.w || 28;
     } else {
+      const col = resolveStrokeColor(st.c || '#111827');
       ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = st.c || '#111827';
+      ctx.strokeStyle = col;
       ctx.lineWidth = st.w || 2.8;
     }
 
@@ -295,7 +330,7 @@ window.StudyWhiteboard = (() => {
     ctx.beginPath();
     if (pts.length === 1) {
       ctx.arc(pts[0][0], pts[0][1], (st.w || 2.8) / 2, 0, Math.PI * 2);
-      ctx.fillStyle = st.t === 'eraser' ? 'rgba(0,0,0,1)' : (st.c || '#111827');
+      ctx.fillStyle = st.t === 'eraser' ? 'rgba(0,0,0,1)' : resolveStrokeColor(st.c || '#111827');
       ctx.fill();
       ctx.restore();
       return;
@@ -431,6 +466,7 @@ window.StudyWhiteboard = (() => {
 
     ctx = canvasEl.getContext('2d');
     setPaperStyle('grid');
+    syncSwatchColors();
 
     function updateEraserCursor(e) {
       if (!eraserCursorEl) return;
@@ -586,6 +622,7 @@ window.StudyWhiteboard = (() => {
     close,
     toggle,
     goToPage,
+    onThemeChange,
     isOpen: () => isOpen
   };
 })();

@@ -37,6 +37,7 @@
     if (window.StudyWhiteboard) StudyWhiteboard.init();
     bindGlobalEvents();
     loadCourse(state.activeCourseId || 'mat203');
+    if (window.StudyTour) StudyTour.init();
     // Re-render math once deferred KaTeX scripts finish loading
     window.addEventListener('load', () => renderMathIn($('panelOverview')));
   }
@@ -46,6 +47,9 @@
     state.theme = theme;
     $('themeIconSun').classList.toggle('hidden', theme === 'light');
     $('themeIconMoon').classList.toggle('hidden', theme === 'dark');
+    if (window.StudyWhiteboard && StudyWhiteboard.onThemeChange) {
+      StudyWhiteboard.onThemeChange();
+    }
     StudyStorage.saveState(state);
   }
 
