@@ -1,19 +1,20 @@
 /**
- * StudyHub Interactive Whiteboard (Temiz Tahta)
- * - Smooth Pointer Events pen (mouse, touch, stylus) + Eraser + Undo/Redo
- * - Scrollable paper (+ Sayfa Uzat) with Plain / Dotted / Grid backgrounds
+ * StudyHub Multi-Page Interactive Whiteboard (Temiz Tahta)
+ * - Per-question pages (question rendered with KaTeX at top of each page) + "+ Boş Sayfa"
+ * - Smooth Pointer Events pen + adjustable Eraser (8px-180px) with live circular cursor
+ * - Split-screen & True Fullscreen (native browser fullscreen + full-viewport fallback)
  * - Canvas Lock Mode ("Sadece Tahta") for clean surface with external overlay tools
- * - Split-screen (read question on left, solve on right) & Fullscreen toggle
- * - Auto-saves compact vector strokes per lesson in localStorage
+ * - Auto-saves compact vector strokes per lesson & page in localStorage
  */
 window.StudyWhiteboard = (() => {
   const WB_LS_KEY = 'studyhub_whiteboard_v1';
-  const BASE_HEIGHT = 1600;
+  const BASE_HEIGHT = 1500;
   const EXTEND_STEP = 900;
 
   let isOpen = false;
   let isFullscreen = false;
   let isLockedMode = false;
+  let isQuestionHidden = false;
   let paperStyle = 'grid'; // 'plain' | 'dots' | 'grid'
   let activeTool = 'pen'; // 'pen' | 'eraser'
   let penColor = '#111827';
@@ -21,7 +22,11 @@ window.StudyWhiteboard = (() => {
   let penSizeKey = 'md';
   let eraserSize = 28;
 
-  let currentKey = 'global';
+  let currentLessonId = 'global';
+  let currentLessonTitle = 'Temiz Tahta';
+  let pages = []; // [{ id, label, badge, questionHtml }]
+  let activePageIdx = 0;
+
   let allBoards = {};
   let strokes = [];
   let redoStack = [];
@@ -29,9 +34,11 @@ window.StudyWhiteboard = (() => {
 
   let drawing = false;
   let currentStroke = null;
+  let clearConfirmTimer = null;
 
   // DOM refs
-  let drawerEl, scrollEl, canvasEl, ctx, titleEl, toolbarEl, eraserCursorEl;
+  let drawerEl, scrollEl, canvasEl, ctx, titleEl, eraserCursorEl;
+  let pageBarEl, pageLabelEl, pagePrevBtn, pageNextBtn, questionBannerEl, questionBodyEl, toggleQBtn;
 
   function loadAll() {
     try {
@@ -42,15 +49,20 @@ window.StudyWhiteboard = (() => {
     }
   }
 
-  function persistCurrent() {
+  function storageKeyForPage(pageIdx) {
+    const pg = pages[pageIdx];
+    if (!pg) return currentLessonId;
+    return `${currentLessonId}::${pg.id}`;
+  }
+
+  function persistCurrentPage() {
+    if (!pages[activePageIdx]) return;
+    const key = storageKeyForPage(activePageIdx);
     try {
       if (strokes.length === 0 && canvasHeight === BASE_HEIGHT) {
-        delete allBoards[currentKey];
+        delete allBoards[key];
       } else {
-        allBoards[currentKey] = {
-          h: canvasHeight,
-          s: strokes
-        };
+        allBoards[key] = { h: canvasHeight, s: strokes };
       }
       localStorage.setItem(WB_LS_KEY, JSON.stringify(allBoards));
     } catch (_) {
@@ -58,29 +70,129 @@ window.StudyWhiteboard = (() => {
     }
   }
 
-  function setLesson(lessonId, lessonTitle) {
-    if (currentKey && drawerEl) persistCurrent();
-    currentKey = lessonId || 'global';
-    const saved = allBoards[currentKey];
+  function loadPageData(pageIdx) {
+    activePageIdx = Math.max(0, Math.min(pageIdx, pages.length - 1));
+    const key = storageKeyForPage(activePageIdx);
+    // Backward compatibility: migrate legacy single-board strokes into page 0 if present
+    let saved = allBoards[key];
+    if (!saved && activePageIdx === 0 && allBoards[currentLessonId] && Array.isArray(allBoards[currentLessonId].s)) {
+      saved = allBoards[currentLessonId];
+    }
     strokes = saved && Array.isArray(saved.s) ? saved.s : [];
     canvasHeight = saved && saved.h ? Math.max(BASE_HEIGHT, saved.h) : BASE_HEIGHT;
     redoStack = [];
-    if (titleEl) {
-      titleEl.textContent = lessonTitle ? `Tahta · ${lessonTitle}` : 'Temiz Tahta';
-    }
+    renderPageHeader();
     if (isOpen) {
       resizeCanvas();
       redraw();
+      scrollEl.scrollTop = 0;
     }
   }
 
-  function open(fullscreen = false) {
+  function renderMathSafe(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    window.renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+
+  function renderPageHeader() {
+    if (!pageLabelEl) return;
+    const pg = pages[activePageIdx];
+    const total = pages.length;
+    pageLabelEl.textContent = pg ? `${pg.label} (${activePageIdx + 1} / ${total})` : `Sayfa 1 / 1`;
+    if (pagePrevBtn) pagePrevBtn.disabled = activePageIdx <= 0;
+    if (pageNextBtn) pageNextBtn.disabled = activePageIdx >= total - 1;
+
+    if (questionBannerEl && questionBodyEl) {
+      if (pg && pg.questionHtml) {
+        questionBannerEl.classList.remove('hidden');
+        questionBannerEl.classList.toggle('collapsed', isQuestionHidden);
+        questionBodyEl.innerHTML = `<div class="wb-q-meta"><strong>${pg.label}</strong>${pg.badge ? ` <span class="wb-q-tag">${pg.badge}</span>` : ''}</div><div class="wb-q-stem">${pg.questionHtml}</div>`;
+        if (toggleQBtn) toggleQBtn.textContent = isQuestionHidden ? 'Soruyu Göster' : 'Soruyu Gizle';
+        renderMathSafe(questionBodyEl);
+      } else {
+        questionBannerEl.classList.add('hidden');
+        questionBodyEl.innerHTML = '';
+      }
+    }
+  }
+
+  function setLesson(lessonId, lessonTitle, questionPages = []) {
+    if (drawerEl && pages.length) persistCurrentPage();
+    currentLessonId = lessonId || 'global';
+    currentLessonTitle = lessonTitle || 'Temiz Tahta';
+
+    const basePages = Array.isArray(questionPages) && questionPages.length > 0
+      ? questionPages.map((q, i) => ({
+          id: q.id || `q-${i + 1}`,
+          label: q.label || `Soru ${i + 1}`,
+          badge: q.badge || '',
+          questionHtml: q.questionHtml || ''
+        }))
+      : [{ id: 'blank-1', label: 'Sayfa 1', badge: '', questionHtml: '' }];
+
+    // Restore any extra blank pages saved for this lesson
+    const extraMeta = allBoards[`${currentLessonId}::__extras`];
+    if (Array.isArray(extraMeta)) {
+      extraMeta.forEach((ep) => {
+        if (!basePages.some((p) => p.id === ep.id)) basePages.push(ep);
+      });
+    }
+
+    pages = basePages;
+    activePageIdx = 0;
+    if (titleEl) {
+      titleEl.textContent = lessonTitle ? `Tahta · ${lessonTitle}` : 'Temiz Tahta';
+    }
+    loadPageData(0);
+  }
+
+  function goToPage(indexOrId) {
+    persistCurrentPage();
+    let idx = typeof indexOrId === 'number'
+      ? indexOrId
+      : pages.findIndex((p) => p.id === indexOrId);
+    if (idx < 0) idx = 0;
+    loadPageData(idx);
+  }
+
+  function addBlankPage() {
+    persistCurrentPage();
+    const extraCount = pages.filter((p) => p.id.startsWith('extra-')).length + 1;
+    const newPage = {
+      id: `extra-${Date.now()}-${extraCount}`,
+      label: `Boş Sayfa ${extraCount}`,
+      badge: 'Ek Kağıt',
+      questionHtml: ''
+    };
+    pages.push(newPage);
+    const extras = pages.filter((p) => p.id.startsWith('extra-'));
+    try {
+      allBoards[`${currentLessonId}::__extras`] = extras;
+      localStorage.setItem(WB_LS_KEY, JSON.stringify(allBoards));
+    } catch (_) {}
+    loadPageData(pages.length - 1);
+  }
+
+  function open(fullscreen = false, pageIndexOrId = null) {
     isOpen = true;
-    if (fullscreen) isFullscreen = true;
+    if (pageIndexOrId !== null && pageIndexOrId !== undefined) {
+      goToPage(pageIndexOrId);
+    }
     drawerEl.classList.remove('hidden');
-    drawerEl.classList.toggle('wb-fullscreen', isFullscreen);
     document.body.classList.add('wb-open');
-    document.body.classList.toggle('wb-full-open', isFullscreen);
+    if (fullscreen && !isFullscreen) {
+      setFullscreen(true);
+    } else {
+      drawerEl.classList.toggle('wb-fullscreen', isFullscreen);
+      document.body.classList.toggle('wb-full-open', isFullscreen);
+    }
+    renderPageHeader();
     requestAnimationFrame(() => {
       resizeCanvas();
       redraw();
@@ -89,10 +201,17 @@ window.StudyWhiteboard = (() => {
 
   function close() {
     if (!isOpen) return;
-    persistCurrent();
+    persistCurrentPage();
+    if (document.fullscreenElement === drawerEl && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
     isOpen = false;
+    isFullscreen = false;
     drawerEl.classList.add('hidden');
+    drawerEl.classList.remove('wb-fullscreen');
     document.body.classList.remove('wb-open', 'wb-full-open');
+    const fsBtn = document.getElementById('wbFullscreenBtn');
+    if (fsBtn) fsBtn.textContent = 'Tam Ekran';
   }
 
   function toggle() {
@@ -100,16 +219,29 @@ window.StudyWhiteboard = (() => {
     else open(false);
   }
 
-  function toggleFullscreen() {
-    isFullscreen = !isFullscreen;
+  function setFullscreen(enabled) {
+    isFullscreen = enabled;
     drawerEl.classList.toggle('wb-fullscreen', isFullscreen);
     document.body.classList.toggle('wb-full-open', isFullscreen);
     const btn = document.getElementById('wbFullscreenBtn');
     if (btn) btn.textContent = isFullscreen ? 'Yarım Ekran' : 'Tam Ekran';
+
+    if (isFullscreen) {
+      if (drawerEl.requestFullscreen && document.fullscreenElement !== drawerEl) {
+        drawerEl.requestFullscreen().catch(() => {});
+      }
+    } else if (document.fullscreenElement === drawerEl && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+
     requestAnimationFrame(() => {
       resizeCanvas();
       redraw();
     });
+  }
+
+  function toggleFullscreen() {
+    setFullscreen(!isFullscreen);
   }
 
   function toggleLockMode() {
@@ -152,17 +284,17 @@ window.StudyWhiteboard = (() => {
     if (st.t === 'eraser') {
       ctx.globalCompositeOperation = 'destination-out';
       ctx.strokeStyle = 'rgba(0,0,0,1)';
-      ctx.lineWidth = st.w || 22;
+      ctx.lineWidth = st.w || 28;
     } else {
       ctx.globalCompositeOperation = 'source-over';
       ctx.strokeStyle = st.c || '#111827';
-      ctx.lineWidth = st.w || 2.5;
+      ctx.lineWidth = st.w || 2.8;
     }
 
     const pts = st.p;
     ctx.beginPath();
     if (pts.length === 1) {
-      ctx.arc(pts[0][0], pts[0][1], (st.w || 2.5) / 2, 0, Math.PI * 2);
+      ctx.arc(pts[0][0], pts[0][1], (st.w || 2.8) / 2, 0, Math.PI * 2);
       ctx.fillStyle = st.t === 'eraser' ? 'rgba(0,0,0,1)' : (st.c || '#111827');
       ctx.fill();
       ctx.restore();
@@ -224,7 +356,7 @@ window.StudyWhiteboard = (() => {
     const prev = currentStroke.p[currentStroke.p.length - 1];
     const dx = pt[0] - prev[0];
     const dy = pt[1] - prev[1];
-    if (dx * dx + dy * dy < 2.25) return; // Keep vector data crisp & compact
+    if (dx * dx + dy * dy < 2.25) return;
     currentStroke.p.push(pt);
     redraw();
     drawStroke(currentStroke);
@@ -236,37 +368,48 @@ window.StudyWhiteboard = (() => {
     try { canvasEl.releasePointerCapture(e.pointerId); } catch (_) {}
     strokes.push(currentStroke);
     currentStroke = null;
-    persistCurrent();
+    persistCurrentPage();
   }
 
   function undo() {
     if (strokes.length === 0) return;
     redoStack.push(strokes.pop());
     redraw();
-    persistCurrent();
+    persistCurrentPage();
   }
 
   function redo() {
     if (redoStack.length === 0) return;
     strokes.push(redoStack.pop());
     redraw();
-    persistCurrent();
+    persistCurrentPage();
   }
 
-  function clearBoard() {
+  function handleClearClick(btn) {
     if (strokes.length === 0) return;
-    if (!confirm('Bu dersin tahtası tamamen temizlensin mi?')) return;
-    strokes = [];
-    redoStack = [];
-    redraw();
-    persistCurrent();
+    if (btn.dataset.confirming === '1') {
+      clearTimeout(clearConfirmTimer);
+      btn.dataset.confirming = '0';
+      btn.textContent = 'Temizle';
+      strokes = [];
+      redoStack = [];
+      redraw();
+      persistCurrentPage();
+      return;
+    }
+    btn.dataset.confirming = '1';
+    btn.textContent = 'Emin misin?';
+    clearConfirmTimer = setTimeout(() => {
+      btn.dataset.confirming = '0';
+      btn.textContent = 'Temizle';
+    }, 3000);
   }
 
   function extendPage() {
     canvasHeight += EXTEND_STEP;
     resizeCanvas();
     redraw();
-    persistCurrent();
+    persistCurrentPage();
     scrollEl.scrollBy({ top: 320, behavior: 'smooth' });
   }
 
@@ -276,8 +419,14 @@ window.StudyWhiteboard = (() => {
     scrollEl = document.getElementById('wbScrollArea');
     canvasEl = document.getElementById('wbCanvas');
     titleEl = document.getElementById('wbTitle');
-    toolbarEl = document.getElementById('wbTools');
     eraserCursorEl = document.getElementById('wbEraserCursor');
+    pageBarEl = document.getElementById('wbPageBar');
+    pageLabelEl = document.getElementById('wbPageLabel');
+    pagePrevBtn = document.getElementById('wbPrevPageBtn');
+    pageNextBtn = document.getElementById('wbNextPageBtn');
+    questionBannerEl = document.getElementById('wbQuestionBanner');
+    questionBodyEl = document.getElementById('wbQuestionBody');
+    toggleQBtn = document.getElementById('wbToggleQBtn');
     if (!drawerEl || !canvasEl) return;
 
     ctx = canvasEl.getContext('2d');
@@ -297,7 +446,6 @@ window.StudyWhiteboard = (() => {
       eraserCursorEl.classList.remove('hidden');
     }
 
-    // Pointer listeners
     canvasEl.addEventListener('pointerdown', (e) => {
       updateEraserCursor(e);
       onPointerDown(e);
@@ -317,6 +465,39 @@ window.StudyWhiteboard = (() => {
     document.getElementById('wbFullscreenBtn').addEventListener('click', toggleFullscreen);
     document.getElementById('wbLockBtn').addEventListener('click', toggleLockMode);
 
+    // Sync state if user exits native browser fullscreen via Esc
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && isFullscreen) {
+        isFullscreen = false;
+        drawerEl.classList.remove('wb-fullscreen');
+        document.body.classList.remove('wb-full-open');
+        const btn = document.getElementById('wbFullscreenBtn');
+        if (btn) btn.textContent = 'Tam Ekran';
+        requestAnimationFrame(() => {
+          resizeCanvas();
+          redraw();
+        });
+      } else if (document.fullscreenElement === drawerEl) {
+        requestAnimationFrame(() => {
+          resizeCanvas();
+          redraw();
+        });
+      }
+    });
+
+    // Page navigation
+    pagePrevBtn.addEventListener('click', () => {
+      if (activePageIdx > 0) goToPage(activePageIdx - 1);
+    });
+    pageNextBtn.addEventListener('click', () => {
+      if (activePageIdx < pages.length - 1) goToPage(activePageIdx + 1);
+    });
+    document.getElementById('wbAddPageBtn').addEventListener('click', addBlankPage);
+    toggleQBtn.addEventListener('click', () => {
+      isQuestionHidden = !isQuestionHidden;
+      renderPageHeader();
+    });
+
     const penSizeGroup = document.getElementById('wbPenSizeGroup');
     const eraserSizeGroup = document.getElementById('wbEraserSizeGroup');
     const eraserRange = document.getElementById('wbEraserRange');
@@ -333,7 +514,6 @@ window.StudyWhiteboard = (() => {
       });
     }
 
-    // Tool selection
     drawerEl.querySelectorAll('[data-wbtool]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTool = btn.dataset.wbtool;
@@ -342,7 +522,6 @@ window.StudyWhiteboard = (() => {
       });
     });
 
-    // Color swatches
     drawerEl.querySelectorAll('[data-wbcolor]').forEach((btn) => {
       btn.addEventListener('click', () => {
         penColor = btn.dataset.wbcolor;
@@ -353,7 +532,6 @@ window.StudyWhiteboard = (() => {
       });
     });
 
-    // Pen size buttons
     drawerEl.querySelectorAll('[data-wbsize]').forEach((btn) => {
       btn.addEventListener('click', () => {
         penSizeKey = btn.dataset.wbsize;
@@ -361,7 +539,6 @@ window.StudyWhiteboard = (() => {
       });
     });
 
-    // Adjustable Eraser slider (8px - 180px)
     if (eraserRange) {
       eraserRange.addEventListener('input', (e) => {
         eraserSize = parseInt(e.target.value, 10) || 28;
@@ -369,18 +546,16 @@ window.StudyWhiteboard = (() => {
       });
     }
 
-    // Paper background
     drawerEl.querySelectorAll('[data-wbpaper]').forEach((btn) => {
       btn.addEventListener('click', () => setPaperStyle(btn.dataset.wbpaper));
     });
 
-    // Undo / Redo / Clear / Extend
     document.getElementById('wbUndoBtn').addEventListener('click', undo);
     document.getElementById('wbRedoBtn').addEventListener('click', redo);
-    document.getElementById('wbClearBtn').addEventListener('click', clearBoard);
+    const clearBtn = document.getElementById('wbClearBtn');
+    clearBtn.addEventListener('click', () => handleClearClick(clearBtn));
     document.getElementById('wbExtendBtn').addEventListener('click', extendPage);
 
-    // Resize handling
     window.addEventListener('resize', () => {
       if (isOpen) {
         resizeCanvas();
@@ -388,7 +563,6 @@ window.StudyWhiteboard = (() => {
       }
     });
 
-    // Keyboard shortcuts when whiteboard is open
     document.addEventListener('keydown', (e) => {
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'textarea' || tag === 'input') return;
@@ -399,7 +573,7 @@ window.StudyWhiteboard = (() => {
       } else if (isOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
         redo();
-      } else if (isOpen && e.key === 'Escape') {
+      } else if (isOpen && e.key === 'Escape' && document.fullscreenElement !== drawerEl) {
         close();
       }
     });
@@ -411,6 +585,7 @@ window.StudyWhiteboard = (() => {
     open,
     close,
     toggle,
+    goToPage,
     isOpen: () => isOpen
   };
 })();

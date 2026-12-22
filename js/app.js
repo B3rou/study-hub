@@ -453,7 +453,10 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           <div class="exam-q-card${cardCls}" data-qid="${q.id}">
             <div class="exam-q-head">
               <span class="exam-q-num">Soru ${idx + 1} / ${currentSet.questions.length}</span>
-              <span class="res-tag">${q.topic}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="res-tag">${q.topic}</span>
+                <button type="button" class="btn btn-outline btn-sm solve-on-wb-btn" data-qid="${q.id}">Tahtada Çöz</button>
+              </div>
             </div>
             <div class="exam-q-stem">${q.question}</div>
 
@@ -590,7 +593,15 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     container.querySelectorAll('.exam-set-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeExamSetId = btn.dataset.examset;
+        const activeLesson = flatLessons.find((l) => l.id === activeLessonId);
+        if (activeLesson) syncWhiteboardPagesForLesson(activeLesson);
         renderPracticeExam();
+      });
+    });
+
+    container.querySelectorAll('.solve-on-wb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.StudyWhiteboard) StudyWhiteboard.open(false, btn.dataset.qid);
       });
     });
 
@@ -634,6 +645,35 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
         if (window.StudyWhiteboard) StudyWhiteboard.open(false);
       });
     });
+  }
+
+  function syncWhiteboardPagesForLesson(lesson) {
+    if (!window.StudyWhiteboard) return;
+    if (lesson.isPracticeExam) {
+      const examData = window.STUDYHUB_EXAMS && window.STUDYHUB_EXAMS[currentCourse.id];
+      const currentSet = examData && examData.sets
+        ? (examData.sets.find((s) => s.id === activeExamSetId) || examData.sets[0])
+        : null;
+      const pages = currentSet
+        ? currentSet.questions.map((q, i) => ({
+            id: q.id,
+            label: `Soru ${i + 1}`,
+            badge: q.topic,
+            questionHtml: q.question
+          }))
+        : [];
+      StudyWhiteboard.setLesson(`${lesson.id}-${currentSet ? currentSet.id : 'a'}`, currentSet ? currentSet.title : lesson.title, pages);
+      return;
+    }
+
+    const qs = getLessonPracticeQuestions(lesson);
+    const pages = qs.map((q, i) => ({
+      id: q.id,
+      label: `Soru ${i + 1}`,
+      badge: q.level || 'Alıştırma',
+      questionHtml: q.question
+    }));
+    StudyWhiteboard.setLesson(lesson.id, lesson.title, pages);
   }
 
   function selectLesson(lessonId) {
@@ -703,9 +743,9 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
     renderMathIn($('panelOverview'));
 
-    // Reset to Overview tab, fresh wizard state, lesson quiz, whiteboard lesson sync, and text reading summary
+    // Reset to Overview tab, fresh wizard state, lesson quiz, whiteboard pages sync, and text reading summary
     wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
-    if (window.StudyWhiteboard) StudyWhiteboard.setLesson(lesson.id, lesson.title);
+    syncWhiteboardPagesForLesson(lesson);
     const wizardTopics = getWizardTopics(lesson);
     $('wizardTeaser').classList.toggle('hidden', !!lesson.isOverviewWidget || !!lesson.isPracticeExam);
     renderWizard(lesson, wizardTopics);
@@ -790,7 +830,10 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           <div class="exam-q-card${cardCls}">
             <div class="exam-q-head">
               <span class="exam-q-num">Alıştırma ${idx + 1} / ${questions.length}</span>
-              <span class="res-tag">${q.level || 'Soru'}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="res-tag">${q.level || 'Soru'}</span>
+                <button type="button" class="btn btn-outline btn-sm solve-on-wb-btn" data-qid="${q.id}">Tahtada Çöz</button>
+              </div>
             </div>
             <div class="exam-q-stem">${q.question}</div>
 
@@ -862,6 +905,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     body.querySelectorAll('.open-wb-inline-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (window.StudyWhiteboard) StudyWhiteboard.open(false);
+      });
+    });
+
+    body.querySelectorAll('.solve-on-wb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.StudyWhiteboard) StudyWhiteboard.open(false, btn.dataset.qid);
       });
     });
   }
