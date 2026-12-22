@@ -168,7 +168,11 @@ window.COURSE_MAT203 = {
             title: 'Lineer Cebir : Vektör Uzayı (Vector Space)',
             duration: '28:56'
           },
-          extraVideos: [],
+          extraVideos: [
+            { id: 'GukeUgYcfGQ', title: 'Vektör Uzayları Finallere Hazırlık Soru Çözümü 1 (Balkan Matematik)', duration: '16:35', type: 'practice' },
+            { id: '8top7bhzPPs', title: 'Vektör Uzayları ve Alt Uzaylar Soru Çözümü 1 (EmirMath)', duration: '17:16', type: 'practice' },
+            { id: 'VJChbHP6CM8', title: 'Vektör Uzayları ve Alt Uzaylar Soru Çözümü 2 (EmirMath)', duration: '18:45', type: 'practice' }
+          ],
           hints: [
             'Sınavda reel vektör uzayı olmayan bir küme verilip 10 aksiyomdan hangisinin bozulduğu sorulabilir.',
             'Soruda alışılmışın dışında bir toplama veya çarpma kuralı (bazı kaynaklarda standart $+$ ve $\\cdot$ ile karışmasın diye <strong>$\\oplus$</strong> ve <strong>$\\odot$</strong> sembolleriyle gösterilir; örneğin $k \\odot (x,y) = (kx, 0)$) verilirse önce <strong>kapalılık</strong>, <strong>$1 \\odot u = u$</strong>, <strong>dağılma</strong> ve <strong>sıfır vektörü</strong> aksiyomlarını kontrol et.'
