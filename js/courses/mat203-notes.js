@@ -45,8 +45,9 @@ window.MAT203_NOTES = {
     <p>Üzerinde toplama ve reel skalerle çarpma tanımlı olan bir $V$ kümesinin reel vektör uzayı sayılması için <strong>2 kapalılık aksiyomu</strong> (toplama ve skaler çarpma kümenin dışına taşmamalı) ve <strong>8 işlem aksiyomu</strong> (değişme, birleşme, sıfır elemanı, ters eleman, iki dağılma, skaler birleşme, $1\\cdot u = u$) dahil toplam <strong>10 aksiyomu</strong> sağlaması gerekir.</p>
     <p>Standart işlemlerle $\\mathbb{R}^n$, $P_n$ polinom uzayı ve $M_{m\\times n}$ matris uzayı birer reel vektör uzayıdır. Ayrıca her vektör uzayında şu 3 temel teorem geçerlidir: $0 \\cdot u = \\mathbf{0}$, $k \\cdot \\mathbf{0} = \\mathbf{0}$ ve $(-1)u = -u$.</p>
 
-    <h4>"Vektör Uzayı Değildir" Sorularında Taktik</h4>
-    <p>Sınavda alışılmışın dışında bir toplama veya skaler çarpma kuralı (örneğin $k(x,y) = (kx, 0)$) verilip hangi aksiyomun bozulduğu sorulabilir. İlk olarak kapalılık, $1\\cdot u = u$, dağılma ve sıfır elemanı aksiyomlarını kontrol et; bozulan aksiyom için <strong>tek bir somut sayısal karşı örnek</strong> göstermek tam puan için yeterlidir.</p>
+    <h4>"Vektör Uzayı Değildir" Soruları ve $\\oplus, \\odot$ Notasyonu</h4>
+    <p>Sınavda alışılmışın dışında bir toplama ya da skaler çarpma kuralı verilip hangi aksiyomun bozulduğu sorulabilir. Bazı kitaplar (örneğin Kolman &amp; Hill) ve sınav soruları, bu yeni tanımlanan işlemleri bildiğimiz reel sayı toplama/çarpmasıyla ($+, \\cdot$) karıştırmamak için <strong>$\\oplus$</strong> (tanımlı vektör toplaması) ve <strong>$\\odot$</strong> (tanımlı skaler çarpma) sembolleriyle gösterir — örneğin $(x_1, y_1) \\oplus (x_2, y_2) = (x_1 + x_2 + 1,\\, y_1 + y_2)$ ve $k \\odot (x, y) = (kx, 0)$ gibi. Ayrı bir konu değildir, yalnızca o soruya özel verilen işlem kuralının sembolüdür.</p>
+    <p>Bu tip sorularda ilk olarak kapalılık, $1 \\odot u = u$, dağılma ve sıfır elemanı aksiyomlarını kontrol et; bozulan aksiyom için <strong>tek bir somut sayısal karşı örnek</strong> göstermek tam puan için yeterlidir.</p>
 
     <h4>Classroom Takip Notu</h4>
     <p>Aksiyom kontrolleri için <code>9 Kas — Lineer bilgisayar.pdf</code> ve <code>copy.pdf</code>, temel teorem ispatları için <code>18 Kas — Lineer bilgisayar 1.pdf</code>, soru pratiği için <code>Uygulama 7.pdf</code> dosyalarına bakabilirsin.</p>

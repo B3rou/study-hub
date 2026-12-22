@@ -138,13 +138,13 @@ window.MAT203_WIZARD = {
           aiPrompt: 'Polinomların (P_n) ve matrislerin (M_mxn) neden birer vektör uzayı sayıldığını günlük hayattan bir benzetmeyle ve somut örneklerle anlat.'
         },
         {
-          q: 'Alışılmışın dışında toplama kuralı verilirse sıfır vektörü nasıl bulunur?',
+          q: 'Soruda ⊕ ve ⊙ sembollerini görürsem ne anlama gelir?',
           answer: `
-            <p>Sıfır vektörü her zaman $(0,0)$ olmak zorunda <strong>değildir!</strong> Sıfır vektörü, hangi eleman $\\mathbf{0}$ için $u + \\mathbf{0} = u$ eşitliğinin sağlandığı elemandır.</p>
-            <div class="formula-box">Örnek: Yeni toplama kuralı $u + v = u + v + 1$ olarak verilmişse:<br>
-$u + \\mathbf{0} = u \\implies u + \\mathbf{0} + 1 = u \\implies \\mathbf{0} = -1$ olur!</div>
+            <p>Bunlar ayrı bir konu değil, yalnızca <strong>notasyon</strong> işaretleridir. Bir soruda alışılmışın dışında yeni bir toplama veya skaler çarpma kuralı tanımlandığında, normal reel sayı toplaması ($+$) ve çarpmasıyla ($\\cdot$) karışmasın diye <strong>$\\oplus$</strong> (yeni toplama) ve <strong>$\\odot$</strong> (yeni skaler çarpma) yazılır.</p>
+            <div class="formula-box">Örnek: $(x_1, y_1) \\oplus (x_2, y_2) = (x_1 + x_2 + 1,\\, y_1 + y_2)$ ve $k \\odot (x, y) = (kx, 0)$.<br>
+Sıfır vektörü bulurken $u \\oplus \\mathbf{0} = u$ yazarsın: $(x, y) \\oplus (z_1, z_2) = (x + z_1 + 1,\\, y + z_2) = (x, y) \\implies \\mathbf{0} = (-1, 0)$ çıkar!</div>
           `,
-          aiPrompt: 'Standart dışı toplama ve skaler çarpma kuralları verildiğinde sıfır vektörünün ve toplamsal tersin nasıl bulunduğunu 2 farklı sınav tipi örnekle adım adım çöz.'
+          aiPrompt: 'Vektör uzayı sorularında kullanılan ⊕ (özel toplama) ve ⊙ (özel skaler çarpma) notasyonunu 2 somut örnekle anlat: birinde sıfır vektörünü bulalım, diğerinde hangi aksiyomun bozulduğunu gösterelim.'
         }
       ]
     },

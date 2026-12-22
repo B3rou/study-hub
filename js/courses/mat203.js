@@ -171,7 +171,7 @@ window.COURSE_MAT203 = {
           extraVideos: [],
           hints: [
             'Sınavda reel vektör uzayı olmayan bir küme verilip 10 aksiyomdan hangisinin bozulduğu sorulabilir.',
-            'Soruda alışılmışın dışında bir toplama veya çarpma kuralı (örneğin $k(x,y) = (kx, 0)$) verilirse önce <strong>toplama/çarpma kapalılığı</strong>, <strong>$1 \\cdot u = u$</strong>, <strong>dağılma</strong> ve <strong>sıfır vektörü</strong> aksiyomlarını kontrol et.'
+            'Soruda alışılmışın dışında bir toplama veya çarpma kuralı (bazı kaynaklarda standart $+$ ve $\\cdot$ ile karışmasın diye <strong>$\\oplus$</strong> ve <strong>$\\odot$</strong> sembolleriyle gösterilir; örneğin $k \\odot (x,y) = (kx, 0)$) verilirse önce <strong>kapalılık</strong>, <strong>$1 \\odot u = u$</strong>, <strong>dağılma</strong> ve <strong>sıfır vektörü</strong> aksiyomlarını kontrol et.'
           ],
           resources: [
             { name: '9 Kas — Lineer bilgisayar.pdf (s. 5–10) & copy.pdf', tag: 'Teorik' },
