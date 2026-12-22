@@ -1000,8 +1000,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
   }
 
   function flashSaved() {
-    const ind = $('saveIndicator');
-    ind.textContent = '● Kaydedildi';
+    // Auto-save runs silently in background
   }
 
   function closeMobileSidebar() {
