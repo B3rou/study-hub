@@ -179,20 +179,23 @@ window.COURSE_MAT203 = {
             { name: 'Uygulama 7.pdf — Vektör Uzayları Soruları', tag: 'Uygulama' }
           ],
           summary: `
-            <p>Bir $V$ kümesinin reel vektör uzayı olması için aşağıdaki <strong>10 aksiyomun</strong> (2 kapalılık + 8 işlem kuralı) tamamını sağlaması gerekir.</p>
+            <p>Bir $V$ kümesinin reel vektör uzayı olması için <strong>2 kapalılık şartını</strong> ve <strong>8 temel işlem aksiyomunu</strong> (toplam <strong>10 aksiyom</strong>) sağlaması gerekir.</p>
             <div class="formula-box formula-stack">
-              <div><strong>1) Toplamaya kapalılık:</strong> $u, v \\in V \\implies u + v \\in V$</div>
-              <div><strong>2) Değişme:</strong> $u + v = v + u$</div>
-              <div><strong>3) Birleşme:</strong> $(u + v) + w = u + (v + w)$</div>
-              <div><strong>4) Sıfır elemanı:</strong> $u + \\mathbf{0} = u$</div>
-              <div><strong>5) Toplamsal ters:</strong> $u + (-u) = \\mathbf{0}$</div>
-              <div><strong>6) Skaler çarpmaya kapalılık:</strong> $u \\in V,\\; k \\in \\mathbb{R} \\implies k u \\in V$</div>
-              <div><strong>7) Skaler dağılma:</strong> $k(u + v) = ku + kv$</div>
-              <div><strong>8) Vektör dağılma:</strong> $(k + m)u = ku + mu$</div>
-              <div><strong>9) Skaler birleşme:</strong> $k(mu) = (km)u$</div>
-              <div><strong>10) Birim skaler:</strong> $1 \\cdot u = u$</div>
+              <div><strong>+2 Kapalılık Şartı (Ön Koşul):</strong></div>
+              <div><strong>K1) Toplamaya kapalılık:</strong> $u, v \\in V \\implies u + v \\in V$</div>
+              <div><strong>K2) Skaler çarpmaya kapalılık:</strong> $u \\in V,\\; k \\in \\mathbb{R} \\implies k u \\in V$</div>
+              <div style="margin-top:6px;"><strong>8 Temel İşlem Aksiyomu:</strong></div>
+              <div><strong>1) Değişme:</strong> $u + v = v + u$</div>
+              <div><strong>2) Birleşme:</strong> $(u + v) + w = u + (v + w)$</div>
+              <div><strong>3) Sıfır elemanı:</strong> $u + \\mathbf{0} = u$</div>
+              <div><strong>4) Toplamsal ters:</strong> $u + (-u) = \\mathbf{0}$</div>
+              <div><strong>5) Skaler dağılma:</strong> $k(u + v) = ku + kv$</div>
+              <div><strong>6) Vektör dağılma:</strong> $(k + m)u = ku + mu$</div>
+              <div><strong>7) Skaler birleşme:</strong> $k(mu) = (km)u$</div>
+              <div><strong>8) Birim skaler:</strong> $1 \\cdot u = u$</div>
             </div>
-            <p>Vektör uzayı olmadığını göstermek için aksiyomu bozan <strong>tek bir somut sayısal örnek</strong> vermek yeterlidir.</p>
+            <p><strong>Neden bazı kaynaklar 8, bazıları 10 aksiyom diyor?</strong> Bazı kaynaklar K1 ve K2 kapalılık şartlarını "işlemlerin tanımlı olması" ön koşulu kabul edip geriye kalan 8 kurala <em>8 aksiyom</em> der; ders anlatımında ise bu +2 kapalılık şartı da listeye eklenerek toplam <em>10 aksiyom</em> sayılır. İkisi tamamen aynı tanımı ifade eder.</p>
+            <p>Vektör uzayı olmadığını göstermek için bu şartlardan herhangi birini bozan <strong>tek bir somut sayısal örnek</strong> vermek yeterlidir.</p>
           `
         }
       ]

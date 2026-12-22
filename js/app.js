@@ -478,20 +478,64 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       })
       .join('');
 
-    // Build Weak-Topic Diagnostic Report
+    // Build Weak-Topic Diagnostic Report + Estimated Final Grade
     const total = currentSet.questions.length;
     const correctQs = currentSet.questions.filter((q) => setResults[q.id] === 'correct');
     const wrongQs = currentSet.questions.filter((q) => setResults[q.id] === 'wrong');
     const answeredCount = correctQs.length + wrongQs.length;
     const pct = total ? Math.round((correctQs.length / total) * 100) : 0;
 
+    function estimateFinalGrade(scorePct) {
+      const low = Math.max(0, scorePct - 5);
+      const high = Math.min(100, scorePct + 5);
+      let letter = 'FF';
+      let comment = 'Önce aşağıdaki eksik konuları tekrar edip 2. tura geçmelisin.';
+      if (scorePct >= 90) {
+        letter = 'AA';
+        comment = 'Harika seviye! İşlem hızını koruyarak doğrudan sınava hazırsın.';
+      } else if (scorePct >= 85) {
+        letter = 'BA / AA';
+        comment = 'Çok sağlam durumdasın; ufak pürüzleri kapatırsan tam puan bandındasın.';
+      } else if (scorePct >= 75) {
+        letter = 'BB / BA';
+        comment = 'İyi yoldasın! Yanlış yaptığın 1–2 konuyu kapatırsan 85+ bandına rahat çıkarsın.';
+      } else if (scorePct >= 65) {
+        letter = 'CB / BB';
+        comment = 'Temelin oturmuş; aşağıdaki eksik konulara dönüp tekrar çözersen notun hızla yükselir.';
+      } else if (scorePct >= 50) {
+        letter = 'CC / DC';
+        comment = 'Geçme sınırındasın; özellikle eksik listendeki yüksek getirili konulara odaklan.';
+      }
+      return { band: `${low}–${high}`, letter, comment };
+    }
+
     let reportInner = '';
     if (answeredCount === 0) {
-      reportInner = `<h4>Sınav Analizi &amp; Eksik Konu Tespiti</h4><p class="muted">Soruları çözdükçe <strong>Doğru / Yanlış</strong> işaretle; set tamamlandığında eksik olduğun konular ve ilgili ders bağlantıları burada görünecek.</p>`;
+      reportInner = `<h4>Sınav Analizi, Tahmini Not &amp; Eksik Konu Tespiti</h4><p class="muted">Soruları çözdükçe <strong>Doğru / Yanlış</strong> işaretle; tahmini final notun ve eksik olduğun konular burada otomatik hesaplanacak.</p>`;
     } else {
-      const doneNote = answeredCount === total
-        ? `<strong>${currentSet.title} tamamlandı!</strong> Skorun: <strong>${correctQs.length} / ${total} (%${pct})</strong>`
-        : `İlerleme: <strong>${answeredCount} / ${total}</strong> soru değerlendirildi (${correctQs.length} Doğru · ${wrongQs.length} Yanlış)`;
+      const projectedPct = answeredCount === total
+        ? pct
+        : Math.round((correctQs.length / answeredCount) * 100);
+      const est = estimateFinalGrade(projectedPct);
+      const isComplete = answeredCount === total;
+
+      const scoreGrid = `
+        <div class="exam-score-grid">
+          <div class="exam-score-box">
+            <div class="exam-score-val">${correctQs.length} / ${isComplete ? total : answeredCount}</div>
+            <div class="exam-score-lbl">${isComplete ? 'Doğru Sayısı' : `Cevaplanan (${answeredCount}/${total})`}</div>
+          </div>
+          <div class="exam-score-box">
+            <div class="exam-score-val">~${est.band}</div>
+            <div class="exam-score-lbl">${isComplete ? 'Tahmini Final Notu (100 üzerinden)' : 'Mevcut Tempoda Tahmini Not'}</div>
+          </div>
+          <div class="exam-score-box">
+            <div class="exam-score-val">${est.letter}</div>
+            <div class="exam-score-lbl">Tahmini Harf Bandı</div>
+          </div>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">${est.comment}</p>
+      `;
 
       if (wrongQs.length > 0) {
         const weakRows = wrongQs
@@ -506,18 +550,18 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           .join('');
         reportInner = `
           <h4>Sınav Analizi &amp; Eksik Olduğun Konular</h4>
-          <p class="muted">${doneNote}</p>
+          ${scoreGrid}
           <div class="weak-topic-list">${weakRows}</div>
         `;
-      } else if (answeredCount === total) {
+      } else if (isComplete) {
         reportInner = `
           <h4>Sınav Analizi — Tam Puan!</h4>
-          <p class="muted">${doneNote}. Bu sette eksik konun görünmüyor — hazırsan diğer setle hızını test edebilirsin.</p>
+          ${scoreGrid}
         `;
       } else {
         reportInner = `
-          <h4>Sınav Analizi</h4>
-          <p class="muted">${doneNote}. Şu ana kadar tüm işaretlediklerin doğru, devam et!</p>
+          <h4>Sınav Analizi (Devam Ediyor)</h4>
+          ${scoreGrid}
         `;
       }
     }

@@ -41,8 +41,8 @@ window.MAT203_NOTES = {
   `,
 
   'mat203-1-1': `
-    <h4>Reel Vektör Uzayı ve 10 Aksiyom</h4>
-    <p>Üzerinde toplama ve reel skalerle çarpma tanımlı olan bir $V$ kümesinin reel vektör uzayı sayılması için <strong>2 kapalılık aksiyomu</strong> (toplama ve skaler çarpma kümenin dışına taşmamalı) ve <strong>8 işlem aksiyomu</strong> (değişme, birleşme, sıfır elemanı, ters eleman, iki dağılma, skaler birleşme, $1\\cdot u = u$) dahil toplam <strong>10 aksiyomu</strong> sağlaması gerekir.</p>
+    <h4>Reel Vektör Uzayı: Neden Bazen 8, Bazen 10 Aksiyom Denir?</h4>
+    <p>Üzerinde toplama ve reel skalerle çarpma tanımlı olan bir $V$ kümesinin reel vektör uzayı sayılması için <strong>+2 kapalılık şartını</strong> (toplama ve skaler çarpma kümenin dışına taşmamalı) ve <strong>8 işlem aksiyomunu</strong> (değişme, birleşme, sıfır elemanı, ters eleman, iki dağılma, skaler birleşme, $1\\cdot u = u$) sağlaması gerekir. Bazı kaynaklar 2 kapalılık şartını baştan ön koşul sayıp sadece 8 aksiyomdan söz ederken, derste bu +2 şart da listeye eklenerek toplam <strong>10 aksiyom</strong> olarak öğretilir — yani ikisi birebir aynı şartları anlatır.</p>
     <p>Standart işlemlerle $\\mathbb{R}^n$, $P_n$ polinom uzayı ve $M_{m\\times n}$ matris uzayı birer reel vektör uzayıdır. Ayrıca her vektör uzayında şu 3 temel teorem geçerlidir: $0 \\cdot u = \\mathbf{0}$, $k \\cdot \\mathbf{0} = \\mathbf{0}$ ve $(-1)u = -u$.</p>
 
     <h4>"Vektör Uzayı Değildir" Soruları ve $\\oplus, \\odot$ Notasyonu</h4>
