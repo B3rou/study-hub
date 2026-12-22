@@ -16,6 +16,7 @@
   let wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
   let activeExamSetId = 'set-a';
   let revealedExamQuestions = new Set();
+  let revealedQuizQuestions = new Set();
 
   // DOM References
   const $ = (id) => document.getElementById(id);
@@ -167,9 +168,11 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
         lessons: (m.lessons || []).map((l) => {
           const wizard = getWizardTopics(l);
           const reading = getReadingSummary(l);
+          const practiceQs = getLessonPracticeQuestions(l);
           const out = { ...l };
           if (wizard.length) out.troubleshooter = wizard;
           if (reading) out.readingSummary = reading;
+          if (practiceQs.length) out.practiceQuestions = practiceQs;
           return out;
         })
       }))
@@ -690,11 +693,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
     renderMathIn($('panelOverview'));
 
-    // Reset to Overview tab, fresh wizard state, and text reading summary
+    // Reset to Overview tab, fresh wizard state, lesson quiz, and text reading summary
     wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
     const wizardTopics = getWizardTopics(lesson);
-    $('wizardTeaser').classList.toggle('hidden', !!lesson.isOverviewWidget);
+    $('wizardTeaser').classList.toggle('hidden', !!lesson.isOverviewWidget || !!lesson.isPracticeExam);
     renderWizard(lesson, wizardTopics);
+    renderLessonQuiz(lesson);
     renderReadingSummary(lesson);
     switchContentTab('overview');
 
@@ -723,12 +727,123 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     });
     $('panelOverview').classList.toggle('hidden', tab !== 'overview');
     $('panelPractice').classList.toggle('hidden', tab !== 'practice');
+    $('panelQuiz').classList.toggle('hidden', tab !== 'quiz');
     $('panelResources').classList.toggle('hidden', tab !== 'resources');
     $('panelNotes').classList.toggle('hidden', tab !== 'notes');
     $('panelWizard').classList.toggle('hidden', tab !== 'wizard');
     $('panelReading').classList.toggle('hidden', tab !== 'reading');
+    if (tab === 'quiz') renderMathIn($('panelQuiz'));
     if (tab === 'wizard') renderMathIn($('panelWizard'));
     if (tab === 'reading') renderMathIn($('panelReading'));
+  }
+
+  function getLessonPracticeQuestions(lesson) {
+    if (Array.isArray(lesson.practiceQuestions) && lesson.practiceQuestions.length > 0) {
+      return lesson.practiceQuestions;
+    }
+    const registry = window.STUDYHUB_PRACTICE || {};
+    if (registry[lesson.id]) return registry[lesson.id];
+    if (window.MAT203_PRACTICE && window.MAT203_PRACTICE[lesson.id]) {
+      return window.MAT203_PRACTICE[lesson.id];
+    }
+    return [];
+  }
+
+  function renderLessonQuiz(lesson) {
+    const questions = getLessonPracticeQuestions(lesson);
+    const tabBtn = $('tabQuizBtn');
+    const countBadge = $('tabQuizCount');
+    const body = $('lessonQuizBody');
+
+    if (!questions.length) {
+      tabBtn.classList.add('hidden');
+      body.innerHTML = '';
+      return;
+    }
+    tabBtn.classList.remove('hidden');
+
+    const cs = getCourseState();
+    cs.practiceResults = cs.practiceResults || {};
+    const results = cs.practiceResults[lesson.id] || {};
+    const okCount = questions.filter((q) => results[q.id] === 'correct').length;
+    const ansCount = questions.filter((q) => results[q.id]).length;
+    countBadge.textContent = ansCount > 0 ? `${okCount}/${questions.length}` : `${questions.length}`;
+
+    const qHtml = questions
+      .map((q, idx) => {
+        const grade = results[q.id] || null;
+        const isRevealed = revealedQuizQuestions.has(q.id) || grade !== null;
+        const cardCls = grade === 'correct' ? ' is-correct' : grade === 'wrong' ? ' is-wrong' : '';
+
+        return `
+          <div class="exam-q-card${cardCls}">
+            <div class="exam-q-head">
+              <span class="exam-q-num">Alıştırma ${idx + 1} / ${questions.length}</span>
+              <span class="res-tag">${q.level || 'Soru'}</span>
+            </div>
+            <div class="exam-q-stem">${q.question}</div>
+
+            <div class="exam-answer-wrap${isRevealed ? '' : ' blurred'}">
+              <div class="exam-answer-body">${q.solution}</div>
+              ${
+                isRevealed
+                  ? ''
+                  : `<div class="exam-blur-overlay"><button type="button" class="btn btn-primary btn-sm quiz-reveal-btn" data-qid="${q.id}">Cevabı Göster</button></div>`
+              }
+            </div>
+
+            ${
+              isRevealed
+                ? `<div class="exam-grade-row">
+                    <span class="muted" style="margin:0;">Kendini değerlendir:</span>
+                    <div class="exam-grade-btns">
+                      <button type="button" class="grade-btn correct${grade === 'correct' ? ' selected' : ''}" data-qid="${q.id}" data-grade="correct">✓ Doğru Yaptım</button>
+                      <button type="button" class="grade-btn wrong${grade === 'wrong' ? ' selected' : ''}" data-qid="${q.id}" data-grade="wrong">✕ Yanlış Yaptım</button>
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      })
+      .join('');
+
+    body.innerHTML = `
+      <div class="exam-disclaimer">Bu bölümdeki sorular ve çözümler yapay zeka desteğiyle hazırlanmıştır. Bir çözümde hata olduğunu düşünüyorsan lütfen ayrıca kontrol et.</div>
+      <div class="exam-set-bar">
+        <span class="muted" style="margin:0;">Önce kağıt-kalemle çöz, sonra cevabı açıp kendini değerlendir (${okCount}/${questions.length} doğru).</span>
+        <button type="button" class="btn btn-outline btn-sm" id="resetLessonQuizBtn">Soruları Sıfırla</button>
+      </div>
+      <div class="exam-q-list">${qHtml}</div>
+    `;
+
+    renderMathIn(body);
+
+    body.querySelectorAll('.quiz-reveal-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        revealedQuizQuestions.add(btn.dataset.qid);
+        renderLessonQuiz(lesson);
+      });
+    });
+
+    body.querySelectorAll('.grade-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.qid;
+        const grade = btn.dataset.grade;
+        cs.practiceResults[lesson.id] = cs.practiceResults[lesson.id] || {};
+        cs.practiceResults[lesson.id][qid] = grade;
+        revealedQuizQuestions.add(qid);
+        StudyStorage.saveState(state);
+        renderLessonQuiz(lesson);
+      });
+    });
+
+    body.querySelector('#resetLessonQuizBtn').addEventListener('click', () => {
+      if (cs.practiceResults[lesson.id]) delete cs.practiceResults[lesson.id];
+      questions.forEach((q) => revealedQuizQuestions.delete(q.id));
+      StudyStorage.saveState(state);
+      renderLessonQuiz(lesson);
+    });
   }
 
   function getReadingSummary(lesson) {

@@ -23,6 +23,14 @@ window.STUDYHUB_NOTES = Object.assign(
 );
 
 /**
+ * Built-in Per-Lesson Practice Question Registry (lessonId -> question array)
+ */
+window.STUDYHUB_PRACTICE = Object.assign(
+  {},
+  window.MAT203_PRACTICE || {}
+);
+
+/**
  * Built-in Final Practice Exam Registry (courseId -> exam sets object)
  */
 window.STUDYHUB_EXAMS = {

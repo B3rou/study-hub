@@ -202,6 +202,7 @@ const StudyStorage = (() => {
             : [],
           summary: String(l.summary || ''),
           readingSummary: String(l.readingSummary || ''),
+          practiceQuestions: Array.isArray(l.practiceQuestions) ? l.practiceQuestions : [],
           troubleshooter
         };
       });

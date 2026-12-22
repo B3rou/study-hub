@@ -122,7 +122,8 @@
         <section class="content-tabs-section">
           <div class="content-tabs" role="tablist">
             <button class="ctab active" data-ctab="overview" role="tab">Genel Bakış &amp; Özet</button>
-            <button class="ctab" data-ctab="practice" role="tab" id="tabPracticeBtn">Soru Çözümleri <span class="tab-count" id="tabPracticeCount">0</span></button>
+            <button class="ctab" data-ctab="practice" role="tab" id="tabPracticeBtn">Soru Videoları <span class="tab-count" id="tabPracticeCount">0</span></button>
+            <button class="ctab" data-ctab="quiz" role="tab" id="tabQuizBtn">Soru Çöz <span class="tab-count" id="tabQuizCount">0</span></button>
             <button class="ctab" data-ctab="resources" role="tab">Kaynaklar <span class="tab-count" id="tabResourcesCount">0</span></button>
             <button class="ctab" data-ctab="notes" role="tab">Notlarım</button>
             <button class="ctab ctab-help" data-ctab="wizard" role="tab">Takıldım?</button>
@@ -153,6 +154,11 @@
           <div class="ctab-panel hidden" id="panelPractice">
             <p class="panel-intro">İstediğin videoya tıkla, yukarıdaki oynatıcıda anında açılsın.</p>
             <div class="video-list" id="practiceVideoList"></div>
+          </div>
+
+          <!-- Tab 2b: Interactive Lesson Practice Questions ("Soru Çöz") -->
+          <div class="ctab-panel hidden" id="panelQuiz">
+            <div id="lessonQuizBody"></div>
           </div>
 
           <!-- Tab 3: Classroom Resources -->
@@ -306,6 +312,7 @@
   <script src="js/storage.js"></script>
   <script src="js/courses/mat203-wizard.js"></script>
   <script src="js/courses/mat203-notes.js"></script>
+  <script src="js/courses/mat203-practice.js"></script>
   <script src="js/courses/mat203-exam.js"></script>
   <script src="js/courses/mat203.js"></script>
   <script src="js/courses/index.js"></script>
