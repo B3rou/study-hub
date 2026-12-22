@@ -1178,8 +1178,11 @@ body.focus-mode .main-pane {
 }
 
 /* ---------------- Interactive Whiteboard Drawer ---------------- */
+:root {
+  --wb-width: 52vw;
+}
 body.wb-open .main-pane {
-  margin-right: 52vw;
+  margin-right: var(--wb-width);
 }
 body.wb-full-open .main-pane {
   margin-right: 0;
@@ -1190,8 +1193,9 @@ body.wb-full-open .main-pane {
   top: var(--topbar-h);
   right: 0;
   bottom: 0;
-  width: 52vw;
-  min-width: 360px;
+  width: var(--wb-width);
+  min-width: 340px;
+  max-width: 94vw;
   background: var(--bg-page);
   color: var(--text-main);
   border-left: 1px solid var(--border-strong);
@@ -1199,7 +1203,11 @@ body.wb-full-open .main-pane {
   display: flex;
   flex-direction: column;
   z-index: 55;
-  transition: width 0.2s ease, top 0.2s ease;
+  transition: top 0.2s ease;
+}
+.wb-drawer.wb-resizing {
+  transition: none !important;
+  user-select: none;
 }
 body.focus-mode .wb-drawer {
   top: 0;
@@ -1209,10 +1217,42 @@ body.focus-mode .wb-drawer {
   left: 0;
   right: 0;
   bottom: 0;
-  width: 100vw;
+  width: 100vw !important;
+  max-width: 100vw;
   height: 100vh;
   border-left: none;
   z-index: 95;
+}
+
+.wb-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  width: 10px;
+  cursor: ew-resize;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wb-resize-handle::after {
+  content: '';
+  width: 3px;
+  height: 44px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  opacity: 0.55;
+  transition: opacity 0.15s, background 0.15s, height 0.15s;
+}
+.wb-resize-handle:hover::after,
+.wb-drawer.wb-resizing .wb-resize-handle::after {
+  opacity: 1;
+  background: var(--primary);
+  height: 68px;
+}
+.wb-drawer.wb-fullscreen .wb-resize-handle {
+  display: none;
 }
 
 .wb-header {

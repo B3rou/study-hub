@@ -236,9 +236,6 @@ window.StudyWhiteboard = (() => {
   function close() {
     if (!isOpen) return;
     persistCurrentPage();
-    if (document.fullscreenElement === drawerEl && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    }
     isOpen = false;
     isFullscreen = false;
     drawerEl.classList.add('hidden');
@@ -259,14 +256,6 @@ window.StudyWhiteboard = (() => {
     document.body.classList.toggle('wb-full-open', isFullscreen);
     const btn = document.getElementById('wbFullscreenBtn');
     if (btn) btn.textContent = isFullscreen ? 'Yarım Ekran' : 'Tam Ekran';
-
-    if (isFullscreen) {
-      if (drawerEl.requestFullscreen && document.fullscreenElement !== drawerEl) {
-        drawerEl.requestFullscreen().catch(() => {});
-      }
-    } else if (document.fullscreenElement === drawerEl && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    }
 
     requestAnimationFrame(() => {
       resizeCanvas();
@@ -501,25 +490,43 @@ window.StudyWhiteboard = (() => {
     document.getElementById('wbFullscreenBtn').addEventListener('click', toggleFullscreen);
     document.getElementById('wbLockBtn').addEventListener('click', toggleLockMode);
 
-    // Sync state if user exits native browser fullscreen via Esc
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && isFullscreen) {
-        isFullscreen = false;
-        drawerEl.classList.remove('wb-fullscreen');
-        document.body.classList.remove('wb-full-open');
-        const btn = document.getElementById('wbFullscreenBtn');
-        if (btn) btn.textContent = 'Tam Ekran';
-        requestAnimationFrame(() => {
-          resizeCanvas();
-          redraw();
-        });
-      } else if (document.fullscreenElement === drawerEl) {
-        requestAnimationFrame(() => {
-          resizeCanvas();
-          redraw();
-        });
-      }
-    });
+    // Draggable left-edge resize handle
+    const resizeHandle = document.getElementById('wbResizeHandle');
+    const savedWidth = allBoards.__wbWidth;
+    if (savedWidth && typeof savedWidth === 'number') {
+      const clamped = Math.max(340, Math.min(Math.round(window.innerWidth * 0.92), savedWidth));
+      document.documentElement.style.setProperty('--wb-width', `${clamped}px`);
+    }
+    if (resizeHandle) {
+      let resizing = false;
+      resizeHandle.addEventListener('pointerdown', (e) => {
+        if (isFullscreen) return;
+        e.preventDefault();
+        resizing = true;
+        drawerEl.classList.add('wb-resizing');
+        resizeHandle.setPointerCapture(e.pointerId);
+      });
+      resizeHandle.addEventListener('pointermove', (e) => {
+        if (!resizing) return;
+        const maxW = Math.round(window.innerWidth * 0.92);
+        const newW = Math.max(340, Math.min(maxW, Math.round(window.innerWidth - e.clientX)));
+        document.documentElement.style.setProperty('--wb-width', `${newW}px`);
+        allBoards.__wbWidth = newW;
+        resizeCanvas();
+        redraw();
+      });
+      const stopResize = (e) => {
+        if (!resizing) return;
+        resizing = false;
+        drawerEl.classList.remove('wb-resizing');
+        try { resizeHandle.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { localStorage.setItem(WB_LS_KEY, JSON.stringify(allBoards)); } catch (_) {}
+        resizeCanvas();
+        redraw();
+      };
+      resizeHandle.addEventListener('pointerup', stopResize);
+      resizeHandle.addEventListener('pointercancel', stopResize);
+    }
 
     // Page navigation
     pagePrevBtn.addEventListener('click', () => {
@@ -609,7 +616,7 @@ window.StudyWhiteboard = (() => {
       } else if (isOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
         redo();
-      } else if (isOpen && e.key === 'Escape' && document.fullscreenElement !== drawerEl) {
+      } else if (isOpen && e.key === 'Escape') {
         close();
       }
     });
