@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub — Kişisel Ders &amp; Sınav Çalışma Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Minimalist Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebarToggle" class="icon-btn" aria-label="Müfredat menüsünü aç/kapat" title="Sol Menüyü Gizle / Göster (S)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+      </button>
+      <a href="#hub" id="brandHomeBtn" class="brand">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">StudyHub</span>
+      </a>
+      <span class="topbar-sep"></span>
+      <button id="courseSwitcherBtn" class="course-selector" title="Ders değiştir veya yeni paket ekle">
+        <span class="course-code" id="activeCourseCode">MAT203</span>
+        <span class="course-short" id="activeCourseShort">Lineer Cebir - Final</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="topbar-progress" id="topbarProgress">
+        <span id="topbarProgressText">0 / 0</span>
+        <div class="mini-track"><div class="mini-fill" id="topbarProgressFill" style="width:0%"></div></div>
+        <strong id="topbarProgressPct">%0</strong>
+      </div>
+      <button id="focusToggleBtn" class="icon-btn" title="Odak Modu — Üst ve Sol Menüyü Gizle (F)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button id="backupBtn" class="icon-btn" title="Yedekle / Geri Yükle">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+      <button id="themeToggle" class="icon-btn" title="Açık / Koyu Tema">
+        <svg id="themeIconSun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Rail: Flat Course Outline -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-course-title" id="sidebarCourseTitle">MAT203 — Lineer Cebir - Final</div>
+        <div class="sidebar-term" id="sidebarCourseTerm">Final Hazırlık</div>
+        <div class="sidebar-progress">
+          <div class="sidebar-progress-meta">
+            <span id="sidebarProgressLabel">0 / 0 tamamlandı</span>
+            <strong id="sidebarProgressPct">%0</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Tümü</button>
+          <button class="filter-btn" data-filter="remaining">Kalanlar</button>
+          <button class="filter-btn" data-filter="critical">Kritik</button>
+        </div>
+      </div>
+
+      <nav class="curriculum" id="curriculumList" aria-label="Ders Müfredatı"></nav>
+
+      <div class="sidebar-bottom">
+        <span class="save-dot" id="saveIndicator">● Otomatik kaydediliyor</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Learning Pane -->
+    <main class="main-pane" id="mainContent">
+      <div class="lesson-wrap">
+        <!-- Minimal Header -->
+        <div class="lesson-header">
+          <div class="lesson-meta-line">
+            <span id="lessonModuleTag" class="breadcrumb-text">Adım 0</span>
+            <span class="meta-dot">·</span>
+            <span id="lessonPriorityBadge" class="priority-tag">Temel</span>
+          </div>
+          <div class="lesson-heading-row">
+            <h1 id="lessonTitle">Ders Yükleniyor...</h1>
+            <button id="toggleCompleteBtn" class="btn btn-outline-primary">
+              <span id="toggleCompleteIcon">○</span>
+              <span id="toggleCompleteText">Tamamlandı İşaretle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean Video Player -->
+        <section class="player-section" id="theaterCard">
+          <div class="video-frame">
+            <iframe
+              id="ytPlayer"
+              src=""
+              title="Ders Videosu"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+          <div class="player-bar">
+            <div class="player-bar-left">
+              <span class="video-kind" id="activeVideoType">Konu Anlatımı</span>
+              <span class="video-name" id="activeVideoTitle">—</span>
+              <span class="video-time" id="activeVideoDuration"></span>
+            </div>
+            <div class="player-bar-right" id="videoExternalActions"></div>
+          </div>
+        </section>
+
+        <!-- Single-Focus Content Tabs -->
+        <section class="content-tabs-section">
+          <div class="content-tabs" role="tablist">
+            <button class="ctab active" data-ctab="overview" role="tab">Genel Bakış &amp; Özet</button>
+            <button class="ctab" data-ctab="practice" role="tab" id="tabPracticeBtn">Soru Çözümleri <span class="tab-count" id="tabPracticeCount">0</span></button>
+            <button class="ctab" data-ctab="resources" role="tab">Kaynaklar <span class="tab-count" id="tabResourcesCount">0</span></button>
+            <button class="ctab" data-ctab="notes" role="tab">Notlarım</button>
+            <button class="ctab ctab-help" data-ctab="wizard" role="tab">Takıldım?</button>
+          </div>
+
+          <!-- Tab 1: Overview (Subtitle + Exam Hints + Key Formulas) -->
+          <div class="ctab-panel" id="panelOverview">
+            <p id="lessonSubtitle" class="overview-lead"></p>
+
+            <div class="clean-block">
+              <h3>Sınav &amp; Hoca İpuçları</h3>
+              <ul class="clean-list" id="lessonHints"></ul>
+            </div>
+
+            <div class="clean-block" id="formulaCard">
+              <h3>Özet &amp; Kritik Formüller</h3>
+              <div class="formula-content" id="lessonSummary"></div>
+            </div>
+
+            <div class="wizard-teaser" id="wizardTeaser">
+              <span>Bu derste anlamadığın bir yer mi var?</span>
+              <button type="button" id="openWizardFromOverview" class="btn btn-outline-primary btn-sm">Teşhis Sihirbazını Başlat →</button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Practice & Extra Videos -->
+          <div class="ctab-panel hidden" id="panelPractice">
+            <p class="panel-intro">İstediğin videoya tıkla, yukarıdaki oynatıcıda anında açılsın.</p>
+            <div class="video-list" id="practiceVideoList"></div>
+          </div>
+
+          <!-- Tab 3: Classroom Resources -->
+          <div class="ctab-panel hidden" id="panelResources">
+            <div class="resources-top">
+              <p class="panel-intro">Bu dersle eşleşen Classroom PDF'leri ve ek materyaller:</p>
+              <a id="classroomLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Google Classroom'u Aç ↗</a>
+            </div>
+            <ul class="resource-items" id="lessonResources"></ul>
+          </div>
+
+          <!-- Tab 4: Personal Notes -->
+          <div class="ctab-panel hidden" id="panelNotes">
+            <div class="notes-header">
+              <p class="panel-intro">Bu dersle ilgili kendi notların ve AI'ya soracağın sorular:</p>
+              <span class="note-status" id="noteStatus">Otomatik kaydedilir</span>
+            </div>
+            <textarea
+              id="lessonNotes"
+              rows="7"
+              placeholder="Notlarını buraya yaz... Tarayıcıda otomatik olarak saklanır."
+            ></textarea>
+          </div>
+
+          <!-- Tab 5: Interactive Diagnostic Wizard -->
+          <div class="ctab-panel hidden" id="panelWizard">
+            <div id="wizardContainer" class="wizard-box"></div>
+          </div>
+        </section>
+
+        <!-- Clean Bottom Navigation -->
+        <footer class="lesson-footer">
+          <button id="bottomPrevBtn" class="btn btn-outline">← Önceki Ders</button>
+          <div class="lesson-footer-right">
+            <button id="nextLessonBtn" class="btn btn-outline">Sonraki →</button>
+            <button id="completeAndNextBtn" class="btn btn-primary">Tamamla ve İlerle →</button>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Restore Controls when Topbar is Hidden (Focus Mode) -->
+  <div class="focus-floating-bar hidden" id="focusFloatingBar">
+    <button id="exitFocusBtn" class="focus-restore-btn" title="Üst ve sol menüyü geri getir (F / Esc)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+      <span>Menüleri Göster</span>
+    </button>
+  </div>
+
+  <!-- Course Hub Modal -->
+  <div class="modal-overlay hidden" id="courseModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2>Derslerim</h2>
+          <p class="muted">Ders değiştir, paket dışa aktar veya yapay zeka şemasıyla yeni rota ekle.</p>
+        </div>
+        <button class="icon-btn" id="closeCourseModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-toolbar">
+        <button id="openPackageStudioBtn" class="btn btn-primary btn-sm">+ Ders Paketi İçe Aktar / AI Şeması</button>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </div>
+
+  <!-- Course Package Studio Modal -->
+  <div class="modal-overlay hidden" id="packageModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2>Ders Paketi Merkezi</h2>
+          <p class="muted">Şemayı yapay zekaya verip yeni çalışma rotası oluştur, JSON olarak içe veya dışa aktar.</p>
+        </div>
+        <button class="icon-btn" id="closePackageModal" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="pkg-tabs">
+        <button class="pkg-tab active" data-pkgtab="import">İçe Aktar</button>
+        <button class="pkg-tab" data-pkgtab="schema">AI Promptu &amp; Şema</button>
+        <button class="pkg-tab" data-pkgtab="export">Dışa Aktar</button>
+      </div>
+
+      <div class="pkg-panel" id="pkgPanelImport">
+        <div class="import-row">
+          <label class="btn btn-outline btn-sm file-btn">
+            .json Dosyası Seç
+            <input type="file" id="importCourseFileInput" accept=".json,application/json" hidden />
+          </label>
+          <span class="muted">veya JSON içeriğini aşağıya yapıştır:</span>
+        </div>
+        <textarea id="importCourseTextarea" class="code-textarea" rows="9" placeholder='{ "code": "FİZ101", "title": "FİZ101 — Fizik I", "modules": [ ... ] }'></textarea>
+        <div id="importFeedback" class="feedback-box hidden"></div>
+        <div class="modal-footer-actions">
+          <button id="importCourseSubmitBtn" class="btn btn-primary">Doğrula ve Dersi Ekle</button>
+        </div>
+      </div>
+
+      <div class="pkg-panel hidden" id="pkgPanelSchema">
+        <p class="muted" style="margin-bottom: 12px;">
+          Promptu kopyalayıp kendi yapay zekana ver ve <strong>[DERS ADI VE SINAV KONULARI]</strong> kısmını değiştir. Dönen JSON'ı <strong>İçe Aktar</strong> sekmesine yapıştır.
+        </p>
+        <div class="schema-actions">
+          <button id="copyAiPromptBtn" class="btn btn-primary btn-sm">Hazır AI Promptunu Kopyala</button>
+          <button id="downloadSchemaBtn" class="btn btn-outline btn-sm">Örnek Şema (.json) İndir</button>
+        </div>
+        <pre class="code-preview" id="aiPromptPreview"></pre>
+      </div>
+
+      <div class="pkg-panel hidden" id="pkgPanelExport">
+        <p class="muted" style="margin-bottom: 12px;">Mevcut dersleri .json paketi olarak indirip paylaşabilirsin:</p>
+        <div class="export-list" id="exportCourseList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div class="modal-overlay hidden" id="backupModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>İlerleme Yedekle / Geri Yükle</h2>
+          <p class="muted">İlerlemen çerezlerde ve tarayıcıda otomatik saklanır. Başka cihaza taşımak için JSON yedeği kullanabilirsin.</p>
+        </div>
+        <button class="icon-btn" id="closeBackupModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="backup-actions">
+        <button id="exportProgressBtn" class="btn btn-primary btn-sm">JSON Olarak İndir</button>
+        <label class="btn btn-outline btn-sm file-btn">
+          JSON Yükle
+          <input type="file" id="importProgressInput" accept="application/json" hidden />
+        </label>
+        <button id="resetProgressBtn" class="btn btn-danger-outline btn-sm">Bu Dersi Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/courses/mat203-wizard.js"></script>
+  <script src="js/courses/mat203.js"></script>
+  <script src="js/courses/index.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

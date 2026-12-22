@@ -1,0 +1,255 @@
+/**
+ * StudyHub Storage Engine
+ * Dual persistence: Browser Cookies (180 days) + localStorage
+ * Works seamlessly on GitHub Pages (https) and local files.
+ */
+const StudyStorage = (() => {
+  const COOKIE_PREFIX = 'studyhub_';
+  const LS_KEY = 'studyhub_state_v1';
+  const COOKIE_DAYS = 180;
+
+  function setCookie(name, value, days = COOKIE_DAYS) {
+    try {
+      const d = new Date();
+      d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+      const encoded = encodeURIComponent(value);
+      document.cookie = `${COOKIE_PREFIX}${name}=${encoded};expires=${d.toUTCString()};path=/;SameSite=Lax`;
+    } catch (_) {
+      // Ignore cookie quota errors; localStorage holds full data
+    }
+  }
+
+  function getCookie(name) {
+    try {
+      const target = `${COOKIE_PREFIX}${name}=`;
+      const parts = document.cookie.split(';');
+      for (let c of parts) {
+        c = c.trim();
+        if (c.indexOf(target) === 0) {
+          return decodeURIComponent(c.substring(target.length));
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function defaultState() {
+    return {
+      theme: 'light',
+      activeCourseId: 'mat203',
+      courses: {},
+      customCourses: []
+    };
+  }
+
+  function loadState() {
+    let state = null;
+
+    // 1. Try localStorage first (larger capacity, holds notes too)
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) state = JSON.parse(raw);
+    } catch (_) {}
+
+    // 2. Fallback / hydrate from cookies if localStorage was cleared
+    if (!state) {
+      state = defaultState();
+      const themeCookie = getCookie('theme');
+      if (themeCookie) state.theme = themeCookie;
+      const activeCourseCookie = getCookie('active_course');
+      if (activeCourseCookie) state.activeCourseId = activeCourseCookie;
+      const completedCookie = getCookie('completed_map');
+      if (completedCookie) {
+        try {
+          const parsed = JSON.parse(completedCookie);
+          for (const [cid, list] of Object.entries(parsed)) {
+            state.courses[cid] = { completed: list, lastLessonId: null, notes: {} };
+          }
+        } catch (_) {}
+      }
+    }
+
+    return { ...defaultState(), ...state };
+  }
+
+  function saveState(state) {
+    // 1. Save full state to localStorage
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(state));
+    } catch (_) {}
+
+    // 2. Sync compact progress + preferences into Cookies
+    setCookie('theme', state.theme || 'light');
+    setCookie('active_course', state.activeCourseId || 'mat203');
+
+    const compactCompleted = {};
+    for (const [cid, cdata] of Object.entries(state.courses || {})) {
+      compactCompleted[cid] = cdata.completed || [];
+    }
+    setCookie('completed_map', JSON.stringify(compactCompleted));
+  }
+
+  function ensureCourse(state, courseId) {
+    if (!state.courses[courseId]) {
+      state.courses[courseId] = {
+        completed: [],
+        lastLessonId: null,
+        notes: {}
+      };
+    }
+    return state.courses[courseId];
+  }
+
+  function extractYouTubeId(input) {
+    if (!input || typeof input !== 'string') return '';
+    const trimmed = input.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    const m = trimmed.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+    return m ? m[1] : trimmed;
+  }
+
+  function slugify(str, fallback) {
+    const s = String(str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return s || fallback;
+  }
+
+  function normalizeCoursePackage(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return { ok: false, error: 'Geçerli bir JSON nesnesi bekleniyor.' };
+    }
+    if (!raw.title || typeof raw.title !== 'string') {
+      return { ok: false, error: '"title" (ders başlığı) alanı zorunludur.' };
+    }
+    if (!Array.isArray(raw.modules) || raw.modules.length === 0) {
+      return { ok: false, error: '"modules" dizisi en az 1 modül içermelidir.' };
+    }
+
+    const code = String(raw.code || raw.title.slice(0, 8)).toUpperCase().trim();
+    const id = slugify(raw.id || code, `course-${Date.now()}`);
+
+    const modules = [];
+    for (let mi = 0; mi < raw.modules.length; mi++) {
+      const m = raw.modules[mi];
+      if (!m || !Array.isArray(m.lessons) || m.lessons.length === 0) {
+        return { ok: false, error: `${mi + 1}. modülde en az 1 ders ("lessons") bulunmalıdır.` };
+      }
+      const modId = slugify(m.id, `step-${mi}`);
+      const lessons = m.lessons.map((l, li) => {
+        const lid = slugify(l.id, `${id}-${mi}-${li + 1}`);
+        const mainVid = l.mainVideo && l.mainVideo.id
+          ? {
+              id: extractYouTubeId(l.mainVideo.id),
+              title: String(l.mainVideo.title || l.title || 'Ders Videosu'),
+              duration: String(l.mainVideo.duration || '')
+            }
+          : null;
+
+        const extraVideos = Array.isArray(l.extraVideos)
+          ? l.extraVideos
+              .filter((v) => v && v.id)
+              .map((v) => ({
+                id: extractYouTubeId(v.id),
+                title: String(v.title || 'Ek Video'),
+                duration: String(v.duration || ''),
+                type: v.type === 'lecture' ? 'lecture' : 'practice'
+              }))
+          : [];
+
+        const troubleshooter = Array.isArray(l.troubleshooter)
+          ? l.troubleshooter
+              .filter((t) => t && t.topic && Array.isArray(t.issues) && t.issues.length > 0)
+              .map((t) => ({
+                topic: String(t.topic),
+                desc: String(t.desc || ''),
+                issues: t.issues
+                  .filter((iss) => iss && iss.q && iss.answer)
+                  .map((iss) => ({
+                    q: String(iss.q),
+                    answer: String(iss.answer),
+                    aiPrompt: String(iss.aiPrompt || '')
+                  }))
+              }))
+              .filter((t) => t.issues.length > 0)
+          : [];
+
+        return {
+          id: lid,
+          title: String(l.title || `Ders ${li + 1}`),
+          subtitle: String(l.subtitle || ''),
+          priority: ['base', 'high', 'critical', 'guaranteed'].includes(l.priority) ? l.priority : 'high',
+          priorityLabel: String(l.priorityLabel || 'Ders'),
+          isOverviewWidget: Boolean(l.isOverviewWidget),
+          estimatedPracticeHours: Number(l.estimatedPracticeHours) || 10,
+          targetDays: Number(l.targetDays) || 7,
+          mainVideo: mainVid,
+          extraVideos,
+          externalSpecialLink: l.externalSpecialLink && l.externalSpecialLink.url
+            ? {
+                label: String(l.externalSpecialLink.label || 'Harici Kaynak ↗'),
+                url: String(l.externalSpecialLink.url)
+              }
+            : null,
+          hints: Array.isArray(l.hints) ? l.hints.map(String) : [],
+          resources: Array.isArray(l.resources)
+            ? l.resources.map((r) =>
+                typeof r === 'string'
+                  ? { name: r, tag: 'Kaynak' }
+                  : { name: String(r.name || ''), tag: String(r.tag || 'Kaynak') }
+              )
+            : [],
+          summary: String(l.summary || ''),
+          troubleshooter
+        };
+      });
+
+      modules.push({
+        id: modId,
+        stepLabel: String(m.stepLabel || `Adım ${mi + 1}`),
+        title: String(m.title || `Modül ${mi + 1}`),
+        priority: ['base', 'high', 'critical', 'guaranteed'].includes(m.priority) ? m.priority : 'high',
+        priorityLabel: String(m.priorityLabel || 'Modül'),
+        lessons
+      });
+    }
+
+    return {
+      ok: true,
+      course: {
+        id,
+        code,
+        shortTitle: String(raw.shortTitle || raw.title).slice(0, 28),
+        title: String(raw.title),
+        term: String(raw.term || 'Özel Çalışma Rotası'),
+        description: String(raw.description || 'İçe aktarılmış özel ders paketi.'),
+        classroomUrl: String(raw.classroomUrl || ''),
+        isCustom: true,
+        modules
+      }
+    };
+  }
+
+  function upsertCustomCourse(state, course) {
+    state.customCourses = state.customCourses || [];
+    const idx = state.customCourses.findIndex((c) => c.id === course.id);
+    if (idx >= 0) state.customCourses[idx] = course;
+    else state.customCourses.push(course);
+    saveState(state);
+  }
+
+  function deleteCustomCourse(state, courseId) {
+    state.customCourses = (state.customCourses || []).filter((c) => c.id !== courseId);
+    saveState(state);
+  }
+
+  return {
+    loadState,
+    saveState,
+    ensureCourse,
+    normalizeCoursePackage,
+    upsertCustomCourse,
+    deleteCustomCourse
+  };
+})();

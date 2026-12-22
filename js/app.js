@@ -1,0 +1,1167 @@
+/**
+ * StudyHub Application Controller
+ * Sequential course player with Cookie + localStorage persistence.
+ */
+(() => {
+  let state = StudyStorage.loadState();
+  let currentCourse = null;
+  let flatLessons = [];
+  let activeLessonId = null;
+  let activeVideoList = [];
+  let activeVideoIndex = 0;
+  let sidebarFilter = 'all';
+  let collapsedModules = new Set();
+  let noteSaveTimer = null;
+  let preferredSpeed = 1.5;
+  let wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
+
+  // DOM References
+  const $ = (id) => document.getElementById(id);
+
+  function renderMathIn(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    window.renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+
+  function init() {
+    applyTheme(state.theme || 'light');
+    bindGlobalEvents();
+    loadCourse(state.activeCourseId || 'mat203');
+    // Re-render math once deferred KaTeX scripts finish loading
+    window.addEventListener('load', () => renderMathIn($('panelOverview')));
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    state.theme = theme;
+    $('themeIconSun').classList.toggle('hidden', theme === 'light');
+    $('themeIconMoon').classList.toggle('hidden', theme === 'dark');
+    StudyStorage.saveState(state);
+  }
+
+  const AI_SCHEMA_TEMPLATE = {
+    id: 'fiz101-final',
+    code: 'FİZ101',
+    shortTitle: 'Fizik I - Final',
+    title: 'FİZ101 — Fizik I - Final',
+    term: 'Final Hazırlık',
+    description: 'Fizik I final müfredatını sıralı videolar, formüller ve teşhis sihirbazıyla takip etmeni sağlar.',
+    classroomUrl: 'https://classroom.google.com/',
+    modules: [
+      {
+        id: 'step-pre',
+        stepLabel: 'Başlangıç',
+        title: 'Derse Hazırlık',
+        priority: 'base',
+        priorityLabel: 'Genel Bakış',
+        lessons: [
+          {
+            id: 'fiz101-pre-1',
+            title: 'Bu Kursta Ne Var?',
+            subtitle: 'İzleme hızını seçerek toplam süreni ve günlük çalışma temponu görebilirsin.',
+            priority: 'base',
+            priorityLabel: 'Hızlı Özet',
+            isOverviewWidget: true,
+            estimatedPracticeHours: 12,
+            targetDays: 7,
+            mainVideo: null,
+            extraVideos: [],
+            hints: ['Her adımda önce ana videoyu izle, ardından 1-2 soru videosu çözerek ilerle.'],
+            resources: [{ name: 'Ders Notları ve Uygulama Soruları', tag: 'Kaynak' }],
+            summary: ''
+          }
+        ]
+      },
+      {
+        id: 'step-1',
+        stepLabel: 'Adım 1',
+        title: 'Kinematik ve Newton Yasaları',
+        priority: 'high',
+        priorityLabel: 'Temel',
+        lessons: [
+          {
+            id: 'fiz101-1-1',
+            title: 'Sabit İvmeli Hareket Denklemleri',
+            subtitle: 'Tek boyutta konum, hız ve ivme ilişkilerini adım adım kavrayacaksın.',
+            priority: 'critical',
+            priorityLabel: 'Kritik',
+            mainVideo: {
+              id: 'YOUTUBE_VIDEO_ID_VEYA_LINK',
+              title: 'Konu Anlatımı Video Başlığı',
+              duration: '22:15'
+            },
+            extraVideos: [
+              {
+                id: 'YOUTUBE_SORU_VIDEO_ID',
+                title: 'Örnek Soru Çözümü 1',
+                duration: '10:40',
+                type: 'practice'
+              }
+            ],
+            hints: ['Grafik altında kalan alanın yer değiştirmeyi verdiğini unutma.'],
+            resources: [{ name: 'Hafta 1 Ders Notu.pdf', tag: 'Teorik' }],
+            summary: '<div class="formula-box">$$v = v_0 + a t, \\qquad \\Delta x = v_0 t + \\frac{1}{2} a t^2$$</div><p>Tüm formüller sabit ivme şartı altında geçerlidir.</p>',
+            troubleshooter: [
+              {
+                topic: 'Hareket Denklemi Seçimi',
+                desc: 'Hangi soruda hangi formülü kullanacağın',
+                issues: [
+                  {
+                    q: 'Zaman (t) verilmediğinde hangi formülü kullanmalıyım?',
+                    answer: '<p>Zaman bilinmiyorsa zamansız hız denklemini kullan: $v^2 = v_0^2 + 2a\\Delta x$.</p>',
+                    aiPrompt: 'Sabit ivmeli harekette zaman verilmediğinde zamansız hız denkleminin nasıl uygulandığını 2 sayısal örnekle anlat.'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  };
+
+  const AI_PROMPT_TEXT = `Aşağıdaki StudyHub JSON şemasına %100 uygun olarak "[DERS ADI VE SINAV KONULARI]" için eksiksiz bir çalışma rotası oluştur.
+Kurallar:
+- Sadece geçerli, saf JSON döndür (ekstra açıklama yazma).
+- Tüm cümleler tam, sade ve gereksiz uzatmalardan arındırılmış olsun.
+- Matematiksel formüllerde mutlaka KaTeX LaTeX sözdizimi kullan ($...$ satır içi, $$...$$ blok; JSON içinde ters eğik çizgileri \\\\ olarak kaçır).
+- İlk modülü "isOverviewWidget": true olacak şekilde "Başlangıç / Bu Kursta Ne Var?" olarak ekle.
+- mainVideo.id ve extraVideos[].id alanlarına gerçek YouTube video ID'si veya tam YouTube linki yaz (asla uydurma ID yazma).
+- priority alanı sadece "base", "high", "critical" veya "guaranteed" olabilir.
+- Her ana derse öğrencinin takılabileceği yapıtaşlarını içeren "troubleshooter" teşhis ağacı ekle.
+- Özel/telifli PDF, özel Drive linki veya şahsi bilgi koyma.
+
+ŞEMA ÖRNEĞİ:
+${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
+
+  function getAllCourses() {
+    const builtIn = window.STUDYHUB_COURSES || [];
+    const custom = state.customCourses || [];
+    const builtInIds = new Set(builtIn.map((c) => c.id));
+    return [...builtIn, ...custom.filter((c) => !builtInIds.has(c.id))];
+  }
+
+  function downloadJsonFile(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadCoursePackage(course) {
+    const portable = {
+      ...course,
+      modules: (course.modules || []).map((m) => ({
+        ...m,
+        lessons: (m.lessons || []).map((l) => {
+          const wizard = getWizardTopics(l);
+          return wizard.length ? { ...l, troubleshooter: wizard } : { ...l };
+        })
+      }))
+    };
+    downloadJsonFile(portable, `studyhub-${course.id}.json`);
+  }
+
+  function loadCourse(courseId) {
+    const allCourses = getAllCourses();
+    const found = allCourses.find((c) => c.id === courseId) || allCourses[0];
+    currentCourse = found;
+    state.activeCourseId = currentCourse.id;
+    const courseState = StudyStorage.ensureCourse(state, currentCourse.id);
+
+    // Flatten lessons for Prev / Next navigation
+    flatLessons = [];
+    currentCourse.modules.forEach((mod) => {
+      mod.lessons.forEach((les) => {
+        flatLessons.push({ ...les, module: mod });
+      });
+    });
+
+    // Update headers
+    $('activeCourseCode').textContent = currentCourse.code;
+    $('activeCourseShort').textContent = currentCourse.shortTitle;
+    $('sidebarCourseTerm').textContent = currentCourse.term;
+    $('sidebarCourseTitle').textContent = currentCourse.title;
+    // Classroom link visibility
+    const clLink = $('classroomLink');
+    if (currentCourse.classroomUrl) {
+      clLink.href = currentCourse.classroomUrl;
+      clLink.classList.remove('hidden');
+    } else {
+      clLink.classList.add('hidden');
+    }
+
+    // Pick initial lesson: last visited, or first incomplete, or first lesson
+    const completedSet = new Set(courseState.completed || []);
+    let startId = courseState.lastLessonId;
+    if (!startId || !flatLessons.some((l) => l.id === startId)) {
+      const firstIncomplete = flatLessons.find((l) => !completedSet.has(l.id));
+      startId = firstIncomplete ? firstIncomplete.id : flatLessons[0]?.id;
+    }
+
+    StudyStorage.saveState(state);
+    renderCurriculum();
+    if (startId) selectLesson(startId);
+    updateProgressUI();
+  }
+
+  function getCourseState() {
+    return StudyStorage.ensureCourse(state, currentCourse.id);
+  }
+
+  function isCompleted(lessonId) {
+    return (getCourseState().completed || []).includes(lessonId);
+  }
+
+  function toggleLessonComplete(lessonId, forceComplete = null) {
+    const cs = getCourseState();
+    const idx = cs.completed.indexOf(lessonId);
+    const shouldComplete = forceComplete !== null ? forceComplete : idx === -1;
+
+    if (shouldComplete && idx === -1) {
+      cs.completed.push(lessonId);
+    } else if (!shouldComplete && idx !== -1) {
+      cs.completed.splice(idx, 1);
+    }
+
+    StudyStorage.saveState(state);
+    flashSaved();
+    renderCurriculum();
+    updateProgressUI();
+    updateCompleteButtonUI();
+  }
+
+  function updateProgressUI() {
+    const total = flatLessons.length;
+    const done = flatLessons.filter((l) => isCompleted(l.id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    $('topbarProgressText').textContent = `${done} / ${total}`;
+    $('topbarProgressFill').style.width = `${pct}%`;
+    $('topbarProgressPct').textContent = `%${pct}`;
+
+    $('sidebarProgressLabel').textContent = `${done} / ${total} ders tamamlandı`;
+    $('sidebarProgressPct').textContent = `%${pct}`;
+    $('sidebarProgressFill').style.width = `${pct}%`;
+  }
+
+  function renderCurriculum() {
+    const container = $('curriculumList');
+    container.innerHTML = '';
+
+    currentCourse.modules.forEach((mod) => {
+      const filteredLessons = mod.lessons.filter((les) => {
+        if (sidebarFilter === 'remaining') return !isCompleted(les.id);
+        if (sidebarFilter === 'critical') return les.priority === 'critical' || les.priority === 'guaranteed';
+        return true;
+      });
+
+      if (filteredLessons.length === 0) return;
+
+      const modDone = mod.lessons.filter((l) => isCompleted(l.id)).length;
+      const modTotal = mod.lessons.length;
+      const allDone = modDone === modTotal;
+
+      const group = document.createElement('div');
+      group.className = `module-group${collapsedModules.has(mod.id) ? ' collapsed' : ''}`;
+
+      const header = document.createElement('button');
+      header.className = 'module-header';
+      header.innerHTML = `
+        <div class="module-header-left">
+          <span class="module-step">${mod.stepLabel}</span>
+          <span class="module-title">${mod.title}</span>
+        </div>
+        <span class="module-right${allDone ? ' done' : ''}">${modDone}/${modTotal}</span>
+      `;
+      header.addEventListener('click', () => {
+        if (collapsedModules.has(mod.id)) collapsedModules.delete(mod.id);
+        else collapsedModules.add(mod.id);
+        group.classList.toggle('collapsed');
+      });
+
+      const list = document.createElement('div');
+      list.className = 'module-lessons';
+
+      filteredLessons.forEach((les) => {
+        const done = isCompleted(les.id);
+        const practiceCount = (les.extraVideos || []).filter((v) => v.type === 'practice').length;
+        const item = document.createElement('div');
+        item.className = `lesson-item${les.id === activeLessonId ? ' active' : ''}${done ? ' completed' : ''}`;
+
+        item.innerHTML = `
+          <div class="lesson-check" title="Tamamlandı işaretle">${done ? '✓' : ''}</div>
+          <div class="lesson-item-body">
+            <div class="lesson-item-title">${les.title}</div>
+            <div class="lesson-item-sub">${les.mainVideo?.duration || ''}${practiceCount > 0 ? ` · ${practiceCount} soru videosu` : ''}</div>
+          </div>
+        `;
+
+        // Clicking check circle toggles completion without losing video
+        item.querySelector('.lesson-check').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleLessonComplete(les.id);
+        });
+
+        item.addEventListener('click', () => {
+          selectLesson(les.id);
+          closeMobileSidebar();
+        });
+
+        list.appendChild(item);
+      });
+
+      group.appendChild(header);
+      group.appendChild(list);
+      container.appendChild(group);
+    });
+  }
+
+  function parseDurationMin(dur) {
+    if (!dur || typeof dur !== 'string') return 0;
+    const parts = dur.split(':').map(Number);
+    if (parts.length === 2) return parts[0] + parts[1] / 60;
+    if (parts.length === 3) return parts[0] * 60 + parts[1] + parts[2] / 60;
+    return 0;
+  }
+
+  function computeCourseStats(course) {
+    let mainCount = 0;
+    let extraCount = 0;
+    let mainMin = 0;
+    let extraMin = 0;
+    (course.modules || []).forEach((m) => {
+      (m.lessons || []).forEach((l) => {
+        if (l.mainVideo) {
+          mainCount++;
+          mainMin += parseDurationMin(l.mainVideo.duration);
+        }
+        (l.extraVideos || []).forEach((v) => {
+          extraCount++;
+          extraMin += parseDurationMin(v.duration);
+        });
+      });
+    });
+    return { mainCount, extraCount, mainHours: mainMin / 60, extraHours: extraMin / 60 };
+  }
+
+  function renderPreCourseOverview(lesson) {
+    const stats = computeCourseStats(currentCourse);
+    const practiceHrs = lesson.estimatedPracticeHours || 12;
+    const days = lesson.targetDays || 7;
+    const speeds = [1, 1.25, 1.5, 1.75, 2];
+
+    const container = $('lessonSummary');
+    const mainAtSpeed = stats.mainHours / preferredSpeed;
+    // Realistic estimate: all main videos + ~50% of extra practice videos
+    const realisticVideoHrs = (stats.mainHours + stats.extraHours * 0.5) / preferredSpeed;
+    const allVideoHrs = (stats.mainHours + stats.extraHours) / preferredSpeed;
+    const totalHrs = realisticVideoHrs + practiceHrs;
+    const dailyHrs = totalHrs / days;
+
+    container.innerHTML = `
+      <div class="speed-picker">
+        <span class="speed-picker-label">Videoları kaç x hızda izleyeceksin?</span>
+        <div class="speed-pills">
+          ${speeds.map((s) => `<button type="button" class="speed-pill${s === preferredSpeed ? ' active' : ''}" data-speed="${s}">${s}x</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-value">${stats.mainCount} ders</div>
+          <div class="stat-label">Ana konu (~${mainAtSpeed.toFixed(1)} sa @ ${preferredSpeed}x)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">${stats.extraCount} video</div>
+          <div class="stat-label">Soru çözümü (tümü ~${allVideoHrs.toFixed(1)} sa)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">~${practiceHrs} sa</div>
+          <div class="stat-label">Tahmini kağıt-kalem pratik</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">~${Math.round(totalHrs)} sa</div>
+          <div class="stat-label">Toplam gerçekçi efor</div>
+        </div>
+      </div>
+
+      <p class="pace-line">
+        <strong>${days} günlük tempo:</strong> Günde ortalama <strong>~${dailyHrs.toFixed(1)} saat</strong> ayırarak (${preferredSpeed}x video + PDF pratiği) tüm müfredatı rahatça bitirebilirsin.
+      </p>
+    `;
+
+    container.querySelectorAll('.speed-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        preferredSpeed = parseFloat(btn.dataset.speed);
+        renderPreCourseOverview(lesson);
+      });
+    });
+  }
+
+  function selectLesson(lessonId) {
+    const lesson = flatLessons.find((l) => l.id === lessonId);
+    if (!lesson) return;
+
+    activeLessonId = lesson.id;
+    const cs = getCourseState();
+    cs.lastLessonId = lesson.id;
+    StudyStorage.saveState(state);
+
+    // Ensure parent module is expanded
+    collapsedModules.delete(lesson.module.id);
+
+    // Update header info
+    $('lessonModuleTag').textContent = `${lesson.module.stepLabel} — ${lesson.module.title}`;
+    const pBadge = $('lessonPriorityBadge');
+    pBadge.textContent = lesson.priorityLabel || 'Ders';
+    pBadge.className = `priority-tag priority-${lesson.priority || 'base'}`;
+
+    $('lessonTitle').textContent = lesson.title;
+    $('lessonSubtitle').textContent = lesson.subtitle || '';
+
+    // Build unified video list: [Main Lecture, ...Extra / Practice Videos]
+    activeVideoList = [];
+    if (lesson.mainVideo) {
+      activeVideoList.push({
+        ...lesson.mainVideo,
+        type: 'lecture',
+        tabLabel: '📺 Konu Anlatımı'
+      });
+    }
+    (lesson.extraVideos || []).forEach((v, i) => {
+      activeVideoList.push({
+        ...v,
+        tabLabel: v.type === 'lecture' ? `📺 Ek Anlatım` : `✍️ Soru Çözümü ${i + 1}`
+      });
+    });
+
+    activeVideoIndex = 0;
+    renderVideoTheater(lesson);
+
+    // Hints
+    const hintsEl = $('lessonHints');
+    hintsEl.innerHTML = (lesson.hints || []).map((h) => `<li>${h}</li>`).join('');
+
+    // Classroom Resources
+    const resEl = $('lessonResources');
+    const resources = lesson.resources || [];
+    $('tabResourcesCount').textContent = resources.length;
+    resEl.innerHTML = resources.length
+      ? resources.map((r) => `<li><span>${r.name}</span><span class="res-tag">${r.tag}</span></li>`).join('')
+      : '<li><span>Bu ders için ek PDF belirtilmemiş.</span></li>';
+
+    // Quick Summary / Formulas (or Interactive Pre-Course Overview)
+    const formulaHeading = $('formulaCard').querySelector('h3');
+    if (lesson.isOverviewWidget) {
+      formulaHeading.textContent = 'Kurs Özeti & Süre Hesaplayıcı';
+      renderPreCourseOverview(lesson);
+    } else {
+      formulaHeading.textContent = 'Özet & Kritik Formüller';
+      $('lessonSummary').innerHTML = lesson.summary || '<p class="muted">Özet eklenmemiş.</p>';
+    }
+
+    renderMathIn($('panelOverview'));
+
+    // Reset to Overview tab and fresh wizard state on lesson change
+    wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
+    const wizardTopics = getWizardTopics(lesson);
+    $('wizardTeaser').classList.toggle('hidden', !!lesson.isOverviewWidget);
+    renderWizard(lesson, wizardTopics);
+    switchContentTab('overview');
+
+    // Notes
+    $('lessonNotes').value = (cs.notes && cs.notes[lesson.id]) || '';
+    $('noteStatus').textContent = 'Otomatik kaydedilir';
+
+    // Prev / Next buttons state
+    const idx = flatLessons.findIndex((l) => l.id === lesson.id);
+    const hasPrev = idx > 0;
+    const hasNext = idx < flatLessons.length - 1;
+    $('bottomPrevBtn').disabled = !hasPrev;
+    $('nextLessonBtn').disabled = !hasNext;
+    $('completeAndNextBtn').textContent = hasNext
+      ? 'Tamamla ve İlerle →'
+      : '✓ Rotayı Tamamla';
+
+    updateCompleteButtonUI();
+    renderCurriculum();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchContentTab(tab) {
+    document.querySelectorAll('.ctab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.ctab === tab);
+    });
+    $('panelOverview').classList.toggle('hidden', tab !== 'overview');
+    $('panelPractice').classList.toggle('hidden', tab !== 'practice');
+    $('panelResources').classList.toggle('hidden', tab !== 'resources');
+    $('panelNotes').classList.toggle('hidden', tab !== 'notes');
+    $('panelWizard').classList.toggle('hidden', tab !== 'wizard');
+    if (tab === 'wizard') renderMathIn($('panelWizard'));
+  }
+
+  function getWizardTopics(lesson) {
+    if (Array.isArray(lesson.troubleshooter) && lesson.troubleshooter.length > 0) {
+      return lesson.troubleshooter;
+    }
+    const registry = window.STUDYHUB_WIZARDS || {};
+    if (registry[lesson.id]) return registry[lesson.id];
+    if (window.MAT203_WIZARD && window.MAT203_WIZARD[lesson.id]) {
+      return window.MAT203_WIZARD[lesson.id];
+    }
+    return [];
+  }
+
+  function buildWizardPrompt(lesson, topicObj, issueObj, mode) {
+    const baseTopic = topicObj ? topicObj.topic : lesson.title;
+    const baseIssue = issueObj ? issueObj.q : (wizardState.customText || lesson.title);
+
+    if (mode === 'explain' && issueObj && issueObj.aiPrompt) {
+      return issueObj.aiPrompt;
+    }
+    if (mode === 'quiz') {
+      return `"${currentCourse.title}" dersindeki "${baseTopic}" konusunda özellikle "${baseIssue}" kısmında takıldım. Bana konuyu pekiştirecek kolaydan zora 3 kısa alıştırma sorusu sor; ama cevapları hemen verme, ben yanıtladıkça tek tek kontrol edip yanlışımı açıkla.`;
+    }
+    if (mode === 'trap') {
+      return `"${currentCourse.title}" final sınavında "${baseTopic}" ("${baseIssue}") konusunda öğrencilerin en sık yaptığı 3 işlem veya kavram hatasını somut örneklerle göster ve her biri için 10 saniyelik hızlı sağlama yöntemi ver.`;
+    }
+    return `"${currentCourse.title}" dersindeki "${baseTopic}" konusunda "${baseIssue}" noktasını tam oturtamadım. Bana bunu en temel yapıtaşlarından başlayarak, sezgisel mantığı ve adım adım somut bir sayısal örnekle anlatır mısın?`;
+  }
+
+  function renderWizard(lesson, topics) {
+    const box = $('wizardContainer');
+    if (!box) return;
+
+    // Step 0: Pick atomic building block ("Nerede takıldın?")
+    if (wizardState.step === 0) {
+      box.innerHTML = `
+        <div class="wizard-top">
+          <span class="wizard-crumb">Adım 1 / 3 · Teşhis</span>
+        </div>
+        <h3 class="wizard-question">Bu derste tam olarak nerede takıldın?</h3>
+        <p class="wizard-sub">Konuyu yapıtaşlarına ayırdık. Aklına yatmayan parçayı seç, tek tek çözelim.</p>
+        <div class="wizard-options" id="wizardTopicList"></div>
+      `;
+
+      const list = box.querySelector('#wizardTopicList');
+      topics.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wizard-option';
+        btn.innerHTML = `
+          <div>
+            <span class="wizard-option-title">${t.topic}</span>
+            <span class="wizard-option-desc">${t.desc || ''}</span>
+          </div>
+          <span class="wizard-arrow">→</span>
+        `;
+        btn.addEventListener('click', () => {
+          wizardState = { step: 1, topicIdx: idx, issueIdx: null, aiMode: 'explain', customText: '' };
+          renderWizard(lesson, topics);
+        });
+        list.appendChild(btn);
+      });
+
+      // Always offer custom question AI prompt builder
+      const customBtn = document.createElement('button');
+      customBtn.type = 'button';
+      customBtn.className = 'wizard-option';
+      customBtn.innerHTML = `
+        <div>
+          <span class="wizard-option-title">Farklı bir noktada takıldım (Özel AI Promptu Oluştur)</span>
+          <span class="wizard-option-desc">Kendi takıldığın yeri yaz, kişisel yapay zekana sorman için nokta atışı prompt hazırlayalım.</span>
+        </div>
+        <span class="wizard-arrow">→</span>
+      `;
+      customBtn.addEventListener('click', () => {
+        wizardState = { step: 3, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
+        renderWizard(lesson, topics);
+      });
+      list.appendChild(customBtn);
+      return;
+    }
+
+    // Step 1: Pick exact sub-issue ("Sorun tam olarak ne?")
+    if (wizardState.step === 1 && topics[wizardState.topicIdx]) {
+      const topicObj = topics[wizardState.topicIdx];
+      box.innerHTML = `
+        <div class="wizard-top">
+          <span class="wizard-crumb">Adım 2 / 3 · ${topicObj.topic}</span>
+          <button type="button" class="btn btn-outline btn-sm" id="wizardBackBtn">← Geri</button>
+        </div>
+        <h3 class="wizard-question">"${topicObj.topic}" kısmında sorun tam olarak ne?</h3>
+        <p class="wizard-sub">Sana en yakın seçeneğe tıkla; sadece o noktayı detaya inerek açalım.</p>
+        <div class="wizard-options" id="wizardIssueList"></div>
+      `;
+
+      box.querySelector('#wizardBackBtn').addEventListener('click', () => {
+        wizardState.step = 0;
+        renderWizard(lesson, topics);
+      });
+
+      const list = box.querySelector('#wizardIssueList');
+      topicObj.issues.forEach((iss, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wizard-option';
+        btn.innerHTML = `
+          <span class="wizard-option-title">${iss.q}</span>
+          <span class="wizard-arrow">→</span>
+        `;
+        btn.addEventListener('click', () => {
+          wizardState.step = 2;
+          wizardState.issueIdx = idx;
+          wizardState.aiMode = 'explain';
+          renderWizard(lesson, topics);
+        });
+        list.appendChild(btn);
+      });
+      return;
+    }
+
+    // Step 2: Deep Focused Explanation + Ready AI Prompts
+    if (wizardState.step === 2 && topics[wizardState.topicIdx]) {
+      const topicObj = topics[wizardState.topicIdx];
+      const issueObj = topicObj.issues[wizardState.issueIdx];
+      const promptText = buildWizardPrompt(lesson, topicObj, issueObj, wizardState.aiMode);
+
+      box.innerHTML = `
+        <div class="wizard-top">
+          <span class="wizard-crumb">Adım 3 / 3 · ${topicObj.topic}</span>
+          <button type="button" class="btn btn-outline btn-sm" id="wizardBackBtn">← Sorunlara Dön</button>
+        </div>
+        <h3 class="wizard-question">${issueObj.q}</h3>
+        <div class="wizard-answer">${issueObj.answer}</div>
+
+        <div class="wizard-ai-panel">
+          <div class="wizard-ai-header">
+            <strong>Hâlâ tam oturmadı mı? Kişisel yapay zekana direkt sor:</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="wizardCopyPromptBtn">Promptu Kopyala</button>
+          </div>
+          <div class="wizard-ai-modes">
+            <button type="button" class="speed-pill${wizardState.aiMode === 'explain' ? ' active' : ''}" data-aimode="explain">Derin Anlatım</button>
+            <button type="button" class="speed-pill${wizardState.aiMode === 'quiz' ? ' active' : ''}" data-aimode="quiz">Beni Test Et</button>
+            <button type="button" class="speed-pill${wizardState.aiMode === 'trap' ? ' active' : ''}" data-aimode="trap">Sınav Tuzakları</button>
+          </div>
+          <textarea class="wizard-prompt-text" id="wizardPromptArea" rows="3" readonly></textarea>
+        </div>
+
+        <div class="wizard-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="wizardRestartBtn">Başka bir yere bak</button>
+          <button type="button" class="btn btn-success btn-sm" id="wizardSolvedBtn">✓ Şimdi oturdu</button>
+        </div>
+      `;
+
+      box.querySelector('#wizardPromptArea').value = promptText;
+      renderMathIn(box);
+
+      box.querySelector('#wizardBackBtn').addEventListener('click', () => {
+        wizardState.step = 1;
+        renderWizard(lesson, topics);
+      });
+      box.querySelector('#wizardRestartBtn').addEventListener('click', () => {
+        wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
+        renderWizard(lesson, topics);
+      });
+      box.querySelector('#wizardSolvedBtn').addEventListener('click', () => {
+        wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
+        renderWizard(lesson, topics);
+        switchContentTab('overview');
+      });
+      box.querySelectorAll('[data-aimode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wizardState.aiMode = btn.dataset.aimode;
+          renderWizard(lesson, topics);
+        });
+      });
+      box.querySelector('#wizardCopyPromptBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(box.querySelector('#wizardPromptArea').value);
+          const b = box.querySelector('#wizardCopyPromptBtn');
+          b.textContent = '✓ Kopyalandı!';
+          setTimeout(() => (b.textContent = 'Promptu Kopyala'), 1600);
+        } catch (_) {}
+      });
+      return;
+    }
+
+    // Step 3: Custom question prompt builder
+    if (wizardState.step === 3) {
+      box.innerHTML = `
+        <div class="wizard-top">
+          <span class="wizard-crumb">Özel AI Prompt Oluşturucu</span>
+          <button type="button" class="btn btn-outline btn-sm" id="wizardBackBtn">← Geri</button>
+        </div>
+        <h3 class="wizard-question">Tam olarak neyi anlamadığını kısaca yaz:</h3>
+        <p class="wizard-sub">Yazdığın ifadeyi "${lesson.title}" bağlamıyla birleştirip doğrudan yapay zekaya yapıştırabileceğin profesyonel bir soruya dönüştürelim.</p>
+        <textarea class="wizard-prompt-text" id="wizardCustomInput" rows="2" placeholder="Örn: 3x3 matriste köşegenleştirirken iki aynı özdeğer gelince ne yapacağımı karıştırdım..."></textarea>
+        <div class="wizard-ai-panel" style="margin-top:12px;">
+          <div class="wizard-ai-header">
+            <strong>Hazır Prompt:</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="wizardCopyCustomBtn">Promptu Kopyala</button>
+          </div>
+          <textarea class="wizard-prompt-text" id="wizardCustomOutput" rows="3" readonly></textarea>
+        </div>
+      `;
+
+      const inp = box.querySelector('#wizardCustomInput');
+      const out = box.querySelector('#wizardCustomOutput');
+      const updateOut = () => {
+        wizardState.customText = inp.value.trim();
+        out.value = buildWizardPrompt(lesson, null, null, 'explain');
+      };
+      inp.value = wizardState.customText || '';
+      updateOut();
+      inp.addEventListener('input', updateOut);
+
+      box.querySelector('#wizardBackBtn').addEventListener('click', () => {
+        wizardState.step = 0;
+        renderWizard(lesson, topics);
+      });
+      box.querySelector('#wizardCopyCustomBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(out.value);
+          const b = box.querySelector('#wizardCopyCustomBtn');
+          b.textContent = '✓ Kopyalandı!';
+          setTimeout(() => (b.textContent = 'Promptu Kopyala'), 1600);
+        } catch (_) {}
+      });
+    }
+  }
+
+  function renderVideoTheater(lesson) {
+    const extEl = $('videoExternalActions');
+    const practiceListEl = $('practiceVideoList');
+    const currentVid = activeVideoList[activeVideoIndex];
+    const theaterCard = $('theaterCard');
+
+    const extraCount = Math.max(0, activeVideoList.length - 1);
+    $('tabPracticeCount').textContent = extraCount;
+
+    if (!currentVid) {
+      theaterCard.classList.add('hidden');
+      $('ytPlayer').src = '';
+    } else {
+      theaterCard.classList.remove('hidden');
+
+      // External Actions
+      extEl.innerHTML = '';
+      if (lesson.externalSpecialLink) {
+        const a = document.createElement('a');
+        a.href = lesson.externalSpecialLink.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'btn btn-outline-primary btn-sm';
+        a.textContent = lesson.externalSpecialLink.label;
+        extEl.appendChild(a);
+      }
+      const ytBtn = document.createElement('a');
+      ytBtn.href = `https://www.youtube.com/watch?v=${currentVid.id}`;
+      ytBtn.target = '_blank';
+      ytBtn.rel = 'noopener';
+      ytBtn.className = 'btn btn-outline btn-sm';
+      ytBtn.textContent = "YouTube'da Aç ↗";
+      extEl.appendChild(ytBtn);
+
+      // Update iframe player
+      const iframe = $('ytPlayer');
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${currentVid.id}?rel=0&modestbranding=1`;
+      if (iframe.src !== embedUrl) {
+        iframe.src = embedUrl;
+      }
+      const typePill = $('activeVideoType');
+      typePill.textContent = currentVid.type === 'practice' ? 'Soru Çözümü' : 'Konu Anlatımı';
+      typePill.className = `video-kind${currentVid.type === 'practice' ? ' is-practice' : ''}`;
+      $('activeVideoTitle').textContent = currentVid.title;
+      $('activeVideoDuration').textContent = currentVid.duration || '';
+    }
+
+    // Populate "Soru Çözümleri" tab list (includes main lecture + all practice/extra videos)
+    practiceListEl.innerHTML = '';
+    if (activeVideoList.length <= 1) {
+      practiceListEl.innerHTML = '<div class="video-row"><span class="muted">Bu ders için ayrı soru çözüm videosu eklenmemiş; konu anlatımı içinde örnekler yer alır.</span></div>';
+    } else {
+      activeVideoList.forEach((vid, idx) => {
+        const row = document.createElement('div');
+        row.className = `video-row${idx === activeVideoIndex ? ' playing' : ''}`;
+        row.innerHTML = `
+          <div class="video-row-left">
+            <span class="play-icon">${idx === activeVideoIndex ? '❚❚' : '▶'}</span>
+            <div>
+              <div class="video-row-title">${vid.title}</div>
+              <div class="video-row-meta">${idx === 0 ? 'Ana Konu Anlatımı' : (vid.type === 'lecture' ? 'Ek Konu Anlatımı' : 'Soru Çözüm Videosu')}${vid.duration ? ` · ${vid.duration}` : ''}</div>
+            </div>
+          </div>
+          <span class="res-tag">${idx === activeVideoIndex ? 'Oynatılıyor' : 'İzle'}</span>
+        `;
+        row.addEventListener('click', () => {
+          activeVideoIndex = idx;
+          renderVideoTheater(lesson);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        practiceListEl.appendChild(row);
+      });
+    }
+  }
+
+  function updateCompleteButtonUI() {
+    const done = isCompleted(activeLessonId);
+    const btn = $('toggleCompleteBtn');
+    btn.className = done ? 'btn btn-success' : 'btn btn-outline-primary';
+    $('toggleCompleteIcon').textContent = done ? '✓' : '○';
+    $('toggleCompleteText').textContent = done ? 'Tamamlandı' : 'Tamamlandı İşaretle';
+  }
+
+  function navigateLesson(delta) {
+    const idx = flatLessons.findIndex((l) => l.id === activeLessonId);
+    const target = flatLessons[idx + delta];
+    if (target) selectLesson(target.id);
+  }
+
+  function renderCourseModal() {
+    const grid = $('courseGrid');
+    grid.innerHTML = '';
+
+    getAllCourses().forEach((c) => {
+      const cs = StudyStorage.ensureCourse(state, c.id);
+      const total = c.modules.reduce((acc, m) => acc + m.lessons.length, 0);
+      const done = (cs.completed || []).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const card = document.createElement('div');
+      card.className = `course-card${c.id === currentCourse.id ? ' active-course' : ''}`;
+      card.innerHTML = `
+        <div class="course-card-top">
+          <strong style="color:var(--primary)">${c.code}</strong>
+          <span class="res-tag">%${pct} (${done}/${total})</span>
+        </div>
+        <h3>${c.title}</h3>
+        <p>${c.description}</p>
+        <div class="course-card-actions">
+          <button class="btn btn-outline btn-sm export-course-btn">Dışa Aktar</button>
+          ${c.isCustom ? '<button class="btn btn-danger-outline btn-sm delete-course-btn">Sil</button>' : '<span class="res-tag">Yerleşik</span>'}
+        </div>
+      `;
+
+      card.querySelector('.export-course-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadCoursePackage(c);
+      });
+
+      const delBtn = card.querySelector('.delete-course-btn');
+      if (delBtn) {
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!confirm(`"${c.title}" özel ders paketi silinsin mi?`)) return;
+          StudyStorage.deleteCustomCourse(state, c.id);
+          if (currentCourse.id === c.id) {
+            loadCourse(getAllCourses()[0].id);
+          }
+          renderCourseModal();
+        });
+      }
+
+      card.addEventListener('click', () => {
+        loadCourse(c.id);
+        $('courseModal').classList.add('hidden');
+      });
+      grid.appendChild(card);
+    });
+
+    (window.STUDYHUB_UPCOMING || []).forEach((u) => {
+      const card = document.createElement('div');
+      card.className = 'course-card coming-soon';
+      card.innerHTML = `
+        <div class="course-card-top">
+          <strong>${u.code}</strong>
+          <span class="res-tag">Modüler Yuva</span>
+        </div>
+        <h3>${u.title}</h3>
+        <p>${u.description}</p>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function openPackageStudio(tab = 'import') {
+    $('courseModal').classList.add('hidden');
+    $('packageModal').classList.remove('hidden');
+    $('aiPromptPreview').textContent = AI_PROMPT_TEXT;
+    $('importFeedback').classList.add('hidden');
+    switchPackageTab(tab);
+    renderExportCourseList();
+  }
+
+  function switchPackageTab(tab) {
+    document.querySelectorAll('.pkg-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.pkgtab === tab);
+    });
+    $('pkgPanelImport').classList.toggle('hidden', tab !== 'import');
+    $('pkgPanelSchema').classList.toggle('hidden', tab !== 'schema');
+    $('pkgPanelExport').classList.toggle('hidden', tab !== 'export');
+  }
+
+  function renderExportCourseList() {
+    const list = $('exportCourseList');
+    list.innerHTML = '';
+    getAllCourses().forEach((c) => {
+      const total = c.modules.reduce((acc, m) => acc + m.lessons.length, 0);
+      const row = document.createElement('div');
+      row.className = 'export-row';
+      row.innerHTML = `
+        <div>
+          <strong>${c.title}</strong>
+          <small>${c.modules.length} modül • ${total} ders ${c.isCustom ? '• Özel Paket' : '• Yerleşik'}</small>
+        </div>
+        <button class="btn btn-outline btn-sm">.json İndir</button>
+      `;
+      row.querySelector('button').addEventListener('click', () => {
+        downloadCoursePackage(c);
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function showImportFeedback(type, msg) {
+    const box = $('importFeedback');
+    box.className = `feedback-box ${type}`;
+    box.textContent = msg;
+    box.classList.remove('hidden');
+  }
+
+  function handleImportCourseJson(rawText) {
+    if (!rawText || !rawText.trim()) {
+      showImportFeedback('error', 'Lütfen bir JSON dosyası seçin veya JSON içeriğini yapıştırın.');
+      return;
+    }
+    let parsed;
+    try {
+      // Strip optional markdown code fences if pasted straight from an AI chat
+      const cleaned = rawText.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+      parsed = JSON.parse(cleaned);
+    } catch (err) {
+      showImportFeedback('error', `JSON sözdizimi hatası: ${err.message}`);
+      return;
+    }
+
+    const result = StudyStorage.normalizeCoursePackage(parsed);
+    if (!result.ok) {
+      showImportFeedback('error', `Şema hatası: ${result.error}`);
+      return;
+    }
+
+    StudyStorage.upsertCustomCourse(state, result.course);
+    showImportFeedback('success', `✓ "${result.course.title}" başarıyla eklendi! Derse geçiliyor...`);
+    renderExportCourseList();
+    setTimeout(() => {
+      $('packageModal').classList.add('hidden');
+      $('importCourseTextarea').value = '';
+      loadCourse(result.course.id);
+    }, 700);
+  }
+
+  function flashSaved() {
+    const ind = $('saveIndicator');
+    ind.textContent = '● Kaydedildi';
+  }
+
+  function closeMobileSidebar() {
+    $('sidebar').classList.remove('open');
+    $('sidebarBackdrop').classList.remove('open');
+  }
+
+  function setFocusMode(enabled) {
+    document.body.classList.toggle('focus-mode', enabled);
+    $('focusFloatingBar').classList.toggle('hidden', !enabled);
+    if (enabled) closeMobileSidebar();
+  }
+
+  function toggleSidebar() {
+    if (window.innerWidth <= 960) {
+      $('sidebar').classList.toggle('open');
+      $('sidebarBackdrop').classList.toggle('open');
+    } else {
+      document.body.classList.toggle('sidebar-collapsed');
+    }
+  }
+
+  function bindGlobalEvents() {
+    // Theme toggle
+    $('themeToggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    // Sidebar toggle (desktop collapse + mobile drawer)
+    $('sidebarToggle').addEventListener('click', toggleSidebar);
+    $('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    // Focus Mode (hides both topbar and sidebar)
+    $('focusToggleBtn').addEventListener('click', () => {
+      setFocusMode(!document.body.classList.contains('focus-mode'));
+    });
+    $('exitFocusBtn').addEventListener('click', () => setFocusMode(false));
+
+    // Keyboard shortcuts: F = Focus Mode, S = Sidebar toggle, Esc = Exit Focus Mode
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'textarea' || tag === 'input') return;
+      if (e.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+        setFocusMode(false);
+      } else if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        setFocusMode(!document.body.classList.contains('focus-mode'));
+      } else if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (!document.body.classList.contains('focus-mode')) toggleSidebar();
+      }
+    });
+
+    // Filter chips
+    document.querySelectorAll('.filter-btn').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        sidebarFilter = chip.dataset.filter;
+        renderCurriculum();
+      });
+    });
+
+    // Content Tabs
+    document.querySelectorAll('.ctab').forEach((btn) => {
+      btn.addEventListener('click', () => switchContentTab(btn.dataset.ctab));
+    });
+    $('openWizardFromOverview').addEventListener('click', () => switchContentTab('wizard'));
+
+    // Lesson navigation & completion
+    $('toggleCompleteBtn').addEventListener('click', () => toggleLessonComplete(activeLessonId));
+    $('bottomPrevBtn').addEventListener('click', () => navigateLesson(-1));
+    $('nextLessonBtn').addEventListener('click', () => navigateLesson(1));
+    $('completeAndNextBtn').addEventListener('click', () => {
+      toggleLessonComplete(activeLessonId, true);
+      navigateLesson(1);
+    });
+
+    // Auto-save lesson notes
+    $('lessonNotes').addEventListener('input', (e) => {
+      $('noteStatus').textContent = 'Kaydediliyor...';
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(() => {
+        const cs = getCourseState();
+        cs.notes = cs.notes || {};
+        cs.notes[activeLessonId] = e.target.value;
+        StudyStorage.saveState(state);
+        $('noteStatus').textContent = '✓ Kaydedildi';
+        flashSaved();
+      }, 350);
+    });
+
+    // Course Switcher Modal
+    $('courseSwitcherBtn').addEventListener('click', () => {
+      renderCourseModal();
+      $('courseModal').classList.remove('hidden');
+    });
+    $('brandHomeBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      renderCourseModal();
+      $('courseModal').classList.remove('hidden');
+    });
+    $('closeCourseModal').addEventListener('click', () => $('courseModal').classList.add('hidden'));
+    $('courseModal').addEventListener('click', (e) => {
+      if (e.target.id === 'courseModal') $('courseModal').classList.add('hidden');
+    });
+
+    // Course Package Studio Modal
+    $('openPackageStudioBtn').addEventListener('click', () => openPackageStudio('import'));
+    $('closePackageModal').addEventListener('click', () => $('packageModal').classList.add('hidden'));
+    $('packageModal').addEventListener('click', (e) => {
+      if (e.target.id === 'packageModal') $('packageModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.pkg-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchPackageTab(btn.dataset.pkgtab));
+    });
+    $('importCourseFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        $('importCourseTextarea').value = reader.result;
+        handleImportCourseJson(reader.result);
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+    $('importCourseSubmitBtn').addEventListener('click', () => {
+      handleImportCourseJson($('importCourseTextarea').value);
+    });
+    $('copyAiPromptBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(AI_PROMPT_TEXT);
+        const btn = $('copyAiPromptBtn');
+        const old = btn.textContent;
+        btn.textContent = '✓ Kopyalandı!';
+        setTimeout(() => (btn.textContent = old), 1800);
+      } catch (_) {
+        alert('Kopyalama başarısız; aşağıdaki kutudan manuel kopyalayabilirsin.');
+      }
+    });
+    $('downloadSchemaBtn').addEventListener('click', () => {
+      downloadJsonFile(AI_SCHEMA_TEMPLATE, 'studyhub-ders-semasi.json');
+    });
+
+    // Backup Modal
+    $('backupBtn').addEventListener('click', () => $('backupModal').classList.remove('hidden'));
+    $('closeBackupModal').addEventListener('click', () => $('backupModal').classList.add('hidden'));
+    $('backupModal').addEventListener('click', (e) => {
+      if (e.target.id === 'backupModal') $('backupModal').classList.add('hidden');
+    });
+
+    $('exportProgressBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `studyhub-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $('importProgressInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = imported;
+          StudyStorage.saveState(state);
+          loadCourse(state.activeCourseId || 'mat203');
+          $('backupModal').classList.add('hidden');
+        } catch (_) {
+          alert('Geçersiz yedek dosyası.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    $('resetProgressBtn').addEventListener('click', () => {
+      if (!confirm(`${currentCourse.code} dersindeki tüm ilerleme işaretleri sıfırlansın mı?`)) return;
+      const cs = getCourseState();
+      cs.completed = [];
+      StudyStorage.saveState(state);
+      renderCurriculum();
+      updateProgressUI();
+      updateCompleteButtonUI();
+      $('backupModal').classList.add('hidden');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
