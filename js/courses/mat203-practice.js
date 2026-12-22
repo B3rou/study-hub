@@ -36,6 +36,19 @@ window.MAT203_PRACTICE = {
         <div>$$\\det(A - \\lambda I) = (2 - \\lambda)\\det\\begin{bmatrix} 3-\\lambda & 1 \\\\ 2 & 4-\\lambda \\end{bmatrix} = (2 - \\lambda)\\bigl((3-\\lambda)(4-\\lambda) - 2\\bigr)$$</div>
         <div>$$(2 - \\lambda)(\\lambda^2 - 7\\lambda + 10) = (2 - \\lambda)(\\lambda - 5)(\\lambda - 2) = 0 \\implies \\lambda = 2,\\; 2,\\; 5$$</div>
       `
+    },
+    {
+      id: 'p-0-1-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$$A = \\begin{bmatrix} 2 & 0 & 1 & 0 \\\\ 0 & 3 & 0 & 1 \\\\ 1 & 0 & 2 & 0 \\\\ 0 & 2 & 0 & 4 \\end{bmatrix}$$ $4\\times 4$ matrisinin determinantını kofaktör açılımıyla hesaplayın.',
+      solution: `
+        <p>1. satırdan kofaktör açalım ($a_{11}=2$ artı, $a_{13}=1$ artı):</p>
+        <div>$$\\det(A) = 2\\det\\begin{bmatrix} 3 & 0 & 1 \\\\ 0 & 2 & 0 \\\\ 2 & 0 & 4 \\end{bmatrix} + 1\\det\\begin{bmatrix} 0 & 3 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 2 & 4 \\end{bmatrix}$$</div>
+        <p>Her iki $3\\times 3$ matrisi de 2. satırından açarsak:<br>
+        1. minör $= +2(3\\cdot 4 - 1\\cdot 2) = 20$, &nbsp; 2. minör $= -1(3\\cdot 4 - 1\\cdot 2) = -10$.</p>
+        <div>$$\\det(A) = 2(20) + 1(-10) = 30$$</div>
+      `
     }
   ],
 
@@ -70,6 +83,16 @@ window.MAT203_PRACTICE = {
       solution: `
         <p>Bir kare matrisin tersinin olmaması $\\det(A) = 0$ şartına eşdeğerdir:</p>
         <div>$$\\det(A) = 6 - 2a = 0 \\implies a = 3$$</div>
+      `
+    },
+    {
+      id: 'p-0-2-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        'Teorik kontrol: a) $A$ simetrik bir matris ise $\\operatorname{adj}(A)$ (ek matrisi) de simetrik midir?<br>b) Bir kare matrisin her elemanına $3$ eklenerek $B$ elde edilirse $\\det(B) = \\det(A) + 3$ olur mu?',
+      solution: `
+        <p><strong>a) Evet, simetriktir:</strong> $A = A^T$ ise her $(i,j)$ için $M_{ij}$ alt matrisi $M_{ji}$ alt matrisinin transpozudur; transpoz determinantı değiştirmediğinden $C_{ij} = C_{ji}$, dolayısıyla $\\operatorname{adj}(A) = C^T = C$ simetrik olur.</p>
+        <p><strong>b) Hayır, doğru DEĞİLDİR:</strong> Karşı örnek: $A = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$ için $\\det(A) = 1$, ama her elemana $3$ ekleyince $B = \\begin{bmatrix}4&3\\\\3&4\\end{bmatrix}$ ve $\\det(B) = 16 - 9 = 7 \\neq 1 + 3$.</p>
       `
     }
   ],
@@ -106,6 +129,29 @@ window.MAT203_PRACTICE = {
         <p><strong>Hayır, alt uzay DEĞİLDİR.</strong></p>
         <p>Sıfır vektörü içindedir ve skaler çarpmaya kapalıdır; ancak <strong>toplamaya kapalı değildir</strong>: $u = (1, 0) \\in W$ ve $v = (0, 1) \\in W$ iken $u + v = (1, 1)$ için $1 \\cdot 1 = 1 \\neq 0 \\implies u + v \\notin W$.</p>
       `
+    },
+    {
+      id: 'p-1-2-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        'Sabit $z = \\begin{bmatrix}1\\\\1\\end{bmatrix}$ vektörü için $W = \\{A \\in M_{2\\times 2} : Az = \\mathbf{0}\\}$ kümesi $M_{2\\times 2}$ uzayının bir alt uzayı mıdır?',
+      solution: `
+        <p><strong>Evet, alt uzaydır:</strong></p>
+        <p>1) Sıfır matrisi $0 \\cdot z = \\mathbf{0} \\implies 0 \\in W$.<br>
+        2) $A, B \\in W$ ise $(A + B)z = Az + Bz = \\mathbf{0} + \\mathbf{0} = \\mathbf{0} \\implies A + B \\in W$.<br>
+        3) $k \\in \\mathbb{R}$ için $(kA)z = k(Az) = k\\mathbf{0} = \\mathbf{0} \\implies kA \\in W$.</p>
+      `
+    },
+    {
+      id: 'p-1-2-5',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$M_{n\\times n}$ uzayında a) Üst üçgensel matrisler, b) Ters simetrik matrisler ($A^T = -A$), c) Tekil matrisler ($\\det A = 0$) kümelerinden hangileri alt uzaydır?',
+      solution: `
+        <p><strong>a) Üst üçgensel matrisler:</strong> Alt uzaydır (sıfır matrisi üst üçgenseldir; toplam ve skaler katı da köşegen altını sıfır bırakır).<br>
+        <strong>b) Ters simetrik matrisler:</strong> Alt uzaydır ($0^T=-0$, $(A+B)^T = -(A+B)$, $(kA)^T = -(kA)$).<br>
+        <strong>c) Tekil matrisler:</strong> Alt uzay <strong>DEĞİLDİR</strong> (toplamaya kapalı değil: $\\det\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}=0$ ve $\\det\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}=0$ iken toplamları $I$'dır ve $\\det(I)=1$).</p>
+      `
     }
   ],
 
@@ -140,6 +186,27 @@ window.MAT203_PRACTICE = {
       solution: `
         <p><strong>Hayır, reel vektör uzayı DEĞİLDİR.</strong></p>
         <p><strong>Skaler çarpmaya kapalılık ($K_2$)</strong> bozulur: $u = (0, 2) \\in V$ ve $k = -1$ için $(-1)(0, 2) = (0, -2) \\notin V$ (çünkü $-2 < 0$). Ayrıca toplamsal ters de kümede yoktur.</p>
+      `
+    },
+    {
+      id: 'p-1-1-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        'Derecesi <strong>tam olarak 2</strong> olan polinomların kümesi $V = \\{ax^2 + bx + c : a \\neq 0\\}$ standart toplama ve skaler çarpma altında kapalı mıdır? Vektör uzayı mıdır?',
+      solution: `
+        <p><strong>Hayır, ikisine de kapalı değildir ve vektör uzayı DEĞİLDİR:</strong></p>
+        <p>• <strong>Toplama kapalılığı ($K_1$) bozulur:</strong> $p(x) = x^2 + 1 \\in V$ ve $q(x) = -x^2 + 2 \\in V$ iken $p(x) + q(x) = 3 \\notin V$ (derecesi 0'a düştü).<br>
+        • <strong>Skaler kapalılık ($K_2$) bozulur:</strong> $k = 0$ için $0 \\cdot (x^2) = 0 \\notin V$.</p>
+      `
+    },
+    {
+      id: 'p-1-1-5',
+      level: 'Uygulama Kalıbı',
+      question:
+        'Pozitif reel sayılar $V = \\mathbb{R}^+$ üzerinde $u \\oplus v = uv - 1$ ve $k \\odot v = v$ işlemleri tanımlansın. Bu yapı reel vektör uzayı mıdır?',
+      solution: `
+        <p><strong>Hayır, vektör uzayı DEĞİLDİR.</strong></p>
+        <p><strong>Toplamaya kapalılık ($K_1$)</strong> bile bozulur: $u = 1 \\in \\mathbb{R}^+$ ve $v = 1 \\in \\mathbb{R}^+$ seçildiğinde $1 \\oplus 1 = 1\\cdot 1 - 1 = 0 \\notin \\mathbb{R}^+$. (Ayrıca dağılma aksiyomu da bozulur.)</p>
       `
     }
   ],
@@ -176,6 +243,20 @@ window.MAT203_PRACTICE = {
         <p><strong>Hayır, asla geremez.</strong></p>
         <p>$n$ boyutlu bir uzayı germek için <strong>en az $n$ vektör</strong> gerekir. $3$ vektör en fazla $3$ boyutlu bir alt uzayı gerebilir.</p>
       `
+    },
+    {
+      id: 'p-2-1-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$M_{2\\times 2}$ uzayında $A_1 = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix},\\; A_2 = \\begin{bmatrix}1&1\\\\0&0\\end{bmatrix},\\; A_3 = \\begin{bmatrix}0&0\\\\1&1\\end{bmatrix}$ verilsin. $B = \\begin{bmatrix}3&1\\\\1&2\\end{bmatrix}$ matrisi $\\operatorname{Span}\\{A_1, A_2, A_3\\}$ içinde midir?',
+      solution: `
+        <p>$c_1 A_1 + c_2 A_2 + c_3 A_3 = B$ eşitliğini eleman bazında yazalım:</p>
+        <p>• $(1,2)$ elemanı: $c_2 = 1$<br>
+        • $(2,1)$ elemanı: $c_3 = 1$<br>
+        • $(1,1)$ elemanı: $c_1 + c_2 = 3 \\implies c_1 = 2$<br>
+        • $(2,2)$ kontrolü: $c_1 + c_3 = 2 + 1 = 3 \\neq 2$ (çelişki!).</p>
+        <p>Sistem tutarsız olduğundan $B \\notin \\operatorname{Span}\\{A_1, A_2, A_3\\}$.</p>
+      `
     }
   ],
 
@@ -210,6 +291,16 @@ window.MAT203_PRACTICE = {
         <p>Katsayı matrisini $\\{1, x, x^2\\}$ tabanına göre yazalım:</p>
         <div>$$\\det\\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & -1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} = 1 \\cdot (-1 - 1) = -2 \\neq 0$$</div>
         <p>$\\det \\neq 0$ olduğu için $S$ <strong>lineer bağımsızdır</strong> (hatta $P_2$ için bir tabandır).</p>
+      `
+    },
+    {
+      id: 'p-2-2-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$P_1$ uzayındaki $\\{t + 2,\\; 3t + c^2 - 3\\}$ kümesinin hangi $c \\in \\mathbb{R}$ değerleri için <strong>lineer bağımsız</strong> olduğunu bulun.',
+      solution: `
+        <p>Standart $\\{1, t\\}$ tabanına göre katsayı matrisinin determinantı sıfırdan farklı olmalıdır:</p>
+        <div>$$\\det\\begin{bmatrix} 2 & c^2 - 3 \\\\ 1 & 3 \\end{bmatrix} = 6 - (c^2 - 3) = 9 - c^2 \\neq 0 \\implies c \\neq 3 \\text{ ve } c \\neq -3$$</div>
       `
     }
   ],
@@ -246,6 +337,29 @@ window.MAT203_PRACTICE = {
         <p>Yanına standart taban vektörü $e_1 = (1, 0, 0)$ (veya $e_3 = (0, 0, 1)$) ekleyip determinantı kontrol edelim:</p>
         <div>$$\\det\\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{bmatrix} = 1 \\neq 0$$</div>
         <p>Dolayısıyla $\\{(1, 1, 0),\\; (0, 1, 1),\\; (0, 0, 1)\\}$ kümesi $\\mathbb{R}^3$ için bir tabandır.</p>
+      `
+    },
+    {
+      id: 'p-2-3-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$P_3$ uzayında $b = 2a + d$ ve $c = a - b$ şartlarını sağlayan tüm $a t^3 + b t^2 + c t + d$ polinomlarının alt uzayı için taban ve boyut bulun.',
+      solution: `
+        <p>$b = 2a + d$ ifadesini $c$'de yerine yazalım: $c = a - (2a + d) = -a - d$.</p>
+        <div>$$p(t) = a t^3 + (2a + d)t^2 + (-a - d)t + d = a(t^3 + 2t^2 - t) + d(t^2 - t + 1)$$</div>
+        <p>İki polinom birbirinin katı olmadığından bağımsızdır; <strong>Taban:</strong> $\\{t^3 + 2t^2 - t,\\; t^2 - t + 1\\}$, <strong>Boyut:</strong> $2$.</p>
+      `
+    },
+    {
+      id: 'p-2-3-5',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$W = \\{(a + c,\\; a - b,\\; b + c,\\; -a + b)^T : a, b, c \\in \\mathbb{R}\\} \\subseteq \\mathbb{R}^4$ alt uzayının tabanını ve boyutunu bulun. (Dikkat: çıkan vektörlerin bağımsızlığını kontrol et!)',
+      solution: `
+        <p>Parametrelere göre parçalayalım:</p>
+        <div>$$v = a\\begin{bmatrix}1\\\\1\\\\0\\\\-1\\end{bmatrix} + b\\begin{bmatrix}0\\\\-1\\\\1\\\\1\\end{bmatrix} + c\\begin{bmatrix}1\\\\0\\\\1\\\\0\\end{bmatrix}$$</div>
+        <p><strong>Tuzak kontrolü:</strong> $v_1 + v_2 = (1, 0, 1, 0)^T = v_3$! Yani $v_3$ gereksiz (bağımlı) vektördür.<br>
+        <strong>Taban:</strong> $\\{(1, 1, 0, -1)^T,\\; (0, -1, 1, 1)^T\\}$, <strong>Boyut:</strong> $\\dim(W) = 2$ (3 değil!).</p>
       `
     }
   ],
@@ -348,6 +462,29 @@ window.MAT203_PRACTICE = {
         <p><strong>Hayır, iç çarpım DEĞİLDİR.</strong></p>
         <p><strong>Pozitif tanımlılık (4. aksiyom)</strong> bozulur: $u = (0, 1)$ için $\\langle u, u\\rangle = 0 - 2(1)^2 = -2 < 0$.</p>
       `
+    },
+    {
+      id: 'p-4-1-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$C[0,1]$ uzayında $\\langle f, g\\rangle = \\int_0^1 f(t)g(t)\\,dt$ iç çarpımı için $f(t) = 1$ ve $g(t) = 2t + 1$ fonksiyonları arasındaki <strong>açının kosinüsünü ($\\cos\\theta$)</strong> ve <strong>uzaklığı ($d(f,g)$)</strong> bulun.',
+      solution: `
+        <p>1) İç çarpım ve normlar:<br>
+        $\\langle f, g\\rangle = \\int_0^1 (2t + 1)\\,dt = 1 + 1 = 2$, &nbsp; $\\|f\\| = 1$,<br>
+        $\\|g\\|^2 = \\int_0^1 (4t^2 + 4t + 1)\\,dt = \\frac{4}{3} + 2 + 1 = \\frac{13}{3} \\implies \\|g\\| = \\sqrt{\\frac{13}{3}}$.</p>
+        <div>$$\\cos\\theta = \\frac{2}{1 \\cdot \\sqrt{13/3}} = \\frac{2\\sqrt{3}}{\\sqrt{13}}, \\qquad d(f, g) = \\|g - f\\| = \\|2t\\| = \\sqrt{\\int_0^1 4t^2\\,dt} = \\frac{2}{\\sqrt{3}}$$</div>
+      `
+    },
+    {
+      id: 'p-4-1-5',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$\\mathbb{R}^3$\'te $u = \\left(\\frac{1}{\\sqrt{2}},\\; 0,\\; \\frac{1}{\\sqrt{2}}\\right)^T$ ve $v = \\left(a,\\; \\frac{1}{\\sqrt{2}},\\; b\\right)^T$ vektörlerinin <strong>ortonormal (birim dik)</strong> bir küme oluşturması için $a$ ve $b$ değerlerini bulun.',
+      solution: `
+        <p>1) Diklik şartı $\\langle u, v\\rangle = 0$: $\\frac{a}{\\sqrt{2}} + 0 + \\frac{b}{\\sqrt{2}} = 0 \\implies b = -a$.<br>
+        2) Birim uzunluk şartı $\\|v\\|^2 = 1$:</p>
+        <div>$$a^2 + \\frac{1}{2} + (-a)^2 = 1 \\implies 2a^2 = \\frac{1}{2} \\implies a = \\pm\\frac{1}{2},\\; b = \\mp\\frac{1}{2}$$</div>
+      `
     }
   ],
 
@@ -421,6 +558,31 @@ window.MAT203_PRACTICE = {
         <div>$$\\int_0^1 (a + bt + ct^2)\\,dt = a + \\frac{b}{2} + \\frac{c}{3} = 0 \\implies a = -\\frac{b}{2} - \\frac{c}{3}$$</div>
         <div>$$p(t) = b\\left(t - \\frac{1}{2}\\right) + c\\left(t^2 - \\frac{1}{3}\\right)$$</div>
         <p><strong>Taban:</strong> $\\left\\{t - \\frac{1}{2},\\; t^2 - \\frac{1}{3}\\right\\}$, <strong>Boyut:</strong> $\\dim(W^\\perp) = 2$ (kontrol: $1 + 2 = 3 = \\dim P_2$).</p>
+      `
+    },
+    {
+      id: 'p-4-2-4',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$W = \\{(a,\\; a + b,\\; b)^T : a, b \\in \\mathbb{R}\\} \\subseteq \\mathbb{R}^3$ alt uzayı için standart iç çarpımla bir <strong>ortonormal taban</strong> bulun.',
+      solution: `
+        <p>1) Önce $W$ için taban çıkaralım: $u_1 = (1, 1, 0)^T,\\; u_2 = (0, 1, 1)^T$.<br>
+        2) Gram-Schmidt: $v_1 = (1, 1, 0)^T$ ($\\|v_1\\| = \\sqrt{2}$),<br>
+        $v_2 = (0, 1, 1)^T - \\frac{1}{2}(1, 1, 0)^T = (-\\frac{1}{2}, \\frac{1}{2}, 1)^T$ (kesirsiz hali $(-1, 1, 2)^T$, normu $\\sqrt{6}$).</p>
+        <div>$$q_1 = \\frac{1}{\\sqrt{2}}\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}, \\qquad q_2 = \\frac{1}{\\sqrt{6}}\\begin{bmatrix}-1\\\\1\\\\2\\end{bmatrix}$$</div>
+      `
+    },
+    {
+      id: 'p-4-2-5',
+      level: 'Uygulama Kalıbı',
+      question:
+        '$P_2$ uzayında $\\langle p, q\\rangle = \\int_0^1 p(t)q(t)\\,dt$ iç çarpımı için $W = \\operatorname{Span}\\{t + 1,\\; t - 1\\}$ alt uzayına bir <strong>ortonormal taban</strong> bulun.',
+      solution: `
+        <p>1) $v_1(t) = t + 1$: $\\langle v_1, v_1\\rangle = \\int_0^1 (t^2 + 2t + 1)\\,dt = \\frac{7}{3} \\implies \\|v_1\\| = \\sqrt{\\frac{7}{3}}$.<br>
+        2) $\\langle t - 1, t + 1\\rangle = \\int_0^1 (t^2 - 1)\\,dt = -\\frac{2}{3}$:</p>
+        <div>$$v_2(t) = (t - 1) - \\frac{-2/3}{7/3}(t + 1) = \\frac{9t - 5}{7}$$</div>
+        <p>Kesirsiz $v_2'(t) = 9t - 5$ için $\\|v_2'\\|^2 = \\int_0^1 (81t^2 - 90t + 25)\\,dt = 27 - 45 + 25 = 7 \\implies \\|v_2'\\| = \\sqrt{7}$.</p>
+        <div>$$q_1(t) = \\sqrt{\\frac{3}{7}}(t + 1), \\qquad q_2(t) = \\frac{9t - 5}{\\sqrt{7}}$$</div>
       `
     }
   ],
