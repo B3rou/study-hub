@@ -14,6 +14,14 @@ window.STUDYHUB_WIZARDS = Object.assign(
   window.MAT203_WIZARD || {}
 );
 
+/**
+ * Built-in Reading Summary Registry (lessonId -> HTML text summary)
+ */
+window.STUDYHUB_NOTES = Object.assign(
+  {},
+  window.MAT203_NOTES || {}
+);
+
 window.STUDYHUB_UPCOMING = [
   {
     code: '+ YENİ',

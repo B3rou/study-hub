@@ -131,6 +131,7 @@
             <button class="ctab" data-ctab="resources" role="tab">Kaynaklar <span class="tab-count" id="tabResourcesCount">0</span></button>
             <button class="ctab" data-ctab="notes" role="tab">Notlarım</button>
             <button class="ctab ctab-help" data-ctab="wizard" role="tab">Takıldım?</button>
+            <button class="ctab" data-ctab="reading" role="tab">Konu Özeti</button>
           </div>
 
           <!-- Tab 1: Overview (Subtitle + Exam Hints + Key Formulas) -->
@@ -184,6 +185,18 @@
           <!-- Tab 5: Interactive Diagnostic Wizard -->
           <div class="ctab-panel hidden" id="panelWizard">
             <div id="wizardContainer" class="wizard-box"></div>
+          </div>
+
+          <!-- Tab 6: Full Text Reading Summary + AI Explain Prompt -->
+          <div class="ctab-panel hidden" id="panelReading">
+            <article id="readingSummaryBody" class="reading-article"></article>
+            <div class="wizard-ai-panel" id="readingAiBox">
+              <div class="wizard-ai-header">
+                <strong>Bu konuyu kişisel yapay zekana sıfırdan anlattır:</strong>
+                <button type="button" class="btn btn-primary btn-sm" id="copyReadingPromptBtn">Promptu Kopyala</button>
+              </div>
+              <textarea class="wizard-prompt-text" id="readingPromptArea" rows="3" readonly></textarea>
+            </div>
           </div>
         </section>
 
@@ -297,6 +310,7 @@
 
   <script src="js/storage.js"></script>
   <script src="js/courses/mat203-wizard.js"></script>
+  <script src="js/courses/mat203-notes.js"></script>
   <script src="js/courses/mat203.js"></script>
   <script src="js/courses/index.js"></script>
   <script src="js/app.js"></script>

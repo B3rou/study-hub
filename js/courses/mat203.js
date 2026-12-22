@@ -106,8 +106,11 @@ window.COURSE_MAT203 = {
             { name: 'Uygulama 6.pdf — Ek Matris ile Ters Alma', tag: 'Uygulama' }
           ],
           summary: `
-            <div class="formula-box">$$A^{-1} = \\frac{1}{\\det(A)}\\,\\operatorname{adj}(A), \\qquad \\operatorname{adj}(A) = C^{T}$$
-$$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$$</div>
+            <div class="formula-box formula-stack">
+              <div>$$A^{-1} = \\frac{1}{\\det(A)}\\,\\operatorname{adj}(A)$$</div>
+              <div>$$\\operatorname{adj}(A) = C^{T}$$</div>
+              <div>$$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$$</div>
+            </div>
             <p>Sınavda $A \\cdot A^{-1} = I$ çarpımının ilk satırını kontrol ederek sonucunu saniyeler içinde doğrulayabilirsin.</p>
           `
         }
@@ -143,8 +146,16 @@ $$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\be
           ],
           summary: `
             <p>Bir kümenin reel vektör uzayı olması için toplama ile skaler çarpmaya göre kapalı olması ve aşağıdaki <strong>8 aksiyomu</strong> sağlaması gerekir.</p>
-            <div class="formula-box">1) $u + v = v + u$ &nbsp;&nbsp; 2) $(u + v) + w = u + (v + w)$ &nbsp;&nbsp; 3) $u + \\mathbf{0} = u$ &nbsp;&nbsp; 4) $u + (-u) = \\mathbf{0}$<br>
-5) $c(u + v) = cu + cv$ &nbsp;&nbsp; 6) $(c + d)u = cu + du$ &nbsp;&nbsp; 7) $c(du) = (cd)u$ &nbsp;&nbsp; 8) $1 \\cdot u = u$</div>
+            <div class="formula-box formula-stack">
+              <div><strong>1) Değişme:</strong> $u + v = v + u$</div>
+              <div><strong>2) Birleşme:</strong> $(u + v) + w = u + (v + w)$</div>
+              <div><strong>3) Sıfır elemanı:</strong> $u + \\mathbf{0} = u$</div>
+              <div><strong>4) Toplamsal ters:</strong> $u + (-u) = \\mathbf{0}$</div>
+              <div><strong>5) Skaler dağılma:</strong> $c(u + v) = cu + cv$</div>
+              <div><strong>6) Vektör dağılma:</strong> $(c + d)u = cu + du$</div>
+              <div><strong>7) Skaler birleşme:</strong> $c(du) = (cd)u$</div>
+              <div><strong>8) Birim skaler:</strong> $1 \\cdot u = u$</div>
+            </div>
             <p>Vektör uzayı olmadığını göstermek için aksiyomu bozan <strong>tek bir somut sayısal örnek</strong> vermek yeterlidir.</p>
           `
         },
@@ -174,9 +185,11 @@ $$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\be
           ],
           summary: `
             <p>$W \\subseteq V$ alt kümesinin alt uzay olması için şu <strong>3 şartı</strong> sağlaması gerekir:</p>
-            <div class="formula-box">1) $\\mathbf{0} \\in W$ &nbsp;(sıfır vektörü kümededir)<br>
-2) $u, v \\in W \\implies u + v \\in W$ &nbsp;(toplamaya kapalıdır)<br>
-3) $u \\in W,\\; k \\in \\mathbb{R} \\implies k u \\in W$ &nbsp;(skaler çarpmaya kapalıdır)</div>
+            <div class="formula-box formula-stack">
+              <div><strong>1)</strong> $\\mathbf{0} \\in W$ (sıfır vektörü kümededir)</div>
+              <div><strong>2)</strong> $u, v \\in W \\implies u + v \\in W$ (toplamaya kapalıdır)</div>
+              <div><strong>3)</strong> $u \\in W,\\; k \\in \\mathbb{R} \\implies k u \\in W$ (skaler çarpmaya kapalıdır)</div>
+            </div>
           `
         }
       ]
@@ -275,7 +288,12 @@ $$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\be
           ],
           summary: `
             <p>Bir kümenin taban olması için hem lineer bağımsız olması hem de uzayı germesi gerekir.</p>
-            <div class="formula-box">$\\dim(\\mathbb{R}^n) = n$ &nbsp;|&nbsp; $\\dim(P_n) = n + 1$ &nbsp;|&nbsp; $\\dim(M_{m\\times n}) = m \\cdot n$ &nbsp;|&nbsp; $\\dim(\\text{Simetrik } M_{3\\times 3}) = 6$</div>
+            <div class="formula-box formula-stack">
+              <div>$\\dim(\\mathbb{R}^n) = n$</div>
+              <div>$\\dim(P_n) = n + 1$</div>
+              <div>$\\dim(M_{m\\times n}) = m \\cdot n$</div>
+              <div>$\\dim(\\text{Simetrik } M_{3\\times 3}) = 6$</div>
+            </div>
             <p>Boyutu $n$ olan bir uzayda elinde tam $n$ vektör varsa, yalnızca lineer bağımsız olduğunu göstermek taban olması için yeterlidir.</p>
           `
         }
@@ -312,8 +330,10 @@ $$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\be
             { name: '14 Ara — Lineer bilgisayar 2.pdf', tag: 'Teorik' }
           ],
           summary: `
-            <div class="formula-box">$\\operatorname{Row}(A)$ tabanı $=$ RREF'in sıfır olmayan satırları ($\\dim = r$)<br>
-$\\operatorname{Col}(A)$ tabanı $=$ RREF'te pivot bulunan sütunların <strong>orijinal $A$</strong> matrisindeki halleri ($\\dim = r$)</div>
+            <div class="formula-box formula-stack">
+              <div><strong>Satır Uzayı:</strong> $\\operatorname{Row}(A)$ tabanı = RREF'in sıfır olmayan satırları ($\\dim = r$)</div>
+              <div><strong>Sütun Uzayı:</strong> $\\operatorname{Col}(A)$ tabanı = RREF'te pivot bulunan sütunların <strong>orijinal $A$</strong> matrisindeki halleri ($\\dim = r$)</div>
+            </div>
           `
         },
         {
@@ -340,8 +360,10 @@ $\\operatorname{Col}(A)$ tabanı $=$ RREF'te pivot bulunan sütunların <strong>
           ],
           summary: `
             <p>$m \\times n$ boyutlu ve rankı $r$ olan bir $A$ matrisi için dört temel alt uzay iki dik çift oluşturur:</p>
-            <div class="formula-box">$\\mathbb{R}^n$ içinde: $\\operatorname{Row}(A)\\;(\\dim = r) \\;\\perp\\; \\operatorname{Null}(A)\\;(\\dim = n - r)$<br>
-$\\mathbb{R}^m$ içinde: $\\operatorname{Col}(A)\\;(\\dim = r) \\;\\perp\\; \\operatorname{Null}(A^T)\\;(\\dim = m - r)$</div>
+            <div class="formula-box formula-stack">
+              <div><strong>$\\mathbb{R}^n$ içinde:</strong> $\\operatorname{Row}(A)\\;(\\dim = r) \\;\\perp\\; \\operatorname{Null}(A)\\;(\\dim = n - r)$</div>
+              <div><strong>$\\mathbb{R}^m$ içinde:</strong> $\\operatorname{Col}(A)\\;(\\dim = r) \\;\\perp\\; \\operatorname{Null}(A^T)\\;(\\dim = m - r)$</div>
+            </div>
             <div class="diagram-box">
               <svg viewBox="0 0 540 190" width="520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4 Temel Alt Uzay Diyagramı">
                 <rect x="20" y="20" width="175" height="66" rx="6" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5"/>
@@ -413,8 +435,13 @@ $\\mathbb{R}^m$ içinde: $\\operatorname{Col}(A)\\;(\\dim = r) \\;\\perp\\; \\op
             { name: 'Uygulama 10.pdf — C[0,1] İntegral İç Çarpımı (M_nn hariç)', tag: 'Uygulama' }
           ],
           summary: `
-            <div class="formula-box">$\\|u\\| = \\sqrt{\\langle u, u\\rangle}, \\qquad d(u,v) = \\|u - v\\|, \\qquad u \\perp v \\iff \\langle u, v\\rangle = 0, \\qquad \\cos\\theta = \\dfrac{\\langle u, v\\rangle}{\\|u\\|\\,\\|v\\|}$</div>
-            <div class="formula-box">$$\\langle p(t), q(t)\\rangle = \\int_{0}^{1} p(t)\\,q(t)\\,dt$$</div>
+            <div class="formula-box formula-stack">
+              <div><strong>Norm (Uzunluk):</strong> $\\|u\\| = \\sqrt{\\langle u, u\\rangle}$</div>
+              <div><strong>Uzaklık:</strong> $d(u, v) = \\|u - v\\|$</div>
+              <div><strong>Diklik:</strong> $u \\perp v \\iff \\langle u, v\\rangle = 0$</div>
+              <div><strong>Açı:</strong> $\\cos\\theta = \\dfrac{\\langle u, v\\rangle}{\\|u\\|\\,\\|v\\|}$</div>
+              <div><strong>Polinom İntegral İç Çarpımı:</strong> $\\langle p(t), q(t)\\rangle = \\displaystyle\\int_{0}^{1} p(t)\\,q(t)\\,dt$</div>
+            </div>
           `
         },
         {
@@ -443,8 +470,12 @@ $\\mathbb{R}^m$ içinde: $\\operatorname{Col}(A)\\;(\\dim = r) \\;\\perp\\; \\op
             { name: 'Uygulama 10.pdf — Gram-Schmidt Soruları', tag: 'Uygulama' }
           ],
           summary: `
-            <div class="formula-box">$$v_1 = u_1, \\qquad v_2 = u_2 - \\frac{\\langle u_2, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1, \\qquad v_3 = u_3 - \\frac{\\langle u_3, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1 - \\frac{\\langle u_3, v_2\\rangle}{\\langle v_2, v_2\\rangle} v_2$$
-Ortonormalleştirme: $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
+            <div class="formula-box formula-stack">
+              <div>$$v_1 = u_1$$</div>
+              <div>$$v_2 = u_2 - \\frac{\\langle u_2, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1$$</div>
+              <div>$$v_3 = u_3 - \\frac{\\langle u_3, v_1\\rangle}{\\langle v_1, v_1\\rangle} v_1 - \\frac{\\langle u_3, v_2\\rangle}{\\langle v_2, v_2\\rangle} v_2$$</div>
+              <div><strong>Ortonormalleştirme:</strong> $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
+            </div>
           `
         },
         {
@@ -522,7 +553,11 @@ Ortonormalleştirme: $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
             { name: '14 Ara — Lineer bilgisayar.pdf (s. 8: QR Tanımı & 4×3 Örnek)', tag: 'Teorik' }
           ],
           summary: `
-            <div class="formula-box">$$A = Q R \\qquad (Q: \\text{sütunları ortonormal},\\quad R = Q^{T} A \\text{ üst üçgensel})$$</div>
+            <div class="formula-box formula-stack">
+              <div>$$A = Q R$$</div>
+              <div><strong>$Q$ matrisi:</strong> Sütunları Gram-Schmidt ile elde edilen ortonormal vektörlerdir.</div>
+              <div><strong>$R$ matrisi:</strong> $R = Q^{T} A$ (üst üçgensel matristir).</div>
+            </div>
             <p>$Q$ kare ortogonal bir matris ise $Q^{-1} = Q^{T}$ eşitliği geçerlidir.</p>
           `
         }
@@ -560,7 +595,10 @@ Ortonormalleştirme: $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
             { name: '16 Ara — Ders Video Kaydı (Classroom Akış üzerinden eriş)', tag: 'Ders Kaydı' }
           ],
           summary: `
-            <div class="formula-box">$$A^{T} A \\hat{x} = A^{T} b \\implies \\hat{x} = (A^{T} A)^{-1} A^{T} b$$</div>
+            <div class="formula-box formula-stack">
+              <div>$$A^{T} A \\hat{x} = A^{T} b$$</div>
+              <div>$$\\hat{x} = (A^{T} A)^{-1} A^{T} b$$</div>
+            </div>
             <p>Doğru uydurmada ($y = c_0 + c_1 x$), $A$ matrisinin 1. sütunu hep $1$, 2. sütunu $x_i$ değerleri, $b$ vektörü ise $y_i$ değerleridir.</p>
             <div class="diagram-box">
               <svg viewBox="0 0 400 175" width="380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En Küçük Kareler Doğru Uydurma Diyagramı">
@@ -623,8 +661,10 @@ Ortonormalleştirme: $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
             { name: '20 Ara — Lineer bilgisayar 1.pdf (3×3, 4×4 Blok Matris)', tag: 'Teorik' }
           ],
           summary: `
-            <div class="formula-box">1) Karakteristik denklem: $\\det(A - \\lambda I) = 0$ denkleminden $\\lambda$ değerlerini bul.<br>
-2) Her $\\lambda$ için: $(A - \\lambda I)x = \\mathbf{0}$ sistemini çözerek özvektörleri bul.</div>
+            <div class="formula-box formula-stack">
+              <div><strong>1) Karakteristik denklem:</strong> $\\det(A - \\lambda I) = 0$ denkleminden $\\lambda$ değerlerini bul.</div>
+              <div><strong>2) Özvektör sistemi:</strong> Her $\\lambda$ için $(A - \\lambda I)x = \\mathbf{0}$ sistemini çözerek özvektörleri bul.</div>
+            </div>
             <p>Sağlama için $\\sum \\lambda_i = \\operatorname{tr}(A)$ ve $\\prod \\lambda_i = \\det(A)$ eşitliklerini kontrol edebilirsin.</p>
             <div class="diagram-box">
               <svg viewBox="0 0 420 155" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Özvektör Geometrik Anlamı">
@@ -709,8 +749,12 @@ Ortonormalleştirme: $q_i = \\dfrac{v_i}{\\|v_i\\|}$</div>
             { name: '20 Ara — Lineer bilgisayar 2.pdf (Köşegenleştirme & λ=0 örneği)', tag: 'Teorik' }
           ],
           summary: `
-            <div class="formula-box">$$P = \\begin{bmatrix} v_1 & v_2 & \\dots & v_n \\end{bmatrix}, \\qquad D = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\dots, \\lambda_n)$$
-$$P^{-1} A P = D \\iff A = P D P^{-1} \\implies A^{k} = P D^{k} P^{-1}$$</div>
+            <div class="formula-box formula-stack">
+              <div>$$P = \\begin{bmatrix} v_1 & v_2 & \\dots & v_n \\end{bmatrix}$$</div>
+              <div>$$D = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\dots, \\lambda_n)$$</div>
+              <div>$$P^{-1} A P = D \\iff A = P D P^{-1}$$</div>
+              <div>$$A^{k} = P D^{k} P^{-1}$$</div>
+            </div>
           `
         }
       ]
@@ -740,12 +784,14 @@ $$P^{-1} A P = D \\iff A = P D P^{-1} \\implies A^{k} = P D^{k} P^{-1}$$</div>
             { name: '14 Ara, 16 Ara ve 20 Ara Teorik Ders Örnekleri', tag: 'Prova' }
           ],
           summary: `
-            <div class="formula-box"><strong>Sınav Sabahı 5 Altın Kontrol:</strong><br>
-1) $\\dim(P_n) = n + 1$ eşitliğini unutma ($P_3$ boyutu $4$'tür).<br>
-2) $\\operatorname{Col}(A)$ tabanında orijinal $A$ sütunlarını seç.<br>
-3) Ek matris alırken kofaktör matrisinin transpozunu ($C^T$) al.<br>
-4) En Küçük Kareler için $(A^T A)\\hat{x} = A^T b$ normal denklemini kur.<br>
-5) Köşegenleştirmede $P$ sütun sırası ile $D$ köşegen sırasını eşle.</div>
+            <div class="formula-box formula-stack">
+              <div><strong>Sınav Sabahı 5 Altın Kontrol:</strong></div>
+              <div><strong>1)</strong> $\\dim(P_n) = n + 1$ eşitliğini unutma ($P_3$ boyutu $4$'tür).</div>
+              <div><strong>2)</strong> $\\operatorname{Col}(A)$ tabanında orijinal $A$ sütunlarını seç.</div>
+              <div><strong>3)</strong> Ek matris alırken kofaktör matrisinin transpozunu ($C^T$) al.</div>
+              <div><strong>4)</strong> En Küçük Kareler için $(A^T A)\\hat{x} = A^T b$ normal denklemini kur.</div>
+              <div><strong>5)</strong> Köşegenleştirmede $P$ sütun sırası ile $D$ köşegen sırasını eşle.</div>
+            </div>
           `
         }
       ]

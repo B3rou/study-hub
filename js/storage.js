@@ -201,6 +201,7 @@ const StudyStorage = (() => {
               )
             : [],
           summary: String(l.summary || ''),
+          readingSummary: String(l.readingSummary || ''),
           troubleshooter
         };
       });

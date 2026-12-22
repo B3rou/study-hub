@@ -30,8 +30,10 @@ study-hub/
 │       ├── index.js              # STUDYHUB_COURSES ve STUDYHUB_WIZARDS kayıt merkezi
 │       ├── mat203.js             # Örnek yerleşik ders paketi
 │       ├── mat203-wizard.js      # Örnek teşhis sihirbazı veri tabanı
+│       ├── mat203-notes.js       # Örnek metin konu özeti veri tabanı
 │       ├── <ders_id>.js          # <-- YENİ DERS BURAYA
-│       └── <ders_id>-wizard.js   # <-- YENİ DERSİN SİHİRBAZI BURAYA
+│       ├── <ders_id>-wizard.js   # <-- YENİ DERSİN SİHİRBAZI BURAYA
+│       └── <ders_id>-notes.js    # <-- YENİ DERSİN METİN KONU ÖZETİ BURAYA
 ├── AI_COURSE_SPEC.md             # Bu şartname
 ├── LICENSE                       # MIT Lisansı
 └── README.md
@@ -86,10 +88,13 @@ Kullanıcı yeni bir ders için kaynaklar (ders platformu linki, PDF klasörü, 
 
 ### Aşama 4: Dil, Sadelik, KaTeX ve SVG Görselleştirme Kuralları
 - **Tam ve sade cümleler:** Hiçbir `subtitle`, `hints` veya `summary` metninde yarım bırakılmış (fiilsiz) cümle olmasın. Lafı uzatan gereksiz dolgu ifadeleri kullanma; bilgi yoğunluğunu koruyarak öz yaz.
-- **Matematiksel notasyon (ZORUNLU KaTeX):**
+- **Matematiksel notasyon (ZORUNLU KaTeX) ve Dikey Düzen:**
   - Ham ASCII notasyon (`a_i1`, `x^2`, `int_0^1`) **KESİNLİKLE YASAKTIR**.
   - Satır içi matematik için `$...$`, blok denklemler için `.formula-box` içinde `$$...$$` kullan.
+  - Birden fazla madde veya denklem içeren tüm `.formula-box` bloklarında **`formula-stack`** sınıfını kullanarak her formülü `<div>...</div>` içinde **alt alta** yaz (yan yana sıkıştırma yapma).
   - JS stringlerinde ters eğik çizgileri çift yaz (`\\frac`, `\\det`, `\\mathbb{R}^n`, `\\begin{bmatrix}...\\end{bmatrix}`).
+- **Konu Özeti (`<ders_id>-notes.js` / `readingSummary`):**
+  - Her ana ders için videodan bağımsız olarak okunabilecek, `<h4>` alt başlıklı, akıcı ve KaTeX destekli bir metin konu özeti ekle. (`Konu Özeti` sekmesi `Takıldım?` sekmesinin hemen ardından görünür ve otomatik olarak kişisel yapay zekaya anlattırma promptu üretir.)
 - **Görselleştirme (Tema Uyumlu Inline SVG):**
   - Geometrik veya yapısal sezgi gerektiren (örn. dönüşüm, izdüşüm, veri yapısı, devre, akış, durum diyagramı gibi) konularda `.diagram-box` içine sade, temiz inline `<svg>` diyagramları ekle.
   - SVG renklerinde sabit hex yerine yalnızca CSS değişkenlerini kullan ki hem **Açık** hem **Koyu** temada kusursuz görünsün:

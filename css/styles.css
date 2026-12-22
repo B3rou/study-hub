@@ -725,6 +725,14 @@ body.focus-mode .main-pane {
   margin: 0.45em 0;
   text-align: left;
 }
+.formula-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.formula-stack .katex-display {
+  margin: 0.15em 0;
+}
 .katex { font-size: 1.03em; }
 
 /* Pre-Course Speed Selector & Clean KPI Grid */
@@ -969,6 +977,22 @@ body.focus-mode .main-pane {
   border-top: 1px solid var(--border);
   flex-wrap: wrap;
 }
+
+/* Text Reading Summary Tab ("Konu Özeti") */
+.reading-article {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+.reading-article h4 {
+  margin: 20px 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.reading-article h4:first-child { margin-top: 0; }
+.reading-article p { margin: 0 0 12px; }
+.reading-article strong { color: var(--text-main); }
 
 @media (max-width: 720px) {
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

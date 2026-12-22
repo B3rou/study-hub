@@ -164,7 +164,11 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
         ...m,
         lessons: (m.lessons || []).map((l) => {
           const wizard = getWizardTopics(l);
-          return wizard.length ? { ...l, troubleshooter: wizard } : { ...l };
+          const reading = getReadingSummary(l);
+          const out = { ...l };
+          if (wizard.length) out.troubleshooter = wizard;
+          if (reading) out.readingSummary = reading;
+          return out;
         })
       }))
     };
@@ -472,11 +476,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
     renderMathIn($('panelOverview'));
 
-    // Reset to Overview tab and fresh wizard state on lesson change
+    // Reset to Overview tab, fresh wizard state, and text reading summary
     wizardState = { step: 0, topicIdx: null, issueIdx: null, aiMode: 'explain', customText: '' };
     const wizardTopics = getWizardTopics(lesson);
     $('wizardTeaser').classList.toggle('hidden', !!lesson.isOverviewWidget);
     renderWizard(lesson, wizardTopics);
+    renderReadingSummary(lesson);
     switchContentTab('overview');
 
     // Notes
@@ -507,7 +512,31 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     $('panelResources').classList.toggle('hidden', tab !== 'resources');
     $('panelNotes').classList.toggle('hidden', tab !== 'notes');
     $('panelWizard').classList.toggle('hidden', tab !== 'wizard');
+    $('panelReading').classList.toggle('hidden', tab !== 'reading');
     if (tab === 'wizard') renderMathIn($('panelWizard'));
+    if (tab === 'reading') renderMathIn($('panelReading'));
+  }
+
+  function getReadingSummary(lesson) {
+    if (lesson.readingSummary && lesson.readingSummary.trim()) {
+      return lesson.readingSummary;
+    }
+    const registry = window.STUDYHUB_NOTES || {};
+    if (registry[lesson.id]) return registry[lesson.id];
+    if (window.MAT203_NOTES && window.MAT203_NOTES[lesson.id]) {
+      return window.MAT203_NOTES[lesson.id];
+    }
+    return '';
+  }
+
+  function renderReadingSummary(lesson) {
+    const body = $('readingSummaryBody');
+    const promptArea = $('readingPromptArea');
+    const html = getReadingSummary(lesson);
+
+    body.innerHTML = html || `<p class="muted">Bu ders için ayrı bir metin özeti eklenmemiş. Aşağıdaki hazır promptu kopyalayarak konuyu doğrudan kişisel yapay zekana anlattırabilirsin.</p>`;
+    promptArea.value = `"${currentCourse.title}" dersindeki "${lesson.title}" konusunu bana sıfırdan, sezgisel mantığı ve temel yapıtaşlarıyla anlatır mısın? Anlatımın ardından sınavda en sık sorulan kalıptan 1 çözümlü örnek göster ve pekiştirmem için bana 1 kısa soru sor.`;
+    renderMathIn(body);
   }
 
   function getWizardTopics(lesson) {
@@ -1039,6 +1068,14 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       btn.addEventListener('click', () => switchContentTab(btn.dataset.ctab));
     });
     $('openWizardFromOverview').addEventListener('click', () => switchContentTab('wizard'));
+    $('copyReadingPromptBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('readingPromptArea').value);
+        const b = $('copyReadingPromptBtn');
+        b.textContent = '✓ Kopyalandı!';
+        setTimeout(() => (b.textContent = 'Promptu Kopyala'), 1600);
+      } catch (_) {}
+    });
 
     // Lesson navigation & completion
     $('toggleCompleteBtn').addEventListener('click', () => toggleLessonComplete(activeLessonId));
