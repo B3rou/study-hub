@@ -778,6 +778,42 @@ body.focus-mode .main-pane {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Blurred Click-to-Reveal Topic Hint Tag on Practice / Exam Questions */
+.topic-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.topic-hint-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.topic-hint-pill .topic-hint-blur {
+  filter: blur(5px);
+  user-select: none;
+  transition: filter 0.18s ease;
+}
+.topic-hint-pill.revealed {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.topic-hint-pill.revealed .topic-hint-blur {
+  filter: none;
+  user-select: auto;
+}
 @media (max-width: 680px) {
   .video-chapters-list {
     grid-template-columns: 1fr;

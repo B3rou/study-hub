@@ -20,6 +20,7 @@
   let activeExamSetId = 'set-a';
   let revealedExamQuestions = new Set();
   let revealedQuizQuestions = new Set();
+  let revealedTopicTags = new Set();
 
   // DOM References
   const $ = (id) => document.getElementById(id);
@@ -245,23 +246,60 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     return StudyStorage.ensureCourse(state, currentCourse.id);
   }
 
+  function getLessonById(lessonId) {
+    return flatLessons.find((l) => l.id === lessonId) || null;
+  }
+
   function isCompleted(lessonId) {
     return (getCourseState().completed || []).includes(lessonId);
   }
 
-  function isSubVideoWatched(videoId) {
+  function isSubVideoWatched(videoId, lessonId = null) {
+    if (lessonId && isCompleted(lessonId)) return true;
     return (getCourseState().watchedSubVideos || []).includes(videoId);
   }
 
-  function toggleSubVideoWatched(videoId, forceVal = null) {
+  function syncParentFromSubVideos(lesson) {
+    if (!lesson) return;
+    const { lectureSeq } = buildLessonVideos(lesson);
+    if (lectureSeq.length <= 1) return;
+    const cs = getCourseState();
+    const watched = new Set(cs.watchedSubVideos || []);
+    const allWatched = lectureSeq.every((v) => watched.has(v.id));
+    const idx = cs.completed.indexOf(lesson.id);
+    if (allWatched && idx === -1) {
+      cs.completed.push(lesson.id);
+    } else if (!allWatched && idx !== -1) {
+      cs.completed.splice(idx, 1);
+    }
+  }
+
+  function toggleSubVideoWatched(videoId, forceVal = null, lessonId = activeLessonId) {
     const cs = getCourseState();
     cs.watchedSubVideos = cs.watchedSubVideos || [];
+    const lesson = getLessonById(lessonId);
+
+    // Backward-compat: if parent lesson was already completed before sub-video tracking,
+    // hydrate all sibling sub-videos before toggling just this one.
+    if (lesson && isCompleted(lesson.id)) {
+      const { lectureSeq } = buildLessonVideos(lesson);
+      lectureSeq.forEach((v) => {
+        if (!cs.watchedSubVideos.includes(v.id)) cs.watchedSubVideos.push(v.id);
+      });
+    }
+
     const idx = cs.watchedSubVideos.indexOf(videoId);
     const shouldWatch = forceVal !== null ? forceVal : idx === -1;
     if (shouldWatch && idx === -1) cs.watchedSubVideos.push(videoId);
     else if (!shouldWatch && idx !== -1) cs.watchedSubVideos.splice(idx, 1);
+
+    syncParentFromSubVideos(lesson);
     StudyStorage.saveState(state);
+    flashSaved();
     renderCurriculum();
+    updateProgressUI();
+    updateCompleteButtonUI();
+    updateFooterNavUI();
   }
 
   function buildLessonVideos(lesson) {
@@ -324,6 +362,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
   function toggleLessonComplete(lessonId, forceComplete = null) {
     const cs = getCourseState();
+    cs.watchedSubVideos = cs.watchedSubVideos || [];
     const idx = cs.completed.indexOf(lessonId);
     const shouldComplete = forceComplete !== null ? forceComplete : idx === -1;
 
@@ -333,11 +372,28 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       cs.completed.splice(idx, 1);
     }
 
+    // Keep nested sub-videos in sync when user toggles the parent lesson directly
+    const lesson = getLessonById(lessonId);
+    if (lesson) {
+      const { lectureSeq } = buildLessonVideos(lesson);
+      if (lectureSeq.length > 1) {
+        if (shouldComplete) {
+          lectureSeq.forEach((v) => {
+            if (!cs.watchedSubVideos.includes(v.id)) cs.watchedSubVideos.push(v.id);
+          });
+        } else {
+          const removeSet = new Set(lectureSeq.map((v) => v.id));
+          cs.watchedSubVideos = cs.watchedSubVideos.filter((id) => !removeSet.has(id));
+        }
+      }
+    }
+
     StudyStorage.saveState(state);
     flashSaved();
     renderCurriculum();
     updateProgressUI();
     updateCompleteButtonUI();
+    updateFooterNavUI();
   }
 
   function updateProgressUI() {
@@ -439,7 +495,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           subList.className = 'lesson-sub-list';
 
           lectureSeq.forEach((sv, sIdx) => {
-            const watched = isSubVideoWatched(sv.id) || done;
+            const watched = isSubVideoWatched(sv.id, les.id);
             const isSubActive = les.id === activeLessonId && activeVideoIndex === sIdx;
             const subEl = document.createElement('div');
             subEl.className = `lesson-sub-item${isSubActive ? ' active' : ''}${watched ? ' watched' : ''}`;
@@ -453,7 +509,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
             subEl.querySelector('.lesson-sub-check').addEventListener('click', (e) => {
               e.stopPropagation();
-              toggleSubVideoWatched(sv.id);
+              toggleSubVideoWatched(sv.id, null, les.id);
             });
 
             subEl.addEventListener('click', () => {
@@ -585,14 +641,18 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       .map((q, idx) => {
         const grade = setResults[q.id] || null;
         const isRevealed = revealedExamQuestions.has(q.id) || grade !== null;
+        const tagKey = `exam:${q.id}`;
+        const tagShown = revealedTopicTags.has(tagKey);
         const cardCls = grade === 'correct' ? ' is-correct' : grade === 'wrong' ? ' is-wrong' : '';
 
         return `
           <div class="exam-q-card${cardCls}" data-qid="${q.id}">
             <div class="exam-q-head">
               <span class="exam-q-num">Soru ${idx + 1} / ${currentSet.questions.length}</span>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="res-tag">${q.topic}</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="topic-hint-pill${tagShown ? ' revealed' : ''}" data-tagkey="${tagKey}" title="${tagShown ? 'Konu etiketi' : 'Konu ipucunu görmek için tıkla'}">
+                  <span class="topic-hint-blur">${q.topic}</span>
+                </button>
                 <button type="button" class="btn btn-outline btn-sm solve-on-wb-btn" data-qid="${q.id}">Tahtada Çöz</button>
               </div>
             </div>
@@ -743,6 +803,16 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       });
     });
 
+    container.querySelectorAll('.topic-hint-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.tagkey;
+        if (revealedTopicTags.has(k)) revealedTopicTags.delete(k);
+        else revealedTopicTags.add(k);
+        btn.classList.toggle('revealed', revealedTopicTags.has(k));
+        btn.title = revealedTopicTags.has(k) ? 'Konu etiketi' : 'Konu ipucunu görmek için tıkla';
+      });
+    });
+
     container.querySelectorAll('.reveal-answer-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         revealedExamQuestions.add(btn.dataset.qid);
@@ -844,7 +914,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     if (requestedVideoIndex !== null && requestedVideoIndex >= 0 && requestedVideoIndex < allVideos.length) {
       activeVideoIndex = requestedVideoIndex;
     } else if (lectureSeq.length > 1) {
-      const firstUnwatched = lectureSeq.findIndex((v) => !isSubVideoWatched(v.id));
+      const firstUnwatched = lectureSeq.findIndex((v) => !isSubVideoWatched(v.id, lesson.id));
       activeVideoIndex = firstUnwatched >= 0 ? firstUnwatched : 0;
     } else {
       activeVideoIndex = 0;
@@ -854,6 +924,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
     // If user simply switched between sub-videos of the SAME lesson, preserve tabs/notes/scroll cleanly
     if (isSameLesson && requestedVideoIndex !== null) {
+      updateCompleteButtonUI();
+      updateFooterNavUI();
       renderCurriculum();
       const tc = $('theaterCard');
       if (tc && !tc.classList.contains('hidden')) {
@@ -903,17 +975,9 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     $('lessonNotes').value = (cs.notes && cs.notes[lesson.id]) || '';
     $('noteStatus').textContent = 'Otomatik kaydedilir';
 
-    // Prev / Next buttons state
-    const idx = flatLessons.findIndex((l) => l.id === lesson.id);
-    const hasPrev = idx > 0;
-    const hasNext = idx < flatLessons.length - 1;
-    $('bottomPrevBtn').disabled = !hasPrev;
-    $('nextLessonBtn').disabled = !hasNext;
-    $('completeAndNextBtn').textContent = hasNext
-      ? 'Tamamla ve İlerle →'
-      : '✓ Rotayı Tamamla';
-
+    // Prev / Next & Complete buttons state
     updateCompleteButtonUI();
+    updateFooterNavUI();
     renderCurriculum();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -970,13 +1034,20 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       .map((q, idx) => {
         const grade = results[q.id] || null;
         const isRevealed = revealedQuizQuestions.has(q.id) || grade !== null;
+        const tagKey = `quiz:${q.id}`;
+        const tagShown = revealedTopicTags.has(tagKey);
         const cardCls = grade === 'correct' ? ' is-correct' : grade === 'wrong' ? ' is-wrong' : '';
 
         return `
           <div class="exam-q-card${cardCls}">
             <div class="exam-q-head">
               <span class="exam-q-num">Alıştırma ${idx + 1} / ${questions.length}</span>
-              <div style="display:flex;align-items:center;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${
+                  q.topic
+                    ? `<button type="button" class="topic-hint-pill${tagShown ? ' revealed' : ''}" data-tagkey="${tagKey}" title="${tagShown ? 'Konu etiketi' : 'Konu ipucunu görmek için tıkla'}"><span class="topic-hint-blur">${q.topic}</span></button>`
+                    : ''
+                }
                 <span class="res-tag">${q.level || 'Soru'}</span>
                 <button type="button" class="btn btn-outline btn-sm solve-on-wb-btn" data-qid="${q.id}">Tahtada Çöz</button>
               </div>
@@ -1057,6 +1128,16 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     body.querySelectorAll('.solve-on-wb-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (window.StudyWhiteboard) StudyWhiteboard.open(false, btn.dataset.qid);
+      });
+    });
+
+    body.querySelectorAll('.topic-hint-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.tagkey;
+        if (revealedTopicTags.has(k)) revealedTopicTags.delete(k);
+        else revealedTopicTags.add(k);
+        btn.classList.toggle('revealed', revealedTopicTags.has(k));
+        btn.title = revealedTopicTags.has(k) ? 'Konu etiketi' : 'Konu ipucunu görmek için tıkla';
       });
     });
   }
@@ -1416,6 +1497,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
             activeVideoIndex -= 1;
             activeTimestampSec = null;
             renderVideoTheater(lesson);
+            updateCompleteButtonUI();
+            updateFooterNavUI();
             renderCurriculum();
           });
           extEl.appendChild(prevVidBtn);
@@ -1426,10 +1509,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           nextVidBtn.className = 'btn btn-primary btn-sm';
           nextVidBtn.textContent = 'Sıradaki Video →';
           nextVidBtn.addEventListener('click', () => {
-            toggleSubVideoWatched(currentVid.id, true);
+            toggleSubVideoWatched(currentVid.id, true, lesson.id);
             activeVideoIndex += 1;
             activeTimestampSec = null;
             renderVideoTheater(lesson);
+            updateCompleteButtonUI();
+            updateFooterNavUI();
             renderCurriculum();
           });
           extEl.appendChild(nextVidBtn);
@@ -1443,6 +1528,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           activeVideoIndex = 0;
           activeTimestampSec = null;
           renderVideoTheater(lesson);
+          updateCompleteButtonUI();
+          updateFooterNavUI();
           renderCurriculum();
         });
         extEl.appendChild(backBtn);
@@ -1516,6 +1603,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           activeVideoIndex = idx;
           activeTimestampSec = null;
           renderVideoTheater(lesson);
+          updateCompleteButtonUI();
+          updateFooterNavUI();
           renderCurriculum();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -1524,18 +1613,100 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     }
   }
 
+  function isOnMultiSubVideo() {
+    return activeLectureCount > 1 && activeVideoIndex < activeLectureCount && Boolean(activeVideoList[activeVideoIndex]);
+  }
+
   function updateCompleteButtonUI() {
-    const done = isCompleted(activeLessonId);
     const btn = $('toggleCompleteBtn');
+    if (isOnMultiSubVideo()) {
+      const curVid = activeVideoList[activeVideoIndex];
+      const watched = isSubVideoWatched(curVid.id, activeLessonId);
+      btn.className = watched ? 'btn btn-success' : 'btn btn-outline-primary';
+      $('toggleCompleteIcon').textContent = watched ? '✓' : '○';
+      $('toggleCompleteText').textContent = watched
+        ? `Video Tamamlandı (${activeVideoIndex + 1}/${activeLectureCount})`
+        : `Bu Videoyu Tamamla (${activeVideoIndex + 1}/${activeLectureCount})`;
+      return;
+    }
+    const done = isCompleted(activeLessonId);
     btn.className = done ? 'btn btn-success' : 'btn btn-outline-primary';
     $('toggleCompleteIcon').textContent = done ? '✓' : '○';
     $('toggleCompleteText').textContent = done ? 'Tamamlandı' : 'Tamamlandı İşaretle';
+  }
+
+  function updateFooterNavUI() {
+    const idx = flatLessons.findIndex((l) => l.id === activeLessonId);
+    const hasPrevLesson = idx > 0;
+    const hasNextLesson = idx < flatLessons.length - 1;
+    const inSub = isOnMultiSubVideo();
+    const hasPrevSub = inSub && activeVideoIndex > 0;
+    const hasNextSub = inSub && activeVideoIndex < activeLectureCount - 1;
+
+    $('bottomPrevBtn').disabled = !(hasPrevSub || hasPrevLesson);
+    $('bottomPrevBtn').textContent = hasPrevSub ? '← Önceki Video' : '← Önceki Ders';
+
+    $('nextLessonBtn').disabled = !(hasNextSub || hasNextLesson);
+    $('nextLessonBtn').textContent = hasNextSub ? 'Sonraki Video →' : 'Sonraki Ders →';
+
+    if (hasNextSub) {
+      $('completeAndNextBtn').textContent = 'Tamamla ve Sıradaki Videoya Geç →';
+    } else if (hasNextLesson) {
+      $('completeAndNextBtn').textContent = 'Tamamla ve İlerle →';
+    } else {
+      $('completeAndNextBtn').textContent = '✓ Rotayı Tamamla';
+    }
   }
 
   function navigateLesson(delta) {
     const idx = flatLessons.findIndex((l) => l.id === activeLessonId);
     const target = flatLessons[idx + delta];
     if (target) selectLesson(target.id);
+  }
+
+  function handleStepPrev() {
+    if (isOnMultiSubVideo() && activeVideoIndex > 0) {
+      selectLesson(activeLessonId, activeVideoIndex - 1);
+      return;
+    }
+    const idx = flatLessons.findIndex((l) => l.id === activeLessonId);
+    const prevLesson = flatLessons[idx - 1];
+    if (!prevLesson) return;
+    const { lectureSeq } = buildLessonVideos(prevLesson);
+    selectLesson(prevLesson.id, lectureSeq.length > 1 ? lectureSeq.length - 1 : 0);
+  }
+
+  function handleStepNext() {
+    if (isOnMultiSubVideo() && activeVideoIndex < activeLectureCount - 1) {
+      selectLesson(activeLessonId, activeVideoIndex + 1);
+      return;
+    }
+    navigateLesson(1);
+  }
+
+  function handleCompleteAndNext() {
+    if (isOnMultiSubVideo()) {
+      const curVid = activeVideoList[activeVideoIndex];
+      toggleSubVideoWatched(curVid.id, true, activeLessonId);
+      if (activeVideoIndex < activeLectureCount - 1) {
+        selectLesson(activeLessonId, activeVideoIndex + 1);
+        return;
+      }
+      // Last sub-video in sequence: if any earlier sub-video is still unwatched, jump there; otherwise advance to next lesson
+      const lesson = getLessonById(activeLessonId);
+      if (lesson) {
+        const { lectureSeq } = buildLessonVideos(lesson);
+        const remainingIdx = lectureSeq.findIndex((v) => !isSubVideoWatched(v.id, lesson.id));
+        if (remainingIdx >= 0) {
+          selectLesson(activeLessonId, remainingIdx);
+          return;
+        }
+      }
+      navigateLesson(1);
+      return;
+    }
+    toggleLessonComplete(activeLessonId, true);
+    navigateLesson(1);
   }
 
   function renderCourseModal() {
@@ -1765,14 +1936,17 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       } catch (_) {}
     });
 
-    // Lesson navigation & completion
-    $('toggleCompleteBtn').addEventListener('click', () => toggleLessonComplete(activeLessonId));
-    $('bottomPrevBtn').addEventListener('click', () => navigateLesson(-1));
-    $('nextLessonBtn').addEventListener('click', () => navigateLesson(1));
-    $('completeAndNextBtn').addEventListener('click', () => {
-      toggleLessonComplete(activeLessonId, true);
-      navigateLesson(1);
+    // Lesson & sub-video navigation & completion
+    $('toggleCompleteBtn').addEventListener('click', () => {
+      if (isOnMultiSubVideo()) {
+        toggleSubVideoWatched(activeVideoList[activeVideoIndex].id, null, activeLessonId);
+      } else {
+        toggleLessonComplete(activeLessonId);
+      }
     });
+    $('bottomPrevBtn').addEventListener('click', handleStepPrev);
+    $('nextLessonBtn').addEventListener('click', handleStepNext);
+    $('completeAndNextBtn').addEventListener('click', handleCompleteAndNext);
 
     // Auto-save lesson notes
     $('lessonNotes').addEventListener('input', (e) => {

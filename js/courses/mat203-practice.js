@@ -8,6 +8,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-1-1',
       level: 'Temel',
+      topic: 'Kofaktör Açılımı (3×3)',
       question:
         '$$A = \\begin{bmatrix} 3 & 0 & -1 \\\\ 2 & 4 & 1 \\\\ 0 & 0 & 5 \\end{bmatrix}$$ matrisinin determinantını en uygun satır veya sütundan kofaktör açarak bulun.',
       solution: `
@@ -18,6 +19,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-1-2',
       level: 'Sınav Kalıbı',
+      topic: 'Minör ve Kofaktör',
       question:
         '$$B = \\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 1 & 0 & 6 \\end{bmatrix}$$ matrisinin $M_{23}$ minörünü ve $C_{23}$ kofaktörünü hesaplayın.',
       solution: `
@@ -29,6 +31,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-1-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Karakteristik Polinom & Kofaktör',
       question:
         '$$A = \\begin{bmatrix} 2 & 0 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & 2 & 4 \\end{bmatrix}$$ için $\\det(A - \\lambda I) = 0$ denklemini dağıtmadan kofaktör açarak çözün.',
       solution: `
@@ -40,6 +43,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-1-4',
       level: 'Uygulama Kalıbı',
+      topic: '4×4 Determinant Açılımı',
       question:
         '$$A = \\begin{bmatrix} 2 & 0 & 1 & 0 \\\\ 0 & 3 & 0 & 1 \\\\ 1 & 0 & 2 & 0 \\\\ 0 & 2 & 0 & 4 \\end{bmatrix}$$ $4\\times 4$ matrisinin determinantını kofaktör açılımıyla hesaplayın.',
       solution: `
@@ -56,6 +60,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-2-1',
       level: 'Temel',
+      topic: '2×2 Ters Matris Kısayolu',
       question:
         '$$A = \\begin{bmatrix} 5 & 2 \\\\ 7 & 3 \\end{bmatrix}$$ matrisinin tersini ($A^{-1}$) bulun ve $A \\cdot A^{-1} = I$ sağlamasını yapın.',
       solution: `
@@ -67,6 +72,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-2-2',
       level: 'Sınav Kalıbı',
+      topic: 'Ek Matris (Adjoint) Tek Eleman',
       question:
         '$$A = \\begin{bmatrix} 1 & 0 & 1 \\\\ 2 & 1 & 0 \\\\ 0 & 1 & 3 \\end{bmatrix}$$ matrisi için tüm tersi bulmadan yalnızca $(A^{-1})_{31}$ elemanını ek matris yöntemiyle hesaplayın.',
       solution: `
@@ -78,6 +84,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-2-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Tekillik Şartı (det = 0)',
       question:
         '$$A = \\begin{bmatrix} 1 & a \\\\ 2 & 6 \\end{bmatrix}$$ matrisinin hangi $a$ değeri için tersi <strong>yoktur</strong>?',
       solution: `
@@ -88,6 +95,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-0-2-4',
       level: 'Uygulama Kalıbı',
+      topic: 'Ek Matris & Determinant Özellikleri',
       question:
         'Teorik kontrol: a) $A$ simetrik bir matris ise $\\operatorname{adj}(A)$ (ek matrisi) de simetrik midir?<br>b) Bir kare matrisin her elemanına $3$ eklenerek $B$ elde edilirse $\\det(B) = \\det(A) + 3$ olur mu?',
       solution: `
@@ -101,6 +109,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-2-1',
       level: 'Temel',
+      topic: 'R³ Doğrusal Denklem Alt Uzayı',
       question:
         '$W = \\{(x, y, z) \\in \\mathbb{R}^3 : 2x - y + 4z = 0\\}$ kümesi $\\mathbb{R}^3$\'ün bir alt uzayı mıdır?',
       solution: `
@@ -113,6 +122,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-2-2',
       level: 'Sınav Kalıbı',
+      topic: 'Polinomda Sıfır Vektörü Kontrolü',
       question:
         '$W = \\{p \\in P_3 : p(0) = 2\\}$ kümesi $P_3$\'ün alt uzayı mıdır?',
       solution: `
@@ -123,6 +133,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-2-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Toplamaya Kapalılık Testi',
       question:
         '$W = \\{(x, y) \\in \\mathbb{R}^2 : xy = 0\\}$ (koordinat eksenlerinin birleşimi) kümesi $\\mathbb{R}^2$\'nin alt uzayı mıdır?',
       solution: `
@@ -133,6 +144,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-2-4',
       level: 'Uygulama Kalıbı',
+      topic: 'Matris Alt Uzayı (Az = 0)',
       question:
         'Sabit $z = \\begin{bmatrix}1\\\\1\\end{bmatrix}$ vektörü için $W = \\{A \\in M_{2\\times 2} : Az = \\mathbf{0}\\}$ kümesi $M_{2\\times 2}$ uzayının bir alt uzayı mıdır?',
       solution: `
@@ -145,6 +157,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-2-5',
       level: 'Uygulama Kalıbı',
+      topic: 'Özel Matris Kümeleri (Alt Uzay)',
       question:
         '$M_{n\\times n}$ uzayında a) Üst üçgensel matrisler, b) Ters simetrik matrisler ($A^T = -A$), c) Tekil matrisler ($\\det A = 0$) kümelerinden hangileri alt uzaydır?',
       solution: `
@@ -159,6 +172,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-1-1',
       level: 'Temel',
+      topic: 'Birim Skaler Aksiyomu (1⊙u)',
       question:
         '$\\mathbb{R}^2$ üzerinde standart toplama ve $k \\odot (x, y) = (kx, 2ky)$ skaler çarpması tanımlansın. Bu yapı neden reel vektör uzayı değildir?',
       solution: `
@@ -169,6 +183,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-1-2',
       level: 'Sınav Kalıbı',
+      topic: 'Skaler Dağılma Aksiyomu',
       question:
         '$\\mathbb{R}^2$ üzerinde standart toplama ve $k \\odot (x, y) = (k^2 x, k^2 y)$ skaler çarpması tanımlansın. Bozulan bir aksiyomu sayısal örnekle gösterin.',
       solution: `
@@ -181,6 +196,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-1-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Skaler Çarpmada Kapalılık (K₂)',
       question:
         '$V = \\{(x, y) \\in \\mathbb{R}^2 : y \\ge 0\\}$ (üst yarı düzlem) kümesi standart toplama ve skaler çarpma altında reel vektör uzayı mıdır?',
       solution: `
@@ -191,6 +207,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-1-4',
       level: 'Uygulama Kalıbı',
+      topic: 'Polinom Derecesi & Kapalılık',
       question:
         'Derecesi <strong>tam olarak 2</strong> olan polinomların kümesi $V = \\{ax^2 + bx + c : a \\neq 0\\}$ standart toplama ve skaler çarpma altında kapalı mıdır? Vektör uzayı mıdır?',
       solution: `
@@ -202,6 +219,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-1-1-5',
       level: 'Uygulama Kalıbı',
+      topic: 'Özel İşlemler (⊕, ⊙) & Kapalılık',
       question:
         'Pozitif reel sayılar $V = \\mathbb{R}^+$ üzerinde $u \\oplus v = uv - 1$ ve $k \\odot v = v$ işlemleri tanımlansın. Bu yapı reel vektör uzayı mıdır?',
       solution: `
@@ -215,6 +233,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-0-1',
       level: 'Temel',
+      topic: 'R² Lineer Birleşim Sistemi',
       question:
         '$b = (5, 7)$ vektörü $v_1 = (1, 2)$ ve $v_2 = (2, 1)$ vektörlerinin bir lineer birleşimi midir? Evetse katsayıları bulun.',
       solution: `
@@ -226,6 +245,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-0-2',
       level: 'Sınav Kalıbı',
+      topic: 'P₂ Polinomunda Lineer Birleşim',
       question:
         '$P_2$ uzayında $p(x) = 3 + 4x + x^2$ polinomu, $p_1(x) = 1 + x$ ve $p_2(x) = 1 + 2x + x^2$ polinomlarının bir lineer birleşimi midir?',
       solution: `
@@ -239,6 +259,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-0-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Tutarsız Lineer Birleşim Kontrolü',
       question:
         '$b = (1, 2, 5)$ vektörü $v_1 = (1, 0, 1)$ ve $v_2 = (0, 1, 1)$ vektörlerinin bir lineer birleşimi midir?',
       solution: `
@@ -252,6 +273,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-1-1',
       level: 'Temel',
+      topic: 'R² Germe & Determinant Testi',
       question:
         '$S = \\{(1, 2),\\; (3, 5)\\}$ kümesi $\\mathbb{R}^2$\'yi gerer mi?',
       solution: `
@@ -263,6 +285,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-1-2',
       level: 'Sınav Kalıbı',
+      topic: 'P₂ Polinom Uzayında Germe',
       question:
         '$P_2$ polinom uzayında $S = \\{1 + x,\\; 2 + x^2,\\; 1 - x + x^2\\}$ kümesi $P_2$\'yi gerer mi?',
       solution: `
@@ -274,6 +297,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-1-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Boyut & Minimum Vektör Sayısı',
       question:
         '$\\mathbb{R}^4$ uzayından seçilen $3$ tane lineer bağımsız vektör $\\mathbb{R}^4$\'ü gerebilir mi?',
       solution: `
@@ -284,6 +308,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-1-4',
       level: 'Uygulama Kalıbı',
+      topic: 'M₂ₓ₂ Matris Uzayında Span',
       question:
         '$M_{2\\times 2}$ uzayında $A_1 = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix},\\; A_2 = \\begin{bmatrix}1&1\\\\0&0\\end{bmatrix},\\; A_3 = \\begin{bmatrix}0&0\\\\1&1\\end{bmatrix}$ verilsin. $B = \\begin{bmatrix}3&1\\\\1&2\\end{bmatrix}$ matrisi $\\operatorname{Span}\\{A_1, A_2, A_3\\}$ içinde midir?',
       solution: `
@@ -301,6 +326,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-2-1',
       level: 'Temel',
+      topic: 'R³ Bağımsızlık & Determinant',
       question:
         '$S = \\{(1, 2, 1),\\; (2, 1, 0),\\; (1, -1, -1)\\} \\subseteq \\mathbb{R}^3$ kümesi lineer bağımsız mıdır?',
       solution: `
@@ -312,6 +338,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-2-2',
       level: 'Sınav Kalıbı',
+      topic: 'Wronskian Determinantı',
       question:
         '$\\{e^x,\\; e^{2x}\\}$ fonksiyonlarının lineer bağımsız olduğunu Wronskian ile gösterin.',
       solution: `
@@ -322,6 +349,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-2-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'P₂ Polinomlarında Bağımsızlık',
       question:
         '$P_2$ uzayında $S = \\{1 + x,\\; 1 - x,\\; x^2\\}$ kümesi lineer bağımsız mıdır?',
       solution: `
@@ -333,6 +361,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-2-4',
       level: 'Uygulama Kalıbı',
+      topic: 'Parametreli Bağımsızlık Koşulu',
       question:
         '$P_1$ uzayındaki $\\{t + 2,\\; 3t + c^2 - 3\\}$ kümesinin hangi $c \\in \\mathbb{R}$ değerleri için <strong>lineer bağımsız</strong> olduğunu bulun.',
       solution: `
@@ -346,6 +375,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-3-1',
       level: 'Temel',
+      topic: 'Standart Uzay Boyutları',
       question:
         '$P_4$, $M_{2\\times 4}$ ve $2\\times 2$ simetrik matrisler uzaylarının boyutlarını sırasıyla yazın.',
       solution: `
@@ -357,6 +387,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-3-2',
       level: 'Sınav Kalıbı',
+      topic: 'P₂ Alt Uzay Tabanı & Boyutu',
       question:
         '$W = \\{p(x) = a + bx + cx^2 \\in P_2 : p(1) = 0\\}$ alt uzayının tabanını ve boyutunu bulun.',
       solution: `
@@ -368,6 +399,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-3-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Tabana Tamamlama (R³)',
       question:
         '$\\mathbb{R}^3$ uzayındaki $\\{(1, 1, 0),\\; (0, 1, 1)\\}$ bağımsız kümesini $\\mathbb{R}^3$\'ün bir tabanına tamamlayın.',
       solution: `
@@ -379,6 +411,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-3-4',
       level: 'Uygulama Kalıbı',
+      topic: 'P₃ Parametreli Alt Uzay Tabanı',
       question:
         '$P_3$ uzayında $b = 2a + d$ ve $c = a - b$ şartlarını sağlayan tüm $a t^3 + b t^2 + c t + d$ polinomlarının alt uzayı için taban ve boyut bulun.',
       solution: `
@@ -390,6 +423,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-2-3-5',
       level: 'Uygulama Kalıbı',
+      topic: 'R⁴ Bağımlı Üreteç Eleme',
       question:
         '$W = \\{(a + c,\\; a - b,\\; b + c,\\; -a + b)^T : a, b, c \\in \\mathbb{R}\\} \\subseteq \\mathbb{R}^4$ alt uzayının tabanını ve boyutunu bulun. (Dikkat: çıkan vektörlerin bağımsızlığını kontrol et!)',
       solution: `
@@ -405,6 +439,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-3-1-1',
       level: 'Temel',
+      topic: 'RREF & Satır Uzayı Tabanı',
       question:
         '$$A = \\begin{bmatrix} 1 & 3 & 2 \\\\ 2 & 6 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}$$ matrisinin RREF formunu bularak $\\operatorname{Row}(A)$ için bir taban yazın.',
       solution: `
@@ -416,6 +451,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-3-1-2',
       level: 'Sınav Kalıbı',
+      topic: 'Orijinal Sütunlardan Col(A)',
       question:
         'Yukarıdaki aynı $A = \\begin{bmatrix} 1 & 3 & 2 \\\\ 2 & 6 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}$ matrisinin <strong>orijinal sütun vektörlerinden</strong> $\\operatorname{Col}(A)$ tabanını yazın.',
       solution: `
@@ -426,6 +462,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-3-1-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Satır İşlemleri & Sütun Uzayı',
       question:
         'Bir matrisin sütun uzayının tabanını alırken neden RREF matrisinin pivot sütunları olan $\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$ ve $\\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}$ vektörlerini alamayız?',
       solution: `
@@ -438,6 +475,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-3-2-1',
       level: 'Temel',
+      topic: 'Serbest Değişken & Null(A)',
       question:
         'RREF formu $\\begin{bmatrix} 1 & -2 & 0 & 3 \\\\ 0 & 0 & 1 & -1 \\end{bmatrix}$ olan bir $A$ matrisinin $\\operatorname{Null}(A)$ tabanını ve boyutunu bulun.',
       solution: `
@@ -449,6 +487,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-3-2-2',
       level: 'Sınav Kalıbı',
+      topic: 'Sol Sıfır Uzayı Null(Aᵀ)',
       question:
         '$$A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\\\ -1 & -2 \\end{bmatrix}$$ matrisinin <strong>sol sıfır uzayı</strong> ($\\operatorname{Null}(A^T)$) için bir taban ve boyut bulun.',
       solution: `
@@ -460,6 +499,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-3-2-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Rank-Sıfırlık Teoremi',
       question:
         '$5\\times 8$ boyutlu bir $A$ matrisinde $\\dim(\\operatorname{Null} A) = 4$ ise $\\dim(\\operatorname{Null} A^T)$ kaçtır?',
       solution: `
@@ -473,6 +513,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-1-1',
       level: 'Temel',
+      topic: 'Polinom İntegral İç Çarpımı & Norm',
       question:
         '$P_2$ üzerinde $\\langle p(t), q(t)\\rangle = \\int_0^1 p(t)q(t)\\,dt$ iç çarpımı için $\\langle t, t^2\\rangle$, $\\|t\\|$ ve $\\|t^2\\|$ değerlerini hesaplayın.',
       solution: `
@@ -483,6 +524,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-1-2',
       level: 'Sınav Kalıbı',
+      topic: 'Polinomlarda Diklik (⟨p, q⟩ = 0)',
       question:
         '$\\langle p(t), q(t)\\rangle = \\int_0^1 p(t)q(t)\\,dt$ iç çarpımında $p(t) = 1 + 2t$ ile $q(t) = a - t$ polinomlarının dik olması için $a$ kaç olmalıdır?',
       solution: `
@@ -493,6 +535,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-1-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Pozitif Tanımlılık Aksiyomu',
       question:
         '$\\mathbb{R}^2$ üzerinde $\\langle (x_1, y_1), (x_2, y_2)\\rangle = x_1 x_2 - 2 y_1 y_2$ formülü bir iç çarpım mıdır?',
       solution: `
@@ -503,6 +546,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-1-4',
       level: 'Uygulama Kalıbı',
+      topic: 'C[0,1] Açı (cos θ) & Uzaklık',
       question:
         '$C[0,1]$ uzayında $\\langle f, g\\rangle = \\int_0^1 f(t)g(t)\\,dt$ iç çarpımı için $f(t) = 1$ ve $g(t) = 2t + 1$ fonksiyonları arasındaki <strong>açının kosinüsünü ($\\cos\\theta$)</strong> ve <strong>uzaklığı ($d(f,g)$)</strong> bulun.',
       solution: `
@@ -515,6 +559,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-1-5',
       level: 'Uygulama Kalıbı',
+      topic: 'Ortonormal Küme Şartları',
       question:
         '$\\mathbb{R}^3$\'te $u = \\left(\\frac{1}{\\sqrt{2}},\\; 0,\\; \\frac{1}{\\sqrt{2}}\\right)^T$ ve $v = \\left(a,\\; \\frac{1}{\\sqrt{2}},\\; b\\right)^T$ vektörlerinin <strong>ortonormal (birim dik)</strong> bir küme oluşturması için $a$ ve $b$ değerlerini bulun.',
       solution: `
@@ -529,6 +574,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-3-1',
       level: 'Temel',
+      topic: 'Vektöre Dik İzdüşüm & Hata',
       question:
         '$b = (4, 2)$ vektörünün $v = (1, 1)$ vektörü üzerindeki dik izdüşümünü ($w$) ve dik hata vektörünü ($u = b - w$) bulun.',
       solution: `
@@ -540,6 +586,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-3-2',
       level: 'Sınav Kalıbı',
+      topic: 'Alt Uzaya İzdüşüm & En Kısa Uzaklık',
       question:
         '$W = \\operatorname{span}\\{(1, 0, 1),\\; (0, 1, 0)\\} \\subseteq \\mathbb{R}^3$ alt uzayı için $b = (3, 5, 1)$ vektörünün $w = \\operatorname{izd}_W(b)$ izdüşümünü ve $W$\'ye en kısa uzaklığını bulun.',
       solution: `
@@ -551,6 +598,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-3-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Dik Ayrışım & Pisagor Teoremi',
       question:
         '$b = w + u$ ($w \\in W,\\; u \\in W^\\perp$) ayrışımında $\\|w\\| = 3$ ve $\\|u\\| = 4$ verilmişse $\\|b\\|$ kaçtır?',
       solution: `
@@ -564,6 +612,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-2-1',
       level: 'Temel',
+      topic: 'R² Gram-Schmidt & Normalleştirme',
       question:
         '$\\mathbb{R}^2$ tabanı $\\{(1, 1),\\; (1, 3)\\}$ kümesini Gram-Schmidt ile <strong>ortonormal</strong> tabana çevirin.',
       solution: `
@@ -576,6 +625,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-2-2',
       level: 'Sınav Kalıbı',
+      topic: 'P₁ İntegral Gram-Schmidt',
       question:
         '$P_1$ polinom uzayında $\\langle p, q\\rangle = \\int_0^1 p(t)q(t)\\,dt$ iç çarpımı için $\\{1, t\\}$ tabanına Gram-Schmidt uygulayarak dik taban bulun.',
       solution: `
@@ -588,6 +638,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-2-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'P₂ Ortogonal Tümleyen (W⊥)',
       question:
         '$P_2$ uzayında $\\langle p, q\\rangle = \\int_0^1 p(t)q(t)\\,dt$ iç çarpımı için $W = \\operatorname{span}\\{1\\}$ alt uzayının dik tümleyeni $W^\\perp$ için taban ve boyut bulun.',
       solution: `
@@ -600,6 +651,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-2-4',
       level: 'Uygulama Kalıbı',
+      topic: 'R³ Alt Uzayda Ortonormal Taban',
       question:
         '$W = \\{(a,\\; a + b,\\; b)^T : a, b \\in \\mathbb{R}\\} \\subseteq \\mathbb{R}^3$ alt uzayı için standart iç çarpımla bir <strong>ortonormal taban</strong> bulun.',
       solution: `
@@ -612,6 +664,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-2-5',
       level: 'Uygulama Kalıbı',
+      topic: 'P₂ İntegral Ortonormal Taban',
       question:
         '$P_2$ uzayında $\\langle p, q\\rangle = \\int_0^1 p(t)q(t)\\,dt$ iç çarpımı için $W = \\operatorname{Span}\\{t + 1,\\; t - 1\\}$ alt uzayına bir <strong>ortonormal taban</strong> bulun.',
       solution: `
@@ -628,6 +681,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-4-1',
       level: 'Temel',
+      topic: '2×2 A = QR Ayrışımı',
       question:
         '$$A = \\begin{bmatrix} 1 & 2 \\\\ 1 & 0 \\end{bmatrix}$$ matrisinin $A = QR$ ayrışımını bulun.',
       solution: `
@@ -640,6 +694,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-4-2',
       level: 'Sınav Kalıbı',
+      topic: 'R Üst Üçgensellik Mantığı',
       question:
         '$A = QR$ ayrışımında $Q$ ($3\\times 2$) ve $R$ ($2\\times 2$) matrisleri verildiğinde $R$\'nin alt üçgenindeki eleman neden daima sıfırdır?',
       solution: `
@@ -649,6 +704,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-4-4-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Ortogonal Matris Determinantı',
       question:
         'Kare ve ortogonal bir $Q$ matrisi için $\\det(Q)$ hangi değerleri alabilir?',
       solution: `
@@ -661,6 +717,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-5-1-1',
       level: 'Temel',
+      topic: 'Normal Denklem (AᵀAx̂ = Aᵀb)',
       question:
         '$x = 2,\\; x = 4,\\; x = 9$ çözümsüz sisteminin ($A = [1, 1, 1]^T,\\; b = [2, 4, 9]^T$) en küçük kareler çözümü $\\hat{x}$ kaçtır?',
       solution: `
@@ -671,6 +728,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-5-1-2',
       level: 'Sınav Kalıbı',
+      topic: 'Doğru Uydurma (y = c₀ + c₁x)',
       question:
         '$(0, 0),\\; (1, 1),\\; (2, 4)$ noktalarına en küçük kareler yöntemiyle en iyi uyan $y = c_0 + c_1 x$ doğrusunu bulun.',
       solution: `
@@ -682,6 +740,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-5-1-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Parabol Uydurma Matris Kurulumu',
       question:
         '$(0, 1),\\; (1, 2),\\; (2, 5),\\; (3, 10)$ noktalarına <strong>parabol</strong> ($y = c_0 + c_1 x + c_2 x^2$) uydurmak için $A$ ve $b$ matrislerini yalnızca kurun (çözmeniz gerekmez).',
       solution: `
@@ -695,6 +754,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-1-1',
       level: 'Temel',
+      topic: 'Üçgensel Matris Özdeğer & Özvektör',
       question:
         '$$A = \\begin{bmatrix} 3 & 1 \\\\ 0 & 5 \\end{bmatrix}$$ matrisinin özdeğerlerini ve özvektörlerini bulun.',
       solution: `
@@ -706,6 +766,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-1-2',
       level: 'Sınav Kalıbı',
+      topic: 'λ = 0 Özdeğeri & Tekillik',
       question:
         '$$A = \\begin{bmatrix} 2 & 4 \\\\ 1 & 2 \\end{bmatrix}$$ matrisinin özdeğerlerini, özvektörlerini bulun ve tersinin alınıp alınamayacağını özdeğerlerden yorumlayın.',
       solution: `
@@ -717,6 +778,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-1-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'İz (tr) & Determinant Özdeğer İlişkisi',
       question:
         'Bir $3\\times 3$ matrisin iki özdeğeri $2$ ve $-3$, matrisin izi (köşegen toplamı) $\\operatorname{tr}(A) = 4$ ise 3. özdeğer ve $\\det(A)$ kaçtır?',
       solution: `
@@ -730,6 +792,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-2-1',
       level: 'Temel',
+      topic: 'Cebirsel vs Geometrik Katlılık',
       question:
         '$$A = \\begin{bmatrix} 3 & 0 & 0 \\\\ 0 & 3 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$$ matrisinde $\\lambda = 3$ özdeğerinin cebirsel ve geometrik katlılıklarını bulun.',
       solution: `
@@ -740,6 +803,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-2-2',
       level: 'Sınav Kalıbı',
+      topic: '4×4 Üçgensel Matris Köşegenleştirme',
       question:
         '$$B = \\begin{bmatrix} 1 & 2 & 5 & 0 \\\\ 0 & 4 & 1 & 3 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 7 \\end{bmatrix}$$ $4\\times 4$ matrisinin özdeğerlerini ve köşegenleştirilebilir olup olmadığını söyleyin.',
       solution: `
@@ -750,6 +814,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-2-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'Rank ile GK Hesabı & Katlılık',
       question:
         'Bir $3\\times 3$ matrisin karakteristik polinomu $(\\lambda - 4)^2(\\lambda + 2) = 0$ olsun. $(A - 4I)$ matrisinin rankı $2$ çıkarsa $A$ köşegenleştirilebilir mi?',
       solution: `
@@ -763,6 +828,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-3-1',
       level: 'Temel',
+      topic: 'A = PDP⁻¹ & Matris Kuvveti (A⁴)',
       question:
         '$$A = \\begin{bmatrix} 1 & 0 \\\\ 2 & 3 \\end{bmatrix}$$ matrisini $A = P D P^{-1}$ biçiminde köşegenleştirin ve bunu kullanarak $A^4$ matrisini bulun.',
       solution: `
@@ -774,6 +840,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-3-2',
       level: 'Sınav Kalıbı',
+      topic: 'Tekil Matrisin Köşegenleştirilmesi',
       question:
         'Tersi olmayan (tekil) $A = \\begin{bmatrix} 2 & 4 \\\\ 1 & 2 \\end{bmatrix}$ matrisi köşegenleştirilebilir mi? Evetse $P$ ve $D$\'yi yazın.',
       solution: `
@@ -785,6 +852,7 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-3-3',
       level: 'Tuzak / Ayırt Edici',
+      topic: 'P ve D Sıralama Eşleşmesi',
       question:
         '$P = \\begin{bmatrix} v_1 & v_2 \\end{bmatrix}$ yazıp $D = \\begin{bmatrix} \\lambda_2 & 0 \\\\ 0 & \\lambda_1 \\end{bmatrix}$ (sırayı ters) yazarsan $P^{-1} A P = D$ sağlanır mı?',
       solution: `
