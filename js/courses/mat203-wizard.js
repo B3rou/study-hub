@@ -212,6 +212,32 @@ Sıfır vektörü bulurken $u \\oplus \\mathbf{0} = u$ yazarsın: $(x, y) \\oplu
     }
   ],
 
+  'mat203-2-0': [
+    {
+      topic: 'Lineer Birleşim vs. Uzayı Germe (Span)',
+      desc: 'İki kavram arasındaki temel fark ve denklem kurma',
+      issues: [
+        {
+          q: 'Lineer birleşim ile Span (germe) arasındaki farkı karıştırıyorum',
+          answer: `
+            <p>Çok net bir fark vardır:</p>
+            <div class="formula-box">• <strong>Lineer Birleşim:</strong> Sana verilen <strong>tek bir somut $b$ vektörü</strong> (ör. $(5, 7)$) için $c_1 v_1 + c_2 v_2 = b$ sisteminin çözümü var mı?<br>
+• <strong>Uzayı Germe (Span):</strong> Aklına gelebilecek <strong>HER keyfi $b = (x, y, z)$</strong> için çözüm var mı?</div>
+            <p>Yani Span, "tüm olası lineer birleşimlerin oluşturduğu küme" demektir.</p>
+          `,
+          aiPrompt: 'Lineer birleşim ile Span (uzayı germe) kavramları arasındaki farkı R^2 ve R^3 üzerinden somut birer örnekle karşılaştırmalı olarak anlat.'
+        },
+        {
+          q: 'Sistem sonsuz çözüm verirse yine de lineer birleşim olur mu?',
+          answer: `
+            <p><strong>Evet!</strong> Lineer birleşim sorusu "en az bir $(c_1, \\dots, c_k)$ katsayı grubu var mı?" diye sorar. İster tek çözüm ister sonsuz çözüm çıksın, çözüm varsa lineer birleşimidir. Yalnızca <strong>çözüm yoksa (tutarsız sistem)</strong> lineer birleşim değildir.</p>
+          `,
+          aiPrompt: 'Bir vektörün diğerlerinin lineer birleşimi olup olmadığını incelerken tek çözüm, sonsuz çözüm ve çözümsüz durumlarının ne anlama geldiğini 1\'er mini örnekle göster.'
+        }
+      ]
+    }
+  ],
+
   'mat203-2-1': [
     {
       topic: 'Germe (Span) Mantığı ve Hesabı',

@@ -207,10 +207,35 @@ window.COURSE_MAT203 = {
     {
       id: 'step-2',
       stepLabel: 'Adım 2',
-      title: 'Germe, Lineer Bağımsızlık, Taban & Boyut',
+      title: 'Lineer Birleşim, Germe, Bağımsızlık, Taban & Boyut',
       priority: 'critical',
       priorityLabel: 'Çok Yüksek',
       lessons: [
+        {
+          id: 'mat203-2-0',
+          title: 'Lineer Birleşim (Span Öncesi Temel)',
+          subtitle: 'Bir vektörün veya polinomun verilen vektörlerin lineer birleşimi olup olmadığını belirlemeyi öğreneceksin.',
+          priority: 'high',
+          priorityLabel: 'Ön Bilgi',
+          mainVideo: {
+            id: 'n_y-c671Yjk',
+            title: 'Lineer Cebir : Lineer Birleşim (Linear Combination)',
+            duration: '14:45'
+          },
+          extraVideos: [],
+          hints: [
+            'Lineer birleşim, hemen ardından gelen <strong>Uzayı Germe (Span)</strong>, <strong>Lineer Bağımsızlık</strong> ve <strong>Taban</strong> konularının doğrudan yapıtaşıdır — 1.5x hızda sadece 10 dakikada biter.',
+            'Soru kalıbı nettir: $c_1 v_1 + c_2 v_2 + \\dots + c_k v_k = b$ denklem sistemini kur; çözüm varsa lineer birleşimidir, tutarsızsa ($0 = 5$ gibi) değildir.'
+          ],
+          resources: [
+            { name: 'Uygulama 8.pdf — Lineer Birleşim & Germe Soruları', tag: 'Uygulama' }
+          ],
+          summary: `
+            <p>Bir $b$ vektörünün $v_1, v_2, \\dots, v_k$ vektörlerinin <strong>lineer birleşimi</strong> olması için en az bir $(c_1, c_2, \\dots, c_k)$ reel katsayı grubunun aşağıdaki eşitliği sağlaması gerekir:</p>
+            <div class="formula-box">$$c_1 v_1 + c_2 v_2 + \\dots + c_k v_k = b$$</div>
+            <p>Bu eşitlik $[v_1 \\; v_2 \\; \\dots \\; v_k \\mid b]$ genişletilmiş matrisiyle çözülür; sistem <strong>tutarlıysa</strong> (tek veya sonsuz çözüm varsa) $b$ bir lineer birleşimdir.</p>
+          `
+        },
         {
           id: 'mat203-2-1',
           title: 'Uzayı Germe (Span)',
@@ -223,7 +248,6 @@ window.COURSE_MAT203 = {
             duration: '18:34'
           },
           extraVideos: [
-            { id: 'n_y-c671Yjk', title: 'Ön Bilgi: Lineer Birleşim (Linear Combination)', duration: '14:45', type: 'lecture' },
             { id: 'J4lua43M0ac', title: 'Uzayı Germe (Span) Örnek Soru-1', duration: '5:59', type: 'practice' },
             { id: '2-ZXocK5yeA', title: 'Uzayı Germe (Span) Örnek Soru-2', duration: '8:39', type: 'practice' },
             { id: 'GKgPODiexTg', title: 'Uzayı Germe (Span) Örnek Soru-3', duration: '7:32', type: 'practice' },

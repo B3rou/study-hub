@@ -60,6 +60,17 @@ window.MAT203_NOTES = {
     <p>Aksiyom kontrolleri için <code>9 Kas — Lineer bilgisayar.pdf</code> ve <code>copy.pdf</code>, temel teorem ispatları için <code>18 Kas — Lineer bilgisayar 1.pdf</code>, soru pratiği için <code>Uygulama 7.pdf</code> dosyalarına bakabilirsin.</p>
   `,
 
+  'mat203-2-0': `
+    <h4>Lineer Birleşim Nedir?</h4>
+    <p>Verilen $v_1, v_2, \\dots, v_k$ vektörlerini herhangi $c_1, c_2, \\dots, c_k \\in \\mathbb{R}$ reel sayılarıyla çarpıp toplayarak oluşturulan $c_1 v_1 + c_2 v_2 + \\dots + c_k v_k$ ifadesine bu vektörlerin <strong>lineer birleşimi</strong> denir.</p>
+
+    <h4>Test Etme Yöntemi</h4>
+    <p>Bir $b$ vektörünün (veya polinom/matrisin) verilen vektörlerin lineer birleşimi olup olmadığını bulmak için $c_1 v_1 + \\dots + c_k v_k = b$ lineer denklem sistemi kurulur ve $[v_1 \\; \\dots \\; v_k \\mid b]$ matrisi eşelon forma getirilir. Sistemin <strong>en az bir çözümü varsa</strong> (tek ya da sonsuz çözüm fark etmez) $b$ bir lineer birleşimdir; tutarsız satır ($[0 \\; \\dots \\; 0 \\mid \\text{sıfır olmayan}]$) çıkarsa değildir.</p>
+
+    <h4>Span ile Farkı Nedir?</h4>
+    <p><strong>Lineer birleşim</strong> tek bir somut $b$ vektörüne ulaşılıp ulaşılamadığını sorar; <strong>Germe (Span)</strong> ise uzaydaki <em>tüm</em> keyfi $b$ vektörlerine ulaşılıp ulaşılamadığını sorar.</p>
+  `,
+
   'mat203-2-1': `
     <h4>Lineer Birleşim ve Uzayı Germe (Span)</h4>
     <p>$S = \\{v_1, v_2, \\dots, v_k\\}$ kümesinin elemanlarını reel katsayılarla çarpıp toplayarak elde edilen tüm vektörlerin kümesine $S$'nin <strong>gerdiği uzay</strong> denir ve $\\operatorname{span}(S)$ ile gösterilir. Uzaydaki keyfi her $b \\in V$ vektörü $c_1 v_1 + \\dots + c_k v_k = b$ biçiminde yazılabiliyorsa $S$ kümesi $V$'yi gerer.</p>

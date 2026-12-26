@@ -211,6 +211,43 @@ window.MAT203_PRACTICE = {
     }
   ],
 
+  'mat203-2-0': [
+    {
+      id: 'p-2-0-1',
+      level: 'Temel',
+      question:
+        '$b = (5, 7)$ vektörü $v_1 = (1, 2)$ ve $v_2 = (2, 1)$ vektörlerinin bir lineer birleşimi midir? Evetse katsayıları bulun.',
+      solution: `
+        <p>$c_1(1, 2) + c_2(2, 1) = (5, 7)$ sistemini yazalım:<br>
+        $c_1 + 2c_2 = 5$ ve $2c_1 + c_2 = 7$.</p>
+        <p>Çözümden $c_1 = 3,\\; c_2 = 1$ elde edilir: $3(1, 2) + 1(2, 1) = (5, 7)$. <strong>Evet, lineer birleşimidir.</strong></p>
+      `
+    },
+    {
+      id: 'p-2-0-2',
+      level: 'Sınav Kalıbı',
+      question:
+        '$P_2$ uzayında $p(x) = 3 + 4x + x^2$ polinomu, $p_1(x) = 1 + x$ ve $p_2(x) = 1 + 2x + x^2$ polinomlarının bir lineer birleşimi midir?',
+      solution: `
+        <p>$c_1(1 + x) + c_2(1 + 2x + x^2) = 3 + 4x + x^2$ eşitliğinde aynı dereceli terimleri eşitleyelim:</p>
+        <p>• $x^2$ katsayısı: $c_2 = 1$<br>
+        • Sabit terim: $c_1 + c_2 = 3 \\implies c_1 = 2$<br>
+        • $x$ katsayısı kontrolü: $c_1 + 2c_2 = 2 + 2(1) = 4$ (sağlandı!).</p>
+        <p><strong>Evet, lineer birleşimidir:</strong> $p(x) = 2p_1(x) + p_2(x)$.</p>
+      `
+    },
+    {
+      id: 'p-2-0-3',
+      level: 'Tuzak / Ayırt Edici',
+      question:
+        '$b = (1, 2, 5)$ vektörü $v_1 = (1, 0, 1)$ ve $v_2 = (0, 1, 1)$ vektörlerinin bir lineer birleşimi midir?',
+      solution: `
+        <p>$c_1(1, 0, 1) + c_2(0, 1, 1) = (1, 2, 5)$ eşitliğinden 1. ve 2. bileşenler $c_1 = 1,\\; c_2 = 2$ verir.</p>
+        <p>3. bileşen kontrolünde $c_1 + c_2 = 1 + 2 = 3 \\neq 5$ çelişkisi çıkar. Sistem tutarsız olduğundan <strong>lineer birleşimi DEĞİLDİR</strong>.</p>
+      `
+    }
+  ],
+
   'mat203-2-1': [
     {
       id: 'p-2-1-1',
