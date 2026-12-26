@@ -93,6 +93,8 @@ window.COURSE_MAT203 = {
           },
           extraVideos: [
             { id: 'EWqj9telgQ8', title: 'Devam Dersi: Ek Matris Yardımıyla Ters Matris Bulma', duration: '14:48', type: 'lecture' },
+            { id: 'EW5bi6tQtqk', title: 'Kısayol: 2×2 Matrislerin Tersini Hızlı Bulma', duration: '6:25', type: 'lecture' },
+            { id: 'KDyx1gmX9c8', title: 'Ön Bilgi: Tersin Var Olma Şartları (Tekil / Tekil Olmayan)', duration: '10:09', type: 'lecture' },
             { id: 'eoEA6KMc6Xw', title: 'Ek Matris ile Ters Matris Bulma Örnek Soru-1', duration: '6:38', type: 'practice' },
             { id: 'LJ3WzHna3SM', title: 'Elementer Satır İşlemleri (Gauss-Jordan) ile Ters Bulma', duration: '22:39', type: 'lecture' }
           ],
@@ -354,6 +356,7 @@ window.COURSE_MAT203 = {
           },
           extraVideos: [
             { id: 'YfS5_dOEI0M', title: 'Devam Dersi: Bir Matrisin Sütun Uzayının Bazı (Column Space)', duration: '11:38', type: 'lecture' },
+            { id: 'ULVz61wZ-Lo', title: 'Devam Dersi: Bir Matrisin Rankını Bulma ve Yorumlama', duration: '7:38', type: 'lecture' },
             { id: '49dAoVf28_8', title: 'Sütun Uzayının Boyutu & Determinant Örnek Soru', duration: '2:56', type: 'practice' }
           ],
           hints: [
@@ -553,7 +556,10 @@ window.COURSE_MAT203 = {
             duration: '35:00'
           },
           extraVideos: [
-            { id: 'MpQ0GXEZh4A', title: 'Ön Bilgi: Ortonormal Baz (Taban) Nedir?', duration: '3:56', type: 'lecture' },
+            { id: '8tq50VqeViw', title: 'Ön Bilgi (3 dk): Ortogonal Küme Nedir?', duration: '3:22', type: 'lecture' },
+            { id: 'ZifHTgyw_us', title: 'Ön Bilgi (5 dk): Ortogonal Baz (Taban) Nedir?', duration: '4:54', type: 'lecture' },
+            { id: 'fCG7lo3wVsc', title: 'Ön Bilgi (6 dk): Ortonormal Küme Nedir?', duration: '5:55', type: 'lecture' },
+            { id: 'MpQ0GXEZh4A', title: 'Ön Bilgi (4 dk): Ortonormal Baz (Taban) Nedir?', duration: '3:56', type: 'lecture' },
             { id: 'a2NhOg5j6as', title: 'Gram-Schmidt Metodu Örnek Soru-1', duration: '14:55', type: 'practice' },
             { id: '4rWTpLg-Ssk', title: 'Devam: Ortogonal Tümleyen (W⊥) Konu & Örnek', duration: '15:19', type: 'lecture' }
           ],
@@ -587,6 +593,7 @@ window.COURSE_MAT203 = {
             duration: '24:43'
           },
           extraVideos: [
+            { id: 'qgmAODrVqXw', title: 'Ek Ders: Ortogonal Matrisler ve Özellikleri (Q⁻¹ = Qᵀ)', duration: '21:43', type: 'lecture' },
             { id: 'k-bhAxIAOc8', title: 'Kısayol: QR Ayrışımında R Bulmada Qᵀ Kullanma', duration: '26:33', type: 'lecture' },
             { id: 'pwnjWSY0b1c', title: 'QR Ayrışımı Örnek Soru-1', duration: '7:51', type: 'practice' },
             { id: 'BaE5LPtiaqs', title: 'QR Ayrışımı Örnek Soru-2', duration: '7:42', type: 'practice' }
@@ -629,6 +636,8 @@ window.COURSE_MAT203 = {
           },
           extraVideos: [
             { id: 'XdNG8yo-rOA', title: 'En Küçük Kareler Metodu Örnek Soru-1', duration: '14:16', type: 'practice' },
+            { id: 'h4UDhBKX6Ls', title: 'En Küçük Kareler Metodu Örnek Soru-2', duration: '5:16', type: 'practice' },
+            { id: 'YdJQRr_lUv8', title: 'En Küçük Kareler Metodu Örnek Soru-3', duration: '7:11', type: 'practice' },
             { id: 'XBG2ZQCpm9k', title: 'En Küçük Kareler ile Eğri/Doğru Uydurma', duration: '20:23', type: 'practice' }
           ],
           hints: [
