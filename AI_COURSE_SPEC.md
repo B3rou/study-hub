@@ -88,7 +88,9 @@ Kullanıcı yeni bir ders için kaynaklar (ders platformu linki, PDF klasörü, 
 - Her ders için güvenilir, açık erişimli Türkçe (veya kullanıcının tercih ettiği dilde) YouTube kanallarından gerçek `videoId` (11 karakter), gerçek `title` ve gerçek `duration` (`MM:SS`) verilerini topla.
 - Her ana derse:
   - 1 adet net **Ana Konu Videosu (`mainVideo`)**,
-  - En az 1–4 adet **Soru Çözümü / Ek Anlatım Videosu (`extraVideos`)** ekle (`type: 'practice'` veya `'lecture'`).
+  - Gerekliyse izleme sırasına göre **`placement: 'before'`** (ön bilgi/temel) ve **`placement: 'after'`** (devam/ek ders/kısayol) işaretli `type: 'lecture'` alt videolar ekle — bunlar sol menüdeki ana başlığın altında numaralı (`1., 2., 3.`) izleme sırasıyla iç içe (nested) gösterilir.
+  - Soru çözümü videolarını `type: 'practice'` olarak ekle (`Soru Videoları` sekmesinde listelenir).
+  - Transkript/bölüm bilgisi bulunan videolar için gerçek zaman damgalarını `<ders_id>-timestamps.js` (`window.STUDYHUB_TIMESTAMPS`) dosyasına veya doğrudan video nesnesindeki `timestamps: [{ t: saniye, label: "Bölüm Adı" }]` alanına ekle (transkripti olmayan videolar için asla zaman damgası uydurma).
 
 ### Aşama 4: Dil, Sadelik, KaTeX ve SVG Görselleştirme Kuralları
 - **Tam ve sade cümleler:** Hiçbir `subtitle`, `hints` veya `summary` metninde yarım bırakılmış (fiilsiz) cümle olmasın. Lafı uzatan gereksiz dolgu ifadeleri kullanma; bilgi yoğunluğunu koruyarak öz yaz.

@@ -37,6 +37,14 @@ window.STUDYHUB_EXAMS = {
   mat203: window.MAT203_EXAM
 };
 
+/**
+ * Built-in Video Timestamps Registry (youtubeVideoId -> [{ t: seconds, label: string }])
+ */
+window.STUDYHUB_TIMESTAMPS = Object.assign(
+  {},
+  window.MAT203_TIMESTAMPS || {}
+);
+
 window.STUDYHUB_UPCOMING = [
   {
     code: '+ YENİ',

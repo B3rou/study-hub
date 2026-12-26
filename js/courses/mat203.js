@@ -61,11 +61,11 @@ window.COURSE_MAT203 = {
             duration: '29:30'
           },
           extraVideos: [
-            { id: 'h4cCHKI-e8k', title: 'Ön Bilgi: Minör ve Kofaktör Hesaplama', duration: '9:42', type: 'lecture' },
-            { id: 'DlwYWA0P7lY', title: 'Determinant Özellikleri', duration: '27:37', type: 'lecture' }
+            { id: 'h4cCHKI-e8k', title: 'Ön Bilgi: Minör ve Kofaktör Hesaplama', duration: '9:42', type: 'lecture', placement: 'before' },
+            { id: 'DlwYWA0P7lY', title: 'Devam Dersi: Determinant Özellikleri', duration: '27:37', type: 'lecture', placement: 'after' }
           ],
           hints: [
-            'Minör ve kofaktör tanımını tam hatırlamıyorsan önce <em>Soru Çözümleri</em> sekmesindeki 9 dakikalık <strong>Ön Bilgi: Minör ve Kofaktör</strong> videosunu izle.',
+            'Sol menüdeki izleme sırasını takip ederek önce 9 dakikalık <strong>Ön Bilgi: Minör ve Kofaktör</strong> videosunu izle, ardından ana determinant dersine geç.',
             '<strong>Cramer kuralı sınavda yoktur;</strong> bu konuya vakit ayırmana gerek yok.',
             '<strong>Sarrus ($3\\times 3$)</strong> ve <strong>Kofaktör açılımı</strong>, özdeğer bulurken $\\det(A - \\lambda I) = 0$ denkleminde doğrudan kullanılır.',
             'En çok sıfır bulunan satır veya sütundan kofaktör açmak işlem hatasını ciddi ölçüde azaltır.'
@@ -92,14 +92,14 @@ window.COURSE_MAT203 = {
             duration: '13:20'
           },
           extraVideos: [
-            { id: 'EWqj9telgQ8', title: 'Devam Dersi: Ek Matris Yardımıyla Ters Matris Bulma', duration: '14:48', type: 'lecture' },
-            { id: 'EW5bi6tQtqk', title: 'Kısayol: 2×2 Matrislerin Tersini Hızlı Bulma', duration: '6:25', type: 'lecture' },
-            { id: 'KDyx1gmX9c8', title: 'Ön Bilgi: Tersin Var Olma Şartları (Tekil / Tekil Olmayan)', duration: '10:09', type: 'lecture' },
-            { id: 'eoEA6KMc6Xw', title: 'Ek Matris ile Ters Matris Bulma Örnek Soru-1', duration: '6:38', type: 'practice' },
-            { id: 'LJ3WzHna3SM', title: 'Elementer Satır İşlemleri (Gauss-Jordan) ile Ters Bulma', duration: '22:39', type: 'lecture' }
+            { id: 'KDyx1gmX9c8', title: 'Ön Bilgi: Tersin Var Olma Şartları (Tekil / Tekil Olmayan)', duration: '10:09', type: 'lecture', placement: 'before' },
+            { id: 'EW5bi6tQtqk', title: 'Kısayol: 2×2 Matrislerin Tersini Hızlı Bulma', duration: '6:25', type: 'lecture', placement: 'before' },
+            { id: 'EWqj9telgQ8', title: 'Devam Dersi: Ek Matris Yardımıyla Ters Matris Bulma', duration: '14:48', type: 'lecture', placement: 'after' },
+            { id: 'LJ3WzHna3SM', title: 'Devam Dersi: Elementer Satır İşlemleri (Gauss-Jordan) ile Ters Bulma', duration: '22:39', type: 'lecture', placement: 'after' },
+            { id: 'eoEA6KMc6Xw', title: 'Ek Matris ile Ters Matris Bulma Örnek Soru-1', duration: '6:38', type: 'practice' }
           ],
           hints: [
-            'Önce yukarıdaki <strong>Ek Matris</strong> videosunu izle, hemen ardından <em>Soru Çözümleri</em> sekmesindeki <strong>Ek Matris ile Ters Bulma</strong> devam dersine geç.',
+            'Sol menüdeki izleme sırasını takip et: önce <strong>Tersin Var Olma Şartları</strong> ve <strong>2×2 Kısayol</strong>, ardından <strong>Ek Matris</strong> ve <strong>Ek Matris ile Ters Alma</strong> videolarını izle.',
             'Kofaktör matrisi $C$\'yi bulduktan sonra <strong>transpozunu ($C^T$) almayı unutma;</strong> en sık yapılan hata budur.',
             '$2\\times 2$ matrisin tersini ezbere ve tereddütsüz yazabilmelisin.'
           ],
@@ -280,7 +280,7 @@ window.COURSE_MAT203 = {
             duration: '32:22'
           },
           extraVideos: [
-            { id: 'Ou3XFGNG42M', title: 'Ek Ders: Wronskian Nedir? (24 Kas Notundaki Konu)', duration: '17:16', type: 'lecture' },
+            { id: 'Ou3XFGNG42M', title: 'Devam Dersi: Wronskian Nedir? (24 Kas Notundaki Konu)', duration: '17:16', type: 'lecture', placement: 'after' },
             { id: 'LVOEIluhJzE', title: 'Lineer Bağımsızlık Örnek Soru-1', duration: '13:06', type: 'practice' },
             { id: '4Jfbq3fZWd0', title: 'Lineer Bağımsızlık Örnek Soru-4', duration: '3:35', type: 'practice' },
             { id: 'Un44xnmxZww', title: 'Lineer Bağımsızlık Örnek Soru-5', duration: '6:16', type: 'practice' }
@@ -310,7 +310,7 @@ window.COURSE_MAT203 = {
             duration: '27:39'
           },
           extraVideos: [
-            { id: 'Dy-x_fBTCBc', title: 'Boyut (Dimension) — Kısa Özet', duration: '3:42', type: 'lecture' },
+            { id: 'Dy-x_fBTCBc', title: 'Devam Dersi: Boyut (Dimension) — Kısa Özet', duration: '3:42', type: 'lecture', placement: 'after' },
             { id: 'ULmwu9zsdmo', title: 'Baz (Taban) Örnek Soru-1', duration: '6:46', type: 'practice' },
             { id: '0ZkCTlaJF_A', title: 'Baz (Taban) Örnek Soru-5', duration: '10:01', type: 'practice' }
           ],
@@ -355,12 +355,12 @@ window.COURSE_MAT203 = {
             duration: '12:36'
           },
           extraVideos: [
-            { id: 'YfS5_dOEI0M', title: 'Devam Dersi: Bir Matrisin Sütun Uzayının Bazı (Column Space)', duration: '11:38', type: 'lecture' },
-            { id: 'ULVz61wZ-Lo', title: 'Devam Dersi: Bir Matrisin Rankını Bulma ve Yorumlama', duration: '7:38', type: 'lecture' },
+            { id: 'YfS5_dOEI0M', title: 'Devam Dersi: Bir Matrisin Sütun Uzayının Bazı (Column Space)', duration: '11:38', type: 'lecture', placement: 'after' },
+            { id: 'ULVz61wZ-Lo', title: 'Devam Dersi: Bir Matrisin Rankını Bulma ve Yorumlama', duration: '7:38', type: 'lecture', placement: 'after' },
             { id: '49dAoVf28_8', title: 'Sütun Uzayının Boyutu & Determinant Örnek Soru', duration: '2:56', type: 'practice' }
           ],
           hints: [
-            'Önce Satır Uzayı videosunu izle, ardından <em>Soru Çözümleri</em> sekmesindeki <strong>Sütun Uzayı</strong> devam dersine geç.',
+            'Sol menüdeki sırayla önce <strong>Satır Uzayı</strong>, ardından <strong>Sütun Uzayı</strong> ve <strong>Rank</strong> videolarını izle.',
             'Orijinal vektörlerden taban bulma soruları doğrudan sütun uzayı ($\\operatorname{Col}(A)$) ile ilgilidir.',
             'Satır uzayı tabanı için RREF\'teki sıfır olmayan satırları alabilirsin; ancak <strong>sütun uzayı tabanı için RREF\'te pivot bulunan sütunların orijinal $A$ matrisindeki hallerini seçmelisin.</strong>'
           ],
@@ -457,10 +457,10 @@ window.COURSE_MAT203 = {
             duration: '25:34'
           },
           extraVideos: [
-            { id: 'gqIYDLcnKkw', title: 'Ön Bilgi: Standart İç Çarpım (Dot Product)', duration: '6:01', type: 'lecture' },
-            { id: 'vyIQa7N7KtU', title: 'Devam: İç Çarpım Uzaylarında Uzunluk ve Birim Vektör', duration: '12:42', type: 'lecture' },
-            { id: 'Z7aCN5dl1Ag', title: 'Devam: İç Çarpım Uzaylarında Diklik (Orthogonality)', duration: '5:38', type: 'lecture' },
-            { id: 'Q-Yt4z1siGc', title: 'İki Girdi Arasındaki Açı', duration: '7:36', type: 'lecture' },
+            { id: 'gqIYDLcnKkw', title: 'Ön Bilgi: Standart İç Çarpım (Dot Product)', duration: '6:01', type: 'lecture', placement: 'before' },
+            { id: 'vyIQa7N7KtU', title: 'Devam: İç Çarpım Uzaylarında Uzunluk ve Birim Vektör', duration: '12:42', type: 'lecture', placement: 'after' },
+            { id: 'Z7aCN5dl1Ag', title: 'Devam: İç Çarpım Uzaylarında Diklik (Orthogonality)', duration: '5:38', type: 'lecture', placement: 'after' },
+            { id: 'Q-Yt4z1siGc', title: 'Devam: İki Girdi Arasındaki Açı', duration: '7:36', type: 'lecture', placement: 'after' },
             { id: 'jvsZN6dLhKo', title: 'İç Çarpım Uzayları Örnek Soru-1', duration: '10:29', type: 'practice' },
             { id: '_O6ocC54VY0', title: 'İç Çarpıma Ait Ek Özellikler', duration: '4:22', type: 'practice' }
           ],
@@ -503,7 +503,7 @@ window.COURSE_MAT203 = {
             duration: '10:22'
           },
           extraVideos: [
-            { id: 'TR_h4Rs4T-4', title: 'Ön Bilgi: Bir Vektörün Diğer Vektöre Dik İzdüşümü', duration: '7:27', type: 'lecture' },
+            { id: 'TR_h4Rs4T-4', title: 'Ön Bilgi: Bir Vektörün Diğer Vektöre Dik İzdüşümü', duration: '7:27', type: 'lecture', placement: 'before' },
             { id: 'rBgEACmyi84', title: 'Dik İzdüşüm Yardımıyla Katsayı Bulma Örnek', duration: '12:56', type: 'practice' }
           ],
           hints: [
@@ -556,12 +556,12 @@ window.COURSE_MAT203 = {
             duration: '35:00'
           },
           extraVideos: [
-            { id: '8tq50VqeViw', title: 'Ön Bilgi (3 dk): Ortogonal Küme Nedir?', duration: '3:22', type: 'lecture' },
-            { id: 'ZifHTgyw_us', title: 'Ön Bilgi (5 dk): Ortogonal Baz (Taban) Nedir?', duration: '4:54', type: 'lecture' },
-            { id: 'fCG7lo3wVsc', title: 'Ön Bilgi (6 dk): Ortonormal Küme Nedir?', duration: '5:55', type: 'lecture' },
-            { id: 'MpQ0GXEZh4A', title: 'Ön Bilgi (4 dk): Ortonormal Baz (Taban) Nedir?', duration: '3:56', type: 'lecture' },
-            { id: 'a2NhOg5j6as', title: 'Gram-Schmidt Metodu Örnek Soru-1', duration: '14:55', type: 'practice' },
-            { id: '4rWTpLg-Ssk', title: 'Devam: Ortogonal Tümleyen (W⊥) Konu & Örnek', duration: '15:19', type: 'lecture' }
+            { id: '8tq50VqeViw', title: 'Ön Bilgi: Ortogonal Küme Nedir?', duration: '3:22', type: 'lecture', placement: 'before' },
+            { id: 'ZifHTgyw_us', title: 'Ön Bilgi: Ortogonal Baz (Taban) Nedir?', duration: '4:54', type: 'lecture', placement: 'before' },
+            { id: 'fCG7lo3wVsc', title: 'Ön Bilgi: Ortonormal Küme Nedir?', duration: '5:55', type: 'lecture', placement: 'before' },
+            { id: 'MpQ0GXEZh4A', title: 'Ön Bilgi: Ortonormal Baz (Taban) Nedir?', duration: '3:56', type: 'lecture', placement: 'before' },
+            { id: '4rWTpLg-Ssk', title: 'Devam: Ortogonal Tümleyen (W⊥) Konu & Örnek', duration: '15:19', type: 'lecture', placement: 'after' },
+            { id: 'a2NhOg5j6as', title: 'Gram-Schmidt Metodu Örnek Soru-1', duration: '14:55', type: 'practice' }
           ],
           hints: [
             '14 Aralık ders notlarındaki <strong>$P_3$ polinom uzayında $W^\\perp$ tabanı bulma</strong> örneklerini mutlaka elinle çöz.',
@@ -593,8 +593,8 @@ window.COURSE_MAT203 = {
             duration: '24:43'
           },
           extraVideos: [
-            { id: 'qgmAODrVqXw', title: 'Ek Ders: Ortogonal Matrisler ve Özellikleri (Q⁻¹ = Qᵀ)', duration: '21:43', type: 'lecture' },
-            { id: 'k-bhAxIAOc8', title: 'Kısayol: QR Ayrışımında R Bulmada Qᵀ Kullanma', duration: '26:33', type: 'lecture' },
+            { id: 'qgmAODrVqXw', title: 'Ön Bilgi: Ortogonal Matrisler ve Özellikleri (Q⁻¹ = Qᵀ)', duration: '21:43', type: 'lecture', placement: 'before' },
+            { id: 'k-bhAxIAOc8', title: 'Kısayol: QR Ayrışımında R Bulmada Qᵀ Kullanma', duration: '26:33', type: 'lecture', placement: 'after' },
             { id: 'pwnjWSY0b1c', title: 'QR Ayrışımı Örnek Soru-1', duration: '7:51', type: 'practice' },
             { id: 'BaE5LPtiaqs', title: 'QR Ayrışımı Örnek Soru-2', duration: '7:42', type: 'practice' }
           ],
@@ -635,10 +635,10 @@ window.COURSE_MAT203 = {
             duration: '35:37'
           },
           extraVideos: [
+            { id: 'XBG2ZQCpm9k', title: 'Devam Dersi: En Küçük Kareler ile Eğri/Doğru Uydurma', duration: '20:23', type: 'lecture', placement: 'after' },
             { id: 'XdNG8yo-rOA', title: 'En Küçük Kareler Metodu Örnek Soru-1', duration: '14:16', type: 'practice' },
             { id: 'h4UDhBKX6Ls', title: 'En Küçük Kareler Metodu Örnek Soru-2', duration: '5:16', type: 'practice' },
-            { id: 'YdJQRr_lUv8', title: 'En Küçük Kareler Metodu Örnek Soru-3', duration: '7:11', type: 'practice' },
-            { id: 'XBG2ZQCpm9k', title: 'En Küçük Kareler ile Eğri/Doğru Uydurma', duration: '20:23', type: 'practice' }
+            { id: 'YdJQRr_lUv8', title: 'En Küçük Kareler Metodu Örnek Soru-3', duration: '7:11', type: 'practice' }
           ],
           hints: [
             'Sınavda yüksek olasılıkla sorulan, mekaniği net ve puan getiren bir konudur; kesinlikle kaçırma.',
@@ -702,7 +702,7 @@ window.COURSE_MAT203 = {
             duration: '25:33'
           },
           extraVideos: [
-            { id: '0b8QoN_26jk', title: '2×2 Matrislerde Özdeğer ve Özvektör Bulma', duration: '19:58', type: 'practice' },
+            { id: '0b8QoN_26jk', title: 'Devam Dersi: 2×2 Matrislerde 3 Farklı Özdeğer Durumu', duration: '19:58', type: 'lecture', placement: 'after' },
             { id: 'JVJToGdbBoI', title: 'Özdeğer ve Özvektör Örnek Soru-1', duration: '9:26', type: 'practice' },
             { id: 'd59Y4684dr4', title: 'Özdeğer ve Özvektör Örnek Soru-3', duration: '4:09', type: 'practice' },
             { id: 'v9GpJSlQqHY', title: 'Özdeğer ve Özvektör Örnek Soru-5', duration: '5:56', type: 'practice' }
@@ -762,7 +762,7 @@ window.COURSE_MAT203 = {
             duration: '22:20'
           },
           extraVideos: [
-            { id: 'QnIBq-VsSc8', title: '3×3 Matrislerde Çift Katlı Özdeğer İçin Özvektörleri Bulma', duration: '25:29', type: 'practice' }
+            { id: 'QnIBq-VsSc8', title: 'Devam Dersi: 3×3 Matrislerde Çift Katlı Özdeğer İçin Özvektörler', duration: '25:29', type: 'lecture', placement: 'after' }
           ],
           hints: [
             '16 ve 20 Aralık notlarında <strong>Cebirsel Katlılık (CK)</strong> ve <strong>Geometrik Katlılık (GK)</strong> ayrımı özellikle vurgulanmıştır.',
@@ -789,7 +789,7 @@ window.COURSE_MAT203 = {
             duration: '19:58'
           },
           extraVideos: [
-            { id: 'G3sDSRsCKco', title: '3×3 Matrisin Köşegenleştirilmesi (Detaylı)', duration: '30:02', type: 'practice' },
+            { id: 'G3sDSRsCKco', title: 'Devam Dersi: 3×3 Matrisin Köşegenleştirilmesi (Detaylı)', duration: '30:02', type: 'lecture', placement: 'after' },
             { id: 'vsJO4KT8lKk', title: 'Köşegenleştirme Örnek Soru-1', duration: '5:11', type: 'practice' },
             { id: 'YsLyxiWcSNY', title: 'Köşegenleştirme Örnek Soru-2', duration: '8:19', type: 'practice' },
             { id: 'tce77OF-bkI', title: 'Köşegenleştirme Örnek Soru-3', duration: '4:19', type: 'practice' },

@@ -108,6 +108,34 @@ const StudyStorage = (() => {
     return m ? m[1] : trimmed;
   }
 
+  function parseTimestampSec(val) {
+    if (typeof val === 'number' && Number.isFinite(val) && val >= 0) return Math.floor(val);
+    if (typeof val === 'string') {
+      const s = val.trim();
+      if (/^\d+$/.test(s)) return parseInt(s, 10);
+      const parts = s.split(':').map(Number);
+      if (parts.every((n) => Number.isFinite(n) && n >= 0)) {
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+    }
+    return null;
+  }
+
+  function normalizeTimestamps(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr
+      .map((item) => {
+        if (!item || typeof item !== 'object') return null;
+        const t = parseTimestampSec(item.t !== undefined ? item.t : item.time);
+        const label = String(item.label || item.title || '').trim();
+        if (t === null || !label) return null;
+        return { t, label };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.t - b.t);
+  }
+
   function slugify(str, fallback) {
     const s = String(str || '')
       .toLowerCase()
@@ -143,7 +171,8 @@ const StudyStorage = (() => {
           ? {
               id: extractYouTubeId(l.mainVideo.id),
               title: String(l.mainVideo.title || l.title || 'Ders Videosu'),
-              duration: String(l.mainVideo.duration || '')
+              duration: String(l.mainVideo.duration || ''),
+              timestamps: normalizeTimestamps(l.mainVideo.timestamps)
             }
           : null;
 
@@ -154,7 +183,9 @@ const StudyStorage = (() => {
                 id: extractYouTubeId(v.id),
                 title: String(v.title || 'Ek Video'),
                 duration: String(v.duration || ''),
-                type: v.type === 'lecture' ? 'lecture' : 'practice'
+                type: v.type === 'lecture' ? 'lecture' : 'practice',
+                placement: v.placement === 'before' ? 'before' : 'after',
+                timestamps: normalizeTimestamps(v.timestamps)
               }))
           : [];
 
