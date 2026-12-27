@@ -1516,5 +1516,113 @@ window.MAT203_TIMESTAMPS = {
       "t": 368,
       "label": "Üç Farklı Özdeğerle Köşegenleştirilebilirlik Sonucu"
     }
+  ],
+  "NZIoSgAPLKE": [
+    {
+      "t": 0,
+      "label": "Lineer Sistemler ve Genişletilmiş Matris"
+    },
+    {
+      "t": 117,
+      "label": "Üç Çözüm Durumu: Tek, Sonsuz ve Çözümsüz"
+    },
+    {
+      "t": 403,
+      "label": "Tutarlı ve Tutarsız Sistem Tanımı"
+    },
+    {
+      "t": 517,
+      "label": "Üst Üçgen Formda Tek Çözüm ve Sonsuz Çözüm Şartı"
+    },
+    {
+      "t": 750,
+      "label": "Tutarsızlık Şartı (Sıfır Satır Karşısında Sıfır Dışı Sayı)"
+    },
+    {
+      "t": 865,
+      "label": "Örnek 1: Parametreye Göre Tutarlılık Analizi"
+    },
+    {
+      "t": 1093,
+      "label": "Örnek 2: 3×3 Sistemde K ve n Tutarlılık Şartları"
+    }
+  ],
+  "wrztfXIBZrM": [
+    {
+      "t": 0,
+      "label": "Matris Kuvveti Kavramı ve Büyük Üs Problemi"
+    },
+    {
+      "t": 181,
+      "label": "Köşegenleştirme ile Aᵏ = P Dᵏ P⁻¹ Yöntemi"
+    },
+    {
+      "t": 367,
+      "label": "Köşegen Matrisin Üssünü Alma Kısayolu"
+    },
+    {
+      "t": 474,
+      "label": "Örnek (A¹⁰⁰): Özdeğerlerin Bulunması"
+    },
+    {
+      "t": 583,
+      "label": "λ = 4 ve λ = 5 İçin Özvektörlerin Bulunması"
+    },
+    {
+      "t": 764,
+      "label": "P, D ve P⁻¹ Matrislerinin Kurulması"
+    },
+    {
+      "t": 907,
+      "label": "A¹⁰⁰ = P D¹⁰⁰ P⁻¹ Çarpımı ve Nihai Sonuç"
+    }
+  ],
+  "JJQA3ZeyLJM": [
+    {
+      "t": 0,
+      "label": "Cayley–Hamilton Teoremi ve Karakteristik Polinom"
+    },
+    {
+      "t": 119,
+      "label": "Teoremin İfadesi: p(A) = 0 Sıfır Matrisi"
+    },
+    {
+      "t": 263,
+      "label": "Örnek: 2×2 Matriste Karakteristik Polinomun Bulunması"
+    },
+    {
+      "t": 399,
+      "label": "A² ve Matris Yerine Koyma İşlemleri"
+    },
+    {
+      "t": 569,
+      "label": "Sıfır Matrisinin Doğrulanması ve Özet"
+    }
+  ],
+  "KbjZwkMY1So": [
+    {
+      "t": 0,
+      "label": "Cayley–Hamilton ile Ters Matris Bulma Mantığı"
+    },
+    {
+      "t": 146,
+      "label": "Sabit Terim Yoksa Tersin Olmama Kuralı (λ = 0)"
+    },
+    {
+      "t": 296,
+      "label": "I Matrisini Yalnız Bırakıp A⁻¹ ile Çarpma Adımı"
+    },
+    {
+      "t": 407,
+      "label": "Örnek 1: 2×2 Matriste Cayley–Hamilton ile A⁻¹"
+    },
+    {
+      "t": 741,
+      "label": "2×2 Kısayol Kuralı ile Sağlama"
+    },
+    {
+      "t": 813,
+      "label": "Örnek 2: 3×3 Matriste Cayley–Hamilton ile A⁻¹"
+    }
   ]
 };

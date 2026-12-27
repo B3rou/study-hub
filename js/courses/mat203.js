@@ -386,7 +386,9 @@ window.COURSE_MAT203 = {
             title: 'Lineer Cebir : Boş Uzayın Bazı ve Boyutu (Nullspace and Nullity)',
             duration: '26:48'
           },
-          extraVideos: [],
+          extraVideos: [
+            { id: 'NZIoSgAPLKE', title: 'Devam: Ax = b Tutarlı / Tutarsız Sistem Çözüm Durumları', duration: '24:01', type: 'lecture', placement: 'after' }
+          ],
           hints: [
             'Bir $A$ matrisinin 4 temel alt uzayı $\\operatorname{Row}(A)$, $\\operatorname{Col}(A)$, $\\operatorname{Null}(A)$ ve <strong>$\\operatorname{Left\\,Null}(A) = \\operatorname{Null}(A^T)$</strong> olarak adlandırılır.',
             'Sol sıfır uzayı yalnızca $A^T$ matrisinin sıfır uzayıdır ($A^T y = \\mathbf{0}$) ve aynı RREF yöntemiyle çözülür.',
@@ -705,9 +707,9 @@ window.COURSE_MAT203 = {
           },
           extraVideos: [
             { id: '0b8QoN_26jk', title: 'Devam Dersi: 2×2 Matrislerde 3 Farklı Özdeğer Durumu', duration: '19:58', type: 'lecture', placement: 'after' },
+            { id: 'v9GpJSlQqHY', title: 'Devam Dersi: Özdeğer Özellikleri (det, tr, I + A, cA⁻¹)', duration: '5:56', type: 'lecture', placement: 'after' },
             { id: 'JVJToGdbBoI', title: 'Özdeğer ve Özvektör Örnek Soru-1', duration: '9:26', type: 'practice' },
-            { id: 'd59Y4684dr4', title: 'Özdeğer ve Özvektör Örnek Soru-3', duration: '4:09', type: 'practice' },
-            { id: 'v9GpJSlQqHY', title: 'Özdeğer ve Özvektör Örnek Soru-5', duration: '5:56', type: 'practice' }
+            { id: 'd59Y4684dr4', title: 'Özdeğer ve Özvektör Örnek Soru-3', duration: '4:09', type: 'practice' }
           ],
           hints: [
             'Bir $A$ matrisinin tersinin alınabilmesi için <strong>$\\lambda = 0$</strong> sayısının özdeğer olmaması gerekir.',
@@ -793,6 +795,9 @@ window.COURSE_MAT203 = {
           },
           extraVideos: [
             { id: 'G3sDSRsCKco', title: 'Devam Dersi: 3×3 Matrisin Köşegenleştirilmesi (Detaylı)', duration: '30:02', type: 'lecture', placement: 'after' },
+            { id: 'wrztfXIBZrM', title: 'Devam Dersi: Köşegenleştirme ile Büyük Matris Üsleri (A¹⁰⁰)', duration: '18:58', type: 'lecture', placement: 'after' },
+            { id: 'JJQA3ZeyLJM', title: 'Devam Dersi: Cayley–Hamilton Teoremi Nedir?', duration: '10:47', type: 'lecture', placement: 'after' },
+            { id: 'KbjZwkMY1So', title: 'Devam Dersi: Cayley–Hamilton ile Ters Matris Bulma (2×2 & 3×3)', duration: '17:38', type: 'lecture', placement: 'after' },
             { id: 'vsJO4KT8lKk', title: 'Köşegenleştirme Örnek Soru-1', duration: '5:11', type: 'practice' },
             { id: 'YsLyxiWcSNY', title: 'Köşegenleştirme Örnek Soru-2', duration: '8:19', type: 'practice' },
             { id: 'tce77OF-bkI', title: 'Köşegenleştirme Örnek Soru-3', duration: '4:19', type: 'practice' },
