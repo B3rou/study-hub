@@ -506,6 +506,22 @@ window.MAT203_PRACTICE = {
         <p>Önce Rank-Sıfırlık Teoremi'nden rankı bulalım: $r = n - \\dim(\\operatorname{Null} A) = 8 - 4 = 4$.</p>
         <p>Sonra sol sıfır uzayı boyutu: $\\dim(\\operatorname{Null} A^T) = m - r = 5 - 4 = 1$.</p>
       `
+    },
+    {
+      id: 'p-3-2-4',
+      level: 'Sınav Kalıbı',
+      topic: 'Tek Matriste 4 Temel Alt Uzay',
+      question:
+        '$$A = \\begin{bmatrix} 1 & 2 & 1 & 0 \\\\ 2 & 4 & 3 & 1 \\\\ 1 & 2 & 2 & 1 \\end{bmatrix}$$ matrisinin <strong>dört temel alt uzayının tamamı</strong> ($\\operatorname{Row}(A)$, orijinal sütunlardan $\\operatorname{Col}(A)$, $\\operatorname{Null}(A)$ ve sol sıfır uzayı $\\operatorname{Null}(A^T)$) için tabanlarını ve boyutlarını bulun.',
+      solution: `
+        <p><strong>1) RREF:</strong> $R_2 \\leftarrow R_2 - 2R_1$, $R_3 \\leftarrow R_3 - R_1$, ardından $R_3 \\leftarrow R_3 - R_2$ ve $R_1 \\leftarrow R_1 - R_2$ ile:</p>
+        <div>$$\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 2 & 0 & -1 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix} \\implies r = 2$$</div>
+        <p><strong>2) $\\operatorname{Row}(A)$ ($\\dim = 2$):</strong> RREF'in sıfır olmayan satırları $\\{(1, 2, 0, -1),\\; (0, 0, 1, 1)\\}$.</p>
+        <p><strong>3) $\\operatorname{Col}(A)$ ($\\dim = 2$):</strong> Pivot sütunları 1 ve 3 olduğundan <em>orijinal $A$'nın</em> 1. ve 3. sütunları: $\\left\\{\\begin{bmatrix}1\\\\2\\\\1\\end{bmatrix}, \\begin{bmatrix}1\\\\3\\\\2\\end{bmatrix}\\right\\}$.</p>
+        <p><strong>4) $\\operatorname{Null}(A)$ ($\\dim = 4 - 2 = 2$):</strong> $x_1 = -2x_2 + x_4,\\; x_3 = -x_4$ ($x_2, x_4$ serbest) $\\implies \\left\\{\\begin{bmatrix}-2\\\\1\\\\0\\\\0\\end{bmatrix}, \\begin{bmatrix}1\\\\0\\\\-1\\\\1\\end{bmatrix}\\right\\}$.</p>
+        <p><strong>5) Sol Sıfır Uzayı $\\operatorname{Null}(A^T)$ ($\\dim = 3 - 2 = 1$):</strong> $A^T y = \\mathbf{0}$ sisteminden $y_1 + 2y_2 + y_3 = 0$ ve $y_1 + 3y_2 + 2y_3 = 0 \\implies y_2 = -y_3,\\; y_1 = y_3 \\implies \\left\\{\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}\\right\\}$.</p>
+        <p><em>Diklik sağlaması:</em> $\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$ ve $\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$ her vektör çiftinde iç çarpım $0$ verir.</p>
+      `
     }
   ],
 
@@ -674,6 +690,23 @@ window.MAT203_PRACTICE = {
         <p>Kesirsiz $v_2'(t) = 9t - 5$ için $\\|v_2'\\|^2 = \\int_0^1 (81t^2 - 90t + 25)\\,dt = 27 - 45 + 25 = 7 \\implies \\|v_2'\\| = \\sqrt{7}$.</p>
         <div>$$q_1(t) = \\sqrt{\\frac{3}{7}}(t + 1), \\qquad q_2(t) = \\frac{9t - 5}{\\sqrt{7}}$$</div>
       `
+    },
+    {
+      id: 'p-4-2-6',
+      level: 'Sınav Kalıbı',
+      topic: 'P₃ Polinomda 2 Koşullu W⊥',
+      question:
+        '$P_3$ polinom uzayında $\\langle p, q\\rangle = \\int_0^1 p(t)q(t)\\,dt$ iç çarpımı verilsin. $W = \\operatorname{span}\\{1,\\; t\\}$ alt uzayının dik tümleyeni $W^\\perp$ için bir <strong>taban ve boyut</strong> bulun.',
+      solution: `
+        <p>$p(t) = a + bt + ct^2 + dt^3 \\in W^\\perp$ olması için hem $1$'e hem $t$'ye dik olmalıdır:</p>
+        <div>$$\\langle p, 1\\rangle = a + \\frac{b}{2} + \\frac{c}{3} + \\frac{d}{4} = 0 \\implies 6a + 3b = -2c - \\frac{3}{2}d$$</div>
+        <div>$$\\langle p, t\\rangle = \\frac{a}{2} + \\frac{b}{3} + \\frac{c}{4} + \\frac{d}{5} = 0 \\implies 6a + 4b = -3c - \\frac{12}{5}d$$</div>
+        <p>İki denklemi çıkararak pivotları serbest değişkenler ($c, d$) cinsinden yazalım:<br>
+        $b = -c - \\frac{9}{10}d$ ve $a = \\frac{1}{6}c + \\frac{1}{5}d$.</p>
+        <p>Kesirsiz iki bağımsız taban vektörü için $(c, d) = (6, 0)$ ve $(c, d) = (0, 10)$ seçelim:</p>
+        <div>$$\\text{Taban}(W^\\perp) = \\{1 - 6t + 6t^2,\\; 2 - 9t + 10t^3\\}, \\qquad \\dim(W^\\perp) = 2$$</div>
+        <p><em>Kontrol:</em> $\\dim(W) + \\dim(W^\\perp) = 2 + 2 = 4 = \\dim(P_3)$.</p>
+      `
     }
   ],
 
@@ -709,6 +742,21 @@ window.MAT203_PRACTICE = {
         'Kare ve ortogonal bir $Q$ matrisi için $\\det(Q)$ hangi değerleri alabilir?',
       solution: `
         <p>$Q^T Q = I$ olduğundan $\\det(Q^T)\\det(Q) = (\\det Q)^2 = 1 \\implies \\det(Q) = +1$ veya $-1$ olabilir.</p>
+      `
+    },
+    {
+      id: 'p-4-4-4',
+      level: 'Sınav Kalıbı',
+      topic: '3×3 Çok Sütunlu A = QR Ayrışımı',
+      question:
+        '$$A = \\begin{bmatrix} 1 & 1 & 2 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 0 \\end{bmatrix}$$ $3\\times 3$ matrisinin $A = QR$ ayrışımını Gram-Schmidt ve $R = Q^T A$ kullanarak bulun.',
+      solution: `
+        <p><strong>1) Gram-Schmidt ($u_1=(1,0,1)^T,\\; u_2=(1,1,1)^T,\\; u_3=(2,1,0)^T$):</strong><br>
+        • $v_1 = (1, 0, 1)^T$, $\\langle v_1, v_1\\rangle = 2 \\implies \\|v_1\\| = \\sqrt{2}$.<br>
+        • $v_2 = (1, 1, 1)^T - \\frac{2}{2}(1, 0, 1)^T = (0, 1, 0)^T \\implies \\|v_2\\| = 1$.<br>
+        • $v_3 = (2, 1, 0)^T - \\frac{2}{2}(1, 0, 1)^T - \\frac{1}{1}(0, 1, 0)^T = (1, 0, -1)^T \\implies \\|v_3\\| = \\sqrt{2}$.</p>
+        <p><strong>2) $Q$ (birimleştirilmiş sütunlar) ve $R = Q^T A$:</strong></p>
+        <div>$$Q = \\begin{bmatrix} 1/\\sqrt{2} & 0 & 1/\\sqrt{2} \\\\ 0 & 1 & 0 \\\\ 1/\\sqrt{2} & 0 & -1/\\sqrt{2} \\end{bmatrix}, \\qquad R = Q^T A = \\begin{bmatrix} \\sqrt{2} & \\sqrt{2} & \\sqrt{2} \\\\ 0 & 1 & 1 \\\\ 0 & 0 & \\sqrt{2} \\end{bmatrix}$$</div>
       `
     }
   ],
@@ -746,6 +794,20 @@ window.MAT203_PRACTICE = {
       solution: `
         <p>Her nokta için $[1,\\; x_i,\\; x_i^2]$ satırlarını yazarız:</p>
         <div>$$A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 2 & 4 \\\\ 1 & 3 & 9 \\end{bmatrix}, \\qquad \\hat{x} = \\begin{bmatrix} c_0 \\\\ c_1 \\\\ c_2 \\end{bmatrix}, \\qquad b = \\begin{bmatrix} 1 \\\\ 2 \\\\ 5 \\\\ 10 \\end{bmatrix}$$</div>
+      `
+    },
+    {
+      id: 'p-5-1-4',
+      level: 'Sınav Kalıbı',
+      topic: 'En Küçük Kareler Hata Vektörü & Normu',
+      question:
+        '$(-1, 0),\\; (0, 4),\\; (1, 2)$ noktalarına en küçük kareler yöntemiyle en iyi uyan $y = c_0 + c_1 x$ doğrusunu, <strong>hata vektörünü ($e = b - A\\hat{x}$)</strong> ve <strong>en küçük kareler hatasını ($\\|e\\|$)</strong> bulun.',
+      solution: `
+        <p><strong>1) Normal Denklemler:</strong> $A = \\begin{bmatrix}1&-1\\\\1&0\\\\1&1\\end{bmatrix}$, $b = \\begin{bmatrix}0\\\\4\\\\2\\end{bmatrix}$ için:</p>
+        <div>$$A^T A = \\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix}, \\qquad A^T b = \\begin{bmatrix} 6 \\\\ 2 \\end{bmatrix} \\implies \\hat{x} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} \\implies \\hat{y} = 2 + x$$</div>
+        <p><strong>2) Hata Vektörü ve Normu:</strong> $A\\hat{x} = (1, 2, 3)^T$ olduğundan:</p>
+        <div>$$e = b - A\\hat{x} = \\begin{bmatrix} 0 - 1 \\\\ 4 - 2 \\\\ 2 - 3 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ 2 \\\\ -1 \\end{bmatrix}, \\qquad \\|e\\| = \\sqrt{(-1)^2 + 2^2 + (-1)^2} = \\sqrt{6}$$</div>
+        <p><em>Sağlama:</em> $A^T e = \\mathbf{0}$ (hata vektörü $A$'nın sütun uzayına diktir).</p>
       `
     }
   ],
@@ -821,6 +883,19 @@ window.MAT203_PRACTICE = {
         <p><strong>Hayır, köşegenleştirilemez.</strong></p>
         <p>$\\text{GK}(4) = \\dim(\\operatorname{Null}(A - 4I)) = 3 - \\operatorname{rank}(A - 4I) = 3 - 2 = 1 < \\text{CK}(4) = 2$.</p>
       `
+    },
+    {
+      id: 'p-6-2-4',
+      level: 'Sınav Kalıbı',
+      topic: '4×4 Blok Üçgensel Matris Özdeğerleri',
+      question:
+        '$$A = \\begin{bmatrix} 2 & 1 & 5 & -1 \\\\ 1 & 2 & 0 & 3 \\\\ 0 & 0 & 4 & 2 \\\\ 0 & 0 & 0 & 5 \\end{bmatrix}$$ $4\\times 4$ blok üçgensel matrisinin tüm özdeğerlerini bulun ve köşegenleştirilebilir olup olmadığını belirtin.',
+      solution: `
+        <p>Sol alt $2\\times 2$ blok sıfır olduğundan karakteristik determinant iki $2\\times 2$ bloğun determinantlarının çarpımına ayrılır:</p>
+        <div>$$\\det(A - \\lambda I) = \\det\\begin{bmatrix} 2-\\lambda & 1 \\\\ 1 & 2-\\lambda \\end{bmatrix} \\cdot \\det\\begin{bmatrix} 4-\\lambda & 2 \\\\ 0 & 5-\\lambda \\end{bmatrix} = \\bigl((2-\\lambda)^2 - 1\\bigr)(4-\\lambda)(5-\\lambda)$$</div>
+        <div>$$(\\lambda - 1)(\\lambda - 3)(\\lambda - 4)(\\lambda - 5) = 0 \\implies \\lambda = 1,\\; 3,\\; 4,\\; 5$$</div>
+        <p>4 özdeğerin tamamı birbirinden farklı olduğu için matris <strong>kesinlikle köşegenleştirilebilir</strong>.</p>
+      `
     }
   ],
 
@@ -857,6 +932,22 @@ window.MAT203_PRACTICE = {
         '$P = \\begin{bmatrix} v_1 & v_2 \\end{bmatrix}$ yazıp $D = \\begin{bmatrix} \\lambda_2 & 0 \\\\ 0 & \\lambda_1 \\end{bmatrix}$ (sırayı ters) yazarsan $P^{-1} A P = D$ sağlanır mı?',
       solution: `
         <p><strong>Hayır, sağlanmaz!</strong> $A P = \\begin{bmatrix} \\lambda_1 v_1 & \\lambda_2 v_2 \\end{bmatrix}$ olurken $P D = \\begin{bmatrix} \\lambda_2 v_1 & \\lambda_1 v_2 \\end{bmatrix}$ çıkar. $P$'nin sütun sırası ile $D$'nin köşegen sırası <strong>birebir aynı</strong> olmak zorundadır.</p>
+      `
+    },
+    {
+      id: 'p-6-3-4',
+      level: 'Sınav Kalıbı',
+      topic: 'Tam 3×3 Köşegenleştirme (λ = 0 Dahil)',
+      question:
+        '$$A = \\begin{bmatrix} 1 & 1 & -1 \\\\ -1 & 3 & 1 \\\\ -2 & 2 & 2 \\end{bmatrix}$$ $3\\times 3$ matrisinin özdeğerlerini, özvektörlerini bulun ve $P^{-1} A P = D$ olacak şekilde $P$ ile $D$ matrislerini yazın.',
+      solution: `
+        <p><strong>1) Karakteristik Denklem:</strong> $\\det(A - \\lambda I) = -\\lambda^3 + 6\\lambda^2 - 8\\lambda = -\\lambda(\\lambda - 2)(\\lambda - 4) = 0 \\implies \\lambda_1 = 0,\\; \\lambda_2 = 2,\\; \\lambda_3 = 4$.</p>
+        <p><strong>2) Özvektörler ($(A - \\lambda I)x = \\mathbf{0}$):</strong><br>
+        • $\\lambda_1 = 0$: $v_1 = (1, 0, 1)^T$<br>
+        • $\\lambda_2 = 2$: $v_2 = (1, 1, 0)^T$<br>
+        • $\\lambda_3 = 4$: $v_3 = (0, 1, 1)^T$</p>
+        <p><strong>3) Köşegenleştirme ($\\lambda = 0$ olsa bile 3 farklı özdeğer olduğu için köşegenleştirilebilir):</strong></p>
+        <div>$$P = \\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 1 \\end{bmatrix}, \\qquad D = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 4 \\end{bmatrix}, \\qquad P^{-1} = \\frac{1}{2}\\begin{bmatrix} 1 & -1 & 1 \\\\ 1 & 1 & -1 \\\\ -1 & 1 & 1 \\end{bmatrix}$$</div>
       `
     }
   ]
