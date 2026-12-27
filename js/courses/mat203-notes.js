@@ -126,6 +126,9 @@ window.MAT203_NOTES = {
     <h4>4 Temel Alt Uzayın Diklik ve Direkt Toplam Yapısı</h4>
     <p>$Ax = \\mathbf{0}$ olması $x$'in $A$'nın her satırına dik olduğunu gösterir; dolayısıyla $\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$ ve $\\operatorname{Row}(A) \\oplus \\operatorname{Null}(A) = \\mathbb{R}^n$ elde edilir. Aynı mantıkla $A^T y = \\mathbf{0}$ eşitliği $\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$ ve $\\operatorname{Col}(A) \\oplus \\operatorname{Null}(A^T) = \\mathbb{R}^m$ sonucunu verir.</p>
 
+    <h4>$Ax = b$ Sisteminin Tutarlılığı (Fredholm Alternatifi)</h4>
+    <p>$Ax = b$ sisteminin en az bir çözüme sahip (tutarlı) olması şu üç eşdeğer şarta bağlıdır: $\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid b])$, $b \\in \\operatorname{Col}(A)$ ve <strong>$b \\perp \\operatorname{Null}(A^T)$</strong> (yani $A^T y = \\mathbf{0}$ olan her $y$ için $y^T b = 0$). Sınavda "hangi $b$ vektörleri için $Ax = b$ tutarlıdır?" sorusunda ya $[A \\mid b]$'yi RREF yapıp sıfır satır karşısını sıfıra eşitlersin ya da sol sıfır uzayı taban vektörleriyle $y^T b = 0$ denklemlerini yazarsın.</p>
+
     <h4>Classroom Takip Notu</h4>
     <p>Dört temel alt uzay, sol sıfır uzayı ve direkt toplam ($V = U \\oplus W$) için <code>30 Kas — Lineer bilgisayar.pdf</code> ile <code>30 Kas — Lineer bilgisayar 2.pdf</code> (s. 1–4), homojen çözüm uzayı soruları için <code>Uygulama 9.pdf</code> dosyalarına bakabilirsin.</p>
   `,
@@ -190,8 +193,8 @@ window.MAT203_NOTES = {
     <h4>Özdeğer, Özvektör ve Karakteristik Polinom</h4>
     <p>Kare bir $A$ matrisi için $Ax = \\lambda x$ ($x \\neq \\mathbf{0}$) eşitliğini sağlayan $\\lambda$ sayısına <strong>özdeğer</strong>, $x$ vektörüne ise <strong>özvektör</strong> denir. Özdeğerler $\\det(A - \\lambda I) = 0$ karakteristik denkleminden bulunur; her $\\lambda$ için $(A - \\lambda I)x = \\mathbf{0}$ homojen sistemi çözülerek o özdeğerin <strong>özuzay</strong> tabanı çıkarılır.</p>
 
-    <h4>Ters Alınabilirlik ve Hızlı Sağlama</h4>
-    <p>$A$ matrisinin tersinin alınabilmesi için $\\lambda = 0$ sayısının özdeğer olmaması gerek ve yeter şarttır ($\\det A \\neq 0$). İşlem sonunda özdeğerlerin toplamının $\\operatorname{tr}(A)$'ya (köşegen toplamı), çarpımının ise $\\det(A)$'ya eşit olduğunu kontrol etmek hataları anında yakalar.</p>
+    <h4>Ters Alınabilirlik, Özdeğer Özellikleri ve Hızlı Sağlama</h4>
+    <p>$A$ matrisinin tersinin alınabilmesi için $\\lambda = 0$ sayısının özdeğer olmaması gerek ve yeter şarttır ($\\det A \\neq 0$). $A$'nın özdeğeri $\\lambda$ ise: $A^T$'nin özdeğeri yine $\\lambda$, $A^k$'nın özdeğeri $\\lambda^k$, $A^{-1}$'in özdeğeri $1/\\lambda$, $cA$'nın özdeğeri $c\\lambda$ ve $A + cI$'nın özdeğeri $\\lambda + c$ olur (özvektörler aynı kalır). İşlem sonunda $\\sum \\lambda_i = \\operatorname{tr}(A)$ ve $\\prod \\lambda_i = \\det(A)$ sağlaması hataları anında yakalar.</p>
 
     <h4>Classroom Takip Notu</h4>
     <p>Özdeğer, özuzay ve ters alınabilirlik teoremi için <code>16 Ara — Lineer bilgisayar 2.pdf</code> ve <code>20 Ara — Lineer bilgisayar 1.pdf</code> dosyalarını inceleyebilirsin.</p>
@@ -214,6 +217,9 @@ window.MAT203_NOTES = {
 
     <h4>Köşegenleştirilebilirlik Şartı ve $\\lambda = 0$ Tuzağı</h4>
     <p>Bir matrisin köşegenleştirilebilmesi için toplamda $n$ tane lineer bağımsız özvektöre sahip olması (her özdeğer için $\\text{GK} = \\text{CK}$) şarttır. Tüm özdeğerleri farklı olan her matris köşegenleştirilebilir. $\\lambda = 0$ özdeğerine sahip bir matrisin tersi yoktur, ancak özvektör matrisi $P$ tersinir olduğu sürece <strong>yine de köşegenleştirilebilir</strong>.</p>
+
+    <h4>Cayley–Hamilton Teoremi ($p(A) = \\mathbf{0}$)</h4>
+    <p>Her kare matris kendi karakteristik denklemini sağlar: $p(\\lambda) = \\det(A - \\lambda I) = 0$ polinomunda $\\lambda$ yerine $A$ ve sabit terim $c$ yerine $cI$ yazıldığında sıfır matrisi çıkar ($p(A) = \\mathbf{0}$). Bu sayede köşegenleştirilemeyen matrislerde bile $A^{-1}$ (eşitliği $A^{-1}$ ile çarparak) ve yüksek kuvvetler ($A^3, A^4$ için en yüksek dereceli $A^n$ terimini yalnız bırakarak) birkaç satırda hesaplanabilir.</p>
 
     <h4>Classroom Takip Notu</h4>
     <p>Köşegenleştirme adımları ve $\\lambda = 0$ içeren çözümlü örnek için son hafta notu olan <code>20 Ara — Lineer bilgisayar 2.pdf</code> (s. 1) dosyasına bakabilirsin.</p>

@@ -377,8 +377,8 @@ window.COURSE_MAT203 = {
         },
         {
           id: 'mat203-3-2',
-          title: 'Sıfır Uzayı (Nullspace), Sol Sıfır Uzayı ve 4 Temel Alt Uzay',
-          subtitle: 'Ax = 0 ve Aᵀy = 0 çözüm uzaylarını bularak dört temel alt uzay arasındaki diklik ilişkilerini kavrayacaksın.',
+          title: 'Sıfır Uzayı, 4 Temel Alt Uzay ve Ax = b Tutarlılığı',
+          subtitle: 'Ax = 0 ve Aᵀy = 0 çözüm uzaylarını, dört temel alt uzay dikliğini ve Ax = b tutarlılık şartını kavrayacaksın.',
           priority: 'high',
           priorityLabel: 'Sınav Odağı',
           mainVideo: {
@@ -390,7 +390,8 @@ window.COURSE_MAT203 = {
           hints: [
             'Bir $A$ matrisinin 4 temel alt uzayı $\\operatorname{Row}(A)$, $\\operatorname{Col}(A)$, $\\operatorname{Null}(A)$ ve <strong>$\\operatorname{Left\\,Null}(A) = \\operatorname{Null}(A^T)$</strong> olarak adlandırılır.',
             'Sol sıfır uzayı yalnızca $A^T$ matrisinin sıfır uzayıdır ($A^T y = \\mathbf{0}$) ve aynı RREF yöntemiyle çözülür.',
-            'Diklik ve direkt toplam ilişkilerini ezbere bil: <strong>$\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$</strong> ve <strong>$\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$</strong>.'
+            'Diklik ve direkt toplam ilişkilerini ezbere bil: <strong>$\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$</strong> ve <strong>$\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$</strong>.',
+            '<strong>$Ax = b$ Tutarlılık Şartı:</strong> $Ax = b$ sisteminin çözümü vardır $\\iff b \\in \\operatorname{Col}(A) \\iff b \\perp \\operatorname{Null}(A^T)$ (yani $A^T y = \\mathbf{0}$ olan her $y$ için $y^T b = 0$).'
           ],
           resources: [
             { name: '30 Kas — Lineer bilgisayar.pdf (Row ⊥ Null)', tag: 'Teorik' },
@@ -402,6 +403,7 @@ window.COURSE_MAT203 = {
             <div class="formula-box formula-stack">
               <div><strong>$\\mathbb{R}^n$ içinde:</strong> $\\operatorname{Row}(A)\\;(\\dim = r) \\;\\perp\\; \\operatorname{Null}(A)\\;(\\dim = n - r)$</div>
               <div><strong>$\\mathbb{R}^m$ içinde:</strong> $\\operatorname{Col}(A)\\;(\\dim = r) \\;\\perp\\; \\operatorname{Null}(A^T)\\;(\\dim = m - r)$</div>
+              <div><strong>$Ax = b$ Tutarlılık Teoremi:</strong> $Ax = b$ tutarlıdır $\\iff \\operatorname{rank}(A) = \\operatorname{rank}([A \\mid b]) \\iff b \\in \\operatorname{Col}(A) \\iff b \\perp \\operatorname{Null}(A^T)$</div>
             </div>
             <div class="diagram-box">
               <svg viewBox="0 0 540 190" width="520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4 Temel Alt Uzay Diyagramı">
@@ -719,6 +721,7 @@ window.COURSE_MAT203 = {
             <div class="formula-box formula-stack">
               <div><strong>1) Karakteristik denklem:</strong> $\\det(A - \\lambda I) = 0$ denkleminden $\\lambda$ değerlerini bul.</div>
               <div><strong>2) Özvektör sistemi:</strong> Her $\\lambda$ için $(A - \\lambda I)x = \\mathbf{0}$ sistemini çözerek özvektörleri bul.</div>
+              <div><strong>3) Özdeğer Özellikleri:</strong> $A$ için özdeğer $\\lambda$ ise; $A^T \\to \\lambda$, &nbsp; $A^k \\to \\lambda^k$, &nbsp; $A^{-1} \\to \\frac{1}{\\lambda}$, &nbsp; $cA \\to c\\lambda$, &nbsp; $A + cI \\to \\lambda + c$</div>
             </div>
             <p>Sağlama için $\\sum \\lambda_i = \\operatorname{tr}(A)$ ve $\\prod \\lambda_i = \\det(A)$ eşitliklerini kontrol edebilirsin.</p>
             <div class="diagram-box">
@@ -779,8 +782,8 @@ window.COURSE_MAT203 = {
         },
         {
           id: 'mat203-6-3',
-          title: 'Köşegenleştirme (P⁻¹ A P = D)',
-          subtitle: 'Son haftanın ana konusu olan P ve D matrislerini kurmayı ve köşegenleştirilebilirlik testini öğreneceksin.',
+          title: 'Köşegenleştirme (P⁻¹ A P = D) ve Cayley–Hamilton',
+          subtitle: 'P ve D matrislerini kurmayı, köşegenleştirilebilirlik testini ve Cayley–Hamilton teoremiyle A⁻¹ / Aᵏ bulmayı öğreneceksin.',
           priority: 'critical',
           priorityLabel: 'Son Hafta / Kesin',
           mainVideo: {
@@ -798,7 +801,8 @@ window.COURSE_MAT203 = {
           hints: [
             'Köşegenleştirme son haftanın ana konusudur ve finalde doğrudan soru olarak gelebilir.',
             '$P$\'nin sütunlarına özvektörleri hangi sırayla koyduysan, $D$\'nin köşegenine özdeğerleri de <strong>aynı sırayla</strong> yerleştirmelisin.',
-            '<strong>$\\lambda = 0$</strong> özdeğerine sahip (tersi olmayan) bir matris yine de köşegenleştirilebilir.'
+            '<strong>$\\lambda = 0$</strong> özdeğerine sahip (tersi olmayan) bir matris yine de köşegenleştirilebilir.',
+            '<strong>Cayley–Hamilton Teoremi:</strong> Her kare matris kendi karakteristik denklemini sağlar ($p(A) = \\mathbf{0}$); köşegenleştirilemeyen matrislerde bile $A^{-1}$ ve $A^k$ bulmak için 2 satırda kullanılır.'
           ],
           resources: [
             { name: '20 Ara — Lineer bilgisayar 2.pdf (Köşegenleştirme & λ=0 örneği)', tag: 'Teorik' }
@@ -809,6 +813,7 @@ window.COURSE_MAT203 = {
               <div>$$D = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\dots, \\lambda_n)$$</div>
               <div>$$P^{-1} A P = D \\iff A = P D P^{-1}$$</div>
               <div>$$A^{k} = P D^{k} P^{-1}$$</div>
+              <div><strong>Cayley–Hamilton Teoremi:</strong> $p(\\lambda) = \\det(A - \\lambda I) = 0 \\implies p(A) = \\mathbf{0}$ &nbsp; (sabitte $c \\to cI$ yazılır)</div>
             </div>
           `
         }

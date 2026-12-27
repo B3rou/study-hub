@@ -522,6 +522,21 @@ window.MAT203_PRACTICE = {
         <p><strong>5) Sol Sıfır Uzayı $\\operatorname{Null}(A^T)$ ($\\dim = 3 - 2 = 1$):</strong> $A^T y = \\mathbf{0}$ sisteminden $y_1 + 2y_2 + y_3 = 0$ ve $y_1 + 3y_2 + 2y_3 = 0 \\implies y_2 = -y_3,\\; y_1 = y_3 \\implies \\left\\{\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}\\right\\}$.</p>
         <p><em>Diklik sağlaması:</em> $\\operatorname{Row}(A) \\perp \\operatorname{Null}(A)$ ve $\\operatorname{Col}(A) \\perp \\operatorname{Null}(A^T)$ her vektör çiftinde iç çarpım $0$ verir.</p>
       `
+    },
+    {
+      id: 'p-3-2-5',
+      level: 'Sınav Kalıbı',
+      topic: 'Ax = b Tutarlılığı & Sol Sıfır Uzayı',
+      question:
+        '$$A = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 2 & 1 \\end{bmatrix}$$ matrisi için $Ax = b$ sisteminin ($b = (b_1, b_2, b_3)^T$) tutarlı olma şartını <strong>sol sıfır uzayı</strong> ($b \\perp \\operatorname{Null}(A^T)$) kullanarak bulun. $b = (2, 3, 5)^T$ ve $b = (2, 3, 4)^T$ için tutarlı mıdır?',
+      solution: `
+        <p><strong>1) Sol sıfır uzayı ($A^T y = \\mathbf{0}$):</strong></p>
+        <div>$$A^T = \\begin{bmatrix} 1 & 1 & 2 \\\\ 0 & 1 & 1 \\end{bmatrix} \\implies y_2 = -y_3,\\; y_1 = -y_3 \\implies \\operatorname{Null}(A^T) = \\operatorname{span}\\left\\{\\begin{bmatrix}-1\\\\-1\\\\1\\end{bmatrix}\\right\\}$$</div>
+        <p><strong>2) Tutarlılık şartı ($y^T b = 0$):</strong></p>
+        <div>$$-b_1 - b_2 + b_3 = 0 \\iff b_3 = b_1 + b_2$$</div>
+        <p>• $b = (2, 3, 5)^T$: $5 = 2 + 3$ sağlandığından <strong>tutarlıdır</strong> ($x = (2, 1)^T$).<br>
+        • $b = (2, 3, 4)^T$: $4 \\neq 2 + 3$ olduğundan <strong>tutarsızdır</strong>.</p>
+      `
     }
   ],
 
@@ -948,6 +963,21 @@ window.MAT203_PRACTICE = {
         • $\\lambda_3 = 4$: $v_3 = (0, 1, 1)^T$</p>
         <p><strong>3) Köşegenleştirme ($\\lambda = 0$ olsa bile 3 farklı özdeğer olduğu için köşegenleştirilebilir):</strong></p>
         <div>$$P = \\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 1 \\end{bmatrix}, \\qquad D = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 4 \\end{bmatrix}, \\qquad P^{-1} = \\frac{1}{2}\\begin{bmatrix} 1 & -1 & 1 \\\\ 1 & 1 & -1 \\\\ -1 & 1 & 1 \\end{bmatrix}$$</div>
+      `
+    },
+    {
+      id: 'p-6-3-5',
+      level: 'Sınav Kalıbı',
+      topic: 'Cayley–Hamilton (A⁻¹ ve A³)',
+      question:
+        '$$A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 3 \\end{bmatrix}$$ matrisinin karakteristik polinomunu yazın; yalnızca <strong>Cayley–Hamilton Teoremini</strong> kullanarak a) $A^{-1}$ ve b) $A^3$ matrislerini bulun.',
+      solution: `
+        <p><strong>1) Karakteristik denklem ve Cayley–Hamilton:</strong></p>
+        <div>$$p(\\lambda) = \\det(A - \\lambda I) = (2 - \\lambda)(3 - \\lambda) - 1 = \\lambda^2 - 5\\lambda + 5 = 0 \\implies A^2 - 5A + 5I = \\mathbf{0}$$</div>
+        <p><strong>a) $A^{-1}$ bulma:</strong> Eşitliği $A(5I - A) = 5I$ şeklinde düzenleyip $5$'e bölersek:</p>
+        <div>$$A^{-1} = \\frac{1}{5}(5I - A) = \\frac{1}{5}\\begin{bmatrix} 3 & -1 \\\\ -1 & 2 \\end{bmatrix}$$</div>
+        <p><strong>b) $A^3$ bulma:</strong> $A^2 = 5A - 5I$ olduğundan:</p>
+        <div>$$A^3 = A \\cdot A^2 = 5A^2 - 5A = 5(5A - 5I) - 5A = 20A - 25I = \\begin{bmatrix} 15 & 20 \\\\ 20 & 35 \\end{bmatrix}$$</div>
       `
     }
   ]
