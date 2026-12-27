@@ -9,7 +9,7 @@ window.MAT203_EXAM = {
     {
       id: 'set-a',
       title: 'Set A — 1. Tur (Final Provası)',
-      subtitle: 'Tüm final konularını kapsayan 10 soruluk ana deneme seti.',
+      subtitle: 'Tüm final konularını kapsayan 11 soruluk ana deneme seti.',
       questions: [
         {
           id: 'a-1',
@@ -143,13 +143,25 @@ window.MAT203_EXAM = {
             <p><strong>3) Köşegenleştirme:</strong></p>
             <div>$$P = \\begin{bmatrix} 1 & 1 \\\\ 1 & -2 \\end{bmatrix}, \\qquad D = \\begin{bmatrix} 5 & 0 \\\\ 0 & 2 \\end{bmatrix}$$</div>
           `
+        },
+        {
+          id: 'a-11',
+          topic: 'Ax = b Tutarlılığı & Sol Sıfır Uzayı',
+          lessonId: 'mat203-3-2',
+          question:
+            '$$A = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\\\ 1 & 2 \\end{bmatrix}$$ matrisi için $Ax = b$ ($b = (b_1, b_2, b_3)^T$) sisteminin tutarlı olma şartını bulun ve $b = (3, -1, 2)^T$ için sistemin tutarlı olup olmadığını belirtin.',
+          solution: `
+            <p><strong>1) Sol sıfır uzayı ($A^T y = \\mathbf{0}$):</strong> $A^T = \\begin{bmatrix}1&0&1\\\\1&1&2\\end{bmatrix} \\implies y_1 = -y_3,\\; y_2 = -y_3 \\implies y = (-1, -1, 1)^T$.</p>
+            <p><strong>2) Tutarlılık şartı ($y^T b = 0$):</strong> $-b_1 - b_2 + b_3 = 0 \\iff b_3 = b_1 + b_2$.</p>
+            <p><strong>3) Kontrol ($b = (3, -1, 2)^T$):</strong> $3 + (-1) = 2 = b_3$ sağlandığından sistem <strong>tutarlıdır</strong> ($x = (4, -1)^T$).</p>
+          `
         }
       ]
     },
     {
       id: 'set-b',
       title: 'Set B — 2. Tur (Benzer Soru Tipleri)',
-      subtitle: 'Farklı sayılar ve QR / Çift Katlı Özdeğer / W⊥ varyasyonlarıyla 10 soruluk 2. deneme.',
+      subtitle: 'Farklı sayılar ve QR / Çift Katlı Özdeğer / Cayley–Hamilton varyasyonlarıyla 11 soruluk 2. deneme.',
       questions: [
         {
           id: 'b-1',
@@ -270,6 +282,18 @@ window.MAT203_EXAM = {
             <p><strong>$\\lambda_1 = 2$ için özuzay:</strong></p>
             <div>$$(M - 2I)x = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 3 \\end{bmatrix}\\begin{bmatrix}x\\\\y\\\\z\\end{bmatrix} = \\mathbf{0} \\implies y = 0,\\; z = 0,\\; x \\text{ serbest}$$</div>
             <p>Yalnızca 1 serbest değişken çıktığı için $\\text{GK}(2) = 1 < \\text{CK}(2) = 2$. Bu nedenle matris <strong>köşegenleştirilemez</strong>.</p>
+          `
+        },
+        {
+          id: 'b-11',
+          topic: 'Cayley–Hamilton (A⁻¹ ve A³)',
+          lessonId: 'mat203-6-3',
+          question:
+            '$$B = \\begin{bmatrix} 3 & 2 \\\\ 1 & 2 \\end{bmatrix}$$ matrisinin karakteristik polinomunu yazarak yalnızca <strong>Cayley–Hamilton Teoremi</strong> ile a) $B^{-1}$ ve b) $B^3$ matrislerini bulun.',
+          solution: `
+            <p><strong>1) Karakteristik denklem:</strong> $p(\\lambda) = (3-\\lambda)(2-\\lambda) - 2 = \\lambda^2 - 5\\lambda + 4 = 0 \\implies B^2 - 5B + 4I = \\mathbf{0}$.</p>
+            <p><strong>a) $B^{-1}$:</strong> $4I = 5B - B^2 \\implies B^{-1} = \\dfrac{1}{4}(5I - B) = \\dfrac{1}{4}\\begin{bmatrix} 2 & -2 \\\\ -1 & 3 \\end{bmatrix}$.</p>
+            <p><strong>b) $B^3$:</strong> $B^2 = 5B - 4I \\implies B^3 = 5B^2 - 4B = 5(5B - 4I) - 4B = 21B - 20I = \\begin{bmatrix} 43 & 42 \\\\ 21 & 22 \\end{bmatrix}$.</p>
           `
         }
       ]

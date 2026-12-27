@@ -537,6 +537,20 @@ window.MAT203_PRACTICE = {
         <p>• $b = (2, 3, 5)^T$: $5 = 2 + 3$ sağlandığından <strong>tutarlıdır</strong> ($x = (2, 1)^T$).<br>
         • $b = (2, 3, 4)^T$: $4 \\neq 2 + 3$ olduğundan <strong>tutarsızdır</strong>.</p>
       `
+    },
+    {
+      id: 'p-3-2-6',
+      level: 'Sınav Kalıbı',
+      topic: 'Parametreli Ax = b Tutarlılık Analizi',
+      question:
+        '$$\\begin{cases} x + 2y + z = 3 \\\\ 2x + 5y + 3z = 7 \\\\ x + y + k z = m \\end{cases}$$ sisteminin hangi $k, m \\in \\mathbb{R}$ değerleri için a) <strong>tek çözümü</strong>, b) <strong>sonsuz çözümü</strong> vardır ve c) <strong>tutarsızdır (çözümsüz)</strong>?',
+      solution: `
+        <p>Genişletilmiş matriste $R_2 \\leftarrow R_2 - 2R_1$, $R_3 \\leftarrow R_3 - R_1$ ve ardından $R_3 \\leftarrow R_3 + R_2$ yapalım:</p>
+        <div>$$\\left[\\begin{array}{ccc|c} 1 & 2 & 1 & 3 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 0 & k & m - 2 \\end{array}\\right]$$</div>
+        <p><strong>a) Tek çözüm:</strong> $k \\neq 0$ (her $m \\in \\mathbb{R}$ için tutarlı ve tek çözümlü).<br>
+        <strong>b) Sonsuz çözüm:</strong> $k = 0$ ve $m = 2$ (tutarlı, son satır tamamen $0$).<br>
+        <strong>c) Tutarsız (çözüm yok):</strong> $k = 0$ ve $m \\neq 2$ ($0 = m - 2 \\neq 0$ çelişkisi).</p>
+      `
     }
   ],
 
@@ -862,6 +876,19 @@ window.MAT203_PRACTICE = {
         <p>$\\lambda_1 + \\lambda_2 + \\lambda_3 = \\operatorname{tr}(A) \\implies 2 + (-3) + \\lambda_3 = 4 \\implies \\lambda_3 = 5$.</p>
         <p>$\\det(A) = \\lambda_1 \\lambda_2 \\lambda_3 = 2 \\cdot (-3) \\cdot 5 = -30$.</p>
       `
+    },
+    {
+      id: 'p-6-1-4',
+      level: 'Sınav Kalıbı',
+      topic: 'Özdeğer Özellikleri (A + I, A², cA⁻¹)',
+      question:
+        '$3\\times 3$ boyutlu bir $A$ matrisinin özdeğerleri $\\lambda_1 = 2,\\; \\lambda_2 = -1,\\; \\lambda_3 = 3$ olsun. Matrisi bilmeden a) $\\det(A)$, b) $\\det(A + I)$, c) $\\operatorname{tr}(A^2)$ ve d) $\\det(2A^{-1})$ değerlerini bulun.',
+      solution: `
+        <p><strong>a)</strong> $\\det(A) = \\lambda_1 \\lambda_2 \\lambda_3 = 2 \\cdot (-1) \\cdot 3 = -6$.<br>
+        <strong>b)</strong> $A + I$ matrisinin özdeğerleri $\\lambda_i + 1 = 3,\\; 0,\\; 4$ olduğundan $\\det(A + I) = 3 \\cdot 0 \\cdot 4 = 0$.<br>
+        <strong>c)</strong> $A^2$'nin özdeğerleri $\\lambda_i^2 = 4,\\; 1,\\; 9$ olduğundan $\\operatorname{tr}(A^2) = 4 + 1 + 9 = 14$.<br>
+        <strong>d)</strong> $3\\times 3$ matriste $\\det(2A^{-1}) = 2^3 \\cdot \\det(A^{-1}) = \\dfrac{8}{\\det(A)} = \\dfrac{8}{-6} = -\\dfrac{4}{3}$.</p>
+      `
     }
   ],
 
@@ -978,6 +1005,20 @@ window.MAT203_PRACTICE = {
         <div>$$A^{-1} = \\frac{1}{5}(5I - A) = \\frac{1}{5}\\begin{bmatrix} 3 & -1 \\\\ -1 & 2 \\end{bmatrix}$$</div>
         <p><strong>b) $A^3$ bulma:</strong> $A^2 = 5A - 5I$ olduğundan:</p>
         <div>$$A^3 = A \\cdot A^2 = 5A^2 - 5A = 5(5A - 5I) - 5A = 20A - 25I = \\begin{bmatrix} 15 & 20 \\\\ 20 & 35 \\end{bmatrix}$$</div>
+      `
+    },
+    {
+      id: 'p-6-3-6',
+      level: 'Uygulama Kalıbı',
+      topic: '3×3 Cayley–Hamilton ile Ters Matris',
+      question:
+        '$$A = \\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 2 \\end{bmatrix}$$ $3\\times 3$ matrisinin tersini ($A^{-1}$) yalnızca <strong>Cayley–Hamilton Teoremini</strong> kullanarak bulun.',
+      solution: `
+        <p><strong>1) Karakteristik denklem (üst üçgensel olduğu için köşegen çarpımı):</strong></p>
+        <div>$$p(\\lambda) = (1 - \\lambda)^2(2 - \\lambda) = -\\lambda^3 + 4\\lambda^2 - 5\\lambda + 2 = 0 \\implies A^3 - 4A^2 + 5A - 2I = \\mathbf{0}$$</div>
+        <p><strong>2) $I$'yı yalnız bırakıp $A^{-1}$ ile çarpalım:</strong> $2I = A^3 - 4A^2 + 5A \\implies A^{-1} = \\frac{1}{2}(A^2 - 4A + 5I)$.</p>
+        <p><strong>3) $A^2 = \\begin{bmatrix}1&2&1\\\\0&1&3\\\\0&0&4\\end{bmatrix}$ yerine konulursa:</strong></p>
+        <div>$$A^{-1} = \\frac{1}{2}\\left(\\begin{bmatrix}1&2&1\\\\0&1&3\\\\0&0&4\\end{bmatrix} - \\begin{bmatrix}4&4&0\\\\0&4&4\\\\0&0&8\\end{bmatrix} + \\begin{bmatrix}5&0&0\\\\0&5&0\\\\0&0&5\\end{bmatrix}\\right) = \\begin{bmatrix} 1 & -1 & 1/2 \\\\ 0 & 1 & -1/2 \\\\ 0 & 0 & 1/2 \\end{bmatrix}$$</div>
       `
     }
   ]
