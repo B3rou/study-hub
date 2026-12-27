@@ -45,6 +45,14 @@ window.STUDYHUB_TIMESTAMPS = Object.assign(
   window.MAT203_TIMESTAMPS || {}
 );
 
+/**
+ * Built-in Per-Video Quick Summary Registry (youtubeVideoId -> { shortTab, html })
+ */
+window.STUDYHUB_VIDEO_SUMMARIES = Object.assign(
+  {},
+  window.MAT203_VIDEO_SUMMARIES || {}
+);
+
 window.STUDYHUB_UPCOMING = [
   {
     code: '+ YENİ',

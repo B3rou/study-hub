@@ -12,6 +12,7 @@
   let activeVideoIndex = 0;
   let activeTimestampSec = null;
   let chaptersCollapsed = false;
+  let activeSummaryTab = '0';
   let sidebarFilter = 'all';
   let collapsedModules = new Set();
   let noteSaveTimer = null;
@@ -348,6 +349,101 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       return window.MAT203_TIMESTAMPS[vid.id];
     }
     return [];
+  }
+
+  function getVideoSummary(vid) {
+    if (!vid) return null;
+    if (vid.summary && typeof vid.summary === 'string') {
+      return { shortTab: vid.shortTab || '', html: vid.summary };
+    }
+    const reg = window.STUDYHUB_VIDEO_SUMMARIES || {};
+    if (vid.id && reg[vid.id]) return reg[vid.id];
+    if (vid.id && window.MAT203_VIDEO_SUMMARIES && window.MAT203_VIDEO_SUMMARIES[vid.id]) {
+      return window.MAT203_VIDEO_SUMMARIES[vid.id];
+    }
+    return null;
+  }
+
+  function renderLessonSummaryArea(lesson) {
+    const formulaHeading = $('formulaCard').querySelector('h3');
+    const subTabsEl = $('subSummaryTabs');
+    const summaryEl = $('lessonSummary');
+
+    if (lesson.isOverviewWidget) {
+      formulaHeading.textContent = 'Kurs Özeti & Süre Hesaplayıcı';
+      if (subTabsEl) { subTabsEl.classList.add('hidden'); subTabsEl.innerHTML = ''; }
+      renderPreCourseOverview(lesson);
+      return;
+    }
+    if (lesson.isPracticeExam) {
+      formulaHeading.textContent = 'İnteraktif Final Provası';
+      if (subTabsEl) { subTabsEl.classList.add('hidden'); subTabsEl.innerHTML = ''; }
+      renderPracticeExam();
+      return;
+    }
+
+    formulaHeading.textContent = 'Özet & Kritik Formüller';
+    const lectureVideos = activeVideoList.slice(0, activeLectureCount);
+    const hasSubTabs = lectureVideos.length > 1 && lectureVideos.some((v) => getVideoSummary(v));
+
+    if (!hasSubTabs || !subTabsEl) {
+      if (subTabsEl) { subTabsEl.classList.add('hidden'); subTabsEl.innerHTML = ''; }
+      summaryEl.innerHTML = lesson.summary || '<p class="muted">Özet eklenmemiş.</p>';
+      renderMathIn(summaryEl);
+      return;
+    }
+
+    // Validate activeSummaryTab
+    if (activeSummaryTab !== 'all') {
+      const n = Number(activeSummaryTab);
+      if (!Number.isInteger(n) || n < 0 || n >= lectureVideos.length) {
+        activeSummaryTab = activeVideoIndex < lectureVideos.length ? String(activeVideoIndex) : 'all';
+      }
+    }
+
+    subTabsEl.classList.remove('hidden');
+    subTabsEl.innerHTML = '';
+
+    lectureVideos.forEach((sv, idx) => {
+      const vs = getVideoSummary(sv);
+      const label = (vs && vs.shortTab) || cleanSidebarSubTitle(sv).slice(0, 24);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `sub-sum-tab${activeSummaryTab === String(idx) ? ' active' : ''}`;
+      btn.textContent = `${idx + 1}. ${label}`;
+      btn.addEventListener('click', () => {
+        activeSummaryTab = String(idx);
+        renderLessonSummaryArea(lesson);
+      });
+      subTabsEl.appendChild(btn);
+    });
+
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = `sub-sum-tab is-all-tab${activeSummaryTab === 'all' ? ' active' : ''}`;
+    allBtn.textContent = 'Tüm Konu Özeti';
+    allBtn.addEventListener('click', () => {
+      activeSummaryTab = 'all';
+      renderLessonSummaryArea(lesson);
+    });
+    subTabsEl.appendChild(allBtn);
+
+    if (activeSummaryTab === 'all') {
+      summaryEl.innerHTML = lesson.summary || '<p class="muted">Özet eklenmemiş.</p>';
+    } else {
+      const idx = Number(activeSummaryTab);
+      const sv = lectureVideos[idx];
+      const vs = getVideoSummary(sv);
+      const isLastStep = idx === lectureVideos.length - 1;
+      const stepHtml = (vs && vs.html) || lesson.summary || '<p class="muted">Bu alt adım için özet eklenmemiş.</p>';
+      if (isLastStep && lesson.summary && vs && vs.html) {
+        summaryEl.innerHTML = `${stepHtml}<div class="sub-sum-divider"><span>Tüm Başlık Özeti</span></div>${lesson.summary}`;
+      } else {
+        summaryEl.innerHTML = stepHtml;
+      }
+    }
+
+    renderMathIn(summaryEl);
   }
 
   function formatTimestamp(sec) {
@@ -920,10 +1016,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       activeVideoIndex = 0;
     }
     activeTimestampSec = null;
+    activeSummaryTab = activeVideoIndex < activeLectureCount ? String(activeVideoIndex) : 'all';
     renderVideoTheater(lesson);
 
     // If user simply switched between sub-videos of the SAME lesson, preserve tabs/notes/scroll cleanly
     if (isSameLesson && requestedVideoIndex !== null) {
+      renderLessonSummaryArea(lesson);
       updateCompleteButtonUI();
       updateFooterNavUI();
       renderCurriculum();
@@ -946,19 +1044,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       ? resources.map((r) => `<li><span>${r.name}</span><span class="res-tag">${r.tag}</span></li>`).join('')
       : '<li><span>Bu ders için ek PDF belirtilmemiş.</span></li>';
 
-    // Quick Summary / Formulas (or Interactive Pre-Course Overview / Practice Exam)
-    const formulaHeading = $('formulaCard').querySelector('h3');
-    if (lesson.isOverviewWidget) {
-      formulaHeading.textContent = 'Kurs Özeti & Süre Hesaplayıcı';
-      renderPreCourseOverview(lesson);
-    } else if (lesson.isPracticeExam) {
-      formulaHeading.textContent = 'İnteraktif Final Provası';
-      renderPracticeExam();
-    } else {
-      formulaHeading.textContent = 'Özet & Kritik Formüller';
-      $('lessonSummary').innerHTML = lesson.summary || '<p class="muted">Özet eklenmemiş.</p>';
-    }
-
+    // Quick Summary / Formulas (with per-sub-video sub-tabs when applicable)
+    renderLessonSummaryArea(lesson);
     renderMathIn($('panelOverview'));
 
     // Reset to Overview tab, fresh wizard state, lesson quiz, whiteboard pages sync, and text reading summary
@@ -1496,7 +1583,9 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           prevVidBtn.addEventListener('click', () => {
             activeVideoIndex -= 1;
             activeTimestampSec = null;
+            activeSummaryTab = String(activeVideoIndex);
             renderVideoTheater(lesson);
+            renderLessonSummaryArea(lesson);
             updateCompleteButtonUI();
             updateFooterNavUI();
             renderCurriculum();
@@ -1512,7 +1601,9 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
             toggleSubVideoWatched(currentVid.id, true, lesson.id);
             activeVideoIndex += 1;
             activeTimestampSec = null;
+            activeSummaryTab = String(activeVideoIndex);
             renderVideoTheater(lesson);
+            renderLessonSummaryArea(lesson);
             updateCompleteButtonUI();
             updateFooterNavUI();
             renderCurriculum();
@@ -1527,7 +1618,9 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
         backBtn.addEventListener('click', () => {
           activeVideoIndex = 0;
           activeTimestampSec = null;
+          activeSummaryTab = '0';
           renderVideoTheater(lesson);
+          renderLessonSummaryArea(lesson);
           updateCompleteButtonUI();
           updateFooterNavUI();
           renderCurriculum();

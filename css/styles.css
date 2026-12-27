@@ -814,6 +814,64 @@ body.focus-mode .main-pane {
   filter: none;
   user-select: auto;
 }
+
+/* Per-Sub-Video Summary Sub-Tabs inside "Özet & Kritik Formüller" */
+.sub-summary-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.sub-sum-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.sub-sum-tab:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+.sub-sum-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.sub-sum-tab.is-all-tab {
+  border-style: dashed;
+}
+.sub-sum-tab.is-all-tab.active {
+  border-style: solid;
+}
+.sub-sum-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 12px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sub-sum-divider::before,
+.sub-sum-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
 @media (max-width: 680px) {
   .video-chapters-list {
     grid-template-columns: 1fr;
