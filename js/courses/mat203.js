@@ -457,7 +457,7 @@ window.COURSE_MAT203 = {
             duration: '25:34'
           },
           extraVideos: [
-            { id: 'gqIYDLcnKkw', title: 'Ön Bilgi: Standart İç Çarpım (Dot Product)', duration: '6:01', type: 'lecture', placement: 'before' },
+            { id: 'gqIYDLcnKkw', title: 'Devam: Standart İç Çarpım (Dot Product)', duration: '6:01', type: 'lecture', placement: 'after' },
             { id: 'vyIQa7N7KtU', title: 'Devam: İç Çarpım Uzaylarında Uzunluk ve Birim Vektör', duration: '12:42', type: 'lecture', placement: 'after' },
             { id: 'Z7aCN5dl1Ag', title: 'Devam: İç Çarpım Uzaylarında Diklik (Orthogonality)', duration: '5:38', type: 'lecture', placement: 'after' },
             { id: 'Q-Yt4z1siGc', title: 'Devam: İki Girdi Arasındaki Açı', duration: '7:36', type: 'lecture', placement: 'after' },
