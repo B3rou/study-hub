@@ -780,8 +780,11 @@ window.COURSE_MAT203 = {
             { name: '20 Ara — Lineer bilgisayar 1.pdf (3×3 Örnekler)', tag: 'Teorik' }
           ],
           summary: `
-            <div class="formula-box">$$1 \\le \\text{Geometrik Katlılık (özuzay boyutu)} \\le \\text{Cebirsel Katlılık (kökün üssü)}$$</div>
-            <p>Her özdeğer için $\\text{GK} = \\text{CK}$ eşitliği sağlanıyorsa matris köşegenleştirilebilir.</p>
+            <div class="formula-box formula-stack">
+              <div>$$1 \\le \\text{GK}(\\lambda) = n - \\operatorname{rank}(A - \\lambda I) \\le \\text{CK}(\\lambda)$$</div>
+              <div><strong>Blok Üçgensel Matris Kısayolu:</strong> $A = \\begin{bmatrix} B & C \\\\ \\mathbf{0} & D \\end{bmatrix} \\implies \\det(A - \\lambda I) = \\det(B - \\lambda I)\\cdot\\det(D - \\lambda I)$</div>
+            </div>
+            <p>Sol alt (veya sağ üst) blok sıfırsa $A$'nın özdeğerleri doğrudan $B$ ve $D$ alt bloklarının özdeğerlerinin birleşimidir.</p>
           `
         },
         {
