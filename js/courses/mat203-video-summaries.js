@@ -376,10 +376,11 @@ window.MAT203_VIDEO_SUMMARIES = {
   'QnIBq-VsSc8': {
     shortTab: 'Çift Katlı & CK/GK',
     html: `
-      <p>Tekrarlı kök (ör. $\\text{CK} = 2$) çıktığında $(A - \\lambda I)x = \\mathbf{0}$ sistemindeki serbest değişken sayısı <strong>Geometrik Katlılığı (GK)</strong> verir.</p>
+      <p><em>Terminoloji köprüsü:</em> Videoda "çift katlı / tekrarlı kök" ve "çıkan özvektör sayısı" olarak anlatılan iki kavram sınavda <strong>Cebirsel Katlılık (CK)</strong> ve <strong>Geometrik Katlılık (GK)</strong> adıyla sorulur.</p>
       <div class="formula-box formula-stack">
-        <div>$$1 \\le \\text{GK}(\\lambda) = n - \\operatorname{rank}(A - \\lambda I) \\le \\text{CK}(\\lambda)$$</div>
-        <div>Her özdeğerde $\\text{GK} = \\text{CK}$ sağlanıyorsa köşegenleştirilebilir, biri bile eksikse köşegenleştirilemez.</div>
+        <div><strong>Cebirsel Katlılık (CK):</strong> $\\lambda$ kökünün karakteristik polinomdaki üssü (tekrar sayısı).</div>
+        <div><strong>Geometrik Katlılık (GK):</strong> $(A - \\lambda I)x = \\mathbf{0}$ sisteminden çıkan serbest değişken (bağımsız özvektör) sayısı $= n - \\operatorname{rank}(A - \\lambda I)$.</div>
+        <div>$$1 \\le \\text{GK}(\\lambda) \\le \\text{CK}(\\lambda)$$</div>
       </div>
     `
   },

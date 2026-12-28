@@ -770,8 +770,8 @@ window.COURSE_MAT203 = {
             { id: 'QnIBq-VsSc8', title: 'Devam Dersi: 3×3 Matrislerde Çift Katlı Özdeğer İçin Özvektörler', duration: '25:29', type: 'lecture', placement: 'after' }
           ],
           hints: [
-            '16 ve 20 Aralık notlarında <strong>Cebirsel Katlılık (CK)</strong> ve <strong>Geometrik Katlılık (GK)</strong> ayrımı özellikle vurgulanmıştır.',
-            'Çift katlı özdeğer ($\\text{CK} = 2$) için $(A - \\lambda I)x = \\mathbf{0}$ sisteminden 2 serbest değişken çıkarsa $\\text{GK} = 2$ olur ve matris köşegenleştirilebilir; 1 serbest değişken çıkarsa köşegenleştirilemez.'
+            'Videoda "çift katlı kök" ve "çıkan özvektör sayısı" olarak geçen kavramlar sınavda <strong>Cebirsel Katlılık (CK = kökün üssü)</strong> ve <strong>Geometrik Katlılık (GK = serbest değişken / bağımsız özvektör sayısı)</strong> adıyla sorulur.',
+            'Çift katlı özdeğer ($\\text{CK} = 2$) için $(A - \\lambda I)x = \\mathbf{0}$ sisteminden 2 serbest değişken çıkarsa $\\text{GK} = 2$, yalnızca 1 serbest değişken çıkarsa $\\text{GK} = 1$ olur.'
           ],
           resources: [
             { name: '16 Ara — Lineer bilgisayar 2.pdf (CK & GK)', tag: 'Teorik' },
