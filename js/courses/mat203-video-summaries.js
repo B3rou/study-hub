@@ -437,11 +437,12 @@ window.MAT203_VIDEO_SUMMARIES = {
     `
   },
   'KbjZwkMY1So': {
-    shortTab: 'CH ile Ters Alma',
+    shortTab: 'CH: Ters & Üs Düşürme',
     html: `
-      <p>Karakteristik polinomda sabit terim sıfırdan farklıysa ($\\det A \\neq 0$), $p(A) = \\mathbf{0}$ denkleminde $I$ matrisini yalnız bırakıp her iki tarafı $A^{-1}$ ile çarparak $A^{-1}$ doğrudan bulunur.</p>
+      <p>Karakteristik polinomda sabit terim sıfırdan farklıysa ($\\det A \\neq 0$), $p(A) = \\mathbf{0}$ denkleminde $I$ matrisini yalnız bırakıp her iki tarafı $A^{-1}$ ile çarparak $A^{-1}$ doğrudan bulunur. Aynı denklemden en yüksek $A^n$ üssünü yalnız bırakarak <strong>yüksek üsler ($A^3, A^4$)</strong> de indirgenebilir.</p>
       <div class="formula-box formula-stack">
-        <div><strong>Örnek:</strong> $A^2 - 5A + 4I = \\mathbf{0} \\implies 4I = 5A - A^2 \\implies A^{-1} = \\frac{1}{4}(5I - A)$</div>
+        <div><strong>Ters alma örneği:</strong> $A^2 - 5A + 4I = \\mathbf{0} \\implies 4I = 5A - A^2 \\implies A^{-1} = \\frac{1}{4}(5I - A)$</div>
+        <div><strong>Üs düşürme örneği:</strong> $A^2 = 5A - 4I \\implies A^3 = 5A^2 - 4A = 5(5A - 4I) - 4A = 21A - 20I$</div>
         <div><strong>Tuzak:</strong> Karakteristik polinomda sabit terim yoksa $\\lambda = 0$ köktür ve $A^{-1}$ <strong>yoktur</strong>.</div>
       </div>
     `
