@@ -1624,5 +1624,37 @@ window.MAT203_TIMESTAMPS = {
       "t": 813,
       "label": "Örnek 2: 3×3 Matriste Cayley–Hamilton ile A⁻¹"
     }
+  ],
+  "EjC5cfOV4WA": [
+    {
+      "t": 0,
+      "label": "Cebirsel Katlılık (Algebraic Multiplicity) Tanımı"
+    },
+    {
+      "t": 41,
+      "label": "Örnek 1: 4×4 Matriste Özdeğerlerin Tekrar Sayısı"
+    },
+    {
+      "t": 165,
+      "label": "Örnek 2: 7×7 Matriste Çoklu Tekrarların Okunması"
+    }
+  ],
+  "41Jn56uyho4": [
+    {
+      "t": 0,
+      "label": "Geometrik Katlılık (Geometric Multiplicity) Tanımı"
+    },
+    {
+      "t": 73,
+      "label": "Örnek: 5×5 Matriste Özvektör Sayısı ve Tekrar İlişkisi"
+    },
+    {
+      "t": 148,
+      "label": "Her Özdeğer İçin CK ve GK Karşılaştırması"
+    },
+    {
+      "t": 299,
+      "label": "Köşegenleştirilebilirlik Şartı: Her Özdeğerde CK = GK"
+    }
   ]
 };

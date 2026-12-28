@@ -374,13 +374,32 @@ window.MAT203_VIDEO_SUMMARIES = {
     `
   },
   'QnIBq-VsSc8': {
-    shortTab: 'Çift Katlı & CK/GK',
+    shortTab: '3×3 Çift Katlı',
     html: `
-      <p><em>Terminoloji köprüsü:</em> Videoda "çift katlı / tekrarlı kök" ve "çıkan özvektör sayısı" olarak anlatılan iki kavram sınavda <strong>Cebirsel Katlılık (CK)</strong> ve <strong>Geometrik Katlılık (GK)</strong> adıyla sorulur.</p>
+      <p>Tekrarlı kök çıkan $3\\times 3$ matriste $(A - \\lambda I)x = \\mathbf{0}$ sisteminden kaç serbest değişken (bağımsız özvektör) çıktığını RREF ile bulursun.</p>
       <div class="formula-box formula-stack">
-        <div><strong>Cebirsel Katlılık (CK):</strong> $\\lambda$ kökünün karakteristik polinomdaki üssü (tekrar sayısı).</div>
-        <div><strong>Geometrik Katlılık (GK):</strong> $(A - \\lambda I)x = \\mathbf{0}$ sisteminden çıkan serbest değişken (bağımsız özvektör) sayısı $= n - \\operatorname{rank}(A - \\lambda I)$.</div>
-        <div>$$1 \\le \\text{GK}(\\lambda) \\le \\text{CK}(\\lambda)$$</div>
+        <div>2 satır sıfırlanırsa $\\implies$ 2 serbest değişken $\\implies$ 2 bağımsız özvektör çıkar.</div>
+        <div>Yalnızca 1 satır sıfırlanırsa $\\implies$ 1 serbest değişken $\\implies$ 1 özvektör çıkar.</div>
+      </div>
+    `
+  },
+  'EjC5cfOV4WA': {
+    shortTab: 'Cebirsel Katlılık (CK)',
+    html: `
+      <p><strong>Cebirsel Katlılık (Algebraic Multiplicity — CK)</strong>, bir $\\lambda$ özdeğerinin karakteristik denklemde kaç kez kök olarak tekrar ettiğini (çarpanının üssünü) gösterir.</p>
+      <div class="formula-box formula-stack">
+        <div>Örnek: $(\\lambda - 3)^2(\\lambda - 5)(\\lambda + 2) = 0$ ise $\\text{CK}(3) = 2$, $\\text{CK}(5) = 1$, $\\text{CK}(-2) = 1$.</div>
+        <div>$n\\times n$ bir matriste tüm özdeğerlerin CK toplamı her zaman $n$'e eşittir.</div>
+      </div>
+    `
+  },
+  '41Jn56uyho4': {
+    shortTab: 'Geometrik Katlılık (GK)',
+    html: `
+      <p><strong>Geometrik Katlılık (Geometric Multiplicity — GK)</strong>, bir $\\lambda$ özdeğerine karşılık çıkan lineer bağımsız özvektör (serbest değişken) sayısıdır.</p>
+      <div class="formula-box formula-stack">
+        <div>$$1 \\le \\text{GK}(\\lambda) = \\dim(\\operatorname{Null}(A - \\lambda I)) = n - \\operatorname{rank}(A - \\lambda I) \\le \\text{CK}(\\lambda)$$</div>
+        <div>$\\text{CK}(\\lambda) = 1$ olan her özdeğerde otomatik olarak $\\text{GK}(\\lambda) = 1$ çıkar; tekrarlı köklerde her özdeğer için $\\text{GK} = \\text{CK}$ sağlanması bir sonraki adım olan köşegenleştirmenin ana şartıdır.</div>
       </div>
     `
   },

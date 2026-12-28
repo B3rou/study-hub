@@ -767,7 +767,9 @@ window.COURSE_MAT203 = {
             duration: '22:20'
           },
           extraVideos: [
-            { id: 'QnIBq-VsSc8', title: 'Devam Dersi: 3×3 Matrislerde Çift Katlı Özdeğer İçin Özvektörler', duration: '25:29', type: 'lecture', placement: 'after' }
+            { id: 'QnIBq-VsSc8', title: 'Devam Dersi: 3×3 Matrislerde Çift Katlı Özdeğer İçin Özvektörler', duration: '25:29', type: 'lecture', placement: 'after' },
+            { id: 'EjC5cfOV4WA', title: 'Devam Dersi: Cebirsel Katlılık (Algebraic Multiplicity — CK)', duration: '4:20', type: 'lecture', placement: 'after' },
+            { id: '41Jn56uyho4', title: 'Devam Dersi: Geometrik Katlılık (Geometric Multiplicity — GK)', duration: '6:25', type: 'lecture', placement: 'after' }
           ],
           hints: [
             'Videoda "çift katlı kök" ve "çıkan özvektör sayısı" olarak geçen kavramlar sınavda <strong>Cebirsel Katlılık (CK = kökün üssü)</strong> ve <strong>Geometrik Katlılık (GK = serbest değişken / bağımsız özvektör sayısı)</strong> adıyla sorulur.',
