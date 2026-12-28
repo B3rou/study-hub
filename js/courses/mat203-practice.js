@@ -907,23 +907,24 @@ window.MAT203_PRACTICE = {
     {
       id: 'p-6-2-2',
       level: 'Sınav Kalıbı',
-      topic: '4×4 Üçgensel Matris Köşegenleştirme',
+      topic: '4×4 Üçgensel Matris Özdeğer & Katlılık',
       question:
-        '$$B = \\begin{bmatrix} 1 & 2 & 5 & 0 \\\\ 0 & 4 & 1 & 3 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 7 \\end{bmatrix}$$ $4\\times 4$ matrisinin özdeğerlerini ve köşegenleştirilebilir olup olmadığını söyleyin.',
+        '$$B = \\begin{bmatrix} 1 & 2 & 5 & 0 \\\\ 0 & 4 & 1 & 3 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 7 \\end{bmatrix}$$ $4\\times 4$ matrisinin tüm özdeğerlerini ve her bir özdeğerin cebirsel (CK) ile geometrik (GK) katlılığını yazın.',
       solution: `
-        <p>Üst üçgensel matris olduğu için özdeğerler doğrudan köşegen elemanlarıdır: $\\lambda = 1, 4, 2, 7$.</p>
-        <p>4 özdeğerin tamamı birbirinden farklı olduğu için matris <strong>kesinlikle köşegenleştirilebilir</strong>.</p>
+        <p>Üst üçgensel matris olduğu için özdeğerler doğrudan köşegen elemanlarıdır: $\\lambda = 1,\\; 4,\\; 2,\\; 7$.</p>
+        <p>4 özdeğerin tamamı birbirinden farklı olduğu için her birinin cebirsel katlılığı $\\text{CK} = 1$ olur; $1 \\le \\text{GK} \\le \\text{CK} = 1$ eşitsizliğinden her biri için $\\text{GK} = 1$ (toplam 4 bağımsız özvektör) elde edilir.</p>
       `
     },
     {
       id: 'p-6-2-3',
       level: 'Tuzak / Ayırt Edici',
-      topic: 'Rank ile GK Hesabı & Katlılık',
+      topic: 'Rank ile GK Hesabı & Özuzay Boyutu',
       question:
-        'Bir $3\\times 3$ matrisin karakteristik polinomu $(\\lambda - 4)^2(\\lambda + 2) = 0$ olsun. $(A - 4I)$ matrisinin rankı $2$ çıkarsa $A$ köşegenleştirilebilir mi?',
+        'Bir $3\\times 3$ matrisin karakteristik polinomu $(\\lambda - 4)^2(\\lambda + 2) = 0$ olsun. $(A - 4I)$ matrisinin rankı $2$ çıkarsa $\\lambda = 4$ özdeğerinin <strong>cebirsel katlılığı (CK)</strong>, <strong>geometrik katlılığı (GK)</strong> ve bu özdeğerden çıkacak bağımsız özvektör sayısı kaçtır?',
       solution: `
-        <p><strong>Hayır, köşegenleştirilemez.</strong></p>
-        <p>$\\text{GK}(4) = \\dim(\\operatorname{Null}(A - 4I)) = 3 - \\operatorname{rank}(A - 4I) = 3 - 2 = 1 < \\text{CK}(4) = 2$.</p>
+        <p>• <strong>Cebirsel Katlılık:</strong> $(\\lambda - 4)^2$ çarpanının üssü $2$ olduğundan $\\text{CK}(4) = 2$.</p>
+        <p>• <strong>Geometrik Katlılık (Özuzay Boyutu):</strong> $\\text{GK}(4) = \\dim(\\operatorname{Null}(A - 4I)) = 3 - \\operatorname{rank}(A - 4I) = 3 - 2 = 1$.</p>
+        <p>Dolayısıyla $\\lambda = 4$ özdeğerinden yalnızca <strong>1 tane</strong> lineer bağımsız özvektör çıkar ($\\text{GK} < \\text{CK}$).</p>
       `
     },
     {
@@ -931,12 +932,12 @@ window.MAT203_PRACTICE = {
       level: 'Sınav Kalıbı',
       topic: '4×4 Blok Üçgensel Matris Özdeğerleri',
       question:
-        '$$A = \\begin{bmatrix} 2 & 1 & 5 & -1 \\\\ 1 & 2 & 0 & 3 \\\\ 0 & 0 & 4 & 2 \\\\ 0 & 0 & 0 & 5 \\end{bmatrix}$$ $4\\times 4$ blok üçgensel matrisinin tüm özdeğerlerini bulun ve köşegenleştirilebilir olup olmadığını belirtin.',
+        '$$A = \\begin{bmatrix} 2 & 1 & 5 & -1 \\\\ 1 & 2 & 0 & 3 \\\\ 0 & 0 & 4 & 2 \\\\ 0 & 0 & 0 & 5 \\end{bmatrix}$$ $4\\times 4$ blok üçgensel matrisinin tüm özdeğerlerini ve $\\det(A)$ değerini blok determinant kısayoluyla bulun.',
       solution: `
         <p>Sol alt $2\\times 2$ blok sıfır olduğundan karakteristik determinant iki $2\\times 2$ bloğun determinantlarının çarpımına ayrılır:</p>
         <div>$$\\det(A - \\lambda I) = \\det\\begin{bmatrix} 2-\\lambda & 1 \\\\ 1 & 2-\\lambda \\end{bmatrix} \\cdot \\det\\begin{bmatrix} 4-\\lambda & 2 \\\\ 0 & 5-\\lambda \\end{bmatrix} = \\bigl((2-\\lambda)^2 - 1\\bigr)(4-\\lambda)(5-\\lambda)$$</div>
-        <div>$$(\\lambda - 1)(\\lambda - 3)(\\lambda - 4)(\\lambda - 5) = 0 \\implies \\lambda = 1,\\; 3,\\; 4,\\; 5$$</div>
-        <p>4 özdeğerin tamamı birbirinden farklı olduğu için matris <strong>kesinlikle köşegenleştirilebilir</strong>.</p>
+        <div>$$(\\lambda - 1)(\\lambda - 3)(\\lambda - 4)(\\lambda - 5) = 0 \\implies \\lambda = 1,\\; 3,\\; 4,\\; 5 \\quad (\\text{her biri } \\text{CK} = 1)$$</div>
+        <p>$\\det(A) = 1 \\cdot 3 \\cdot 4 \\cdot 5 = 60$.</p>
       `
     }
   ],
@@ -1019,6 +1020,18 @@ window.MAT203_PRACTICE = {
         <p><strong>2) $I$'yı yalnız bırakıp $A^{-1}$ ile çarpalım:</strong> $2I = A^3 - 4A^2 + 5A \\implies A^{-1} = \\frac{1}{2}(A^2 - 4A + 5I)$.</p>
         <p><strong>3) $A^2 = \\begin{bmatrix}1&2&1\\\\0&1&3\\\\0&0&4\\end{bmatrix}$ yerine konulursa:</strong></p>
         <div>$$A^{-1} = \\frac{1}{2}\\left(\\begin{bmatrix}1&2&1\\\\0&1&3\\\\0&0&4\\end{bmatrix} - \\begin{bmatrix}4&4&0\\\\0&4&4\\\\0&0&8\\end{bmatrix} + \\begin{bmatrix}5&0&0\\\\0&5&0\\\\0&0&5\\end{bmatrix}\\right) = \\begin{bmatrix} 1 & -1 & 1/2 \\\\ 0 & 1 & -1/2 \\\\ 0 & 0 & 1/2 \\end{bmatrix}$$</div>
+      `
+    },
+    {
+      id: 'p-6-3-7',
+      level: 'Tuzak / Ayırt Edici',
+      topic: 'Rank & Katlılıkla Köşegenleştirilebilirlik Testi',
+      question:
+        'Bir $3\\times 3$ matrisin karakteristik polinomu $(\\lambda - 4)^2(\\lambda + 2) = 0$ olsun. a) $\\operatorname{rank}(A - 4I) = 2$ ise $A$ köşegenleştirilebilir mi? b) $\\operatorname{rank}(A - 4I) = 1$ ise köşegenleştirilebilir mi?',
+      solution: `
+        <p>$\\text{CK}(4) = 2$ olduğundan köşegenleştirilebilirlik için $\\text{GK}(4) = 3 - \\operatorname{rank}(A - 4I) = 2$ şartı gerekir:</p>
+        <p><strong>a)</strong> $\\operatorname{rank}(A - 4I) = 2 \\implies \\text{GK}(4) = 3 - 2 = 1 < 2 \\implies$ <strong>Köşegenleştirilemez.</strong><br>
+        <strong>b)</strong> $\\operatorname{rank}(A - 4I) = 1 \\implies \\text{GK}(4) = 3 - 1 = 2 = \\text{CK}(4) \\implies$ <strong>Köşegenleştirilebilir.</strong></p>
       `
     }
   ]
