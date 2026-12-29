@@ -501,17 +501,27 @@ DFS(G, u):
             { name: '13. Hafta — Prim & Kruskal', tag: 'Teorik / Lab' }
           ],
           summary: `
-            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> Tüm noktaları döngü (çevrim) yapmadan en düşük toplam maliyetle birbirine bağlayan iskeleti (MST) kurar — elektrik, su veya fiber internet hattını en az kabloyla döşeme problemini çözer.</p>
-            <h4>1. Prim vs Kruskal</h4>
+            <h4>1. MST (Minimum Kapsayan Ağaç) Problemi Nedir?</h4>
             <div class="formula-box formula-stack">
-              <div><strong>Prim:</strong> Başlangıç düğümünden ağaç büyütür · Yoğun graf ($O(V^2)$ veya $O(E\\log V)$).</div>
-              <div><strong>Kruskal:</strong> Kenarları sıralar + Union-Find ile çevrim kontrolü · Seyrek graf ($O(E\\log E)$).</div>
-              <div><strong>Ortak:</strong> İkisi de açgözlü (greedy); $V - 1$ kenarda durur.</div>
+              <div><strong>Problem:</strong> Graftaki tüm noktaları en düşük toplam maliyetle bağlamak (ör. tüm mahallelere en az kabloyla fiber çekmek).</div>
+              <div><strong>3 Şart:</strong> (1) Tüm $V$ düğümler bağlı olacak · (2) Hiç çevrim olmayacak (daima tam <strong>$V - 1$ kenar</strong>) · (3) Toplam kenar ağırlığı en küçük olacak.</div>
+            </div>
+
+            <h4>2. Çözüm Yöntemi 1: Prim Algoritması</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>Nasıl çalışır?</strong> Tek bir başlangıç düğümünden başlar; her adımda ağaçtan dışarıdaki düğümlere giden <strong>en ucuz kenarı</strong> ekleyerek tek parça büyür.</div>
+              <div><strong>Ne zaman ideal?</strong> Çok kenarlı (<strong>yoğun</strong>) graflarda — $O(V^2)$ veya Min-Heap ile $O(E\\log V)$.</div>
             </div>
             <div class="inline-video-card" data-yt="cplfcGZmX7I" data-title="2 Dakikada Prim Algoritması" data-dur="2:17"></div>
+
+            <h4>3. Çözüm Yöntemi 2: Kruskal Algoritması</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>Nasıl çalışır?</strong> Tüm kenarları ağırlığına göre küçükten büyüğe sıralar; <strong>Union-Find</strong> ile çevrim oluşturmayan en ucuz kenarları $V - 1$ olana kadar toplar.</div>
+              <div><strong>Ne zaman ideal?</strong> Az kenarlı (<strong>seyrek</strong>) graflarda — $O(E\\log E)$.</div>
+            </div>
             <div class="inline-video-card" data-yt="71UQH7Pr9kU" data-title="2 Dakikada Kruskal Algoritması" data-dur="1:49"></div>
 
-            <h4>2. Pseudocode (Kruskal)</h4>
+            <h4>4. Kaba Pseudocode (Kruskal)</h4>
             <pre class="pseudo-code">Kruskal(G):
   MST = {}
   kenarları ağırlığa göre küçükten büyüğe sırala
@@ -558,7 +568,13 @@ DFS(G, u):
             </div>
             <div class="inline-video-card" data-yt="Jq9M27r9blE" data-title="Hash Tablosu &amp; Çakışma Çözümleri" data-dur="6:26"></div>
 
-            <h4>2. Senaryo → Veri Yapısı Tablosu</h4>
+            <h4>2. Heap (Öncelik Kuyruğu)</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>Nedir?</strong> En küçük (Min-Heap) veya en büyük (Max-Heap) elemanı hep kökte tutan tam ikili ağaçtır.</div>
+              <div><strong>Nasıl çalışır?</strong> Dizi olarak saklanır (çocuklar <code>2i+1</code>, <code>2i+2</code>; ebeveyn <code>(i-1)/2</code>). Tepe okuma <strong>$O(1)$</strong>, ekleme (bubble-up) ve silme <strong>$O(\\log n)$</strong>.</div>
+            </div>
+
+            <h4>3. Senaryo → Veri Yapısı Tablosu</h4>
             <div class="formula-box formula-stack">
               <div><strong>Hızlı Anahtar–Değer (sırasız):</strong> <strong>Hash Table</strong> — $O(1)$</div>
               <div><strong>Sıralı + Dengeli:</strong> <strong>AVL</strong> (arama yoğun) · <strong>Red-Black</strong> (ekleme/silme yoğun) — $O(\\log n)$</div>

@@ -621,24 +621,24 @@ ReconstructPath(prev, target):
       ],
       scenes: [
         {
-          tag: 'Önbilgi · Yapıtaşı',
-          title: 'Kapsayan Ağaç, V − 1 Kuralı & Union-Find',
-          lead: 'Prim ve Kruskal\'a geçmeden MST\'nin neden hep V − 1 kenar olduğunu ve çevrimin nasıl yakalandığını görelim.',
+          tag: 'MST · Problem Nedir?',
+          title: 'MST Problemi Nedir ve Ne İster?',
+          lead: 'MST (Minimum Kapsayan Ağaç) bir algoritma değil, bir PROBLEMDİR. Örneğin tüm mahallelere en az kabloyla fiber internet bağlamak istiyorsun. MST bizden 3 şartı aynı anda sağlamamızı ister; bunu çözen 2 yöntem vardır: Prim ve Kruskal.',
           bullets: [
-            '<strong>Kapsayan Ağaç (Spanning Tree):</strong> Tüm V düğümü tek parça bağlayan ama <strong>hiç çevrim olmayan</strong> ağaçtır.',
-            '<strong>Neden V − 1 kenar?</strong> V noktayı çevrim yapmadan bağlamanın en az ve tam kenar sayısı her zaman <strong>V − 1</strong>\'dir.',
-            '<strong>Union-Find:</strong> İki düğüm zaten aynı parçada mı kontrol eder; aynıysa yeni kenar çevrim demektir!'
+            '<strong>1. Şart (Kapsama):</strong> Graftaki <strong>tüm V düğümler</strong> birbirine bağlı olacak (kimse dışarıda kalmayacak).',
+            '<strong>2. Şart (Ağaç / Çevrimsiz):</strong> Hiç <strong>kapalı döngü (çevrim)</strong> olmayacak → bu yüzden her zaman tam <strong>V − 1 kenar</strong> seçilir.',
+            '<strong>3. Şart (Minimum):</strong> Seçilen kenarların <strong>toplam ağırlığı (maliyeti) en küçük</strong> olacak.'
           ],
           visual: 'mst-prereq'
         },
         {
-          tag: 'MST · Prim',
-          title: 'MST & Prim Nedir, Ne İşe Yarar?',
-          lead: 'Basitçe: Tüm noktaları döngü yapmadan en ucuz toplam maliyetle birbirine bağlayan iskelettir (MST). Kullanım amacı: Tüm mahallelere en az kablo/boru döşeyerek elektrik, su veya fiber internet ağı kurmaktır — Prim bunu tek noktadan büyüyerek yapar.',
+          tag: 'Çözüm 1 · Prim',
+          title: '1. Çözüm Yöntemi: Prim Algoritması',
+          lead: 'Prim, MST problemini tek bir düğümden başlayıp ağacı büyütterek çözer. Her adımda mevcut ağaçtan dışarıdaki düğümlere giden en ucuz kenarı seçer.',
           bullets: [
-            'MST daima tam <strong>V − 1 kenar</strong> içerir ve asla çevrim oluşturmaz.',
-            'Prim her adımda mevcut ağaçtan dışarıdaki düğümlere giden <strong>en küçük ağırlıklı</strong> kenarı alır.',
-            'Yoğun graflarda çok etkilidir (<strong>O(V²)</strong> veya Min-Heap ile <strong>O(E log V)</strong>).'
+            '<strong>Adım 1:</strong> Rastgele bir başlangıç düğümünü (ör. A) ağaca al.',
+            '<strong>Adım 2:</strong> Ağaçtaki düğümlerden <strong>henüz ağaçta olmayan</strong> düğümlere giden kenarlara bak; <strong>en küçük ağırlıklıyı</strong> ekle.',
+            '<strong>Adım 3:</strong> Tüm V düğüm ağaca girene (V − 1 kenar) kadar tekrarla. <strong>Yoğun (çok kenarlı)</strong> graflarda idealdir: O(V²) / O(E log V).'
           ],
           pseudocode: {
             title: 'Prim MST Algoritması Pseudocode',
@@ -657,13 +657,13 @@ Prim(G, start):
           visual: 'mst-prim'
         },
         {
-          tag: 'MST · Kruskal',
-          title: 'Kruskal Nedir, Ne İşe Yarar?',
-          lead: 'Basitçe: Prim ile aynı en ucuz bağlantı ağını (MST) kurar ama tek düğümden büyümek yerine en ucuz kenarları sırayla toplar. Kullanım amacı: Az kenarlı (seyrek) ağlarda en düşük maliyetli altyapıyı çevrim yapmadan kurmaktır.',
+          tag: 'Çözüm 2 · Kruskal',
+          title: '2. Çözüm Yöntemi: Kruskal Algoritması',
+          lead: 'Kruskal, MST problemini düğümlerden değil KENARLARDAN çözerek gider. Tüm kenarları ağırlığına göre küçükten büyüğe sıralar ve çevrim yapmayan en ucuz kenarları sırayla toplar.',
           bullets: [
-            '1) Tüm kenarları ağırlığına göre küçükten büyüğe sırala.',
-            '2) <strong>Union-Find</strong> ile uçların farklı kümelerde olduğundan emin ol (aynı kümedeyse çevrim → ATLA).',
-            '3) <strong>V − 1</strong> kenara ulaşınca dur · Seyrek graflarda çok etkilidir (<strong>O(E log E)</strong>).'
+            '<strong>Adım 1:</strong> Graftaki tüm kenarları ağırlığına göre <strong>küçükten büyüğe</strong> sırala.',
+            '<strong>Adım 2:</strong> Sıradaki en küçük kenara bak; <strong>Union-Find</strong> ile uçların aynı parçada olup olmadığını kontrol et (aynıysa <strong>çevrim yapar → ATLA</strong>).',
+            '<strong>Adım 3:</strong> Çevrim yoksa kenarı al ve iki parçayı birleştir; <strong>V − 1 kenar</strong> olunca dur. <strong>Seyrek</strong> graflarda idealdir: O(E log E).'
           ],
           pseudocode: {
             title: 'Kruskal Pseudocode (Union-Find ile)',
@@ -686,12 +686,12 @@ Kruskal(G):
         },
         {
           tag: 'Özet Ayrım',
-          title: 'Prim vs Kruskal Tek Bakışta',
-          lead: 'İkisi de açgözlü (greedy) yaklaşımla aynı minimum toplam maliyeti üretir; farkları büyüme biçimindedir.',
+          title: 'Prim vs Kruskal Karşılaştırması',
+          lead: 'İki yöntem de aynı MST problemini çözer ve aynı en düşük toplam maliyeti üretir; farkları ağacı nasıl büyüttüklerindedir.',
           bullets: [
-            '<strong>Prim:</strong> Bağlı tek ağaç olarak büyür → <strong>Yoğun graf</strong>.',
-            '<strong>Kruskal:</strong> Bağımsız parçalar (orman) zamanla birleşir → <strong>Seyrek graf</strong>.',
-            'Sınavda kenar ağırlıkları eşitse farklı geçerli MST\'ler çıkabilir ama toplam ağırlık daima aynıdır.'
+            '<strong>Prim:</strong> Tek düğümden bağlı tek bir ağaç olarak büyür → <strong>Yoğun graf</strong> (O(V²) / O(E log V)).',
+            '<strong>Kruskal:</strong> Kenarları sıralayıp bağımsız parçaları (ormanı) birleştirir → <strong>Seyrek graf</strong> (O(E log E)).',
+            'Kenar ağırlıkları eşitse farklı geçerli MST\'ler çıkabilir ama toplam ağırlık daima aynıdır.'
           ],
           visual: 'mst-compare'
         }
