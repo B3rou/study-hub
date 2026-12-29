@@ -21,8 +21,8 @@ window.BIL211_STORY = {
           lead: 'AVL\'ye geçmeden 3 yapıtaşını netleştirelim: BST\'de küçük sola büyük sağa gider; yükseklik en alttan (NULL = 0, yaprak = 1) yukarı doğru sayılır.',
           bullets: [
             '<strong>Yükseklik h(u):</strong> Boş çocuk (NULL) = <strong>0</strong> · Yaprak = <strong>1</strong> · Üst düğüm = <strong>1 + max(sol, sağ)</strong>.',
-            '<strong>BF(u) = h(sol) − h(sağ):</strong> Pozitif (+) ise <strong>sol taraf ağır</strong>, negatif (−) ise <strong>sağ taraf ağır</strong>.',
-            '<strong>Inorder okuma:</strong> Sol → Kök → Sağ sırasıyla okumak (BST\'de daima küçükten büyüğe çıkar).'
+            '<strong>max(sol, sağ) nedir?</strong> Sol ve sağ yükseklikten <strong>büyük olanı</strong> seçmek (ör. sol 1, sağ 0 ise büyük olan 1 alınır → 1 + 1 = 2).',
+            '<strong>BF(u) = h(sol) − h(sağ):</strong> (+) sol ağır, (−) sağ ağır · <strong>Inorder:</strong> Sol → Kök → Sağ (daima sıralı).'
           ],
           visual: 'avl-prereq'
         },

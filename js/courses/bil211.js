@@ -73,7 +73,7 @@ window.COURSE_BIL211 = {
             <h4>AVL &amp; BST Temeli</h4>
             <div class="formula-box formula-stack">
               <div><strong>BST Kuralı:</strong> Her düğümde <strong>Sol &lt; Kök &lt; Sağ</strong> (küçükler sola, büyükler sağa gider).</div>
-              <div><strong>Yükseklik $h(u)$ nasıl sayılır?</strong> <strong>Boş (NULL) = 0</strong> · <strong>Yaprak = 1</strong> · Üst düğüm = <strong>$1 + \\max(h(\\text{sol}), h(\\text{sağ}))$</strong>.</div>
+              <div><strong>Yükseklik $h(u)$ nasıl sayılır?</strong> <strong>Boş (NULL) = 0</strong> · <strong>Yaprak = 1</strong> · Üst düğüm = <strong>$1 + \\max(h(\\text{sol}), h(\\text{sağ}))$</strong> (<code>max</code> = sol ve sağ yükseklikten <strong>büyük olanı</strong> al, üstüne $1$ ekle).</div>
               <div><strong>$BF$ İşareti:</strong> $BF(u) = h(\\text{sol}) - h(\\text{sağ})$. $+$ ise sol ağır, $-$ ise sağ ağır, $0$ ise eşit.</div>
               <div><strong>Inorder Okuma:</strong> Ağacı <strong>Sol → Kök → Sağ</strong> sırayla okumak (BST'de daima küçükten büyüğe çıkar).</div>
             </div>

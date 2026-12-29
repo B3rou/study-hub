@@ -33,7 +33,7 @@ window.StudyStory = (() => {
     const autoBtn = $('storySimAutoBtn');
     if (autoBtn) {
       autoBtn.classList.remove('is-playing');
-      autoBtn.textContent = '▶ Otomatik';
+      autoBtn.textContent = 'Otomatik';
     }
   }
 
@@ -508,7 +508,7 @@ window.StudyStory = (() => {
     if (cap) cap.innerHTML = step.cap || '';
 
     const badge = $('storySimStepBadge');
-    if (badge) badge.textContent = `Adım ${clamped + 1} / ${total}`;
+    if (badge) badge.textContent = `${clamped + 1} / ${total}`;
 
     const prevB = $('storySimPrevBtn');
     const nextB = $('storySimNextBtn');
@@ -519,7 +519,7 @@ window.StudyStory = (() => {
     if (prevB) prevB.disabled = clamped === 0;
     if (nextB) {
       nextB.disabled = clamped === total - 1;
-      nextB.textContent = clamped === total - 1 ? '✓ Bitti' : 'Sonraki Adım ▶';
+      nextB.textContent = clamped === total - 1 ? '✓ Bitti' : 'İleri ▶';
     }
     if (autoB && clamped === total - 1) stopSimAuto();
   }
@@ -644,11 +644,11 @@ window.StudyStory = (() => {
             },
             {
               r: '', rb: 'h=?', l: 'warn', lb: 'h=2, BF=+1', rt: 'success', rtb: 'h=1, BF=0', ll: 'success', llb: 'h=1, BF=0', nb: 'h = 0',
-              cap: '3) 10 düğümüne çık: sol h=1, sağ h=0 → <strong>h(10) = 2</strong> · Çıkarma: <strong>BF(10) = 1 − 0 = +1</strong> (Sorun yok ✓).'
+              cap: '3) 10 düğümü: sol h=1, sağ h=0 → büyük olanı al: <strong>max(1, 0) = 1</strong> → <strong>h(10) = 1 + 1 = 2</strong> · <strong>BF(10) = 1 − 0 = +1 ✓</strong>'
             },
             {
               r: 'success', rb: 'h=3 · BF = 2−1 = +1 ✓', l: 'success', lb: 'h=2, BF=+1', rt: 'success', rtb: 'h=1, BF=0', ll: 'success', llb: 'h=1, BF=0', nb: 'h = 0',
-              cap: '4) Kök 20\'ye çık: sol h=2, sağ h=1 → <strong>BF(20) = 2 − 1 = +1</strong>. Tüm |BF| ≤ 1 → <strong>Ağaç dengeli ✓</strong>'
+              cap: '4) Kök 20: sol h=2, sağ h=1 → büyük olan <strong>max(2, 1) = 2</strong> → <strong>h(20) = 3</strong> · <strong>BF = 2 − 1 = +1 ✓</strong>'
             }
           ],
           (s) => {
