@@ -207,6 +207,17 @@ if bf < -1 and bf(z.right) > 0:                 // Sağ ağır + sağ çocuk sol
           visual: 'avl-rl'
         },
         {
+          tag: 'Büyük Örnek · h=4',
+          title: 'Dallı Budaklı AVL & Dolu T2 Edge Case',
+          lead: 'Gerçek sınavda ağaç 3 düğümlü olmaz! İşte 4 katlı dallı bir ağaçta: (1) kırılma kökte değil ara düğümde çıkar, (2) T2 bu kez NULL değil dolu bir düğümdür (25) ve yer değiştirir.',
+          bullets: [
+            '<strong>Edge Case 1:</strong> Aşağıdan yukarı çıkarken <strong>ilk bozulan düğümde</strong> (burada 30) dur; üstteki kök 50\'ye dokunma!',
+            '<strong>Edge Case 2:</strong> T2 boş değilse (<strong>25</strong>), 20\'nin sağından kopup 30\'un soluna bağlanır — çünkü <code>20 &lt; 25 &lt; 30</code>!',
+            'Tek bir rotasyon alttaki alt ağacın yüksekliğini 1 düşürdüğü için üstteki kök (50) otomatik dengede kalır ✓'
+          ],
+          visual: 'avl-big'
+        },
+        {
           tag: 'Sınav Kısayolu',
           title: 'Altın Kural & Inorder Sağlaması',
           lead: 'Sınavda şekli çizdikten sonra doğru yapıp yapmadığını 2 saniyede kontrol edebilirsin: ortanca değer kök olmalı ve Inorder çıktı sıralı kalmalı.',
@@ -258,6 +269,17 @@ Inorder(u):
             '5) Kökten herhangi bir yaprağa giden her yolda <strong>Siyah düğüm sayısı eşittir</strong>.'
           ],
           visual: 'rb-rules'
+        },
+        {
+          tag: 'Büyük Örnek · h=4',
+          title: 'Dallı Red-Black (h=4) & Kritik Edge Case\'ler',
+          lead: 'Siyah olmak için çocuksuz olmak GEREKMEZ! Siyah üst üste gelebilir, tek çocuklu düğümün boş ucu NIL sayılır ve uzun dal (4 düğüm) ile kısa dal (2 düğüm) aynı siyah sayısını tutar.',
+          bullets: [
+            '<strong>Edge Case 1 (Siyah–Siyah):</strong> 40(S) → 60(S) gibi <strong>art arda iki Siyah serbesttir</strong>; yasak olan sadece iki Kırmızıdır.',
+            '<strong>Edge Case 2 (Tek çocuklu düğüm):</strong> 60\'ın sol çocuğu yok → o boş uç da bir <strong>NIL yapraktır</strong> ve siyah sayısı eşit olmalıdır!',
+            '<strong>Edge Case 3 (Neden en fazla 2 katı?):</strong> Sol dal 4 düğüm (S–K–S–K), sağ dal 2 düğüm (S–S); ikisinde de <strong>2 Siyah</strong> var!'
+          ],
+          visual: 'rb-big'
         },
         {
           tag: 'Karşılaştırma',
@@ -545,6 +567,17 @@ ReconstructPath(prev, target):
   return reverse(path)              // Ters çevir → A → B → C → D ✓`
           },
           visual: 'dijkstra-table'
+        },
+        {
+          tag: 'Büyük Örnek · 6 Düğüm',
+          title: '6 Düğümde Çift Gevşetme (Edge Case)',
+          lead: 'Büyük sınav graflarında bir düğümün mesafesi tek seferde bitmez — aynı düğüm (E) farklı komşulardan 2–3 kez daha ucuz yolla güncellenebilir.',
+          bullets: [
+            'Bir düğüm <strong>visited (✓)</strong> olana kadar mesafesi kesin değildir; daha ucuz yol geldikçe güncellenir.',
+            'Örnekte E önce <strong>10</strong>, sonra <strong>7</strong>, en son <strong>6</strong> olur — her seferinde <code>prev[E]</code> de yenilenir!',
+            'Sınavda tablo yaparken eski değeri çizip yeni değeri parantez içi <code>prev</code> ile yanına yaz.'
+          ],
+          visual: 'dijkstra-big'
         },
         {
           tag: 'Kritik Sınır',

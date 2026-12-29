@@ -1121,6 +1121,182 @@ window.StudyStory = (() => {
         break;
       }
 
+      /* ---------------- 5c. AVL BIG EXAMPLE (h=4, mid-tree break + NON-NULL T2=25 move!) ---------------- */
+      case 'avl-big': {
+        const apply = createTreeCanvas([
+          { id: '50', label: '50', x: 310, y: 34 },
+          { id: '70', label: '70', x: 390, y: 92 },
+          { id: '30', label: '30', x: 215, y: 92 },
+          { id: '20', label: '20', x: 135, y: 150 },
+          { id: '10', label: '10', x: 72, y: 208 },
+          { id: '25', label: '25', x: 192, y: 208 }
+        ]);
+        setupSim(
+          [
+            {
+              nodes: [
+                { id: '50', x: 310, y: 34, cls: '', bf: 'Kök (BF=+1)' },
+                { id: '70', x: 390, y: 92, cls: '', bf: 'h=1' },
+                { id: '30', x: 215, y: 92, cls: '', bf: 'BF=+1' },
+                { id: '20', x: 135, y: 150, cls: '', bf: 'h=1' },
+                { id: '10', x: 72, y: 208, cls: 'primary', bf: 'Yeni eklendi!', by: 30 },
+                { id: '25', x: 192, y: 208, cls: 'warn', bf: 'Dolu T2!', by: 30, vtag: 'T2' }
+              ],
+              edges: [['50', '30'], ['50', '70'], ['30', '20'], ['20', '10'], ['20', '25', 'active']],
+              vars: '4 katlı ağaçta <code>10</code> eklendi · <code>25</code> = 20\'nin dolu sağ çocuğu (<strong>T2</strong>)',
+              cap: '1) 4 katlı ağaçta <strong>10</strong> eklendi. Dikkat: 20\'nin sağında bu kez NULL değil, dolu <strong>25 (T2)</strong> var!'
+            },
+            {
+              nodes: [
+                { id: '50', x: 310, y: 34, cls: '', bf: 'Buraya bakma!' },
+                { id: '70', x: 390, y: 92, cls: '', bf: '' },
+                { id: '30', x: 215, y: 92, cls: 'danger', bf: 'İLK KIRILMA! BF=+2', vtag: 'z' },
+                { id: '20', x: 135, y: 150, cls: 'success', bf: 'BF = 1−1 = 0 ✓', vtag: 'y', vside: 'left' },
+                { id: '10', x: 72, y: 208, cls: 'success', bf: '0 ✓', by: 30 },
+                { id: '25', x: 192, y: 208, cls: 'warn', bf: 'T2 (20<25<30)', by: 30, vtag: 'T2' }
+              ],
+              edges: [['50', '30'], ['50', '70'], ['30', '20', 'danger'], ['20', '10', 'danger'], ['20', '25', 'active']],
+              vars: '<code>BF(20)=0 ✓</code> → yukarı çık → <code>BF(30)=2-0=+2</code> (<strong>İLK KIRILMA</strong> → 50\'ye dokunma!)',
+              cap: '2) Yukarı çık: <strong>BF(20)=0 ✓</strong>, <strong>BF(30)=+2 ✕</strong>! Kök 50\'ye değil, <strong>ilk bozulan 30\'a</strong> RightRotate(30) yapacağız.'
+            },
+            {
+              nodes: [
+                { id: '50', x: 310, y: 34, cls: 'success', bf: '50.left → 20 olur!' },
+                { id: '70', x: 390, y: 92, cls: 'success', bf: '0 ✓' },
+                { id: '20', x: 205, y: 96, cls: 'success', bf: 'Yeni alt kök ✓', vtag: 'y', vside: 'left' },
+                { id: '10', x: 120, y: 162, cls: 'success', bf: '0 ✓', by: 30 },
+                { id: '30', x: 285, y: 162, cls: 'success', bf: 'BF=+1 ✓', vtag: 'z' },
+                { id: '25', x: 235, y: 222, cls: 'primary', bf: '30.left oldu!', by: 24, vtag: 'T2', vside: 'left' }
+              ],
+              edges: [['50', '20', 'active'], ['50', '70'], ['20', '10', 'active'], ['20', '30', 'active'], ['30', '25', 'active']],
+              vars: '<code>50.left = 20</code> · <code>20.right = 30</code> · <code>30.left = 25 (T2)</code> · Inorder: 10,20,25,30,50,70 ✓',
+              cap: '3) <strong>RightRotate(30)</strong> bitti! <strong>25 (T2)</strong> 20\'nin sağından 30\'un soluna taşındı ve kök 50 otomatik dengede kaldı ✓'
+            }
+          ],
+          apply
+        );
+        break;
+      }
+
+      /* ---------------- 8b. RED-BLACK BIG EXAMPLE (h=4, Siyah-Siyah, 1-child NIL, 4-node vs 2-node!) ---------------- */
+      case 'rb-big': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 460 250" role="img">
+            <!-- Edges -->
+            <line id="rbb-1" x1="250" y1="32" x2="150" y2="86" class="sv-edge"/>
+            <line id="rbb-2" x1="250" y1="32" x2="350" y2="86" class="sv-edge"/>
+            <line id="rbb-3" x1="150" y1="86" x2="90" y2="142" class="sv-edge"/>
+            <line id="rbb-4" x1="150" y1="86" x2="210" y2="142" class="sv-edge"/>
+            <line id="rbb-5" x1="90" y1="142" x2="52" y2="198" class="sv-edge"/>
+            <line id="rbb-6" x1="90" y1="142" x2="128" y2="198" class="sv-edge dashed"/>
+            <line id="rbb-7" x1="350" y1="86" x2="305" y2="142" class="sv-edge dashed"/>
+            <line id="rbb-8" x1="350" y1="86" x2="395" y2="142" class="sv-edge"/>
+
+            <!-- Nodes -->
+            <g transform="translate(250,32)"><circle id="rbn40" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">40</text><text id="rbl40" y="-23" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(150,86)"><circle id="rbn20" r="18" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">20</text><text id="rbl20" x="-52" y="4" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(350,86)"><circle id="rbn60" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">60</text><text id="rbl60" x="58" y="4" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(90,142)"><circle id="rbn10" r="17" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">10</text><text id="rbl10" x="-46" y="4" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(210,142)"><circle id="rbn30" r="17" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">30</text><text id="rbl30" y="30" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(52,198)"><circle id="rbn5" r="16" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">5</text><text id="rbl5" y="29" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(128,198)"><rect x="-15" y="-10" width="30" height="20" rx="4" fill="#1e293b"/><text y="3.5" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="700">NIL</text></g>
+            <g transform="translate(305,142)"><rect id="rbNil60" x="-16" y="-10" width="32" height="20" rx="4" fill="#1e293b" stroke="#94a3b8"/><text y="3.5" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="700">NIL</text><text id="rblNil60" y="26" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(395,142)"><circle id="rbn70" r="16" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">70</text><text id="rbl70" y="29" text-anchor="middle" class="sv-callout"></text></g>
+          </svg>
+          <div class="sv-struct-bar" id="rbbBar"></div>
+        `;
+        setupSim(
+          [
+            {
+              hi: ['#rbn40', '#rbn60'], edges: ['#rbb-2'], eCls: 'success',
+              lbl: { 40: 'Siyah', 60: 'Siyah (Serbest!)' },
+              bar: 'Edge Case 1: Siyah → Siyah üst üste gelebilir! Çocuksuz olmak şart DEĞİL.',
+              cap: '1) <strong>40 (Siyah) → 60 (Siyah)</strong>: Siyah düğümün çocuğu olabilir ve <strong>iki Siyah üst üste gelebilir ✓</strong> (yasak olan sadece iki Kırmızı!).'
+            },
+            {
+              hi: ['#rbn40', '#rbn60'], edges: ['#rbb-2', '#rbb-7'], eCls: 'active',
+              lbl: { 40: '+1', 60: '+1', Nil60: 'Tek boş uç = NIL!' },
+              bar: 'Edge Case 2 (Kısa Yol — 2 düğüm): 40(S) → 60(S) → NIL = 2 Siyah ✓',
+              cap: '2) <strong>60</strong>\'ın sağında 70 var ama <strong>solu boş</strong> → o tek boş uç bir <strong>NIL</strong> sayılır! Bu kısa yol (40→60→NIL) = <strong>2 Siyah ✓</strong>'
+            },
+            {
+              hi: ['#rbn40', '#rbn20', '#rbn10', '#rbn5'], edges: ['#rbb-1', '#rbb-3', '#rbb-5'], eCls: 'success',
+              lbl: { 40: '+1 (S)', 20: '+0 (K)', 10: '+1 (S)', 5: '+0 (K)' },
+              bar: 'Edge Case 3 (En Uzun Yol — 4 düğüm): 40(+1) → 20(+0) → 10(+1) → 5(+0) = 2 Siyah ✓',
+              cap: '3) En uzun sol dal (<strong>h=4</strong>: 40→20→10→5): Kırmızılar (+0) sayılmaz → <strong>1 + 0 + 1 + 0 = 2 Siyah ✓</strong>'
+            },
+            {
+              hi: ['#rbn40', '#rbn20', '#rbn30', '#rbn60', '#rbn70'], edges: ['#rbb-1', '#rbb-4', '#rbb-2', '#rbb-8'], eCls: 'success',
+              lbl: { 40: 'Tüm yollar = 2 ✓', 30: '2 Siyah ✓', 70: '2 Siyah ✓' },
+              bar: 'SONUÇ: En uzun dal (4) = 2 × En kısa dal (2), ama HER yolda tam 2 Siyah var ✓',
+              cap: '4) <strong>40→20→30</strong> (2 Siyah), <strong>40→60→70</strong> (2 Siyah) — tüm yollar eşit, en uzun yol en kısanın en fazla 2 katı ✓'
+            }
+          ],
+          (s) => {
+            ['#rbn40', '#rbn20', '#rbn60', '#rbn10', '#rbn30', '#rbn5', '#rbn70'].forEach((id) => {
+              const el = stage.querySelector(id);
+              const on = s.hi.includes(id);
+              const isRed = ['#rbn20', '#rbn5', '#rbn70'].includes(id);
+              el.setAttribute('stroke-width', on ? '4' : '2');
+              el.setAttribute('stroke', on ? '#f59e0b' : (isRed ? '#fca5a5' : '#94a3b8'));
+            });
+            ['#rbb-1', '#rbb-2', '#rbb-3', '#rbb-4', '#rbb-5', '#rbb-6', '#rbb-7', '#rbb-8'].forEach((id) => {
+              const base = ['#rbb-6', '#rbb-7'].includes(id) ? 'sv-edge dashed' : 'sv-edge';
+              stage.querySelector(id).setAttribute('class', s.edges.includes(id) ? `sv-edge ${s.eCls}` : base);
+            });
+            ['40', '20', '60', '10', '30', '5', '70', 'Nil60'].forEach((k) => {
+              const el = stage.querySelector('#rbl' + k);
+              if (el) el.textContent = s.lbl[k] || '';
+            });
+            stage.querySelector('#rbbBar').textContent = s.bar;
+          }
+        );
+        break;
+      }
+
+      /* ---------------- 21b. DIJKSTRA BIG EXAMPLE (6 Nodes, Double Relaxation of E!) ---------------- */
+      case 'dijkstra-big': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 460 210" role="img">
+            <line id="db-ab" x1="55" y1="105" x2="155" y2="42" class="sv-edge"/><text x="95" y="62" class="sv-w">2</text>
+            <line id="db-ac" x1="55" y1="105" x2="155" y2="168" class="sv-edge"/><text x="95" y="152" class="sv-w">4</text>
+            <line id="db-bc" x1="155" y1="42" x2="155" y2="168" class="sv-edge"/><text x="166" y="108" class="sv-w">1</text>
+            <line id="db-bd" x1="155" y1="42" x2="290" y2="42" class="sv-edge"/><text x="222" y="34" class="sv-w">5</text>
+            <line id="db-be" x1="155" y1="42" x2="290" y2="168" class="sv-edge"/><text x="234" y="96" class="sv-w">8</text>
+            <line id="db-ce" x1="155" y1="168" x2="290" y2="168" class="sv-edge"/><text x="222" y="184" class="sv-w">4</text>
+            <line id="db-de" x1="290" y1="42" x2="290" y2="168" class="sv-edge"/><text x="302" y="108" class="sv-w">1</text>
+            <line id="db-cd" x1="155" y1="168" x2="290" y2="42" class="sv-edge"/><text x="208" y="114" class="sv-w">2</text>
+            <line id="db-ef" x1="290" y1="168" x2="405" y2="105" class="sv-edge"/><text x="358" y="152" class="sv-w">2</text>
+
+            <g transform="translate(55,105)"><circle id="dbn-A" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">A</text><text id="dbl-A" y="-23" text-anchor="middle" class="sv-badge"></text></g>
+            <g transform="translate(155,42)"><circle id="dbn-B" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B</text><text id="dbl-B" y="-23" text-anchor="middle" class="sv-badge"></text></g>
+            <g transform="translate(155,168)"><circle id="dbn-C" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">C</text><text id="dbl-C" y="32" text-anchor="middle" class="sv-badge"></text></g>
+            <g transform="translate(290,42)"><circle id="dbn-D" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">D</text><text id="dbl-D" y="-23" text-anchor="middle" class="sv-badge"></text></g>
+            <g transform="translate(290,168)"><circle id="dbn-E" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">E</text><text id="dbl-E" y="32" text-anchor="middle" class="sv-badge"></text></g>
+            <g transform="translate(405,105)"><circle id="dbn-F" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">F</text><text id="dbl-F" y="-23" text-anchor="middle" class="sv-badge"></text></g>
+          </svg>
+        `;
+        setupSim(
+          [
+            { n: { A: 'success', B: 'warn', C: 'warn' }, d: { A: '0 ✓', B: '2(A)', C: '4(A)', D: '∞', E: '∞', F: '∞' }, e: ['db-ab', 'db-ac'], cap: '1) A(0) kesinleşti → B=2, C=4. Şimdi en küçük B(2) seçilir.' },
+            { n: { A: 'success', B: 'success', C: 'primary', D: 'warn', E: 'warn' }, d: { A: '0 ✓', B: '2 ✓', C: '4→3(B)', D: '7(B)', E: '10(B)', F: '∞' }, e: ['db-ab', 'db-bc', 'db-bd', 'db-be'], cap: '2) B(2) kesinleşti → C=3, D=7, <strong>E ilk kez 10(B)</strong> oldu!' },
+            { n: { A: 'success', B: 'success', C: 'success', D: 'primary', E: 'primary' }, d: { A: '0 ✓', B: '2 ✓', C: '3 ✓', D: '7→5(C)', E: '10→7(C)', F: '∞' }, e: ['db-ab', 'db-bc', 'db-cd', 'db-ce'], cap: '3) C(3) kesinleşti → D=5(C), <strong>E ikinci kez gevşetildi: 10 → 7(C)!</strong>' },
+            { n: { A: 'success', B: 'success', C: 'success', D: 'success', E: 'primary', F: '' }, d: { A: '0 ✓', B: '2 ✓', C: '3 ✓', D: '5 ✓', E: '7→6(D)!', F: '∞' }, e: ['db-ab', 'db-bc', 'db-cd', 'db-de'], cap: '4) D(5) kesinleşti → 5+1=6 &lt; 7! <strong>E üçüncü kez güncellendi: 7 → 6(D)!</strong>' },
+            { n: { A: 'success', B: 'success', C: 'success', D: 'success', E: 'success', F: 'success' }, d: { A: '0 ✓', B: '2 ✓', C: '3 ✓', D: '5 ✓', E: '6 ✓', F: '8(E) ✓' }, e: ['db-ab', 'db-bc', 'db-cd', 'db-de', 'db-ef'], cap: '5) E(6) kesinleşti → F = 6+2 = <strong>8</strong>! En kısa yol: <strong>A → B → C → D → E → F (8)</strong> ✓' }
+          ],
+          (s) => {
+            ['A', 'B', 'C', 'D', 'E', 'F'].forEach((k) => {
+              stage.querySelector('#dbn-' + k).setAttribute('class', `sv-circle ${s.n[k] || ''}`);
+              stage.querySelector('#dbl-' + k).textContent = s.d[k] || '';
+            });
+            ['db-ab', 'db-ac', 'db-bc', 'db-bd', 'db-be', 'db-ce', 'db-de', 'db-cd', 'db-ef'].forEach((id) => {
+              stage.querySelector('#' + id).setAttribute('class', `sv-edge ${s.e.includes(id) ? 'active' : ''}`);
+            });
+          }
+        );
+        break;
+      }
+
       /* ---------------- 6. AVL INORDER ---------------- */
       case 'avl-inorder': {
         const apply = createTreeCanvas([
