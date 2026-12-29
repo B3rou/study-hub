@@ -1193,49 +1193,106 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 8. RED-BLACK 5 RULES ---------------- */
+      /* ---------------- 8. RED-BLACK 5 RULES (Active Step-by-Step Counting Simulation) ---------------- */
       case 'rb-rules': {
         stage.innerHTML = `
-          <svg class="sv-svg" viewBox="0 0 420 205" role="img">
-            <line id="rbe1" x1="210" y1="42" x2="130" y2="105" class="sv-edge"/>
-            <line id="rbe2" x1="210" y1="42" x2="290" y2="105" class="sv-edge"/>
-            <line id="rbe3" x1="130" y1="105" x2="88" y2="165" class="sv-edge"/>
-            <line id="rbe4" x1="130" y1="105" x2="172" y2="165" class="sv-edge"/>
-            <line id="rbe5" x1="290" y1="105" x2="250" y2="165" class="sv-edge"/>
-            <line id="rbe6" x1="290" y1="105" x2="332" y2="165" class="sv-edge"/>
-            <g transform="translate(210,42)"><circle id="rbRoot" r="19" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">20</text></g>
-            <g transform="translate(130,105)"><circle id="rbL" r="19" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">10</text></g>
-            <g transform="translate(290,105)"><circle id="rbR" r="19" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">30</text></g>
-            <g transform="translate(88,165)"><circle r="17" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text></g>
-            <g transform="translate(172,165)"><circle r="17" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">15</text></g>
-            <g transform="translate(250,165)"><rect x="-15" y="-11" width="30" height="22" rx="4" fill="#1e293b"/><text y="4" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">NIL</text></g>
-            <g transform="translate(332,165)"><rect x="-15" y="-11" width="30" height="22" rx="4" fill="#1e293b"/><text y="4" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">NIL</text></g>
+          <svg class="sv-svg" viewBox="0 0 460 235" role="img">
+            <line id="rbe1" x1="230" y1="48" x2="140" y2="118" class="sv-edge"/>
+            <line id="rbe2" x1="230" y1="48" x2="320" y2="118" class="sv-edge"/>
+            <line id="rbe3" x1="140" y1="118" x2="90" y2="188" class="sv-edge"/>
+            <line id="rbe4" x1="140" y1="118" x2="190" y2="188" class="sv-edge"/>
+            <line id="rbe5" x1="320" y1="118" x2="275" y2="188" class="sv-edge"/>
+            <line id="rbe6" x1="320" y1="118" x2="365" y2="188" class="sv-edge"/>
+
+            <g transform="translate(230,48)">
+              <circle id="rbRoot" r="20" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">20</text>
+              <text id="rbtRoot" y="-26" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g transform="translate(140,118)">
+              <circle id="rbL" r="20" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">10</text>
+              <text id="rbtL" x="-78" y="4" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g transform="translate(320,118)">
+              <circle id="rbR" r="20" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">30</text>
+              <text id="rbtR" x="68" y="4" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g transform="translate(90,188)">
+              <circle id="rbLL" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text>
+              <text id="rbtLL" y="32" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g transform="translate(190,188)">
+              <circle id="rbLR" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">15</text>
+              <text id="rbtLR" y="32" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g transform="translate(275,188)"><rect x="-16" y="-11" width="32" height="22" rx="4" fill="#1e293b"/><text y="4" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">NIL</text></g>
+            <g transform="translate(365,188)"><rect x="-16" y="-11" width="32" height="22" rx="4" fill="#1e293b"/><text y="4" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">NIL</text></g>
           </svg>
+          <div class="sv-struct-bar" id="rbCounterBar"></div>
         `;
         setupSim(
           [
             {
-              rootW: 4, lW: 2, edges: [],
-              cap: '1) Kural 2 Kontrolü: Kök (<strong>20</strong>) SİYAHTIR ✓'
+              hi: ['#rbRoot'], edges: [], eCls: 'active',
+              txt: { Root: 'Kök = Siyah ✓', L: '', R: '', LL: '', LR: '' },
+              bar: 'Kontrol 1/3: Kök Siyah mı? → EVET ✓',
+              cap: '1) Önce köke (<strong>20</strong>) bakarız: Siyah mı? <strong>Evet ✓</strong> (Kök asla kırmızı olamaz).'
             },
             {
-              rootW: 2, lW: 4, edges: ['#rbe3', '#rbe4'],
-              cap: '2) Kural 4 Kontrolü: Kırmızı <strong>10</strong>\'un iki çocuğu (5 ve 15) SİYAHTIR — art arda iki Kırmızı yok ✓'
+              hi: ['#rbL', '#rbLL', '#rbLR'], edges: ['#rbe3', '#rbe4'], eCls: 'active',
+              txt: { Root: '', L: 'Kırmızı → çocuklara bak!', R: '', LL: 'Siyah ✓', LR: 'Siyah ✓' },
+              bar: 'Kontrol 2/3: Kırmızı (10) → Çocukları 5 ve 15 Siyah ✓',
+              cap: '2) Kırmızı düğüm (<strong>10</strong>) bulduk → hemen çocuklarına baktık: <strong>5 Siyah ✓</strong>, <strong>15 Siyah ✓</strong> (art arda iki kırmızı yok!).'
             },
             {
-              rootW: 2, lW: 2, edges: ['#rbe1', '#rbe3'],
-              cap: '3) Kural 5 (Sol yol): 20 (Siyah) → 10 (Kırmızı, sayılmaz) → 5 (Siyah) = <strong>2 Siyah</strong>.'
+              hi: ['#rbRoot'], edges: [], eCls: 'active',
+              txt: { Root: '+1 (Siyah!)', L: '', R: '', LL: '', LR: '' },
+              bar: 'Sol Yol (20 → 10 → 5): Siyah Sayacı = 1',
+              cap: '3) Şimdi <strong>Sol Yoldaki</strong> siyahları tek tek sayalım: <strong>20 Siyah</strong> → sayaca <strong>+1</strong> ekledik (Toplam = 1).'
             },
             {
-              rootW: 2, lW: 2, edges: ['#rbe2', '#rbe5'],
-              cap: '4) Kural 5 (Sağ yol): 20 (Siyah) → 30 (Siyah) = <strong>2 Siyah</strong>. Her yol eşit → Geçerli Red-Black ✓'
+              hi: ['#rbRoot', '#rbL'], edges: ['#rbe1'], eCls: 'active',
+              txt: { Root: '+1', L: '+0 (Kırmızı, atla!)', R: '', LL: '', LR: '' },
+              bar: 'Sol Yol (20 → 10 → 5): Siyah Sayacı = 1 + 0 = 1',
+              cap: '4) <strong>10</strong>\'a indik: Kırmızı olduğu için <strong>TOPLAMADIK (+0)</strong>! Sayacımız hâlâ <strong>1</strong>.'
+            },
+            {
+              hi: ['#rbRoot', '#rbL', '#rbLL'], edges: ['#rbe1', '#rbe3'], eCls: 'success',
+              txt: { Root: '+1', L: '+0 (atla)', R: '', LL: '+1 (Siyah!)', LR: '' },
+              bar: 'Sol Yol Bitti: 1 + 0 + 1 = 2 Siyah ✓',
+              cap: '5) <strong>5</strong>\'e indik: Siyah → <strong>+1</strong> ekledik! <strong>Sol taraf okey: Toplam 2 Siyah ✓</strong>'
+            },
+            {
+              hi: ['#rbRoot', '#rbR'], edges: ['#rbe2', '#rbe5'], eCls: 'success',
+              txt: { Root: '+1 (Siyah)', L: '', R: '+1 (Siyah!)', LL: '', LR: '' },
+              bar: 'Sağ Yol (20 → 30 → NIL): 1 + 1 = 2 Siyah ✓',
+              cap: '6) Şimdi <strong>Sağ Yolu</strong> sayalım: 20 Siyah (<strong>+1</strong>) → 30 Siyah (<strong>+1</strong>) → <strong>Sağ taraf da 2 Siyah ✓</strong>'
+            },
+            {
+              hi: ['#rbRoot', '#rbR', '#rbLL'], edges: ['#rbe1', '#rbe3', '#rbe2', '#rbe5'], eCls: 'success',
+              txt: { Root: '2 = 2 ✓', L: 'Sol = 2', R: 'Sağ = 2', LL: '✓', LR: '✓' },
+              bar: 'SONUÇ: Sol (2) = Sağ (2) → Geçerli Red-Black Ağacı ✓',
+              cap: '7) Sol taraf <strong>2</strong>, sağ taraf <strong>2</strong> — her yolda siyah sayısı eşit, kurallar tamam → <strong>Geçerli Red-Black ✓</strong>'
             }
           ],
           (s) => {
-            stage.querySelector('#rbRoot').setAttribute('stroke-width', s.rootW);
-            stage.querySelector('#rbL').setAttribute('stroke-width', s.lW);
-            stage.querySelectorAll('.sv-edge').forEach((e) => e.classList.remove('active'));
-            s.edges.forEach((id) => stage.querySelector(id)?.classList.add('active'));
+            ['#rbRoot', '#rbL', '#rbR', '#rbLL', '#rbLR'].forEach((id) => {
+              const el = stage.querySelector(id);
+              const active = s.hi.includes(id);
+              el.setAttribute('stroke-width', active ? '4' : '2');
+              el.setAttribute('stroke', active ? '#f59e0b' : (id === '#rbL' ? '#fca5a5' : '#94a3b8'));
+            });
+            stage.querySelectorAll('.sv-edge').forEach((e) => e.setAttribute('class', 'sv-edge'));
+            s.edges.forEach((id) => stage.querySelector(id)?.setAttribute('class', `sv-edge ${s.eCls}`));
+            Object.entries(s.txt).forEach(([k, v]) => {
+              const t = stage.querySelector('#rbt' + k);
+              if (t) t.textContent = v;
+            });
+            stage.querySelector('#rbCounterBar').textContent = s.bar;
           }
         );
         break;
@@ -1379,72 +1436,78 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 13. BIPARTITE ---------------- */
+      /* ---------------- 13. BIPARTITE (Active Color Labels + Conflict Callout) ---------------- */
       case 'bipartite': {
         stage.innerHTML = `
-          <svg class="sv-svg" viewBox="0 0 420 190" role="img">
-            <text x="105" y="22" text-anchor="middle" fill="var(--success)" font-size="11" font-weight="700">✓ Bipartite (4-Çevrim)</text>
-            <line x1="60" y1="60" x2="150" y2="60" class="sv-edge"/>
-            <line x1="150" y1="60" x2="150" y2="145" class="sv-edge"/>
-            <line x1="150" y1="145" x2="60" y2="145" class="sv-edge"/>
-            <line x1="60" y1="145" x2="60" y2="60" class="sv-edge"/>
-            <circle id="bp1" cx="60" cy="60" r="16" class="sv-circle"/>
-            <circle id="bp2" cx="150" cy="60" r="16" class="sv-circle"/>
-            <circle id="bp3" cx="150" cy="145" r="16" class="sv-circle"/>
-            <circle id="bp4" cx="60" cy="145" r="16" class="sv-circle"/>
-            <line x1="210" y1="20" x2="210" y2="175" stroke="var(--border)" stroke-dasharray="4 4"/>
-            <text x="315" y="22" text-anchor="middle" fill="var(--danger)" font-size="11" font-weight="700">✕ Değil (3-Çevrim)</text>
-            <line x1="315" y1="55" x2="265" y2="145" class="sv-edge"/>
-            <line x1="315" y1="55" x2="365" y2="145" class="sv-edge"/>
-            <line id="bpConflict" x1="265" y1="145" x2="365" y2="145" class="sv-edge"/>
-            <circle id="bp5" cx="315" cy="55" r="16" class="sv-circle"/>
-            <circle id="bp6" cx="265" cy="145" r="16" class="sv-circle"/>
-            <circle id="bp7" cx="365" cy="145" r="16" class="sv-circle"/>
+          <svg class="sv-svg" viewBox="0 0 440 205" role="img">
+            <text x="110" y="22" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">✓ Bipartite (4-Çevrim)</text>
+            <line x1="65" y1="64" x2="155" y2="64" class="sv-edge"/>
+            <line x1="155" y1="64" x2="155" y2="150" class="sv-edge"/>
+            <line x1="155" y1="150" x2="65" y2="150" class="sv-edge"/>
+            <line x1="65" y1="150" x2="65" y2="64" class="sv-edge"/>
+            <g transform="translate(65,64)"><circle id="bp1" r="18" class="sv-circle"/><text id="bpt1" y="5" text-anchor="middle" class="sv-label">1</text></g>
+            <g transform="translate(155,64)"><circle id="bp2" r="18" class="sv-circle"/><text id="bpt2" y="5" text-anchor="middle" class="sv-label">2</text></g>
+            <g transform="translate(155,150)"><circle id="bp3" r="18" class="sv-circle"/><text id="bpt3" y="5" text-anchor="middle" class="sv-label">3</text></g>
+            <g transform="translate(65,150)"><circle id="bp4" r="18" class="sv-circle"/><text id="bpt4" y="5" text-anchor="middle" class="sv-label">4</text></g>
+
+            <line x1="220" y1="20" x2="220" y2="185" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <text x="330" y="22" text-anchor="middle" fill="var(--danger)" font-size="11.5" font-weight="700">✕ Değil (3-Çevrim)</text>
+            <line x1="330" y1="58" x2="275" y2="150" class="sv-edge"/>
+            <line x1="330" y1="58" x2="385" y2="150" class="sv-edge"/>
+            <line id="bpConflict" x1="275" y1="150" x2="385" y2="150" class="sv-edge"/>
+            <text id="bpConfLbl" x="330" y="176" text-anchor="middle" class="sv-callout"></text>
+            <g transform="translate(330,58)"><circle id="bp5" r="18" class="sv-circle"/><text id="bpt5" y="5" text-anchor="middle" class="sv-label">A</text></g>
+            <g transform="translate(275,150)"><circle id="bp6" r="18" class="sv-circle"/><text id="bpt6" y="5" text-anchor="middle" class="sv-label">B</text></g>
+            <g transform="translate(385,150)"><circle id="bp7" r="18" class="sv-circle"/><text id="bpt7" y="5" text-anchor="middle" class="sv-label">C</text></g>
           </svg>
         `;
         setupSim(
           [
-            { c: ['', '', '', '', '', '', ''], conf: '', vars: '<code>color = [0, 0, ...]</code> (tümü boyasız)', cap: '1) İki grafı da yalnızca <strong>2 renkle</strong> (Mavi ve Turuncu) boyamayı deneyelim.' },
-            { c: ['primary', '', 'primary', '', 'primary', '', ''], conf: '', vars: '<code>color[start] = +1 (Mavi)</code>', cap: '2) Başlangıç düğümlerini ve çift adım uzaklıktakileri <strong>Mavi</strong> boyadık.' },
-            { c: ['primary', 'warn', 'primary', 'warn', 'primary', 'warn', 'warn'], conf: '', vars: '<code>color[v] = -color[u] = -1 (Turuncu)</code>', cap: '3) Onların komşularını <strong>Turuncu</strong> boyadık — şimdi çakışma kontrolü!' },
-            { c: ['primary', 'warn', 'primary', 'warn', 'primary', 'danger', 'danger'], conf: 'danger', vars: 'Sol: <code>return true ✓</code> | Sağ: <code>color[u]==color[v] → return false ✕</code>', cap: '4) Sol: Hiç çakışma yok → <strong>Bipartite ✓</strong> | Sağ: 3-çevrimde iki komşu aynı renk → <strong>Değil ✕</strong>' }
+            { c: ['', '', '', '', '', '', ''], t: ['1', '2', '3', '4', 'A', 'B', 'C'], conf: '', clbl: '', vars: '<code>color = [0, 0, ...]</code> (tümü boyasız)', cap: '1) Kural: Komşu iki düğüm <strong>aynı renk olamaz</strong>. İki grafı da sadece 2 renkle (R1 / R2) boyayalım!' },
+            { c: ['primary', '', 'primary', '', 'primary', '', ''], t: ['R1', '2', 'R1', '4', 'R1', 'B', 'C'], conf: '', clbl: '', vars: '<code>color[start] = R1 (Mavi)</code>', cap: '2) Başlangıç düğümlerine <strong>R1 (Mavi)</strong> verdik.' },
+            { c: ['primary', 'warn', 'primary', 'warn', 'primary', 'warn', 'warn'], t: ['R1', 'R2', 'R1', 'R2', 'R1', 'R2', 'R2'], conf: '', clbl: '', vars: '<code>color[komşu] = R2 (Turuncu)</code>', cap: '3) R1\'in komşularına zıt renk <strong>R2 (Turuncu)</strong> verdik — şimdi kenarları kontrol edelim!' },
+            { c: ['primary', 'warn', 'primary', 'warn', 'primary', 'danger', 'danger'], t: ['R1', 'R2', 'R1', 'R2', 'R1', 'R2!', 'R2!'], conf: 'danger', clbl: 'R2 — R2 ÇAKIŞMA ✕', vars: 'Sol: <code>return true ✓</code> | Sağ: <code>color[B]==color[C] → false ✕</code>', cap: '4) Sol: Her kenar R1–R2 bağlı → <strong>Bipartite ✓</strong> | Sağ: B ve C ikisi de R2 ve komşu → <strong>ÇAKIŞMA ✕</strong>' }
           ],
           (s) => {
             for (let i = 1; i <= 7; i++) {
               stage.querySelector('#bp' + i)?.setAttribute('class', `sv-circle ${s.c[i - 1]}`);
+              stage.querySelector('#bpt' + i).textContent = s.t[i - 1];
             }
             stage.querySelector('#bpConflict')?.setAttribute('class', `sv-edge ${s.conf}`);
+            stage.querySelector('#bpConfLbl').textContent = s.clbl;
           }
         );
         break;
       }
 
-      /* ---------------- 14. WELCH-POWELL ---------------- */
+      /* ---------------- 14. WELCH-POWELL (Active R1/R2 Badges on Nodes) ---------------- */
       case 'welch-powell': {
         stage.innerHTML = `
-          <svg class="sv-svg" viewBox="0 0 420 190" role="img">
-            <line x1="120" y1="55" x2="230" y2="55" class="sv-edge"/>
-            <line x1="120" y1="55" x2="120" y2="145" class="sv-edge"/>
-            <line x1="120" y1="55" x2="230" y2="145" class="sv-edge"/>
-            <line x1="230" y1="55" x2="330" y2="100" class="sv-edge"/>
-            <line x1="230" y1="145" x2="330" y2="100" class="sv-edge"/>
-            <g transform="translate(120,55)"><circle id="wpA" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">A(3)</text></g>
-            <g transform="translate(230,55)"><circle id="wpB" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B(2)</text></g>
-            <g transform="translate(230,145)"><circle id="wpC" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">C(2)</text></g>
-            <g transform="translate(330,100)"><circle id="wpD" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">D(2)</text></g>
-            <g transform="translate(120,145)"><circle id="wpE" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">E(1)</text></g>
+          <svg class="sv-svg" viewBox="0 0 440 205" role="img">
+            <line x1="125" y1="60" x2="235" y2="60" class="sv-edge"/>
+            <line x1="125" y1="60" x2="125" y2="152" class="sv-edge"/>
+            <line x1="125" y1="60" x2="235" y2="152" class="sv-edge"/>
+            <line x1="235" y1="60" x2="340" y2="106" class="sv-edge"/>
+            <line x1="235" y1="152" x2="340" y2="106" class="sv-edge"/>
+            <g transform="translate(125,60)"><circle id="wpA" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">A(3)</text><text id="wptA" y="-25" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(235,60)"><circle id="wpB" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B(2)</text><text id="wptB" y="-25" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(235,152)"><circle id="wpC" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">C(2)</text><text id="wptC" y="33" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(340,106)"><circle id="wpD" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">D(2)</text><text id="wptD" y="-25" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(125,152)"><circle id="wpE" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">E(1)</text><text id="wptE" y="33" text-anchor="middle" class="sv-callout"></text></g>
           </svg>
         `;
         setupSim(
           [
-            { m: {}, vars: '<code>V_sorted = [A(3), B(2), C(2), D(2), E(1)]</code> · <code>c = 0</code>', cap: '1) Önce dereceleri büyükten küçüğe sırala: <strong>A(3), B(2), C(2), D(2), E(1)</strong>.' },
-            { m: { A: 'primary' }, vars: '<code>c = 1</code> · <code>color[A] = 1</code>', cap: '2) En yüksek dereceli <strong>A</strong>\'ya <strong>Renk 1 (Mavi)</strong> ver.' },
-            { m: { A: 'primary', D: 'primary' }, vars: '<code>c = 1</code> · <code>D</code>, A\'ya komşu değil → <code>color[D] = 1</code>', cap: '3) Listeden A\'ya <strong>komşu olmayan</strong>ları bul: B, C, E komşu; sadece <strong>D</strong> komşu değil → D de <strong>Renk 1</strong>!' },
-            { m: { A: 'primary', D: 'primary', B: 'success', C: 'success', E: 'success' }, vars: '<code>c = 2</code> · <code>color[B]=color[C]=color[E]=2</code> → <code>return 2</code>', cap: '4) Kalanlar (B, C, E) birbirine komşu değil → hepsi <strong>Renk 2 (Yeşil)</strong>. Toplam <strong>2 renk ✓</strong>' }
+            { m: {}, t: {}, vars: '<code>V_sorted = [A(3), B(2), C(2), D(2), E(1)]</code> · <code>c = 0</code>', cap: '1) Önce dereceleri sayıp büyükten küçüğe sırala: <strong>A(3), B(2), C(2), D(2), E(1)</strong>.' },
+            { m: { A: 'primary' }, t: { A: 'Renk 1 ✓' }, vars: '<code>c = 1</code> · <code>color[A] = 1</code>', cap: '2) En yüksek dereceli <strong>A</strong>\'ya <strong>Renk 1 (Mavi)</strong> verdik.' },
+            { m: { A: 'primary', D: 'primary' }, t: { A: 'R1', B: 'A\'ya komşu ✕', C: 'A\'ya komşu ✕', E: 'A\'ya komşu ✕', D: 'Komşu değil → R1 ✓' }, vars: '<code>c = 1</code> · <code>D</code>, A\'ya komşu değil → <code>color[D] = 1</code>', cap: '3) Sırayla baktık: B, C, E hep A\'ya komşu (veremeyiz). <strong>D komşu değil → D de Renk 1 ✓</strong>' },
+            { m: { A: 'primary', D: 'primary', B: 'success', C: 'success', E: 'success' }, t: { A: 'R1', D: 'R1', B: 'R2 ✓', C: 'R2 ✓', E: 'R2 ✓' }, vars: '<code>c = 2</code> · <code>color[B]=color[C]=color[E]=2</code> → <code>return 2</code>', cap: '4) Kalan B, C, E kendi aralarında hiç komşu değil → hepsi <strong>Renk 2 (Yeşil)</strong>. Toplam <strong>2 renk ✓</strong>' }
           ],
           (s) => {
             ['A', 'B', 'C', 'D', 'E'].forEach((k) => {
               stage.querySelector('#wp' + k)?.setAttribute('class', `sv-circle ${s.m[k] || ''}`);
+              stage.querySelector('#wpt' + k).textContent = s.t[k] || '';
             });
           }
         );
