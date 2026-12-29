@@ -42,8 +42,8 @@ BF(u):
         },
         {
           tag: 'Adım 1 · Giriş',
-          title: 'Neden AVL Ağacı?',
-          lead: 'Sıralı veriyi normal BST\'ye eklediğinde ağaç tek yöne uzar ve arama hızı O(n)\'e düşer. AVL her düğümde sol–sağ yükseklik farkını en fazla 1 tutarak O(log n) hızını garantiler.',
+          title: 'AVL Ağacı Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Kendi kendini dengede tutan akıllı ikili arama ağacıdır. Kullanım amacı: Sıralı veri eklense bile ağacın tek çizgiye uzayıp yavaşlamasını (O(n)) önleyip aramayı her zaman hızlı (O(log n)) tutmaktır.',
           bullets: [
             'Denge Faktörü: <strong>BF(u) = h(sol) − h(sağ)</strong>',
             'İzin verilen değerler: <strong>{−1, 0, +1}</strong>',
@@ -250,8 +250,8 @@ Inorder(u):
         },
         {
           tag: 'Red-Black Ağacı',
-          title: 'Red-Black 5 Temel Kuralı',
-          lead: 'Red-Black ağaçları katı yükseklik yerine renk kurallarıyla denge kurar. Böylece en uzun yol, en kısa yolun en fazla 2 katı olur.',
+          title: 'Red-Black Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: AVL gibi kendi kendini dengeleyen ikili arama ağacıdır, ama katı yükseklik hesabı yerine düğümleri Kırmızı/Siyah boyayarak yaklaşık denge kurar. Kullanım amacı: Çok sık ekleme/silme yapılan sistemlerde (Java TreeMap, C++ map) AVL\'den daha az rotasyonla hızlı (O(log n)) çalışmaktır.',
           bullets: [
             '1) Her düğüm Kırmızı veya Siyah · 2) <strong>Kök daima Siyah</strong> · 3) NULL yapraklar Siyah.',
             '4) <strong>Art arda iki Kırmızı düğüm olamaz</strong> (Kırmızı\'nın çocukları Siyah olmalı).',
@@ -272,8 +272,8 @@ Inorder(u):
         },
         {
           tag: 'Trie (Önek Ağacı)',
-          title: 'Harf Harf Dallanan Yapı: Trie',
-          lead: 'Trie kelimeleri karakter karakter saklar; ortak önekle başlayan kelimeler üst dalları paylaşır. Arama hızı kelime sayısından tamamen bağımsızdır.',
+          title: 'Trie Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Kelimeleri bütün olarak değil, harf harf dallandırarak saklayan sözlük ağacıdır. Kullanım amacı: Autocomplete (otomatik tamamlama), sözlük ve yazım denetiminde kaç milyon kelime olursa olsun sadece kelimenin uzunluğu kadar (O(L)) sürede arama yapmaktır.',
           bullets: [
             'Zaman karmaşıklığı: <strong>O(L)</strong> (L = aranan kelimenin uzunluğu).',
             'Kullanım: <strong>Autocomplete</strong>, sözlük arama, IP yönlendirme.',
@@ -325,8 +325,8 @@ Trie_Search(root, word):
         },
         {
           tag: 'Graf Temsili',
-          title: 'Komşuluk Matrisi vs Komşuluk Listesi',
-          lead: 'Bir grafı bellekte iki ana yolla saklarız. Graf yoğun (bol kenarlı) mı yoksa seyrek (az kenarlı) mı olduğuna göre seçim değişir.',
+          title: 'Graf Temsilleri: Matris vs Liste',
+          lead: 'Basitçe: Graf, şehirler–yollar veya kişiler–arkadaşlıklar gibi bağlantılı verileri (düğüm + kenar) modeller. Kullanım amacı: Bu bağlantıları bellekte en verimli şekilde saklamaktır — çok kenarlı (yoğun) grafta Matris, az kenarlı (seyrek) grafta Liste kullanılır.',
           bullets: [
             '<strong>Komşuluk Matrisi:</strong> Bellek <strong>O(V²)</strong> · Kenar kontrolü <strong>O(1)</strong> · Yoğun graflar.',
             '<strong>Komşuluk Listesi:</strong> Bellek <strong>O(V + E)</strong> · Komşu gezme hızlı · Seyrek graflar.',
@@ -336,8 +336,8 @@ Trie_Search(root, word):
         },
         {
           tag: 'Özel Graf',
-          title: 'İki Parçalı (Bipartite) Graf Testi',
-          lead: 'Düğümleri iki ayrı renge boyayıp hiçbir kenarın aynı renkteki iki düğümü birleştirmemesini sağlayabiliyorsak graf iki parçalıdır.',
+          title: 'İki Parçalı (Bipartite) Graf Nedir?',
+          lead: 'Basitçe: Düğümleri iki ayrı gruba bölüp tüm bağlantıların yalnızca iki grup arasında olmasını sağlayan graftır (ör. öğrenciler–dersler, işçi–görev eşleştirme). Kullanım amacı: İki karşıt küme arasında çakışmasız eşleştirme yapılabilir mi diye kontrol etmektir.',
           bullets: [
             'Altın kural: 2 renk yeterlidir <strong>⇔ tek uzunluklu çevrim (3, 5, ... kenarlı döngü) yoktur</strong>.',
             'Test yöntemi: <strong>BFS</strong> ile katman katman 2 renge boya; komşuyla aynı renk çakışırsa Bipartite değildir.',
@@ -363,8 +363,8 @@ IsBipartite(G, start):
         },
         {
           tag: 'Renklendirme',
-          title: 'Welch-Powell Graf Renklendirme',
-          lead: 'Ders/sınav çakışması gibi problemlerde en az renk sayısını bulmak için dereceleri büyükten küçüğe dizerek boyarız.',
+          title: 'Welch-Powell Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Birbirine komşu düğümlere farklı renk vererek en az renk sayısını bulma yöntemidir. Kullanım amacı: Ortak öğrencisi olan sınavları farklı saatlere koymak (sınav/ders çizelgeleme) veya harita boyamaktır.',
           bullets: [
             '1) Düğümleri <strong>derecesi büyükten küçüğe</strong> sırala.',
             '2) İlk düğüme <strong>Renk 1</strong> ver; sırayla ona <strong>komşu olmayanlara</strong> da Renk 1 ver.',
@@ -412,8 +412,8 @@ WelchPowell(G):
         },
         {
           tag: 'BFS · Kuyruk',
-          title: 'BFS — Katman Katman Yayılma',
-          lead: 'Breadth-First Search bir kuyruk (FIFO) kullanarak başlangıç düğümünden dalga dalga dışarı doğru yayılır.',
+          title: 'BFS Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Bir grafta başlangıçtan başlayıp suya atılan taş gibi katman katman (yakından uzağa) yayılan arama yöntemidir. Kullanım amacı: Ağırlıksız haritalarda en az adımlı en kısa yolu bulmak ve sosyal ağda arkadaşlık derecesi ölçmektir.',
           bullets: [
             'Veri yapısı: <strong>Kuyruk (Queue — FIFO)</strong>.',
             'Ağırlıksız grafta <strong>en kısa yolu (en az kenar)</strong> garanti eder.',
@@ -438,8 +438,8 @@ BFS(G, start):
         },
         {
           tag: 'DFS · Yığın',
-          title: 'DFS — Dal Sonuna İn & Geri Dön',
-          lead: 'Depth-First Search bir yığın (LIFO) veya özyineleme kullanarak gidebildiği kadar derine iner, çıkmaza gelince geri döner.',
+          title: 'DFS Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Bir labirentte tek bir koridordan sonuna kadar gidip çıkmaza gelince geri dönerek (backtracking) tüm grafı gezen yöntemdir. Kullanım amacı: Grafta çevrim (döngü) var mı bulmak, yol/labirent çözmek ve bağımlılık (topolojik) sıralaması yapmaktır.',
           bullets: [
             'Veri yapısı: <strong>Yığın (Stack — LIFO) / Özyineleme</strong>.',
             'Kullanım: <strong>Çevrim (cycle) tespiti</strong>, bağlantılı bileşenler, topolojik sıralama.',
@@ -493,8 +493,8 @@ DFS(G, u):
         },
         {
           tag: 'En Kısa Yol',
-          title: 'Dijkstra & Gevşetme (Relaxation)',
-          lead: 'Dijkstra ağırlıklı grafta başlangıçtan tüm düğümlere en kısa yolu bulur. Her adımda en yakın ziyaret edilmemiş düğümü seçip komşularını günceller.',
+          title: 'Dijkstra Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Yolların kilometre/süre gibi ağırlıkları varken başlangıçtan tüm noktalara en kısa rotayı bulan algoritmadır. Kullanım amacı: Google Maps / GPS navigasyonu ve internet ağlarında en hızlı paketi yönlendirmektir.',
           bullets: [
             'Başlangıç: <strong>d[A] = 0</strong>, diğer tüm düğümler <strong>∞</strong>.',
             'Gevşetme kuralı: <strong>d[u] + w(u, v) < d[v]</strong> ise mesafeyi güncelle ve <strong>prev[v] = u</strong> yaz.',
@@ -581,8 +581,8 @@ ReconstructPath(prev, target):
         },
         {
           tag: 'MST · Prim',
-          title: 'Prim — Tek Düğümden Büyüyen Ağaç',
-          lead: 'Minimum Kapsayan Ağaç (MST), tüm V düğümü çevrimsiz ve en düşük toplam maliyetle bağlar. Prim tek bir düğümden başlayıp dışarıya en ucuz kenarı seçerek büyür.',
+          title: 'MST & Prim Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Tüm noktaları döngü yapmadan en ucuz toplam maliyetle birbirine bağlayan iskelettir (MST). Kullanım amacı: Tüm mahallelere en az kablo/boru döşeyerek elektrik, su veya fiber internet ağı kurmaktır — Prim bunu tek noktadan büyüyerek yapar.',
           bullets: [
             'MST daima tam <strong>V − 1 kenar</strong> içerir ve asla çevrim oluşturmaz.',
             'Prim her adımda mevcut ağaçtan dışarıdaki düğümlere giden <strong>en küçük ağırlıklı</strong> kenarı alır.',
@@ -606,8 +606,8 @@ Prim(G, start):
         },
         {
           tag: 'MST · Kruskal',
-          title: 'Kruskal — Kenarları Sırala, Çevrimi Atla',
-          lead: 'Kruskal düğümden değil kenarlardan gider: tüm kenarları küçükten büyüğe dizer ve çevrim oluşturmayan en ucuz kenarları sırayla toplar.',
+          title: 'Kruskal Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Prim ile aynı en ucuz bağlantı ağını (MST) kurar ama tek düğümden büyümek yerine en ucuz kenarları sırayla toplar. Kullanım amacı: Az kenarlı (seyrek) ağlarda en düşük maliyetli altyapıyı çevrim yapmadan kurmaktır.',
           bullets: [
             '1) Tüm kenarları ağırlığına göre küçükten büyüğe sırala.',
             '2) <strong>Union-Find</strong> ile uçların farklı kümelerde olduğundan emin ol (aynı kümedeyse çevrim → ATLA).',
@@ -666,8 +666,8 @@ Kruskal(G):
         },
         {
           tag: 'Hash Tablosu',
-          title: 'O(1) Erişim & Çakışma (Collision)',
-          lead: 'Hash fonksiyonu anahtarı doğrudan bir dizi indeksine çevirir. İki farklı anahtar aynı hücreye düşerse çakışma oluşur ve iki ana yöntemle çözülür.',
+          title: 'Hash Tablosu Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: Veriyi tek tek aramak yerine bir formülle (k mod m) doğrudan raftaki yerine koyup anında geri alan yapıdır. Kullanım amacı: Kullanıcı ID, şifre veya önbellek (cache) aramalarında kaç milyon kayıt olursa olsun ortalama tek adımda (O(1)) erişim sağlamaktır.',
           bullets: [
             '<strong>Separate Chaining:</strong> Aynı hücreye düşenler o indekste bir <strong>bağlı listeye</strong> eklenir.',
             '<strong>Open Addressing:</strong> Tabloda sonraki boş hücre aranır — Linear (h+i), Quadratic (h+i²), Double Hashing.',
@@ -692,8 +692,8 @@ Hash_Insert_Probe(table, key, m):
         },
         {
           tag: 'Heap Yapısı',
-          title: 'Min-Heap & Öncelik Kuyruğu',
-          lead: 'Heap tam ikili ağaçtır; Min-Heap\'te her ebeveyn çocuklarından küçüktür. En öncelikli elemanı anında verir.',
+          title: 'Heap Nedir, Ne İşe Yarar?',
+          lead: 'Basitçe: En küçük (Min-Heap) veya en büyük (Max-Heap) elemanı her zaman en tepede tutan tam ikili ağaçtır. Kullanım amacı: Acil servis sırası, CPU görev zamanlayıcısı ve Dijkstra/Prim gibi yerlerde sıradaki en öncelikli elemanı anında (O(1)) çekmektir.',
           bullets: [
             'Kök okuma: <strong>O(1)</strong> · Ekleme (yukarı süzme / bubble-up): <strong>O(log n)</strong> · Silme: <strong>O(log n)</strong>.',
             'Dizi temsili: çocukları <strong>2i + 1</strong> ve <strong>2i + 2</strong>, ebeveyn <strong>⌊(i−1)/2⌋</strong>.',

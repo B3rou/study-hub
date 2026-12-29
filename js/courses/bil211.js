@@ -146,6 +146,7 @@ window.COURSE_BIL211 = {
             { name: '9. Hafta — AVL Denge Faktörü & Rotasyonlar', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> Kendi kendini dengede tutan ikili arama ağacıdır. Sıralı veri eklense bile ağacın tek çizgiye uzayıp yavaşlamasını ($O(n)$) önler; arama, ekleme ve silmeyi her zaman hızlı ($O(\\log n)$) tutar.</p>
             <h4>1. Denge Faktörü &amp; 4 Rotasyon</h4>
             <div class="formula-box formula-stack">
               <div>$$BF(u) = h(\\text{sol}) - h(\\text{sağ}) \\in \\{-1, 0, +1\\} \\qquad (\\text{Tüm işlemler } O(\\log n))$$</div>
@@ -239,6 +240,7 @@ AVL_Insert(node, key):
             { name: '9. Hafta — 2-3, Red-Black & Trie', tag: 'Teorik' }
           ],
           summary: `
+            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> <strong>Red-Black</strong>, düğümleri Kırmızı/Siyah boyayarak yaklaşık denge kuran ağaçtır; çok sık ekleme/silme yapılan sistemlerde (Java TreeMap, C++ map) AVL'den daha az rotasyonla hızlı ($O(\\log n)$) çalışır. <strong>Trie</strong> ise kelimeleri harf harf dallandırır; otomatik tamamlama (autocomplete) ve sözlüklerde kelime sayısından bağımsız $O(L)$ hızında arama yapar.</p>
             <h4>1. Red-Black &amp; 2-3 Ağacı</h4>
             <div class="formula-box formula-stack">
               <div><strong>Red-Black 5 Kural:</strong> (1) Kırmızı/Siyah · (2) Kök Siyah · (3) NULL Siyah · (4) <strong>İki Kırmızı art arda olamaz</strong> · (5) Her yaprağa <strong>Siyah sayısı eşit</strong>.</div>
@@ -325,6 +327,7 @@ Trie_Search(root, word):
             { name: '11. Hafta Lab — Bipartite & Welch-Powell', tag: 'Lab' }
           ],
           summary: `
+            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> Graf, şehirler–yollar veya kişiler–arkadaşlıklar gibi bağlantılı verileri modeller. Yoğun (bol kenarlı) graflarda <strong>Matris</strong>, seyrek graflarda <strong>Liste</strong> bellekte daha verimlidir; <strong>Welch-Powell</strong> ise sınav/ders çakışmalarını en az zaman dilimiyle (renkle) çözer.</p>
             <h4>1. Komşuluk Matrisi vs Listesi</h4>
             <div class="formula-box formula-stack">
               <div><strong>Tokalaşma (Yönsüz):</strong> $\\sum \\deg(v) = 2|E|$</div>
@@ -369,6 +372,7 @@ Trie_Search(root, word):
             { name: '11–12. Hafta — BFS & DFS', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> Bir grafın tüm düğümlerini sistematik gezme yöntemleridir. <strong>BFS</strong> yakından uzağa dalga dalga yayılır (ağırlıksız en kısa yol); <strong>DFS</strong> bir yoldan sonuna kadar inip geri döner (çevrim tespiti, labirent, bağımlılık sıralaması).</p>
             <h4>1. BFS vs DFS</h4>
             <div class="formula-box formula-stack">
               <div><strong>BFS:</strong> Kuyruk · Katman katman · Ağırlıksız en kısa yol &amp; Bipartite.</div>
@@ -454,6 +458,7 @@ DFS(G, u):
             { name: '12–13. Hafta — Dijkstra Örnek & Lab', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> Yolların uzunluk/maliyet (ağırlık) değerleri varken bir noktadan diğer tüm noktalara en kısa/ucuz rotayı bulan algoritmadır (GPS navigasyonu, ağ paket yönlendirme).</p>
             <h4>1. Gevşetme (Relaxation)</h4>
             <div class="formula-box formula-stack">
               <div><strong>Başlangıç:</strong> $d[s] = 0$, diğerleri $\\infty$.</div>
@@ -495,6 +500,7 @@ DFS(G, u):
             { name: '13. Hafta — Prim & Kruskal', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> Tüm noktaları döngü (çevrim) yapmadan en düşük toplam maliyetle birbirine bağlayan iskeleti (MST) kurar — elektrik, su veya fiber internet hattını en az kabloyla döşeme problemini çözer.</p>
             <h4>1. Prim vs Kruskal</h4>
             <div class="formula-box formula-stack">
               <div><strong>Prim:</strong> Başlangıç düğümünden ağaç büyütür · Yoğun graf ($O(V^2)$ veya $O(E\\log V)$).</div>
@@ -542,6 +548,7 @@ DFS(G, u):
             { name: '13. Hafta — Veri Yapısı Seçimi', tag: 'Teorik' }
           ],
           summary: `
+            <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> <strong>Hash Tablosu</strong> veriyi formülle doğrudan raftaki yerine koyup ortalama tek adımda ($O(1)$) bulur (ID/cache araması). <strong>Heap</strong> ise en küçük/en büyük elemanı hep tepede tutar (acil servis, görev önceliği kuyruğu).</p>
             <h4>1. Hash &amp; Çakışma Çözümleri</h4>
             <div class="formula-box formula-stack">
               <div><strong>Hash:</strong> $h(k) = k \\bmod m$ · Ort. $O(1)$, en kötü $O(n)$.</div>
