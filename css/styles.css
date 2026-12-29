@@ -3191,12 +3191,12 @@ body.wb-open .tour-help-fab {
 .sv-var-tag rect {
   fill: #fef3c7;
   stroke: #d97706;
-  stroke-width: 1.2;
+  stroke-width: 1.3;
 }
 .sv-var-tag text {
-  fill: #92400e;
+  fill: #78350f;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
 }
 .story-visual-stage.pseudo-vars-on .sv-var-tag {

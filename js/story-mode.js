@@ -638,10 +638,10 @@ window.StudyStory = (() => {
     if (!stage) return;
     stage.innerHTML = '';
 
-    // Helper: Smooth moving SVG tree supporting circles, dashed NULL/T2 boxes, and live pseudocode variable tags
+    // Helper: Smooth moving SVG tree with generous 460x250 canvas, auto-sized side variable pills, and zero overlap
     function createTreeCanvas(nodeDefs) {
       stage.innerHTML = `
-        <svg class="sv-svg" viewBox="0 0 420 226" role="img">
+        <svg class="sv-svg" viewBox="0 0 460 250" role="img">
           <g class="sv-edges"></g>
           <g class="sv-overlay"></g>
           <g class="sv-nodes"></g>
@@ -659,29 +659,30 @@ window.StudyStory = (() => {
         g.style.transform = `translate(${n.x}px, ${n.y}px)`;
         if (n.shape === 'null') {
           g.innerHTML = `
-            <rect class="sv-null-rect" x="-28" y="-12" width="56" height="24" rx="5"></rect>
+            <rect class="sv-null-rect" x="-30" y="-12" width="60" height="24" rx="5"></rect>
             <text class="sv-null-lbl" y="4" text-anchor="middle">${n.label}</text>
             <text class="sv-badge" y="25" text-anchor="middle"></text>
-            <g class="sv-var-tag" transform="translate(0, -18)"><rect x="-24" y="-9" width="48" height="16" rx="4"/><text y="2.5" text-anchor="middle"></text></g>
+            <g class="sv-var-tag"><rect rx="4" height="17" y="-8.5"/><text y="3.5" text-anchor="middle"></text></g>
           `;
         } else {
           g.innerHTML = `
             <circle r="20" class="sv-circle"></circle>
             <text class="sv-label" y="5" text-anchor="middle">${n.label}</text>
-            <text class="sv-badge" y="-25" text-anchor="middle"></text>
-            <g class="sv-var-tag" transform="translate(30, -18)"><rect x="-24" y="-9" width="48" height="16" rx="4"/><text y="2.5" text-anchor="middle"></text></g>
+            <text class="sv-badge" y="-27" text-anchor="middle"></text>
+            <g class="sv-var-tag"><rect rx="4" height="17" y="-8.5"/><text y="3.5" text-anchor="middle"></text></g>
           `;
         }
         gNodes.appendChild(g);
-        nodeEls[n.id] = g;
+        nodeEls[n.id] = { g, shape: n.shape || 'circle' };
       });
 
       return function applyTreeState(step) {
         const pos = {};
         step.nodes.forEach((n) => {
           pos[n.id] = { x: n.x, y: n.y };
-          const g = nodeEls[n.id];
-          if (!g) return;
+          const entry = nodeEls[n.id];
+          if (!entry) return;
+          const { g, shape } = entry;
           g.style.transform = `translate(${n.x}px, ${n.y}px)`;
           g.style.opacity = n.hidden ? '0.15' : '1';
           const c = g.querySelector('.sv-circle');
@@ -691,12 +692,20 @@ window.StudyStory = (() => {
           const b = g.querySelector('.sv-badge');
           if (b) {
             b.textContent = n.bf || '';
-            if (n.by !== undefined) b.setAttribute('y', String(n.by));
+            b.setAttribute('y', n.by !== undefined ? String(n.by) : (shape === 'null' ? '26' : '-27'));
           }
           const vt = g.querySelector('.sv-var-tag');
           if (vt) {
             if (n.vtag) {
+              const w = Math.max(24, Math.round(n.vtag.length * 7.2 + 12));
+              const offsetBase = shape === 'null' ? 36 : 25;
+              const side = n.vside === 'left' ? -1 : 1;
+              const cx = side * (offsetBase + w / 2);
               vt.style.display = '';
+              vt.setAttribute('transform', `translate(${cx}, 0)`);
+              const rect = vt.querySelector('rect');
+              rect.setAttribute('x', String(-w / 2));
+              rect.setAttribute('width', String(w));
               vt.querySelector('text').textContent = n.vtag;
             } else {
               vt.style.display = 'none';
@@ -832,68 +841,68 @@ window.StudyStory = (() => {
       /* ---------------- 3. AVL LL (Track Up → Detect LL → RightRotate + T2 NULL move) ---------------- */
       case 'avl-ll': {
         const apply = createTreeCanvas([
-          { id: '30', label: '30', x: 255, y: 42 },
-          { id: '20', label: '20', x: 185, y: 106 },
-          { id: '10', label: '10', x: 115, y: 170 },
-          { id: 'T2', label: 'T2(NULL)', x: 235, y: 170, shape: 'null' }
+          { id: '30', label: '30', x: 275, y: 46 },
+          { id: '20', label: '20', x: 200, y: 112 },
+          { id: '10', label: '10', x: 125, y: 178 },
+          { id: 'T2', label: 'T2(NULL)', x: 265, y: 178, shape: 'null' }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '30', x: 255, y: 42, cls: '', bf: '', vtag: 'z' },
-                { id: '20', x: 185, y: 106, cls: '', bf: '', vtag: 'y' },
-                { id: '10', x: 115, y: 170, cls: 'success', bf: 'Yeni · BF=0 ✓', by: 34 },
-                { id: 'T2', x: 235, y: 170, cls: '', bf: '', vtag: 'T2' }
+                { id: '30', x: 275, y: 46, cls: '', bf: '', vtag: 'z' },
+                { id: '20', x: 200, y: 112, cls: '', bf: '', vtag: 'y', vside: 'left' },
+                { id: '10', x: 125, y: 178, cls: 'success', bf: 'Yeni · BF=0 ✓', by: 34 },
+                { id: 'T2', x: 265, y: 178, cls: '', bf: '', vtag: 'T2' }
               ],
               edges: [['30', '20'], ['20', '10'], ['20', 'T2', 'dashed']],
-              vars: '<code>z=30</code> · <code>y=20</code> · <code>T2=y.right (NULL)</code>',
+              vars: '<code>z = 30</code> · <code>y = 20</code> · <code>T2 = y.right (NULL)</code>',
               cap: '1) 10 eklendi. 20\'nin sağ çocuğu <strong>T2 (NULL)</strong> duruyor. Alttan yukarı kontrol: <strong>BF(10) = 0 ✓</strong>'
             },
             {
               nodes: [
-                { id: '30', x: 255, y: 42, cls: '', bf: '', vtag: 'z' },
-                { id: '20', x: 185, y: 106, cls: 'success', bf: 'BF = 1−0 = +1 ✓', vtag: 'y' },
-                { id: '10', x: 115, y: 170, cls: 'success', bf: '0 ✓', by: 34 },
-                { id: 'T2', x: 235, y: 170, cls: '', bf: '', vtag: 'T2' }
+                { id: '30', x: 275, y: 46, cls: '', bf: '', vtag: 'z' },
+                { id: '20', x: 200, y: 112, cls: 'success', bf: 'BF = +1 ✓', vtag: 'y', vside: 'left' },
+                { id: '10', x: 125, y: 178, cls: 'success', bf: '0 ✓', by: 34 },
+                { id: 'T2', x: 265, y: 178, cls: '', bf: '', vtag: 'T2' }
               ],
               edges: [['30', '20'], ['20', '10'], ['20', 'T2', 'dashed']],
-              vars: '<code>h(10)=1</code>, <code>h(T2)=0</code> → <code>BF(20) = +1</code>',
+              vars: '<code>h(10)=1</code>, <code>h(T2)=0</code> → <code>BF(20) = 1 - 0 = +1</code>',
               cap: '2) Yukarı çık → 20\'ye bak: sol h=1, sağ T2(NULL) h=0 → <strong>BF(20) = +1</strong> (Sorun yok ✓).'
             },
             {
               nodes: [
-                { id: '30', x: 255, y: 42, cls: 'danger', bf: 'KIRILMA! BF = +2', vtag: 'z' },
-                { id: '20', x: 185, y: 106, cls: 'warn', bf: '+1', vtag: 'y = z.left' },
-                { id: '10', x: 115, y: 170, cls: '', bf: '0', by: 34 },
-                { id: 'T2', x: 235, y: 170, cls: 'warn', bf: 'kenara al', vtag: 'T2 = y.right' }
+                { id: '30', x: 275, y: 46, cls: 'danger', bf: 'KIRILMA! BF = +2', vtag: 'z' },
+                { id: '20', x: 200, y: 112, cls: 'warn', bf: '+1', vtag: 'y', vside: 'left' },
+                { id: '10', x: 125, y: 178, cls: '', bf: '0', by: 34 },
+                { id: 'T2', x: 265, y: 178, cls: 'warn', bf: 'kenara al', vtag: 'T2' }
               ],
               edges: [['30', '20', 'danger'], ['20', '10', 'danger'], ['20', 'T2', 'dashed']],
-              overlay: '<text x="206" y="70" fill="var(--danger)" font-size="11" font-weight="700">L</text><text x="136" y="134" fill="var(--danger)" font-size="11" font-weight="700">L</text>',
-              vars: '<code>z=30 (BF=+2)</code> → <code>y=z.left(20)</code>, <code>T2=y.right(NULL)</code>',
+              overlay: '<text x="225" y="75" fill="var(--danger)" font-size="11" font-weight="700">L</text><text x="150" y="141" fill="var(--danger)" font-size="11" font-weight="700">L</text>',
+              vars: '<code>y = z.left (20)</code> · <code>T2 = y.right (NULL)</code> kenara alındı',
               cap: '3) <strong>BF(30) = +2</strong>! Yön <strong>L → L (LL)</strong>. <code>y=20</code> seçilir, <code>T2=y.right (NULL)</code> kenara alınır.'
             },
             {
               nodes: [
-                { id: '30', x: 255, y: 42, cls: 'danger', bf: 'y.right = z', vtag: 'z' },
-                { id: '20', x: 185, y: 106, cls: 'primary', bf: 'Köke çık', vtag: 'y' },
-                { id: '10', x: 115, y: 170, cls: '', bf: '', by: 34 },
-                { id: 'T2', x: 235, y: 170, cls: 'primary', bf: 'z.left\'e taşın!', vtag: 'T2' }
+                { id: '30', x: 275, y: 46, cls: 'danger', bf: 'Sağa in', vtag: 'z' },
+                { id: '20', x: 200, y: 112, cls: 'primary', bf: 'Köke çık', vtag: 'y', vside: 'left' },
+                { id: '10', x: 125, y: 178, cls: '', bf: '', by: 34 },
+                { id: 'T2', x: 265, y: 178, cls: 'primary', bf: '30.sola taşın!', vtag: 'T2' }
               ],
               edges: [['30', '20', 'active'], ['20', '10'], ['20', 'T2', 'dashed']],
-              overlay: '<path class="sv-rot-arc" d="M 195 52 Q 245 20 288 76" fill="none"/><polygon points="292,82 281,76 290,69" fill="var(--primary)"/>',
+              overlay: '<path class="sv-rot-arc" d="M 215 56 Q 268 20 315 80" fill="none"/><polygon points="319,86 308,80 317,73" fill="var(--primary)"/>',
               vars: '<code>y.right = z</code> (20→30) · <code>z.left = T2</code> (30.sol ← NULL)',
-              cap: '4) <strong>RightRotate(30):</strong> 20 köke çıkar, 30 onun sağına iner; 20\'nin eski sağı <strong>T2 (NULL)</strong> ise 30\'un soluna taşınır!'
+              cap: '4) <strong>RightRotate(30):</strong> 20 köke çıkar, 30 onun sağına iner; <strong>T2 (NULL)</strong> 30\'un soluna taşınır!'
             },
             {
               nodes: [
-                { id: '20', x: 210, y: 50, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'return y' },
-                { id: '10', x: 120, y: 132, cls: 'success', bf: '0 ✓', by: 34 },
-                { id: '30', x: 300, y: 132, cls: 'success', bf: '0 ✓', vtag: 'z' },
-                { id: 'T2', x: 245, y: 196, cls: 'success', bf: '30.left oldu!', vtag: 'T2=z.left' }
+                { id: '20', x: 230, y: 52, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'y' },
+                { id: '10', x: 135, y: 136, cls: 'success', bf: '0 ✓', by: 34 },
+                { id: '30', x: 325, y: 136, cls: 'success', bf: '0 ✓', vtag: 'z' },
+                { id: 'T2', x: 268, y: 206, cls: 'success', bf: 'z.left oldu!', vtag: 'T2', vside: 'left' }
               ],
               edges: [['20', '10', 'active'], ['20', '30', 'active'], ['30', 'T2', 'dashed']],
-              vars: '<code>return y (20)</code> · <code>z.left = T2 (NULL)</code> · tüm <code>BF = 0</code>',
+              vars: '<code>return y (20)</code> · <code>z.left = T2 (NULL)</code> · tüm <code>BF = 0</code> ✓',
               cap: '5) Tamamlandı! <strong>T2 (NULL)</strong> artık 30\'un sol çocuğu oldu (T2 dolu bir alt ağaç olsaydı da birebir buraya otururdu) ✓'
             }
           ],
@@ -905,57 +914,57 @@ window.StudyStory = (() => {
       /* ---------------- 4. AVL RR (Track Up → Detect RR → LeftRotate + T2 NULL move) ---------------- */
       case 'avl-rr': {
         const apply = createTreeCanvas([
-          { id: '10', label: '10', x: 155, y: 42 },
-          { id: '20', label: '20', x: 225, y: 106 },
-          { id: '30', label: '30', x: 295, y: 170 },
-          { id: 'T2', label: 'T2(NULL)', x: 175, y: 170, shape: 'null' }
+          { id: '10', label: '10', x: 185, y: 46 },
+          { id: '20', label: '20', x: 260, y: 112 },
+          { id: '30', label: '30', x: 335, y: 178 },
+          { id: 'T2', label: 'T2(NULL)', x: 195, y: 178, shape: 'null' }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '10', x: 155, y: 42, cls: '', bf: '', vtag: 'z' },
-                { id: '20', x: 225, y: 106, cls: 'success', bf: 'BF = 0−1 = −1 ✓', vtag: 'y' },
-                { id: '30', x: 295, y: 170, cls: 'success', bf: 'Yeni · 0 ✓', by: 34 },
-                { id: 'T2', x: 175, y: 170, cls: '', bf: '', vtag: 'T2' }
+                { id: '10', x: 185, y: 46, cls: '', bf: '', vtag: 'z', vside: 'left' },
+                { id: '20', x: 260, y: 112, cls: 'success', bf: 'BF = −1 ✓', vtag: 'y' },
+                { id: '30', x: 335, y: 178, cls: 'success', bf: 'Yeni · 0 ✓', by: 34 },
+                { id: 'T2', x: 195, y: 178, cls: '', bf: '', vtag: 'T2', vside: 'left' }
               ],
               edges: [['10', '20'], ['20', '30'], ['20', 'T2', 'dashed']],
-              vars: '<code>z=10</code> · <code>y=20</code> · <code>T2=y.left (NULL)</code>',
+              vars: '<code>z = 10</code> · <code>y = 20</code> · <code>T2 = y.left (NULL)</code>',
               cap: '1) 30 eklendi. 20\'nin solunda <strong>T2 (NULL)</strong> var. Yukarı kontrol: <strong>BF(30)=0 ✓</strong>, <strong>BF(20)=−1 ✓</strong>.'
             },
             {
               nodes: [
-                { id: '10', x: 155, y: 42, cls: 'danger', bf: 'KIRILMA! BF = −2', vtag: 'z' },
-                { id: '20', x: 225, y: 106, cls: 'warn', bf: '−1', vtag: 'y = z.right' },
-                { id: '30', x: 295, y: 170, cls: '', bf: '0', by: 34 },
-                { id: 'T2', x: 175, y: 170, cls: 'warn', bf: 'kenara al', vtag: 'T2 = y.left' }
+                { id: '10', x: 185, y: 46, cls: 'danger', bf: 'KIRILMA! BF = −2', vtag: 'z', vside: 'left' },
+                { id: '20', x: 260, y: 112, cls: 'warn', bf: '−1', vtag: 'y' },
+                { id: '30', x: 335, y: 178, cls: '', bf: '0', by: 34 },
+                { id: 'T2', x: 195, y: 178, cls: 'warn', bf: 'kenara al', vtag: 'T2', vside: 'left' }
               ],
               edges: [['10', '20', 'danger'], ['20', '30', 'danger'], ['20', 'T2', 'dashed']],
-              overlay: '<text x="204" y="70" fill="var(--danger)" font-size="11" font-weight="700">R</text><text x="274" y="134" fill="var(--danger)" font-size="11" font-weight="700">R</text>',
-              vars: '<code>z=10 (BF=-2)</code> → <code>y=z.right(20)</code>, <code>T2=y.left(NULL)</code>',
+              overlay: '<text x="235" y="75" fill="var(--danger)" font-size="11" font-weight="700">R</text><text x="310" y="141" fill="var(--danger)" font-size="11" font-weight="700">R</text>',
+              vars: '<code>y = z.right (20)</code> · <code>T2 = y.left (NULL)</code> kenara alındı',
               cap: '2) <strong>BF(10) = −2</strong>! Yön <strong>R → R (RR)</strong>. <code>y=20</code> seçilir, <code>T2=y.left (NULL)</code> kenara alınır.'
             },
             {
               nodes: [
-                { id: '10', x: 155, y: 42, cls: 'danger', bf: 'y.left = z', vtag: 'z' },
-                { id: '20', x: 225, y: 106, cls: 'primary', bf: 'Köke çık', vtag: 'y' },
-                { id: '30', x: 295, y: 170, cls: '', bf: '', by: 34 },
-                { id: 'T2', x: 175, y: 170, cls: 'primary', bf: 'z.right\'a taşın!', vtag: 'T2' }
+                { id: '10', x: 185, y: 46, cls: 'danger', bf: 'Sola in', vtag: 'z', vside: 'left' },
+                { id: '20', x: 260, y: 112, cls: 'primary', bf: 'Köke çık', vtag: 'y' },
+                { id: '30', x: 335, y: 178, cls: '', bf: '', by: 34 },
+                { id: 'T2', x: 195, y: 178, cls: 'primary', bf: '10.sağa taşın!', vtag: 'T2', vside: 'left' }
               ],
               edges: [['10', '20', 'active'], ['20', '30'], ['20', 'T2', 'dashed']],
-              overlay: '<path class="sv-rot-arc" d="M 225 52 Q 175 20 132 76" fill="none"/><polygon points="128,82 139,76 130,69" fill="var(--primary)"/>',
+              overlay: '<path class="sv-rot-arc" d="M 245 56 Q 192 20 145 80" fill="none"/><polygon points="141,86 152,80 143,73" fill="var(--primary)"/>',
               vars: '<code>y.left = z</code> (20→10) · <code>z.right = T2</code> (10.sağ ← NULL)',
               cap: '3) <strong>LeftRotate(10):</strong> 20 köke çıkar, 10 sola iner; <strong>T2 (NULL)</strong> ise 10\'un sağına taşınır!'
             },
             {
               nodes: [
-                { id: '20', x: 210, y: 50, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'return y' },
-                { id: '10', x: 120, y: 132, cls: 'success', bf: '0 ✓', vtag: 'z' },
-                { id: '30', x: 300, y: 132, cls: 'success', bf: '0 ✓', by: 34 },
-                { id: 'T2', x: 175, y: 196, cls: 'success', bf: '10.right oldu!', vtag: 'T2=z.right' }
+                { id: '20', x: 230, y: 52, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'y' },
+                { id: '10', x: 135, y: 136, cls: 'success', bf: '0 ✓', vtag: 'z', vside: 'left' },
+                { id: '30', x: 325, y: 136, cls: 'success', bf: '0 ✓', by: 34 },
+                { id: 'T2', x: 192, y: 206, cls: 'success', bf: 'z.right oldu!', vtag: 'T2' }
               ],
               edges: [['20', '10', 'active'], ['20', '30', 'active'], ['10', 'T2', 'dashed']],
-              vars: '<code>return y (20)</code> · <code>z.right = T2 (NULL)</code> · tüm <code>BF = 0</code>',
+              vars: '<code>return y (20)</code> · <code>z.right = T2 (NULL)</code> · tüm <code>BF = 0</code> ✓',
               cap: '4) Tamamlandı! <strong>T2 (NULL)</strong> 10\'un sağ çocuğu oldu, ağaç tam dengeli ✓'
             }
           ],
@@ -967,69 +976,69 @@ window.StudyStory = (() => {
       /* ---------------- 5. AVL LR (2-Step Rotate + T2 NULL move) ---------------- */
       case 'avl-lr': {
         const apply = createTreeCanvas([
-          { id: '30', label: '30', x: 255, y: 40 },
-          { id: '10', label: '10', x: 150, y: 104 },
-          { id: '20', label: '20', x: 220, y: 168 },
-          { id: 'T2', label: 'T2(NULL)', x: 278, y: 208, shape: 'null' }
+          { id: '30', label: '30', x: 275, y: 42 },
+          { id: '10', label: '10', x: 165, y: 108 },
+          { id: '20', label: '20', x: 240, y: 172 },
+          { id: 'T2', label: 'T2(NULL)', x: 318, y: 214, shape: 'null' }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '30', x: 255, y: 40, cls: '', bf: '', vtag: 'z' },
-                { id: '10', x: 150, y: 104, cls: 'success', bf: 'BF = −1 ✓', vtag: 'z.left' },
-                { id: '20', x: 220, y: 168, cls: 'success', bf: 'Yeni · 0 ✓', by: -24 },
-                { id: 'T2', x: 278, y: 208, cls: '', bf: '', vtag: 'T2' }
+                { id: '30', x: 275, y: 42, cls: '', bf: '', vtag: 'z' },
+                { id: '10', x: 165, y: 108, cls: 'success', bf: 'BF = −1 ✓', vtag: 'z.L', vside: 'left' },
+                { id: '20', x: 240, y: 172, cls: 'success', bf: 'Yeni · 0 ✓', by: -26 },
+                { id: 'T2', x: 318, y: 214, cls: '', bf: '', vtag: 'T2' }
               ],
               edges: [['30', '10'], ['10', '20'], ['20', 'T2', 'dashed']],
-              vars: '<code>z=30</code> · <code>z.left=10</code> · <code>20.right = T2(NULL)</code>',
+              vars: '<code>z = 30</code> · <code>z.left = 10</code> · <code>20.right = T2(NULL)</code>',
               cap: '1) 20 eklendi. 20\'nin sağında <strong>T2 (NULL)</strong> var. Yukarı kontrol: <strong>BF(20)=0 ✓</strong>, <strong>BF(10)=−1 ✓</strong>.'
             },
             {
               nodes: [
-                { id: '30', x: 255, y: 40, cls: 'danger', bf: 'KIRILMA! BF = +2', vtag: 'z' },
-                { id: '10', x: 150, y: 104, cls: 'warn', bf: 'BF = −1 (ters!)', vtag: 'z.left' },
-                { id: '20', x: 220, y: 168, cls: 'primary', bf: '0', by: -24 },
-                { id: 'T2', x: 278, y: 208, cls: '', bf: '', vtag: 'T2' }
+                { id: '30', x: 275, y: 42, cls: 'danger', bf: 'KIRILMA! BF = +2', vtag: 'z' },
+                { id: '10', x: 165, y: 108, cls: 'warn', bf: 'BF = −1 (ters!)', vtag: 'z.L', vside: 'left' },
+                { id: '20', x: 240, y: 172, cls: 'primary', bf: '0', by: -26 },
+                { id: 'T2', x: 318, y: 214, cls: '', bf: '', vtag: 'T2' }
               ],
               edges: [['30', '10', 'danger'], ['10', '20', 'danger'], ['20', 'T2', 'dashed']],
-              overlay: '<text x="184" y="68" fill="var(--danger)" font-size="11" font-weight="700">L</text><text x="202" y="132" fill="var(--danger)" font-size="11" font-weight="700">R</text>',
-              vars: '<code>BF(z)=+2</code> ve <code>BF(z.left)=-1 &lt; 0</code> → <strong>LR Zikzak!</strong>',
+              overlay: '<text x="200" y="70" fill="var(--danger)" font-size="11" font-weight="700">L</text><text x="218" y="136" fill="var(--danger)" font-size="11" font-weight="700">R</text>',
+              vars: '<code>BF(z) = +2</code> ve <code>BF(z.left) = -1 &lt; 0</code> → <strong>LR Zikzak!</strong>',
               cap: '2) 30\'da <strong>BF = +2</strong> kırıldı! Yön <strong>L → R (LR Zikzak)</strong> — önce alttaki (10, 20) ikilisini düzleştir!'
             },
             {
               nodes: [
-                { id: '30', x: 255, y: 40, cls: '', bf: 'Bekle', vtag: 'z' },
-                { id: '10', x: 150, y: 104, cls: 'warn', bf: 'Sola in', vtag: 'LeftRotate(10)' },
-                { id: '20', x: 220, y: 168, cls: 'primary', bf: 'Yukarı çık', by: -24 },
-                { id: 'T2', x: 278, y: 208, cls: '', bf: '', vtag: 'T2' }
+                { id: '30', x: 275, y: 42, cls: '', bf: 'Bekle', vtag: 'z' },
+                { id: '10', x: 165, y: 108, cls: 'warn', bf: 'Sola in', vtag: 'z.L', vside: 'left' },
+                { id: '20', x: 240, y: 172, cls: 'primary', bf: 'Yukarı çık', by: -26, vtag: 'y' },
+                { id: 'T2', x: 318, y: 214, cls: '', bf: '', vtag: 'T2' }
               ],
               edges: [['30', '10'], ['10', '20', 'active'], ['20', 'T2', 'dashed']],
-              overlay: '<path class="sv-rot-arc" d="M 218 140 Q 175 100 132 148" fill="none"/><polygon points="128,153 139,148 131,141" fill="var(--primary)"/>',
+              overlay: '<path class="sv-rot-arc" d="M 235 144 Q 190 104 146 152" fill="none"/><polygon points="142,157 153,152 145,145" fill="var(--primary)"/>',
               vars: '1. Hamle: <code>z.left = LeftRotate(10)</code> (20 yukarı, 10 sola)',
               cap: '3) <strong>1. Hamle: LeftRotate(10)</strong> — Sadece alttaki (10, 20) ikilisini sola çeviriyoruz.'
             },
             {
               nodes: [
-                { id: '30', x: 255, y: 40, cls: 'danger', bf: 'Artık düz LL!', vtag: 'z' },
-                { id: '20', x: 185, y: 104, cls: 'primary', bf: 'BF = +1', vtag: 'y = z.left' },
-                { id: '10', x: 115, y: 168, cls: '', bf: '0', by: 34 },
-                { id: 'T2', x: 238, y: 168, cls: 'primary', bf: 'z.left\'e gidecek', vtag: 'T2 = y.right' }
+                { id: '30', x: 275, y: 44, cls: 'danger', bf: 'Artık düz LL!', vtag: 'z' },
+                { id: '20', x: 200, y: 112, cls: 'primary', bf: 'BF = +1', vtag: 'y', vside: 'left' },
+                { id: '10', x: 125, y: 178, cls: '', bf: '0', by: 34 },
+                { id: 'T2', x: 265, y: 178, cls: 'primary', bf: '30.sola gidecek', vtag: 'T2' }
               ],
               edges: [['30', '20', 'active'], ['20', '10', 'active'], ['20', 'T2', 'dashed']],
-              overlay: '<path class="sv-rot-arc" d="M 195 52 Q 245 20 288 76" fill="none"/><polygon points="292,82 281,76 290,69" fill="var(--primary)"/>',
+              overlay: '<path class="sv-rot-arc" d="M 215 56 Q 268 20 315 80" fill="none"/><polygon points="319,86 308,80 317,73" fill="var(--primary)"/>',
               vars: '2. Hamle: <code>RightRotate(30)</code> · <code>y=20</code>, <code>T2=y.right(NULL)</code>',
               cap: '4) Düz <strong>LL</strong> oldu! Şimdi <strong>2. Hamle: RightRotate(30)</strong> → 20 köke çıkar, <strong>T2 (NULL)</strong> 30\'un soluna taşınır!'
             },
             {
               nodes: [
-                { id: '20', x: 210, y: 50, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'return y' },
-                { id: '10', x: 120, y: 132, cls: 'success', bf: '0 ✓', by: 34 },
-                { id: '30', x: 300, y: 132, cls: 'success', bf: '0 ✓', vtag: 'z' },
-                { id: 'T2', x: 245, y: 196, cls: 'success', bf: '30.left oldu!', vtag: 'T2=z.left' }
+                { id: '20', x: 230, y: 52, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'y' },
+                { id: '10', x: 135, y: 136, cls: 'success', bf: '0 ✓', by: 34 },
+                { id: '30', x: 325, y: 136, cls: 'success', bf: '0 ✓', vtag: 'z' },
+                { id: 'T2', x: 268, y: 206, cls: 'success', bf: 'z.left oldu!', vtag: 'T2', vside: 'left' }
               ],
               edges: [['20', '10', 'active'], ['20', '30', 'active'], ['30', 'T2', 'dashed']],
-              vars: '<code>return 20</code> · <code>30.left = T2(NULL)</code> · tüm <code>BF = 0</code>',
+              vars: '<code>return 20</code> · <code>30.left = T2(NULL)</code> · tüm <code>BF = 0</code> ✓',
               cap: '5) Tamamlandı! <strong>LeftRotate(10) + RightRotate(30)</strong> → 20 kökte, T2(NULL) 30.sola oturdu ✓'
             }
           ],
@@ -1041,69 +1050,69 @@ window.StudyStory = (() => {
       /* ---------------- 5b. AVL RL (2-Step Rotate + T2 NULL move) ---------------- */
       case 'avl-rl': {
         const apply = createTreeCanvas([
-          { id: '10', label: '10', x: 165, y: 40 },
-          { id: '30', label: '30', x: 270, y: 104 },
-          { id: '20', label: '20', x: 200, y: 168 },
-          { id: 'T2', label: 'T2(NULL)', x: 142, y: 208, shape: 'null' }
+          { id: '10', label: '10', x: 185, y: 42 },
+          { id: '30', label: '30', x: 295, y: 108 },
+          { id: '20', label: '20', x: 220, y: 172 },
+          { id: 'T2', label: 'T2(NULL)', x: 142, y: 214, shape: 'null' }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '10', x: 165, y: 40, cls: '', bf: '', vtag: 'z' },
-                { id: '30', x: 270, y: 104, cls: 'success', bf: 'BF = +1 ✓', vtag: 'z.right' },
-                { id: '20', x: 200, y: 168, cls: 'success', bf: 'Yeni · 0 ✓', by: -24 },
-                { id: 'T2', x: 142, y: 208, cls: '', bf: '', vtag: 'T2' }
+                { id: '10', x: 185, y: 42, cls: '', bf: '', vtag: 'z', vside: 'left' },
+                { id: '30', x: 295, y: 108, cls: 'success', bf: 'BF = +1 ✓', vtag: 'z.R' },
+                { id: '20', x: 220, y: 172, cls: 'success', bf: 'Yeni · 0 ✓', by: -26 },
+                { id: 'T2', x: 142, y: 214, cls: '', bf: '', vtag: 'T2', vside: 'left' }
               ],
               edges: [['10', '30'], ['30', '20'], ['20', 'T2', 'dashed']],
-              vars: '<code>z=10</code> · <code>z.right=30</code> · <code>20.left = T2(NULL)</code>',
+              vars: '<code>z = 10</code> · <code>z.right = 30</code> · <code>20.left = T2(NULL)</code>',
               cap: '1) 20 eklendi. 20\'nin solunda <strong>T2 (NULL)</strong> var. Yukarı kontrol: <strong>BF(20)=0 ✓</strong>, <strong>BF(30)=+1 ✓</strong>.'
             },
             {
               nodes: [
-                { id: '10', x: 165, y: 40, cls: 'danger', bf: 'KIRILMA! BF = −2', vtag: 'z' },
-                { id: '30', x: 270, y: 104, cls: 'warn', bf: 'BF = +1 (ters!)', vtag: 'z.right' },
-                { id: '20', x: 200, y: 168, cls: 'primary', bf: '0', by: -24 },
-                { id: 'T2', x: 142, y: 208, cls: '', bf: '', vtag: 'T2' }
+                { id: '10', x: 185, y: 42, cls: 'danger', bf: 'KIRILMA! BF = −2', vtag: 'z', vside: 'left' },
+                { id: '30', x: 295, y: 108, cls: 'warn', bf: 'BF = +1 (ters!)', vtag: 'z.R' },
+                { id: '20', x: 220, y: 172, cls: 'primary', bf: '0', by: -26 },
+                { id: 'T2', x: 142, y: 214, cls: '', bf: '', vtag: 'T2', vside: 'left' }
               ],
               edges: [['10', '30', 'danger'], ['30', '20', 'danger'], ['20', 'T2', 'dashed']],
-              overlay: '<text x="232" y="68" fill="var(--danger)" font-size="11" font-weight="700">R</text><text x="218" y="132" fill="var(--danger)" font-size="11" font-weight="700">L</text>',
-              vars: '<code>BF(z)=-2</code> ve <code>BF(z.right)=+1 &gt; 0</code> → <strong>RL Zikzak!</strong>',
+              overlay: '<text x="255" y="70" fill="var(--danger)" font-size="11" font-weight="700">R</text><text x="236" y="136" fill="var(--danger)" font-size="11" font-weight="700">L</text>',
+              vars: '<code>BF(z) = -2</code> ve <code>BF(z.right) = +1 &gt; 0</code> → <strong>RL Zikzak!</strong>',
               cap: '2) 10\'da <strong>BF = −2</strong> kırıldı! Yön <strong>R → L (RL Zikzak)</strong> — önce alttaki (30, 20) ikilisini düzleştir!'
             },
             {
               nodes: [
-                { id: '10', x: 165, y: 40, cls: '', bf: 'Bekle', vtag: 'z' },
-                { id: '30', x: 270, y: 104, cls: 'warn', bf: 'Sağa in', vtag: 'RightRotate(30)' },
-                { id: '20', x: 200, y: 168, cls: 'primary', bf: 'Yukarı çık', by: -24 },
-                { id: 'T2', x: 142, y: 208, cls: '', bf: '', vtag: 'T2' }
+                { id: '10', x: 185, y: 42, cls: '', bf: 'Bekle', vtag: 'z', vside: 'left' },
+                { id: '30', x: 295, y: 108, cls: 'warn', bf: 'Sağa in', vtag: 'z.R' },
+                { id: '20', x: 220, y: 172, cls: 'primary', bf: 'Yukarı çık', by: -26, vtag: 'y', vside: 'left' },
+                { id: 'T2', x: 142, y: 214, cls: '', bf: '', vtag: 'T2', vside: 'left' }
               ],
               edges: [['10', '30'], ['30', '20', 'active'], ['20', 'T2', 'dashed']],
-              overlay: '<path class="sv-rot-arc" d="M 202 140 Q 245 100 288 148" fill="none"/><polygon points="292,153 281,148 289,141" fill="var(--primary)"/>',
+              overlay: '<path class="sv-rot-arc" d="M 225 144 Q 270 104 314 152" fill="none"/><polygon points="318,157 307,152 315,145" fill="var(--primary)"/>',
               vars: '1. Hamle: <code>z.right = RightRotate(30)</code> (20 yukarı, 30 sağa)',
               cap: '3) <strong>1. Hamle: RightRotate(30)</strong> — Sadece alttaki (30, 20) ikilisini sağa çeviriyoruz.'
             },
             {
               nodes: [
-                { id: '10', x: 155, y: 40, cls: 'danger', bf: 'Artık düz RR!', vtag: 'z' },
-                { id: '20', x: 225, y: 104, cls: 'primary', bf: 'BF = −1', vtag: 'y = z.right' },
-                { id: '30', x: 295, y: 168, cls: '', bf: '0', by: 34 },
-                { id: 'T2', x: 175, y: 168, cls: 'primary', bf: 'z.right\'a gidecek', vtag: 'T2 = y.left' }
+                { id: '10', x: 185, y: 44, cls: 'danger', bf: 'Artık düz RR!', vtag: 'z', vside: 'left' },
+                { id: '20', x: 260, y: 112, cls: 'primary', bf: 'BF = −1', vtag: 'y' },
+                { id: '30', x: 335, y: 178, cls: '', bf: '0', by: 34 },
+                { id: 'T2', x: 195, y: 178, cls: 'primary', bf: '10.sağa gidecek', vtag: 'T2', vside: 'left' }
               ],
               edges: [['10', '20', 'active'], ['20', '30', 'active'], ['20', 'T2', 'dashed']],
-              overlay: '<path class="sv-rot-arc" d="M 225 52 Q 175 20 132 76" fill="none"/><polygon points="128,82 139,76 130,69" fill="var(--primary)"/>',
+              overlay: '<path class="sv-rot-arc" d="M 245 56 Q 192 20 145 80" fill="none"/><polygon points="141,86 152,80 143,73" fill="var(--primary)"/>',
               vars: '2. Hamle: <code>LeftRotate(10)</code> · <code>y=20</code>, <code>T2=y.left(NULL)</code>',
               cap: '4) Düz <strong>RR</strong> oldu! Şimdi <strong>2. Hamle: LeftRotate(10)</strong> → 20 köke çıkar, <strong>T2 (NULL)</strong> 10\'un sağına taşınır!'
             },
             {
               nodes: [
-                { id: '20', x: 210, y: 50, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'return y' },
-                { id: '10', x: 120, y: 132, cls: 'success', bf: '0 ✓', vtag: 'z' },
-                { id: '30', x: 300, y: 132, cls: 'success', bf: '0 ✓', by: 34 },
-                { id: 'T2', x: 175, y: 196, cls: 'success', bf: '10.right oldu!', vtag: 'T2=z.right' }
+                { id: '20', x: 230, y: 52, cls: 'success', bf: 'Yeni Kök · 0 ✓', vtag: 'y' },
+                { id: '10', x: 135, y: 136, cls: 'success', bf: '0 ✓', vtag: 'z', vside: 'left' },
+                { id: '30', x: 325, y: 136, cls: 'success', bf: '0 ✓', by: 34 },
+                { id: 'T2', x: 192, y: 206, cls: 'success', bf: 'z.right oldu!', vtag: 'T2' }
               ],
               edges: [['20', '10', 'active'], ['20', '30', 'active'], ['10', 'T2', 'dashed']],
-              vars: '<code>return 20</code> · <code>10.right = T2(NULL)</code> · tüm <code>BF = 0</code>',
+              vars: '<code>return 20</code> · <code>10.right = T2(NULL)</code> · tüm <code>BF = 0</code> ✓',
               cap: '5) Tamamlandı! <strong>RightRotate(30) + LeftRotate(10)</strong> → 20 kökte, T2(NULL) 10.sağa oturdu ✓'
             }
           ],
