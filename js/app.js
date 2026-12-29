@@ -64,7 +64,48 @@
   function init() {
     applyTheme(state.theme || 'light');
     if (window.StudyWhiteboard) StudyWhiteboard.init();
+    if (window.StudyStory) {
+      StudyStory.init({
+        getCourse: () => currentCourse,
+        getActiveLessonId: () => activeLessonId,
+        isLessonCompleted: (lid) => {
+          const cs = getCourseState();
+          return (cs.completed || []).includes(lid);
+        },
+        markLessonCompleted: (lid) => {
+          const cs = getCourseState();
+          if (!cs.completed.includes(lid)) {
+            cs.completed.push(lid);
+            StudyStorage.saveState(state);
+          }
+          updateCompleteButtonUI();
+          updateProgressUI();
+          renderCurriculum();
+        },
+        syncLessonQuietly: (lid) => {
+          const lesson = flatLessons.find((l) => l.id === lid);
+          if (!lesson) return;
+          activeLessonId = lid;
+          const cs = getCourseState();
+          cs.lastLessonId = lid;
+          StudyStorage.saveState(state);
+          syncUrlHash();
+          renderCurriculum();
+        },
+        selectLesson: (lid) => selectLesson(lid)
+      });
+    }
     bindGlobalEvents();
+    const launchStory = () => {
+      if (window.StudyStory && currentCourse && StudyStory.hasStory(currentCourse.id)) {
+        StudyStory.open(currentCourse.id, activeLessonId);
+      }
+    };
+    $('openStoryModeBtn')?.addEventListener('click', launchStory);
+    $('sidebarStoryBtn')?.addEventListener('click', () => {
+      closeMobileSidebar();
+      launchStory();
+    });
     const hashState = parseUrlHash();
     const initialCourseId = hashState.course || state.activeCourseId || 'mat203';
     if (hashState.course && (hashState.lesson || hashState.tab)) {
@@ -260,6 +301,12 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       clLink.classList.add('hidden');
     }
 
+    // Story Mode availability toggle
+    const storyAvail = Boolean(window.StudyStory && StudyStory.hasStory(currentCourse.id));
+    $('openStoryModeBtn')?.classList.toggle('hidden', !storyAvail);
+    $('sidebarStoryBtn')?.classList.toggle('hidden', !storyAvail);
+    if (window.StudyStory && StudyStory.isOpen()) StudyStory.close();
+
     // Pick initial lesson: last visited, or first incomplete, or first lesson
     const completedSet = new Set(courseState.completed || []);
     let startId = courseState.lastLessonId;
@@ -281,6 +328,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
   }
 
   function openHomeMenu() {
+    if (window.StudyStory && StudyStory.isOpen()) StudyStory.close();
     isHomeMenuOpen = true;
     document.body.classList.add('home-menu-open');
     closeMobileSidebar();
@@ -1153,6 +1201,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     const lesson = flatLessons.find((l) => l.id === lessonId);
     if (!lesson) return;
 
+    if (window.StudyStory && StudyStory.isOpen()) StudyStory.close();
     closeHomeMenu();
     const isSameLesson = activeLessonId === lesson.id;
     activeLessonId = lesson.id;

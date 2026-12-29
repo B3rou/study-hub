@@ -72,6 +72,11 @@
           <button class="filter-btn" data-filter="remaining">Kalanlar</button>
           <button class="filter-btn" data-filter="critical">Kritik</button>
         </div>
+        <button type="button" id="sidebarStoryBtn" class="story-launch-bar hidden">
+          <span class="story-launch-icon">▶</span>
+          <span>Animasyonlu Anlatım</span>
+          <span class="story-launch-tag">Mod</span>
+        </button>
       </div>
 
       <nav class="curriculum" id="curriculumList" aria-label="Ders Müfredatı"></nav>
@@ -96,6 +101,56 @@
         <div class="home-course-grid" id="homeCourseGrid"></div>
       </section>
 
+      <!-- Dedicated Animated Story Mode View ("Animasyonlu Anlatım") -->
+      <section class="story-mode-view hidden" id="storyModeView" aria-label="Animasyonlu Konu Anlatımı">
+        <div class="story-topbar">
+          <div class="story-topbar-left">
+            <button type="button" id="storyExitBtn" class="btn btn-outline btn-sm">← Doküman Moduna Dön</button>
+            <span class="story-mode-badge">Animasyonlu Anlatım</span>
+          </div>
+          <div class="story-topbar-right">
+            <button type="button" id="storySpeedBtn" class="btn btn-outline btn-sm" title="Daktilo hızını değiştir">Hız: Normal</button>
+          </div>
+        </div>
+
+        <div class="story-chapter-rail" id="storyChapterRail" aria-label="Bölüm Haritası"></div>
+
+        <div class="story-arrow-bridge hidden" id="storyArrowBridge"></div>
+
+        <div class="story-scene-stepper" id="storySceneStepper" aria-label="Sahne Adımları"></div>
+
+        <div class="story-stage-card" id="storyStageCard">
+          <div class="story-stage-meta">
+            <span class="story-scene-tag" id="storySceneTag">Sahne</span>
+            <span class="story-scene-counter" id="storySceneCounter">1 / 1</span>
+          </div>
+
+          <div class="story-stage-grid">
+            <div class="story-text-col" id="storyTextBox" title="Yazıyı anında tamamlamak için tıkla">
+              <h2 id="storySceneTitle">—</h2>
+              <p class="story-lead" id="storyLeadText"></p>
+              <div class="story-skip-hint hidden" id="storySkipHint">Tıkla veya Space'e bas → anında tamamla</div>
+              <ul class="story-bullets" id="storyBullets"></ul>
+            </div>
+
+            <div class="story-visual-col">
+              <div class="story-visual-head">
+                <span>Canlı Görsel</span>
+                <button type="button" id="storyReplayVisualBtn" class="wb-tool">↻ Tekrar Oynat</button>
+              </div>
+              <div class="story-visual-stage" id="storyVisualStage"></div>
+              <div class="story-visual-caption" id="storyVisualCaption"></div>
+            </div>
+          </div>
+
+          <div class="story-stage-footer">
+            <button type="button" id="storyPrevBtn" class="btn btn-outline">← Geri</button>
+            <span class="story-kbd-hint">Kısayol: ← / → veya Space · Esc = Çıkış</span>
+            <button type="button" id="storyNextBtn" class="btn btn-primary">İlerle →</button>
+          </div>
+        </div>
+      </section>
+
       <div class="lesson-wrap" id="lessonWrap">
         <!-- Minimal Header -->
         <div class="lesson-header">
@@ -106,10 +161,13 @@
           </div>
           <div class="lesson-heading-row">
             <h1 id="lessonTitle">Ders Yükleniyor...</h1>
-            <button id="toggleCompleteBtn" class="btn btn-outline-primary">
-              <span id="toggleCompleteIcon">○</span>
-              <span id="toggleCompleteText">Tamamlandı İşaretle</span>
-            </button>
+            <div class="lesson-heading-actions">
+              <button type="button" id="openStoryModeBtn" class="btn btn-story-outline hidden" title="Bu dersi animasyonlu, sahne sahne izle">▶ Animasyonlu Anlatım</button>
+              <button id="toggleCompleteBtn" class="btn btn-outline-primary">
+                <span id="toggleCompleteIcon">○</span>
+                <span id="toggleCompleteText">Tamamlandı İşaretle</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -480,6 +538,7 @@
   <script src="js/courses/bil211-practice.js"></script>
   <script src="js/courses/bil211-exam.js"></script>
   <script src="js/courses/bil211-video-summaries.js"></script>
+  <script src="js/courses/bil211-story.js"></script>
   <script src="js/courses/bil211.js"></script>
   <script src="js/courses/mat105-wizard.js"></script>
   <script src="js/courses/mat105-notes.js"></script>
@@ -487,6 +546,7 @@
   <script src="js/courses/mat105-exam.js"></script>
   <script src="js/courses/mat105.js"></script>
   <script src="js/courses/index.js"></script>
+  <script src="js/story-mode.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

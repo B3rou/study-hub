@@ -48,6 +48,13 @@ window.STUDYHUB_EXAMS = {
 };
 
 /**
+ * Built-in Animated Story Mode Registry (courseId -> story object)
+ */
+window.STUDYHUB_STORIES = {
+  bil211: window.BIL211_STORY
+};
+
+/**
  * Built-in Video Timestamps Registry (youtubeVideoId -> [{ t: seconds, label: string }])
  */
 window.STUDYHUB_TIMESTAMPS = Object.assign(
