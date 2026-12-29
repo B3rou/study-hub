@@ -71,6 +71,14 @@ window.COURSE_BIL211 = {
             { name: '9. Hafta — AVL Denge Faktörü & Rotasyonlar', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <h4>0. Önbilgi — Yapıtaşları (Önce Bunları Bil)</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>BST Kuralı:</strong> Her düğümde <strong>Sol &lt; Kök &lt; Sağ</strong> (küçükler sola, büyükler sağa gider).</div>
+              <div><strong>Yükseklik $h(u)$ nasıl sayılır?</strong> <strong>Boş (NULL) = 0</strong> · <strong>Yaprak = 1</strong> · Diğerleri = <strong>$1 + \\max(h(\\text{sol}), h(\\text{sağ}))$</strong> (o düğümden en derin yaprağa kadar kaç düğüm katı var).</div>
+              <div><strong>$BF$ İşareti:</strong> $+$ ise <strong>sol taraf ağır</strong>, $-$ ise <strong>sağ taraf ağır</strong>, $0$ ise tam eşit.</div>
+              <div><strong>Inorder:</strong> Ağacı <strong>Sol → Kök → Sağ</strong> sırayla okumak (BST'de daima küçükten büyüğe çıkar).</div>
+            </div>
+
             <h4>1. Denge Faktörü &amp; 4 Rotasyon</h4>
             <div class="formula-box formula-stack">
               <div>$$BF(u) = h(\\text{sol}) - h(\\text{sağ}) \\in \\{-1, 0, +1\\} \\qquad (\\text{Tüm işlemler } O(\\log n))$$</div>
@@ -164,6 +172,13 @@ AVL_Insert(node, key):
             { name: '9. Hafta — 2-3, Red-Black & Trie', tag: 'Teorik' }
           ],
           summary: `
+            <h4>0. Önbilgi — Yapıtaşları</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>NIL (NULL) Yaprak:</strong> Çocuğu olmayan düğümlerin ucundaki boş göstericilerdir; Red-Black'te <strong>Siyah</strong> sayılır.</div>
+              <div><strong>Siyah Yükseklik (Black-Height):</strong> Kökten herhangi bir NIL yaprağa inerken üzerinden geçilen <strong>Siyah düğüm sayısı</strong>.</div>
+              <div><strong>Önek (Prefix):</strong> Bir kelimenin başlangıç harfleri (ör. <em>"al"</em>, <em>"ali"</em> kelimesinin önekidir).</div>
+            </div>
+
             <h4>1. Red-Black &amp; 2-3 Ağacı</h4>
             <div class="formula-box formula-stack">
               <div><strong>Red-Black 5 Kural:</strong> (1) Kırmızı/Siyah · (2) Kök Siyah · (3) NULL Siyah · (4) <strong>İki Kırmızı art arda olamaz</strong> · (5) Her yaprağa <strong>Siyah sayısı eşit</strong>.</div>
@@ -250,6 +265,14 @@ Trie_Search(root, word):
             { name: '11. Hafta Lab — Bipartite & Welch-Powell', tag: 'Lab' }
           ],
           summary: `
+            <h4>0. Önbilgi — Yapıtaşları</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>$V$ ve $E$:</strong> $V$ = düğüm (köşe/nokta) kümesi · $E$ = düğümleri bağlayan kenar (çizgi) kümesi.</div>
+              <div><strong>Derece $\\deg(v)$ nasıl sayılır?</strong> O düğüme <strong>dokunan kenar sayısı</strong> (yönlü grafta giren = in-degree, çıkan = out-degree).</div>
+              <div><strong>Çevrim (Cycle):</strong> Başladığın düğüme kenar tekrarlamadan geri dönen kapalı yol (3 kenarlı üçgen = <strong>tek uzunluklu çevrim</strong>).</div>
+              <div><strong>Yoğun vs Seyrek:</strong> Kenar sayısı $|V|^2$'ye yakınsa <strong>yoğun</strong>, az kenarlıysa <strong>seyrek</strong> graf.</div>
+            </div>
+
             <h4>1. Komşuluk Matrisi vs Listesi</h4>
             <div class="formula-box formula-stack">
               <div><strong>Tokalaşma (Yönsüz):</strong> $\\sum \\deg(v) = 2|E|$</div>
@@ -294,6 +317,13 @@ Trie_Search(root, word):
             { name: '11–12. Hafta — BFS & DFS', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <h4>0. Önbilgi — Yapıtaşları</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>Kuyruk (Queue — FIFO):</strong> İlk giren ilk çıkar (market sırası). <code>enqueue</code> arkaya ekler, <code>dequeue</code> önden alır.</div>
+              <div><strong>Yığın (Stack — LIFO):</strong> Son giren ilk çıkar (üst üste tabak). <code>push</code> üste koyar, <code>pop</code> üstten alır.</div>
+              <div><strong><code>visited[]</code> dizisi:</strong> Ziyaret edilen düğümü işaretler; graflarda çevrim varsa sonsuz döngüye girmeyi önler.</div>
+            </div>
+
             <h4>1. BFS vs DFS</h4>
             <div class="formula-box formula-stack">
               <div><strong>BFS:</strong> Kuyruk · Katman katman · Ağırlıksız en kısa yol &amp; Bipartite.</div>
@@ -379,6 +409,13 @@ DFS(G, u):
             { name: '12–13. Hafta — Dijkstra Örnek & Lab', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <h4>0. Önbilgi — Yapıtaşları</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>Ağırlıklı Graf ($w(u,v)$):</strong> Kenarların üstündeki sayı yolun mesafesi veya maliyetidir.</div>
+              <div><strong>$d[v]$ ve $\\infty$:</strong> Başlangıçtan $v$'ye bilinen en kısa mesafedir. Başta yol bilmediğimiz için herkes <strong>$\\infty$ (sonsuz)</strong> başlar.</div>
+              <div><strong><code>prev[v]</code>:</strong> $v$ düğümüne en kısa hangi komşudan geldiğimizi tutar (sonunda hedef düğümden geriye rota okumak için).</div>
+            </div>
+
             <h4>1. Gevşetme (Relaxation)</h4>
             <div class="formula-box formula-stack">
               <div><strong>Başlangıç:</strong> $d[s] = 0$, diğerleri $\\infty$.</div>
@@ -420,6 +457,13 @@ DFS(G, u):
             { name: '13. Hafta — Prim & Kruskal', tag: 'Teorik / Lab' }
           ],
           summary: `
+            <h4>0. Önbilgi — Yapıtaşları</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>Kapsayan Ağaç (Spanning Tree):</strong> Graftaki <strong>tüm $V$ düğümü</strong> tek parça bağlayan ama <strong>çevrim içermeyen</strong> alt ağaçtır (bu yüzden daima tam <strong>$V - 1$ kenar</strong>).</div>
+              <div><strong>Açgözlü (Greedy):</strong> İleriyi hesaplamadan her adımda o anki <strong>en küçük maliyetli</strong> kenarı seçme stratejisi.</div>
+              <div><strong>Union-Find:</strong> İki düğümün zaten aynı bağlı parçada olup olmadığını kontrol eder (aynıysa kenar eklemek çevrim oluşturur).</div>
+            </div>
+
             <h4>1. Prim vs Kruskal</h4>
             <div class="formula-box formula-stack">
               <div><strong>Prim:</strong> Başlangıç düğümünden ağaç büyütür · Yoğun graf ($O(V^2)$ veya $O(E\\log V)$).</div>
@@ -467,6 +511,13 @@ DFS(G, u):
             { name: '13. Hafta — Veri Yapısı Seçimi', tag: 'Teorik' }
           ],
           summary: `
+            <h4>0. Önbilgi — Yapıtaşları</h4>
+            <div class="formula-box formula-stack">
+              <div><strong>Mod İşlemi ($k \\bmod m$):</strong> $k$'nin tablo boyutu $m$'ye bölümünden kalandır; anahtarı doğrudan dizi indeksine çevirir (ör. $15 \\bmod 7 = 1$).</div>
+              <div><strong>Çakışma (Collision):</strong> İki farklı anahtarın aynı dizi indeksine düşmesi (ör. $15$ ve $22$ ikisi de $1$'e düşer).</div>
+              <div><strong>Tam İkili Ağaç:</strong> Üstten alta, soldan sağa boşluk bırakmadan dolan ağaçtır (Heap bu sayede diziyle <code>2i+1</code>, <code>2i+2</code> saklanır).</div>
+            </div>
+
             <h4>1. Hash &amp; Çakışma Çözümleri</h4>
             <div class="formula-box formula-stack">
               <div><strong>Hash:</strong> $h(k) = k \\bmod m$ · Ort. $O(1)$, en kötü $O(n)$.</div>

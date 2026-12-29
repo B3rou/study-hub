@@ -486,6 +486,177 @@ window.StudyStory = (() => {
     }
 
     switch (key) {
+      case 'avl-prereq': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 420 205" role="img">
+            <line x1="210" y1="42" x2="128" y2="104" class="sv-edge"/>
+            <line x1="210" y1="42" x2="292" y2="104" class="sv-edge"/>
+            <line x1="128" y1="104" x2="82" y2="164" class="sv-edge"/>
+            <line x1="128" y1="104" x2="174" y2="164" class="sv-edge" stroke-dasharray="4 4"/>
+            <g transform="translate(210,42)"><circle id="apR" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">20</text><text id="apRb" y="-24" text-anchor="middle" class="sv-badge">h = ?</text></g>
+            <g transform="translate(128,104)"><circle id="apL" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">10</text><text id="apLb" x="-44" y="5" text-anchor="middle" class="sv-badge">h = ?</text></g>
+            <g transform="translate(292,104)"><circle id="apRt" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">30</text><text id="apRtb" x="44" y="5" text-anchor="middle" class="sv-badge">h = ?</text></g>
+            <g transform="translate(82,164)"><circle id="apLL" r="17" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">5</text><text id="apLLb" y="30" text-anchor="middle" class="sv-badge">h = ?</text></g>
+            <g transform="translate(174,164)"><rect x="-18" y="-12" width="36" height="24" rx="4" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-dasharray="3 3"/><text y="4" text-anchor="middle" class="sv-badge">NULL</text><text id="apNb" y="28" text-anchor="middle" class="sv-badge">h = 0</text></g>
+          </svg>
+        `;
+        setCap('Yükseklik en alttan yukarı sayılır: NULL = 0');
+        addVTimer(() => {
+          stage.querySelector('#apLL')?.setAttribute('class', 'sv-circle primary');
+          stage.querySelector('#apRt')?.setAttribute('class', 'sv-circle primary');
+          stage.querySelector('#apLLb').textContent = 'Yaprak: h = 1';
+          stage.querySelector('#apRtb').textContent = 'h = 1';
+          setCap('1) Çocuğu olmayan yapraklar (5 ve 30): h = 1');
+        }, 700);
+        addVTimer(() => {
+          stage.querySelector('#apL')?.setAttribute('class', 'sv-circle warn');
+          stage.querySelector('#apLb').textContent = 'h=2, BF=+1';
+          setCap('2) 10 düğümü: h = 1 + max(1, 0) = 2 · BF(10) = 1 − 0 = +1');
+        }, 1650);
+        addVTimer(() => {
+          stage.querySelector('#apR')?.setAttribute('class', 'sv-circle success');
+          stage.querySelector('#apRb').textContent = 'h=3 · BF = 2−1 = +1 ✓';
+          setCap('3) Kök (20): sol h=2, sağ h=1 → BF = 2 − 1 = +1 (Dengeli!)');
+        }, 2650);
+        break;
+      }
+
+      case 'rb-trie-prereq': {
+        stage.innerHTML = `
+          <div class="sv-cards-row">
+            <div class="sv-mini-card">
+              <div class="sv-mini-title" style="color:var(--primary)">NIL &amp; Siyah Yükseklik</div>
+              <div class="sv-mini-body">• Boş çocuk ucu = <strong>NIL (Siyah)</strong><br>• Kök → NIL yolundaki Siyah düğümler sayılır<br>• Kırmızı düğümler bu sayıma <strong>girmez</strong></div>
+              <div class="sv-mini-foot">Red-Black dengesi</div>
+            </div>
+            <div class="sv-mini-card">
+              <div class="sv-mini-title" style="color:var(--success)">Önek (Prefix) Nedir?</div>
+              <div class="sv-mini-body">• <strong>"al"</strong> → "ali" ve "alt"ın önekidir<br>• Ortak önekler Trie\'de aynı üst dalı paylaşır<br>• <strong>*</strong> = burada bir kelime biter</div>
+              <div class="sv-mini-foot">Trie dallanma temeli</div>
+            </div>
+          </div>
+        `;
+        setCap('Bu 3 terimi bilince Red-Black kuralları ve Trie çizimi saniyeler sürer.');
+        break;
+      }
+
+      case 'graph-prereq': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 420 190" role="img">
+            <line id="gp1" x1="115" y1="60" x2="235" y2="60" class="sv-edge"/>
+            <line id="gp2" x1="115" y1="60" x2="175" y2="150" class="sv-edge"/>
+            <line id="gp3" x1="235" y1="60" x2="175" y2="150" class="sv-edge"/>
+            <line id="gp4" x1="235" y1="60" x2="335" y2="115" class="sv-edge"/>
+            <g transform="translate(115,60)"><circle id="gpnA" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">A</text><text id="gpbA" y="-23" text-anchor="middle" class="sv-badge">deg=?</text></g>
+            <g transform="translate(235,60)"><circle id="gpnB" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B</text><text id="gpbB" y="-23" text-anchor="middle" class="sv-badge">deg=?</text></g>
+            <g transform="translate(175,150)"><circle id="gpnC" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">C</text><text id="gpbC" y="32" text-anchor="middle" class="sv-badge">deg=2</text></g>
+            <g transform="translate(335,115)"><circle id="gpnD" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">D</text><text id="gpbD" y="32" text-anchor="middle" class="sv-badge">deg=1</text></g>
+          </svg>
+        `;
+        setCap('4 düğüm (|V|=4) ve 4 kenar (|E|=4)...');
+        addVTimer(() => {
+          stage.querySelector('#gpnB')?.setAttribute('class', 'sv-circle primary');
+          ['#gp1', '#gp3', '#gp4'].forEach((s) => stage.querySelector(s)?.classList.add('active'));
+          stage.querySelector('#gpbB').textContent = 'deg(B) = 3';
+          stage.querySelector('#gpbA').textContent = 'deg(A) = 2';
+          setCap('Derece: B\'ye 3 kenar dokunuyor → deg(B) = 3. Toplam derece = 2+3+2+1 = 8 = 2|E|!');
+        }, 700);
+        addVTimer(() => {
+          ['#gp1', '#gp3', '#gp4'].forEach((s) => stage.querySelector(s)?.classList.remove('active'));
+          ['#gp1', '#gp2', '#gp3'].forEach((s) => stage.querySelector(s)?.classList.add('danger'));
+          setCap('A–B–C–A kapalı üçgeni = 3 kenarlı (tek uzunluklu) bir ÇEVRİM (Cycle)!');
+        }, 1900);
+        break;
+      }
+
+      case 'bfs-dfs-prereq': {
+        stage.innerHTML = `
+          <div class="sv-cards-row">
+            <div class="sv-mini-card">
+              <div class="sv-mini-title" style="color:var(--primary)">Kuyruk (Queue · FIFO)</div>
+              <div class="sv-struct-bar" id="pqBox">[ A ]</div>
+              <div class="sv-mini-body">Önden çıkar ← [ A, B, C ] ← Arkadan girer</div>
+              <div class="sv-mini-foot">BFS bunu kullanır</div>
+            </div>
+            <div class="sv-mini-card">
+              <div class="sv-mini-title" style="color:var(--success)">Yığın (Stack · LIFO)</div>
+              <div class="sv-struct-bar" id="psBox">[ A ]</div>
+              <div class="sv-mini-body">En son giren C en üsttedir → ilk C çıkar!</div>
+              <div class="sv-mini-foot">DFS bunu kullanır</div>
+            </div>
+          </div>
+        `;
+        setCap('A, B, C sırasıyla ekleniyor...');
+        addVTimer(() => {
+          stage.querySelector('#pqBox').textContent = '[ A, B, C ] → Çıkan: A';
+          stage.querySelector('#psBox').textContent = '[ A, B, C ] → Çıkan: C';
+          setCap('Aynı sırayla girdiler: Kuyruktan ilk A çıkar (FIFO), Yığından ilk C çıkar (LIFO)!');
+        }, 900);
+        break;
+      }
+
+      case 'dijkstra-prereq': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 420 175" role="img">
+            <line id="dpE" x1="105" y1="90" x2="315" y2="90" class="sv-edge active"/>
+            <text x="210" y="76" text-anchor="middle" class="sv-w" style="fill:var(--primary);font-size:13px">w(A, B) = 4</text>
+            <g transform="translate(105,90)"><circle r="21" class="sv-circle success"/><text y="5" text-anchor="middle" class="sv-label">A</text><text y="-27" text-anchor="middle" class="sv-badge">d[A] = 0</text></g>
+            <g transform="translate(315,90)"><circle id="dpB" r="21" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B</text><text id="dpBl" y="-27" text-anchor="middle" class="sv-badge">d[B] = ∞</text><text id="dpBp" y="37" text-anchor="middle" class="sv-badge">prev[B] = —</text></g>
+          </svg>
+        `;
+        setCap('Başlangıçta B\'ye yol bilinmediği için d[B] = ∞');
+        addVTimer(() => {
+          stage.querySelector('#dpB')?.setAttribute('class', 'sv-circle primary');
+          stage.querySelector('#dpBl').textContent = 'd[B] = 0 + 4 = 4';
+          stage.querySelector('#dpBp').textContent = 'prev[B] = A';
+          setCap('0 + 4 < ∞ → d[B] = 4 olarak güncellendi ve prev[B] = A kaydedildi!');
+        }, 1050);
+        break;
+      }
+
+      case 'mst-prereq': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 420 180" role="img">
+            <line x1="90" y1="90" x2="180" y2="45" class="sv-edge success"/>
+            <line x1="180" y1="45" x2="290" y2="45" class="sv-edge success"/>
+            <line x1="290" y1="45" x2="340" y2="125" class="sv-edge success"/>
+            <line id="mpCycle" x1="90" y1="90" x2="290" y2="45" class="sv-edge" style="opacity:0.2"/>
+            <g transform="translate(90,90)"><circle r="17" class="sv-circle success"/><text y="5" text-anchor="middle" class="sv-label">1</text></g>
+            <g transform="translate(180,45)"><circle r="17" class="sv-circle success"/><text y="5" text-anchor="middle" class="sv-label">2</text></g>
+            <g transform="translate(290,45)"><circle r="17" class="sv-circle success"/><text y="5" text-anchor="middle" class="sv-label">3</text></g>
+            <g transform="translate(340,125)"><circle r="17" class="sv-circle success"/><text y="5" text-anchor="middle" class="sv-label">4</text></g>
+          </svg>
+        `;
+        setCap('4 düğüm (V=4) → tam V − 1 = 3 yeşil kenarla bağlı, çevrim yok (Kapsayan Ağaç ✓)');
+        addVTimer(() => {
+          const c = stage.querySelector('#mpCycle');
+          if (c) { c.style.opacity = '1'; c.classList.add('danger'); }
+          setCap('4. kenarı eklersen (1–3) anında ÇEVRİM oluşur! Union-Find bunu yakalayıp reddeder.');
+        }, 1400);
+        break;
+      }
+
+      case 'hash-heap-prereq': {
+        stage.innerHTML = `
+          <div class="sv-cards-row">
+            <div class="sv-mini-card">
+              <div class="sv-mini-title" style="color:var(--primary)">Mod (k mod m)</div>
+              <div class="sv-struct-bar">15 mod 7 = 1 · 22 mod 7 = 1</div>
+              <div class="sv-mini-body">Kalan = dizi indeksi. İkisi de 1 çıktığı için <strong>Çakışma</strong> olur!</div>
+              <div class="sv-mini-foot">Hash temeli</div>
+            </div>
+            <div class="sv-mini-card">
+              <div class="sv-mini-title" style="color:var(--success)">Tam İkili Ağaç (Dizi)</div>
+              <div class="sv-struct-bar">[5, 10, 14, 20]</div>
+              <div class="sv-mini-body">İndeks <code>i</code>\'nin sol çocuğu <strong>2i+1</strong>, sağ çocuğu <strong>2i+2</strong> (boşluksuz dolum).</div>
+              <div class="sv-mini-foot">Heap temeli</div>
+            </div>
+          </div>
+        `;
+        setCap('Bu iki kural Hash tablolarının ve Heap dizisinin tüm mekanizmasını açıklar.');
+        break;
+      }
+
       case 'avl-bf': {
         const tree = renderMovingTree(
           [

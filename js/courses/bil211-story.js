@@ -12,6 +12,17 @@ window.BIL211_STORY = {
       moduleLabel: 'Dengeli Ağaçlar & Trie',
       scenes: [
         {
+          tag: 'Önbilgi · Yapıtaşı',
+          title: 'Yükseklik h(u) ve BF Nasıl Sayılır?',
+          lead: 'AVL\'ye geçmeden 3 yapıtaşını netleştirelim: BST\'de küçük sola büyük sağa gider; yükseklik en alttan (NULL = 0, yaprak = 1) yukarı doğru sayılır.',
+          bullets: [
+            '<strong>Yükseklik h(u):</strong> Boş çocuk (NULL) = <strong>0</strong> · Yaprak = <strong>1</strong> · Üst düğüm = <strong>1 + max(sol, sağ)</strong>.',
+            '<strong>BF(u) = h(sol) − h(sağ):</strong> Pozitif (+) ise <strong>sol taraf ağır</strong>, negatif (−) ise <strong>sağ taraf ağır</strong>.',
+            '<strong>Inorder okuma:</strong> Sol → Kök → Sağ sırasıyla okumak (BST\'de daima küçükten büyüğe çıkar).'
+          ],
+          visual: 'avl-prereq'
+        },
+        {
           tag: 'Adım 1 · Giriş',
           title: 'Neden AVL Ağacı?',
           lead: 'Sıralı veriyi normal BST\'ye eklediğinde ağaç tek yöne uzar ve arama hızı O(n)\'e düşer. AVL her düğümde sol–sağ yükseklik farkını en fazla 1 tutarak O(log n) hızını garantiler.',
@@ -74,6 +85,17 @@ window.BIL211_STORY = {
       moduleLabel: 'Dengeli Ağaçlar & Trie',
       scenes: [
         {
+          tag: 'Önbilgi · Yapıtaşı',
+          title: 'NIL Yaprak, Siyah Yükseklik & Önek Nedir?',
+          lead: 'Red-Black ve Trie kurallarında geçen 3 terimi tek bakışta öğrenelim ki kurallar havada kalmasın.',
+          bullets: [
+            '<strong>NIL (NULL) Yaprak:</strong> Düğümlerin boş çocuk uçlarıdır; Red-Black kurallarında <strong>Siyah</strong> kabul edilir.',
+            '<strong>Siyah Yükseklik:</strong> Kökten herhangi bir NIL ucuna inerken geçilen <strong>Siyah düğüm sayısı</strong>dır.',
+            '<strong>Önek (Prefix):</strong> Bir kelimenin başlangıç harfleridir (ör. <em>"al"</em>, <em>"ali"</em> kelimesinin önekidir).'
+          ],
+          visual: 'rb-trie-prereq'
+        },
+        {
           tag: 'Red-Black Ağacı',
           title: 'Red-Black 5 Temel Kuralı',
           lead: 'Red-Black ağaçları katı yükseklik yerine renk kurallarıyla denge kurar. Böylece en uzun yol, en kısa yolun en fazla 2 katı olur.',
@@ -113,6 +135,17 @@ window.BIL211_STORY = {
       shortTitle: 'Graf Temelleri',
       moduleLabel: 'Graf Temelleri',
       scenes: [
+        {
+          tag: 'Önbilgi · Yapıtaşı',
+          title: 'V, E, Derece & Çevrim Nasıl Sayılır?',
+          lead: 'Graf sorularındaki semboller çok basittir: V noktaları, E çizgileri, derece bir noktaya dokunan çizgi sayısını gösterir.',
+          bullets: [
+            '<strong>V (Düğüm) &amp; E (Kenar):</strong> Noktalar = V, noktaları birleştiren çizgiler = E.',
+            '<strong>Derece deg(v):</strong> O düğüme <strong>dokunan kenar sayısı</strong>dır (yönlüde giren = in, çıkan = out).',
+            '<strong>Çevrim (Cycle):</strong> Başladığın düğüme kenar tekrarlamadan geri dönen kapalı halka (3 kenar = tek çevrim).'
+          ],
+          visual: 'graph-prereq'
+        },
         {
           tag: 'Graf Temsili',
           title: 'Komşuluk Matrisi vs Komşuluk Listesi',
@@ -154,6 +187,17 @@ window.BIL211_STORY = {
       moduleLabel: 'Grafta Gezinme',
       scenes: [
         {
+          tag: 'Önbilgi · Yapıtaşı',
+          title: 'Kuyruk (FIFO), Yığın (LIFO) & visited[]',
+          lead: 'BFS ile DFS arasındaki tek motor farkı kullandıkları bekleme yapısıdır: biri market sırası (Kuyruk), diğeri üst üste tabak (Yığın) gibi çalışır.',
+          bullets: [
+            '<strong>Kuyruk (Queue — FIFO):</strong> İlk giren ilk çıkar → arkadan ekle (enqueue), önden al (dequeue).',
+            '<strong>Yığın (Stack — LIFO):</strong> Son giren ilk çıkar → üste koy (push), üstten al (pop).',
+            '<strong>visited[] dizisi:</strong> Gezilen düğümü işaretler; çevrimli grafta sonsuz döngüye girmeyi engeller.'
+          ],
+          visual: 'bfs-dfs-prereq'
+        },
+        {
           tag: 'BFS · Kuyruk',
           title: 'BFS — Katman Katman Yayılma',
           lead: 'Breadth-First Search bir kuyruk (FIFO) kullanarak başlangıç düğümünden dalga dalga dışarı doğru yayılır.',
@@ -193,6 +237,17 @@ window.BIL211_STORY = {
       shortTitle: 'Dijkstra',
       moduleLabel: 'Dijkstra & MST',
       scenes: [
+        {
+          tag: 'Önbilgi · Yapıtaşı',
+          title: 'Ağırlık w(u,v), d[v] = ∞ ve prev[]',
+          lead: 'Dijkstra tablosundaki sütunların anlamı çok nettir: w yolun uzunluğu, d[v] şu ana dek bulunan en kısa mesafe, prev[v] ise nereden geldiğimizdir.',
+          bullets: [
+            '<strong>w(u, v):</strong> u ile v arasındaki kenarın üzerindeki maliyet / mesafe sayısı.',
+            '<strong>d[v] = ∞:</strong> Başlangıçta diğer düğümlere henüz yol bilmediğimiz için mesafe <strong>sonsuz (∞)</strong> başlar.',
+            '<strong>prev[v]:</strong> v\'ye en ucuz hangi düğümden ulaştığımızı saklar; sonda rotayı tersten okutur.'
+          ],
+          visual: 'dijkstra-prereq'
+        },
         {
           tag: 'En Kısa Yol',
           title: 'Dijkstra & Gevşetme (Relaxation)',
@@ -234,6 +289,17 @@ window.BIL211_STORY = {
       moduleLabel: 'Dijkstra & MST',
       scenes: [
         {
+          tag: 'Önbilgi · Yapıtaşı',
+          title: 'Kapsayan Ağaç, V − 1 Kuralı & Union-Find',
+          lead: 'Prim ve Kruskal\'a geçmeden MST\'nin neden hep V − 1 kenar olduğunu ve çevrimin nasıl yakalandığını görelim.',
+          bullets: [
+            '<strong>Kapsayan Ağaç (Spanning Tree):</strong> Tüm V düğümü tek parça bağlayan ama <strong>hiç çevrim olmayan</strong> ağaçtır.',
+            '<strong>Neden V − 1 kenar?</strong> V noktayı çevrim yapmadan bağlamanın en az ve tam kenar sayısı her zaman <strong>V − 1</strong>\'dir.',
+            '<strong>Union-Find:</strong> İki düğüm zaten aynı parçada mı kontrol eder; aynıysa yeni kenar çevrim demektir!'
+          ],
+          visual: 'mst-prereq'
+        },
+        {
           tag: 'MST · Prim',
           title: 'Prim — Tek Düğümden Büyüyen Ağaç',
           lead: 'Minimum Kapsayan Ağaç (MST), tüm V düğümü çevrimsiz ve en düşük toplam maliyetle bağlar. Prim tek bir düğümden başlayıp dışarıya en ucuz kenarı seçerek büyür.',
@@ -273,6 +339,17 @@ window.BIL211_STORY = {
       shortTitle: 'Hash, Heap & Seçim',
       moduleLabel: 'Hash, Heap & Seçim',
       scenes: [
+        {
+          tag: 'Önbilgi · Yapıtaşı',
+          title: 'Mod Alma, Çakışma & Tam İkili Ağaç',
+          lead: 'Hash ve Heap\'in temelinde 3 küçük kavram yatar: bölmeden kalanla indeks bulma, aynı hücreye düşme ve boşluksuz ağaç dizilimi.',
+          bullets: [
+            '<strong>Mod (k mod m):</strong> k\'nin tablo boyutu m\'ye bölümünden kalandır (ör. 15 mod 7 = <strong>1</strong> → 1. hücre).',
+            '<strong>Çakışma (Collision):</strong> Farklı iki anahtarın aynı indekse düşmesidir (ör. 15 ve 22 → ikisi de 1).',
+            '<strong>Tam İkili Ağaç:</strong> Üstten alta, soldan sağa boşluksuz dolar; Heap bu yüzden diziye (2i+1, 2i+2) sığar.'
+          ],
+          visual: 'hash-heap-prereq'
+        },
         {
           tag: 'Hash Tablosu',
           title: 'O(1) Erişim & Çakışma (Collision)',
