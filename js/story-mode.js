@@ -124,10 +124,67 @@ window.StudyStory = (() => {
   function close() {
     if (!isOpen) return;
     clearAllTimers();
+    const shelf = $('storyVideoShelf');
+    if (shelf) {
+      shelf.innerHTML = '';
+      shelf.classList.add('hidden');
+    }
     isOpen = false;
     document.body.classList.remove('story-mode-open');
     $('storyModeView')?.classList.add('hidden');
     $('lessonWrap')?.classList.remove('hidden');
+  }
+
+  function renderChapterVideos(ch, isLastScene) {
+    const shelf = $('storyVideoShelf');
+    if (!shelf) return;
+    const vids = (ch && Array.isArray(ch.videos)) ? ch.videos : [];
+    if (!isLastScene || vids.length === 0) {
+      shelf.innerHTML = '';
+      shelf.classList.add('hidden');
+      return;
+    }
+
+    shelf.classList.remove('hidden');
+    shelf.innerHTML = `
+      <div class="story-video-shelf-head">
+        <strong>Bölüm Sonu · Kısa Görsel Video</strong>
+        <span>Dilersen bu bölümün kısa görsel anlatımını buradan izleyebilirsin:</span>
+      </div>
+      <div class="story-video-shelf-list"></div>
+    `;
+    const list = shelf.querySelector('.story-video-shelf-list');
+    vids.forEach((v) => {
+      const card = document.createElement('div');
+      card.className = 'inline-video-card';
+      card.innerHTML = `
+        <button type="button" class="inline-video-toggle" aria-expanded="false">
+          <span class="inline-video-play">▶</span>
+          <span class="inline-video-title">${v.title}</span>
+          ${v.dur ? `<span class="inline-video-dur">${v.dur}</span>` : ''}
+          <span class="inline-video-action">İzle</span>
+        </button>
+        <div class="inline-video-embed hidden"></div>
+      `;
+      const btn = card.querySelector('.inline-video-toggle');
+      const embed = card.querySelector('.inline-video-embed');
+      const act = card.querySelector('.inline-video-action');
+      btn.addEventListener('click', () => {
+        const opening = embed.classList.contains('hidden');
+        if (opening) {
+          embed.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?rel=0&autoplay=1" title="${v.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+          embed.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          act.textContent = 'Gizle';
+        } else {
+          embed.innerHTML = '';
+          embed.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          act.textContent = 'İzle';
+        }
+      });
+      list.appendChild(card);
+    });
   }
 
   function getCurrentChapter() {
@@ -254,6 +311,9 @@ window.StudyStory = (() => {
 
     // Start live SVG visual
     runVisual(scene.visual);
+
+    // Optional short recap videos at the end of each chapter
+    renderChapterVideos(ch, sceneIdx === ch.scenes.length - 1);
 
     // Update buttons
     const prevBtn = $('storyPrevBtn');

@@ -10,6 +10,10 @@ window.BIL211_STORY = {
       lessonId: 'bil211-1-1',
       shortTitle: 'AVL Ağaçları',
       moduleLabel: 'Dengeli Ağaçlar & Trie',
+      videos: [
+        { id: '1tp_ohWPWSs', title: 'Görsel Animasyon: LL, RR, LR, RL Rotasyonları', dur: '3:50' },
+        { id: 'gEUwoqlcvUc', title: 'Türkçe Özet: AVL Döndürme Mantığı', dur: '8:03' }
+      ],
       scenes: [
         {
           tag: 'Önbilgi · Yapıtaşı',
@@ -83,6 +87,10 @@ window.BIL211_STORY = {
       lessonId: 'bil211-1-2',
       shortTitle: 'Red-Black & Trie',
       moduleLabel: 'Dengeli Ağaçlar & Trie',
+      videos: [
+        { id: 'qvZGUFHWChY', title: '4 Dakikada Red-Black Ağaçları', dur: '3:54' },
+        { id: 'xCt_0j0zpMs', title: '4 Dakikada Trie Görsel Anlatım', dur: '4:15' }
+      ],
       scenes: [
         {
           tag: 'Önbilgi · Yapıtaşı',
@@ -134,6 +142,10 @@ window.BIL211_STORY = {
       lessonId: 'bil211-2-1',
       shortTitle: 'Graf Temelleri',
       moduleLabel: 'Graf Temelleri',
+      videos: [
+        { id: 'k37orBFt_Zc', title: 'Komşuluk Matrisi Kısa Anlatım', dur: '7:26' },
+        { id: 'SkTSW8JFoek', title: 'Komşuluk Listesi Kısa Anlatım', dur: '3:34' }
+      ],
       scenes: [
         {
           tag: 'Önbilgi · Yapıtaşı',
@@ -185,6 +197,10 @@ window.BIL211_STORY = {
       lessonId: 'bil211-3-1',
       shortTitle: 'BFS & DFS',
       moduleLabel: 'Grafta Gezinme',
+      videos: [
+        { id: 'HZ5YTanv5QE', title: '4 Dakikada BFS Görsel Animasyonu', dur: '3:59' },
+        { id: 'Urx87-NMm6c', title: '4 Dakikada DFS Görsel Animasyonu', dur: '4:01' }
+      ],
       scenes: [
         {
           tag: 'Önbilgi · Yapıtaşı',
@@ -236,6 +252,10 @@ window.BIL211_STORY = {
       lessonId: 'bil211-4-1',
       shortTitle: 'Dijkstra',
       moduleLabel: 'Dijkstra & MST',
+      videos: [
+        { id: '_lHSawdgXpI', title: '3 Dakikada Dijkstra Görsel Animasyonu', dur: '2:46' },
+        { id: 'nFUj0vsMMkU', title: 'Türkçe Dijkstra Tablo Örneği', dur: '5:35' }
+      ],
       scenes: [
         {
           tag: 'Önbilgi · Yapıtaşı',
@@ -287,6 +307,10 @@ window.BIL211_STORY = {
       lessonId: 'bil211-4-2',
       shortTitle: 'Prim & Kruskal',
       moduleLabel: 'Dijkstra & MST',
+      videos: [
+        { id: 'cplfcGZmX7I', title: '2 Dakikada Prim Algoritması', dur: '2:17' },
+        { id: '71UQH7Pr9kU', title: '2 Dakikada Kruskal Algoritması', dur: '1:49' }
+      ],
       scenes: [
         {
           tag: 'Önbilgi · Yapıtaşı',
@@ -338,6 +362,9 @@ window.BIL211_STORY = {
       lessonId: 'bil211-5-1',
       shortTitle: 'Hash, Heap & Seçim',
       moduleLabel: 'Hash, Heap & Seçim',
+      videos: [
+        { id: 'Jq9M27r9blE', title: 'Hash Tablosu & Çakışma Çözümleri', dur: '6:26' }
+      ],
       scenes: [
         {
           tag: 'Önbilgi · Yapıtaşı',

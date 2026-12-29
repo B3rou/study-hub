@@ -3375,6 +3375,37 @@ body.wb-open .tour-help-fab {
   transform: translateX(0);
 }
 
+.story-video-shelf {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+}
+.story-video-shelf-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+.story-video-shelf-head strong {
+  color: var(--primary);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.story-video-shelf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.story-video-shelf-list .inline-video-card {
+  margin: 0;
+}
+
 .story-stage-footer {
   display: flex;
   align-items: center;
