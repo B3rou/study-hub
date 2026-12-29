@@ -3,7 +3,8 @@
  * Yeni bir yerleşik ders eklemek için bkz: AI_COURSE_SPEC.md
  */
 window.STUDYHUB_COURSES = [
-  window.COURSE_MAT203
+  window.COURSE_MAT203,
+  window.COURSE_BIL211
 ];
 
 /**
@@ -11,7 +12,8 @@ window.STUDYHUB_COURSES = [
  */
 window.STUDYHUB_WIZARDS = Object.assign(
   {},
-  window.MAT203_WIZARD || {}
+  window.MAT203_WIZARD || {},
+  window.BIL211_WIZARD || {}
 );
 
 /**
@@ -19,7 +21,8 @@ window.STUDYHUB_WIZARDS = Object.assign(
  */
 window.STUDYHUB_NOTES = Object.assign(
   {},
-  window.MAT203_NOTES || {}
+  window.MAT203_NOTES || {},
+  window.BIL211_NOTES || {}
 );
 
 /**
@@ -27,14 +30,16 @@ window.STUDYHUB_NOTES = Object.assign(
  */
 window.STUDYHUB_PRACTICE = Object.assign(
   {},
-  window.MAT203_PRACTICE || {}
+  window.MAT203_PRACTICE || {},
+  window.BIL211_PRACTICE || {}
 );
 
 /**
  * Built-in Final Practice Exam Registry (courseId -> exam sets object)
  */
 window.STUDYHUB_EXAMS = {
-  mat203: window.MAT203_EXAM
+  mat203: window.MAT203_EXAM,
+  bil211: window.BIL211_EXAM
 };
 
 /**
@@ -50,7 +55,8 @@ window.STUDYHUB_TIMESTAMPS = Object.assign(
  */
 window.STUDYHUB_VIDEO_SUMMARIES = Object.assign(
   {},
-  window.MAT203_VIDEO_SUMMARIES || {}
+  window.MAT203_VIDEO_SUMMARIES || {},
+  window.BIL211_VIDEO_SUMMARIES || {}
 );
 
 window.STUDYHUB_UPCOMING = [

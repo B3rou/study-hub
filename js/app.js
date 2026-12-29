@@ -364,6 +364,50 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     return null;
   }
 
+  function hydrateInlineVideos(container) {
+    if (!container) return;
+    container.querySelectorAll('.inline-video-card[data-yt]').forEach((card) => {
+      if (card.dataset.hydrated === '1') return;
+      card.dataset.hydrated = '1';
+      const ytId = card.dataset.yt;
+      const title = card.dataset.title || 'Görsel Video Anlatımı';
+      const dur = card.dataset.dur || '';
+      card.innerHTML = `
+        <button type="button" class="inline-video-toggle" aria-expanded="false">
+          <span class="inline-video-left">
+            <span class="inline-video-play">▶</span>
+            <span>${title}</span>
+          </span>
+          <span class="inline-video-meta">
+            ${dur ? `<span class="inline-video-dur">${dur}</span>` : ''}
+            <span class="inline-video-action">İzle</span>
+          </span>
+        </button>
+        <div class="inline-video-frame hidden"></div>
+      `;
+      const btn = card.querySelector('.inline-video-toggle');
+      const frameWrap = card.querySelector('.inline-video-frame');
+      const actionEl = card.querySelector('.inline-video-action');
+      const playEl = card.querySelector('.inline-video-play');
+      btn.addEventListener('click', () => {
+        const isOpen = !frameWrap.classList.contains('hidden');
+        if (isOpen) {
+          frameWrap.classList.add('hidden');
+          frameWrap.innerHTML = '';
+          btn.setAttribute('aria-expanded', 'false');
+          actionEl.textContent = 'İzle';
+          playEl.textContent = '▶';
+        } else {
+          frameWrap.classList.remove('hidden');
+          frameWrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&autoplay=1" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+          btn.setAttribute('aria-expanded', 'true');
+          actionEl.textContent = 'Kapat';
+          playEl.textContent = '✕';
+        }
+      });
+    });
+  }
+
   function renderLessonSummaryArea(lesson) {
     const formulaHeading = $('formulaCard').querySelector('h3');
     const subTabsEl = $('subSummaryTabs');
@@ -389,6 +433,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     if (!hasSubTabs || !subTabsEl) {
       if (subTabsEl) { subTabsEl.classList.add('hidden'); subTabsEl.innerHTML = ''; }
       summaryEl.innerHTML = lesson.summary || '<p class="muted">Özet eklenmemiş.</p>';
+      hydrateInlineVideos(summaryEl);
       renderMathIn(summaryEl);
       return;
     }
@@ -443,6 +488,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       }
     }
 
+    hydrateInlineVideos(summaryEl);
     renderMathIn(summaryEl);
   }
 
@@ -1564,6 +1610,10 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       .map((vid, idx) => ({ vid, idx }))
       .filter((item) => item.vid.type === 'practice');
     $('tabPracticeCount').textContent = practiceEntries.length;
+    const practiceTabBtn = $('tabPracticeBtn');
+    if (practiceTabBtn) {
+      practiceTabBtn.classList.toggle('hidden', activeVideoList.length === 0);
+    }
 
     if (!currentVid) {
       theaterCard.classList.add('hidden');
