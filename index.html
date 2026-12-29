@@ -108,9 +108,6 @@
             <button type="button" id="storyExitBtn" class="btn btn-outline btn-sm">← Doküman Moduna Dön</button>
             <span class="story-mode-badge">Animasyonlu Anlatım</span>
           </div>
-          <div class="story-topbar-right">
-            <button type="button" id="storySpeedBtn" class="btn btn-outline btn-sm" title="Daktilo hızını değiştir">Hız: Normal</button>
-          </div>
         </div>
 
         <div class="story-chapter-rail" id="storyChapterRail" aria-label="Bölüm Haritası"></div>
@@ -126,10 +123,10 @@
           </div>
 
           <div class="story-stage-grid">
-            <div class="story-text-col" id="storyTextBox" title="Yazıyı anında tamamlamak için tıkla">
+            <div class="story-text-col" id="storyTextBox">
               <h2 id="storySceneTitle">—</h2>
               <p class="story-lead" id="storyLeadText"></p>
-              <div class="story-skip-hint hidden" id="storySkipHint">Tıkla veya Space'e bas → anında tamamla</div>
+              <ul class="story-bullets" id="storyBullets"></ul>
             </div>
 
             <div class="story-visual-col">
@@ -142,8 +139,6 @@
                 <button type="button" id="storySimAutoBtn" class="wb-tool" title="Adımları otomatik ilerlet">Otomatik</button>
               </div>
             </div>
-
-            <ul class="story-bullets" id="storyBullets"></ul>
 
             <details class="story-pseudo-box hidden" id="storyPseudoBox">
               <summary id="storyPseudoSummary">Merak Edenler İçin: Algoritma &amp; Pseudocode</summary>

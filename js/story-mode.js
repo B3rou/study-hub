@@ -66,10 +66,6 @@ window.StudyStory = (() => {
     $('storyExitBtn')?.addEventListener('click', close);
     $('storyPrevBtn')?.addEventListener('click', prevStep);
     $('storyNextBtn')?.addEventListener('click', nextStep);
-    $('storySpeedBtn')?.addEventListener('click', cycleSpeed);
-    $('storyTextBox')?.addEventListener('click', () => {
-      if (isTyping) finishTypingImmediately();
-    });
 
     // Interactive simulation controls
     $('storySimPrevBtn')?.addEventListener('click', () => {
@@ -100,16 +96,13 @@ window.StudyStory = (() => {
         close();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        if (isTyping) finishTypingImmediately();
-        else nextStep();
+        nextStep();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         prevStep();
       } else if (e.key === ' ') {
         e.preventDefault();
-        if (isTyping) {
-          finishTypingImmediately();
-        } else if (simState.steps.length > 1 && simState.idx < simState.steps.length - 1) {
+        if (simState.steps.length > 1 && simState.idx < simState.steps.length - 1) {
           stopSimAuto();
           goSimStep(simState.idx + 1);
         } else {
@@ -399,8 +392,11 @@ window.StudyStory = (() => {
 
     const bulletsEl = $('storyBullets');
     bulletsEl.innerHTML = (scene.bullets || [])
-      .map((b, i) => `<li class="story-bullet-item" data-bidx="${i}">${b}</li>`)
+      .map((b, i) => `<li class="story-bullet-item visible" data-bidx="${i}">${b}</li>`)
       .join('');
+
+    const leadEl = $('storyLeadText');
+    if (leadEl) leadEl.textContent = scene.lead || '';
 
     // Initialize interactive step-by-step simulation at Step 1 (index 0)
     runVisual(scene.visual);
@@ -435,8 +431,6 @@ window.StudyStory = (() => {
       nextBtn.className = 'btn btn-primary';
       nextBtn.textContent = 'Sonraki Sahne →';
     }
-
-    startTypewriter(scene.lead || '');
   }
 
   function startTypewriter(text) {

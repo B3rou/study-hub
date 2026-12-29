@@ -2996,10 +2996,10 @@ body.wb-open .tour-help-fab {
   gap: 20px;
 }
 .story-text-col {
-  cursor: pointer;
+  cursor: default;
 }
 .story-text-col h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--text-main);
@@ -3007,10 +3007,9 @@ body.wb-open .tour-help-fab {
 }
 .story-lead {
   margin: 0 0 12px;
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.65;
-  color: var(--text-main);
-  min-height: 3.2em;
+  color: var(--text-secondary);
 }
 .story-lead.typing::after {
   content: '▍';
@@ -3042,12 +3041,11 @@ body.wb-open .tour-help-fab {
   border-radius: var(--radius);
   border-left: 3px solid var(--primary);
   background: var(--bg-subtle);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: var(--text-secondary);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: none;
 }
 .story-bullet-item strong {
   color: var(--text-main);
