@@ -24,6 +24,20 @@ window.BIL211_STORY = {
             '<strong>max(sol, sağ) nedir?</strong> Sol ve sağ yükseklikten <strong>büyük olanı</strong> seçmek (ör. sol 1, sağ 0 ise büyük olan 1 alınır → 1 + 1 = 2).',
             '<strong>BF(u) = h(sol) − h(sağ):</strong> (+) sol ağır, (−) sağ ağır · <strong>Inorder:</strong> Sol → Kök → Sağ (daima sıralı).'
           ],
+          pseudocode: {
+            title: 'Yükseklik h(u) ve Denge Faktörü BF(u) Hesabı',
+            code: `// YÜKSEKLİK HESAPLAMA (En alttan yukarı doğru çalışır)
+height(u):
+  if u == NULL:                     // Boş çocuk ucu her zaman 0'dır
+    return 0
+  return 1 + max(height(u.left),    // Sol ve sağdan BÜYÜK olanı al,
+                 height(u.right))   // üstüne kendisi için +1 ekle
+
+// DENGE FAKTÖRÜ (Balance Factor)
+BF(u):
+  if u == NULL: return 0
+  return height(u.left) - height(u.right)  // (+) sol ağır, (-) sağ ağır`
+          },
           visual: 'avl-prereq'
         },
         {
@@ -35,6 +49,16 @@ window.BIL211_STORY = {
             'İzin verilen değerler: <strong>{−1, 0, +1}</strong>',
             '|BF| > 1 olduğu an <strong>aşağıdan yukarı ilk bozulan düğümde</strong> rotasyon yapılır.'
           ],
+          pseudocode: {
+            title: 'Yukarı Doğru Denge Kontrolü',
+            code: `// Yeni düğüm eklendikten sonra yukarı çıkarken her düğümde:
+CheckBalance(u):
+  bf = height(u.left) - height(u.right)
+  if bf >= -1 and bf <= 1:          // -1, 0 veya +1 ise
+    return u                        // Sorun yok, bir üst ebeveyne çık ✓
+  else:                             // |bf| > 1 ise İLK KIRILMA BURADA!
+    return Rebalance(u)             // LL / RR / LR / RL rotasyonu uygula`
+          },
           visual: 'avl-bf'
         },
         {
@@ -191,6 +215,15 @@ if bf < -1 and bf(z.right) > 0:                 // Sağ ağır + sağ çocuk sol
             'Sol çocuk küçük, sağ çocuk büyük olur.',
             '<strong>Inorder (Sol → Kök → Sağ)</strong> sonucu küçükten büyüğe bozulmamalıdır.'
           ],
+          pseudocode: {
+            title: 'Inorder (Sol → Kök → Sağ) Gezinme Pseudocode',
+            code: `// INORDER SAĞLAMASI — BST / AVL'de her zaman küçükten büyüğe sıralı çıktı verir
+Inorder(u):
+  if u == NULL: return              // Boş uca gelince geri dön
+  Inorder(u.left)                   // 1) Önce en sola in (10)
+  print(u.key)                      // 2) Sonra kökü yaz (20)
+  Inorder(u.right)                  // 3) En son sağa in (30)`
+          },
           visual: 'avl-inorder'
         }
       ]
@@ -310,6 +343,22 @@ Trie_Search(root, word):
             'Test yöntemi: <strong>BFS</strong> ile katman katman 2 renge boya; komşuyla aynı renk çakışırsa Bipartite değildir.',
             'Euler = her <strong>kenardan</strong> 1 kez · Hamilton = her <strong>düğümden</strong> 1 kez.'
           ],
+          pseudocode: {
+            title: 'Bipartite (2-Renk BFS) Testi Pseudocode',
+            code: `// İKİ PARÇALI GRAF TESTİ (BFS ile 2 renge boyama)
+IsBipartite(G, start):
+  color[start] = 1                  // Başlangıca Renk 1 (Mavi) ver
+  Q.enqueue(start)
+  while Q is not empty:
+    u = Q.dequeue()
+    for each neighbor v of u:
+      if color[v] == 0:             // Komşu boyasızsa
+        color[v] = -color[u]        // zıt renge (-1 Turuncu) boya
+        Q.enqueue(v)
+      else if color[v] == color[u]: // Komşuyla AYNI renk çıktıysa → Tek çevrim var!
+        return false                // Bipartite DEĞİLDİR ✕
+  return true                       // Hiç çakışma çıkmadı → Bipartite ✓`
+          },
           visual: 'bipartite'
         },
         {
@@ -321,6 +370,22 @@ Trie_Search(root, word):
             '2) İlk düğüme <strong>Renk 1</strong> ver; sırayla ona <strong>komşu olmayanlara</strong> da Renk 1 ver.',
             '3) Boyanmamış en yüksek dereceli düğümle <strong>Renk 2</strong>\'ye geç ve bitene kadar tekrarla.'
           ],
+          pseudocode: {
+            title: 'Welch-Powell Renklendirme Pseudocode',
+            code: `// WELCH-POWELL GRAF RENKLENDİRME
+WelchPowell(G):
+  V_sorted = düğümleri deg(v) büyükten küçüğe sırala
+  c = 0                             // Kullanılan renk sayacı
+
+  for each u in V_sorted:
+    if color[u] == 0:               // u henüz boyanmadıysa yeni renk aç
+      c = c + 1
+      color[u] = c                  // u'yu c rengine boya
+      for each v in V_sorted:       // Listedeki diğer boyasız düğümlere bak:
+        if color[v] == 0 and v, c renkli hiçbir düğüme komşu değilse:
+          color[v] = c              // Aynı rengi v'ye de ver!
+  return c                          // Toplam renk sayısı`
+          },
           visual: 'welch-powell'
         }
       ]
@@ -468,6 +533,17 @@ Dijkstra(G, start):
             'Rota okumak için hedeften başlayıp <strong>prev[]</strong> dizisini geriye doğru takip et.',
             'Karmaşıklık: Matrisle <strong>O(V²)</strong> · Min-Heap ile <strong>O((V + E) log V)</strong>.'
           ],
+          pseudocode: {
+            title: 'prev[] ile En Kısa Rotayı Geri İzleme',
+            code: `// HEDEFTEN BAŞLANGICA ROTA OKUMA
+ReconstructPath(prev, target):
+  path = []
+  curr = target                     // Hedeften (D) başla
+  while curr != NULL:               // Başlangıca (A) varana kadar geri git
+    path.add(curr)                  // D → C → B → A
+    curr = prev[curr]               // Bir önceki düğüme zıpla
+  return reverse(path)              // Ters çevir → A → B → C → D ✓`
+          },
           visual: 'dijkstra-table'
         },
         {
@@ -512,6 +588,20 @@ Dijkstra(G, start):
             'Prim her adımda mevcut ağaçtan dışarıdaki düğümlere giden <strong>en küçük ağırlıklı</strong> kenarı alır.',
             'Yoğun graflarda çok etkilidir (<strong>O(V²)</strong> veya Min-Heap ile <strong>O(E log V)</strong>).'
           ],
+          pseudocode: {
+            title: 'Prim MST Algoritması Pseudocode',
+            code: `// PRIM MST — Yoğun graflarda ideal · O(V²) veya O(E log V)
+Prim(G, start):
+  inMST = { start }                 // 1) Tek bir başlangıç düğümüyle (A) başla
+  MST_edges = {}
+
+  while |inMST| < |V|:              // 2) Tüm V düğüm ağaca girene kadar dön
+    // inMST içinden dışarıdaki bir düğüme giden EN UCUZ kenarı bul
+    (u, v, w) = min weight edge where u in inMST and v not in inMST
+    inMST.add(v)                    // Yeni düğümü ağaca kat
+    MST_edges.add((u, v, w))        // Kenarı MST'ye ekle ✓
+  return MST_edges                  // Tam V - 1 kenar döner`
+          },
           visual: 'mst-prim'
         },
         {
@@ -583,6 +673,21 @@ Kruskal(G):
             '<strong>Open Addressing:</strong> Tabloda sonraki boş hücre aranır — Linear (h+i), Quadratic (h+i²), Double Hashing.',
             'Ortalama erişim <strong>O(1)</strong>; kötü hash / aşırı dolulukta en kötü durum <strong>O(n)</strong>.'
           ],
+          pseudocode: {
+            title: 'Hash Ekleme (Chaining vs Linear Probing)',
+            code: `// 1) SEPARATE CHAINING (Bağlı Liste ile Çakışma Çözümü)
+Hash_Insert_Chain(table, key, m):
+  idx = key mod m                   // Ör: 15 mod 7 = 1, 22 mod 7 = 1
+  table[idx].append(key)            // Aynı hücredeki bağlı listenin sonuna ekle ✓
+
+// 2) LINEAR PROBING (Açık Adresleme — Sonraki Boş Hücreyi Ara)
+Hash_Insert_Probe(table, key, m):
+  idx = key mod m
+  i = 0
+  while table[(idx + i) mod m] is not empty:  // Hücre doluysa (ÇAKIŞMA!)
+    i = i + 1                                 // Bir sonraki hücreye kay (+1)
+  table[(idx + i) mod m] = key                // İlk boş hücreye yerleştir ✓`
+          },
           visual: 'hash-anim'
         },
         {
@@ -594,6 +699,22 @@ Kruskal(G):
             'Dizi temsili: çocukları <strong>2i + 1</strong> ve <strong>2i + 2</strong>, ebeveyn <strong>⌊(i−1)/2⌋</strong>.',
             'Kullanım: <strong>Acil servis / CPU zamanlayıcı</strong>, Dijkstra ve Prim hızlandırma.'
           ],
+          pseudocode: {
+            title: 'Min-Heap Ekleme (Bubble-Up / Yukarı Süzme)',
+            code: `// MIN-HEAP EKLEME — Zaman: O(log n)
+MinHeap_Insert(H, val):
+  H.append(val)                     // 1) Yeni değeri (3) dizinin en sonuna koy
+  i = H.size - 1                    //    Yeni elemanın indeksi
+
+  // 2) Yukarı süzme (Bubble-Up): Ebeveynden küçük olduğu sürece yer değiştir!
+  while i > 0:
+    p = (i - 1) / 2                 // Ebeveyn indeksi
+    if H[i] < H[p]:                 // Çocuk ebeveynden küçükse (ör. 3 < 10)
+      swap(H[i], H[p])              // İkisini takas et
+      i = p                         // Yukarı çıktık, kontrole devam et
+    else:
+      break                         // Min-Heap şartı sağlandı, dur ✓`
+          },
           visual: 'heap-anim'
         },
         {

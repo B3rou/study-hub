@@ -3163,6 +3163,75 @@ body.wb-open .tour-help-fab {
 .sv-edge.active { stroke: var(--primary); stroke-width: 2.8; }
 .sv-edge.success { stroke: var(--success); stroke-width: 3; }
 .sv-edge.danger { stroke: var(--danger); stroke-width: 3; stroke-dasharray: 5 4; }
+.sv-edge.dashed { stroke: var(--text-muted); stroke-width: 1.6; stroke-dasharray: 4 4; opacity: 0.75; }
+
+.sv-null-rect {
+  fill: var(--bg-page);
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  transition: fill 0.3s, stroke 0.3s;
+}
+.sv-null-rect.warn { fill: var(--warn-soft); stroke: var(--warn); }
+.sv-null-rect.primary { fill: var(--primary-soft); stroke: var(--primary); }
+.sv-null-rect.success { fill: var(--success-soft); stroke: var(--success); }
+.sv-null-lbl {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* Pseudocode Variable Overlay (visible only when Pseudocode dropdown is open) */
+.sv-var-tag {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.sv-var-tag rect {
+  fill: #fef3c7;
+  stroke: #d97706;
+  stroke-width: 1.2;
+}
+.sv-var-tag text {
+  fill: #92400e;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+.story-visual-stage.pseudo-vars-on .sv-var-tag {
+  opacity: 1;
+}
+
+.sv-var-strip {
+  display: none;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 660px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.story-visual-stage.pseudo-vars-on .sv-var-strip {
+  display: block;
+}
+.sv-var-lbl {
+  color: #fcd34d;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.sv-var-strip code {
+  color: #93c5fd;
+  background: rgba(148, 163, 184, 0.14);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
 
 .sv-rot-arc {
   stroke: var(--primary);
