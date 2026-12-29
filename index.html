@@ -135,11 +135,16 @@
 
             <div class="story-visual-col">
               <div class="story-visual-head">
-                <span>Canlı Görsel</span>
-                <button type="button" id="storyReplayVisualBtn" class="wb-tool">↻ Tekrar Oynat</button>
+                <span>İnteraktif Simülasyon</span>
+                <span class="story-sim-step-badge" id="storySimStepBadge">Adım 1 / 1</span>
               </div>
               <div class="story-visual-stage" id="storyVisualStage"></div>
               <div class="story-visual-caption" id="storyVisualCaption"></div>
+              <div class="story-sim-controls" id="storySimControls">
+                <button type="button" id="storySimPrevBtn" class="wb-tool">◀ Önceki Adım</button>
+                <button type="button" id="storySimNextBtn" class="wb-tool story-sim-next">Sonraki Adım ▶</button>
+                <button type="button" id="storySimAutoBtn" class="wb-tool" title="Adımları otomatik ilerlet">▶ Otomatik</button>
+              </div>
             </div>
           </div>
 

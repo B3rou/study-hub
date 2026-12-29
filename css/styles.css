@@ -3089,11 +3089,50 @@ body.wb-open .tour-help-fab {
 }
 .story-visual-caption {
   margin-top: 8px;
-  font-size: 0.82rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  line-height: 1.45;
+  color: var(--text-main);
   text-align: center;
-  min-height: 1.4em;
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.story-sim-step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.story-sim-controls {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.story-sim-controls .story-sim-next {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.story-sim-controls .story-sim-next:hover:not(:disabled) {
+  filter: brightness(1.08);
+  color: #fff;
+}
+.story-sim-controls .wb-tool.is-playing {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
 }
 
 /* SVG Animated Visual Primitives */
