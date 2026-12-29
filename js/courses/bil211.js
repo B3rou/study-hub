@@ -243,7 +243,8 @@ AVL_Insert(node, key):
             <p><strong>Basitçe nedir &amp; ne işe yarar?</strong> <strong>Red-Black</strong>, düğümleri Kırmızı/Siyah boyayarak yaklaşık denge kuran ağaçtır; çok sık ekleme/silme yapılan sistemlerde (Java TreeMap, C++ map) AVL'den daha az rotasyonla hızlı ($O(\\log n)$) çalışır. <strong>Trie</strong> ise kelimeleri harf harf dallandırır; otomatik tamamlama (autocomplete) ve sözlüklerde kelime sayısından bağımsız $O(L)$ hızında arama yapar.</p>
             <h4>1. Red-Black &amp; 2-3 Ağacı</h4>
             <div class="formula-box formula-stack">
-              <div><strong>Red-Black 5 Kural:</strong> (1) Kırmızı/Siyah · (2) Kök Siyah · (3) NULL Siyah · (4) <strong>İki Kırmızı art arda olamaz</strong> · (5) Her yaprağa <strong>Siyah sayısı eşit</strong>.</div>
+              <div><strong>Neye göre boyanır?</strong> İlk eklenen kök <strong>Siyah</strong> olur; sonraki her yeni düğüm <strong>Kırmızı</strong> doğar. Sadece iki Kırmızı üst üste gelirse düzeltilir: Amca Kırmızıysa <strong>sadece boya</strong> (Baba+Amca Siyah), Amca Siyah/NIL ise <strong>rotasyon + boya</strong>!</div>
+              <div><strong>Red-Black 5 Kural:</strong> (1) Kırmızı/Siyah · (2) Kök Siyah · (3) Boş uçlar (NIL) Siyah · (4) <strong>İki Kırmızı art arda olamaz</strong> (iki Siyah serbest!) · (5) Kökten en alttaki her NIL çıkışına <strong>Siyah sayısı eşit</strong> (en uzun yol ≤ 2 × en kısa yol).</div>
               <div><strong>AVL vs Red-Black:</strong> AVL katı dengeli (hızlı arama) · Red-Black gevşek dengeli (az rotasyon, hızlı ekleme/silme).</div>
               <div><strong>2-3 Ağacı:</strong> Her düğümde 1 veya 2 anahtar (2–3 çocuk); tüm yapraklar aynı derinlikte.</div>
             </div>

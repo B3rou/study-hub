@@ -249,42 +249,61 @@ Inorder(u):
       ],
       scenes: [
         {
-          tag: 'Önbilgi · Yapıtaşı',
-          title: 'NIL Yaprak, Siyah Yükseklik & Önek Nedir?',
-          lead: 'Red-Black ve Trie kurallarında geçen 3 terimi tek bakışta öğrenelim ki kurallar havada kalmasın.',
+          tag: 'Red-Black 1/3 · Renkler',
+          title: 'Neye Göre Kırmızı, Neye Göre Siyah Boyuyoruz?',
+          lead: 'Sıfırdan kuralım: Yeni eklenen HER düğüm KIRMIZI doğar (çünkü Kırmızı eklemek Siyah sayısını bozmaz). Sadece iki Kırmızı üst üste gelirse düzeltme yaparız; ilk eklenen kök ise daima SİYAHTIR.',
           bullets: [
-            '<strong>NIL (NULL) Yaprak:</strong> Düğümlerin boş çocuk uçlarıdır; Red-Black kurallarında <strong>Siyah</strong> kabul edilir.',
-            '<strong>Siyah Yükseklik:</strong> Kökten herhangi bir NIL ucuna inerken geçilen <strong>Siyah düğüm sayısı</strong>dır.',
-            '<strong>Önek (Prefix):</strong> Bir kelimenin başlangıç harfleridir (ör. <em>"al"</em>, <em>"ali"</em> kelimesinin önekidir).'
+            '<strong>1) Kök:</strong> Ağaç boşsa ilk düğüm mecbur <strong>Siyah</strong> olur.',
+            '<strong>2) Yeni düğüm:</strong> Her zaman <strong>Kırmızı</strong> eklenir. Babası Siyahsa sorun yok, biter!',
+            '<strong>3) İki Kırmızı üst üste gelirse:</strong> Amca (babanın kardeşi) Kırmızıysa <strong>rotasyon yapmadan</strong> Baba + Amca Siyah yapılır!'
           ],
-          visual: 'rb-trie-prereq'
+          pseudocode: {
+            title: 'Red-Black Ekleme (Renk Verme & Amca Kuralı)',
+            code: `// RED-BLACK EKLEME MANTIĞI (Sıfırdan)
+RB_Insert(root, x):
+  1) Normal BST gibi x'i yaprağa ekle
+  2) x.color = KIRMIZI              // HER yeni düğüm Kırmızı doğar!
+     if x == root: x.color = SİYAH  // Kökse mecbur Siyah yap, bitti
+
+  // Sadece x ve babası İKİSİ DE KIRMIZI ise düzeltme gerekir:
+  while x.parent.color == KIRMIZI:
+    if amca.color == KIRMIZI:       // DURUM A: Amca Kırmızı → Sadece Boya!
+      baba.color = SİYAH
+      amca.color = SİYAH
+      dede.color = KIRMIZI          // (Dede kökse sonda tekrar Siyah yapılır)
+    else:                           // DURUM B: Amca Siyah/NIL → Rotasyon + Boya!
+      AVL gibi dön (LL/RR/LR/RL)
+      yeni_tepe.color = SİYAH
+      çocukları.color = KIRMIZI`
+          },
+          visual: 'rb-build'
         },
         {
-          tag: 'Red-Black Ağacı',
-          title: 'Red-Black Nedir, Ne İşe Yarar?',
-          lead: 'Basitçe: AVL gibi kendi kendini dengeleyen ikili arama ağacıdır, ama katı yükseklik hesabı yerine düğümleri Kırmızı/Siyah boyayarak yaklaşık denge kurar. Kullanım amacı: Çok sık ekleme/silme yapılan sistemlerde (Java TreeMap, C++ map) AVL\'den daha az rotasyonla hızlı (O(log n)) çalışmaktır.',
+          tag: 'Red-Black 2/3 · Amca Siyah',
+          title: 'Amca Boş (NIL) veya Siyahsa: Rotasyon + Boya',
+          lead: 'İki Kırmızı üst üste geldiğinde Amca Kırmızı değilse (Siyahsa veya hiç yoksa = NIL), sadece boyamak yetmez. AVL gibi tek/çift rotasyon yapıp yeni tepeyi Siyah, iki çocuğunu Kırmızı boyarız.',
           bullets: [
-            '1) Her düğüm Kırmızı veya Siyah · 2) <strong>Kök daima Siyah</strong> · 3) NULL yapraklar Siyah.',
-            '4) <strong>Art arda iki Kırmızı düğüm olamaz</strong> (Kırmızı\'nın çocukları Siyah olmalı).',
-            '5) Kökten herhangi bir yaprağa giden her yolda <strong>Siyah düğüm sayısı eşittir</strong>.'
+            'Boş çocuk uçları (<strong>NIL</strong>) her zaman <strong>Siyah</strong> sayılır.',
+            'Amca Siyah/NIL ise: AVL\'deki gibi dön → yeni tepe <strong>Siyah</strong>, iki çocuğu <strong>Kırmızı</strong>.',
+            'Böylece hem iki Kırmızı düzelir hem de tüm yollardaki Siyah sayısı bozulmaz ✓'
           ],
-          visual: 'rb-rules'
+          visual: 'rb-rotate'
         },
         {
-          tag: 'Büyük Örnek · h=4',
-          title: 'Dallı Red-Black (h=4) & Kritik Edge Case\'ler',
-          lead: 'Siyah olmak için çocuksuz olmak GEREKMEZ! Siyah üst üste gelebilir, tek çocuklu düğümün boş ucu NIL sayılır ve uzun dal (4 düğüm) ile kısa dal (2 düğüm) aynı siyah sayısını tutar.',
+          tag: 'Red-Black 3/3 · Kıyaslama',
+          title: 'Siyahları Neye Göre Sayıp Kıyaslıyoruz?',
+          lead: 'Aynı derinlikte değil! Kökten başlayıp en alttaki HER boş çıkışa (NIL) inen tam yolları birbirleriyle kıyaslıyoruz. Uzunlukları farklı olabilir (ör. 4 düğüm vs 2 düğüm) ama her yoldaki SİYAH sayısı aynı olmak zorunda.',
           bullets: [
-            '<strong>Edge Case 1 (Siyah–Siyah):</strong> 40(S) → 60(S) gibi <strong>art arda iki Siyah serbesttir</strong>; yasak olan sadece iki Kırmızıdır.',
-            '<strong>Edge Case 2 (Tek çocuklu düğüm):</strong> 60\'ın sol çocuğu yok → o boş uç da bir <strong>NIL yapraktır</strong> ve siyah sayısı eşit olmalıdır!',
-            '<strong>Edge Case 3 (Neden en fazla 2 katı?):</strong> Sol dal 4 düğüm (S–K–S–K), sağ dal 2 düğüm (S–S); ikisinde de <strong>2 Siyah</strong> var!'
+            '<strong>Neden bu kural var?</strong> İki Kırmızı üst üste gelemediği için, 2 Siyahlı bir yola araya en fazla 2 Kırmızı girebilir (en fazla 4 düğüm).',
+            '<strong>Sonuç:</strong> En uzun yol, en kısa yolun <strong>asla 2 katını geçemez</strong> → ağaç hep O(log n) dengede kalır!',
+            '<strong>Dikkat:</strong> İki Siyah üst üste gelebilir (40→60 serbest); tek çocuklu düğümün boş ucu da bir NIL çıkışıdır.'
           ],
-          visual: 'rb-big'
+          visual: 'rb-paths'
         },
         {
           tag: 'Karşılaştırma',
           title: 'AVL vs Red-Black & 2-3 Ağacı',
-          lead: 'Sınavda sıkça bu iki dengeli ağacın ne zaman tercih edileceği sorulur. Cevap okuma/yazma oranına bağlıdır.',
+          lead: 'Az önce gördün: Red-Black çoğu eklemede sadece renk değiştirerek (rotasyonsuz) dengeyi koruyor. Bu yüzden okuma/yazma dengesine göre seçim yapılır.',
           bullets: [
             '<strong>AVL:</strong> Daha katı dengeli, daha sığ → <strong>Arama / okuma yoğun</strong> sistemlerde hızlı.',
             '<strong>Red-Black:</strong> Gevşek dengeli, daha az rotasyon → <strong>Sık ekleme / silme</strong> yapılan yapılarda hızlı.',

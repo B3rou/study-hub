@@ -180,7 +180,7 @@ window.StudyStory = (() => {
   function highlightPseudo(code) {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const kwRe = /\b(if|else|and|or|not|for|each|in|while|repeat|times|return|break|new|true|false|NULL|INFINITY|is|empty|char|edge|neighbor|of)\b/g;
-    const fnRe = /\b(RightRotate|LeftRotate|LR_Fix|RL_Fix|CheckBalance|Rebalance|height|BF|Inorder|Trie_Insert|Trie_Search|TrieNode|IsBipartite|WelchPowell|BFS|DFS|Dijkstra|ReconstructPath|reverse|Prim|Kruskal|Hash_Insert_Chain|Hash_Insert_Probe|MinHeap_Insert|swap|append|findSet|unionSet|enqueue|dequeue|print|weight|max|h|bf)\b(?=\s*\()/g;
+    const fnRe = /\b(RightRotate|LeftRotate|LR_Fix|RL_Fix|RB_Insert|CheckBalance|Rebalance|height|BF|Inorder|Trie_Insert|Trie_Search|TrieNode|IsBipartite|WelchPowell|BFS|DFS|Dijkstra|ReconstructPath|reverse|Prim|Kruskal|Hash_Insert_Chain|Hash_Insert_Probe|MinHeap_Insert|swap|append|findSet|unionSet|enqueue|dequeue|print|weight|max|h|bf)\b(?=\s*\()/g;
     const numRe = /\b(-?\d+)\b/g;
 
     return String(code)
@@ -1178,11 +1178,176 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 8b. RED-BLACK BIG EXAMPLE (h=4, Siyah-Siyah, 1-child NIL, 4-node vs 2-node!) ---------------- */
-      case 'rb-big': {
+      /* ---------------- 8a. RED-BLACK FROM SCRATCH (20 → 10 → 30 → 5 + Recolor!) ---------------- */
+      case 'rb-build': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 460 225" role="img">
+            <line id="rbe1" x1="230" y1="46" x2="145" y2="114" class="sv-edge"/>
+            <line id="rbe2" x1="230" y1="46" x2="315" y2="114" class="sv-edge"/>
+            <line id="rbe3" x1="145" y1="114" x2="90" y2="182" class="sv-edge"/>
+
+            <g id="rbg20" transform="translate(230,46)">
+              <circle id="rbc20" r="20" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">20</text>
+              <text id="rbl20" y="-26" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g id="rbg10" transform="translate(145,114)">
+              <circle id="rbc10" r="20" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">10</text>
+              <text id="rbl10" x="-64" y="4" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g id="rbg30" transform="translate(315,114)">
+              <circle id="rbc30" r="20" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">30</text>
+              <text id="rbl30" x="64" y="4" text-anchor="middle" class="sv-callout"></text>
+            </g>
+            <g id="rbg5" transform="translate(90,182)">
+              <circle id="rbc5" r="19" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">5</text>
+              <text id="rbl5" y="32" text-anchor="middle" class="sv-callout"></text>
+            </g>
+          </svg>
+          <div class="sv-struct-bar" id="rbBuildBar"></div>
+        `;
+        const BLACK = { fill: '#1e293b', stroke: '#94a3b8' };
+        const RED = { fill: '#dc2626', stroke: '#fca5a5' };
+        setupSim(
+          [
+            {
+              show: ['20'], edges: [], c: { 20: BLACK }, lbl: { 20: 'İlk düğüm → Kök = SİYAH' },
+              bar: 'Adım 1: 20 eklendi (Kök daima Siyah olur)',
+              vars: '<code>x = 20 (root)</code> → <code>x.color = SİYAH</code>',
+              cap: '1) Boş ağaca <strong>20</strong> ekledik. İlk düğüm (kök) her zaman <strong>Siyah</strong> boyanır.'
+            },
+            {
+              show: ['20', '10'], edges: ['rbe1'], c: { 20: BLACK, 10: RED }, lbl: { 20: 'Baba = Siyah', 10: 'Yeni → KIRMIZI ✓' },
+              bar: 'Adım 2: 10 Kırmızı doğdu → Babası (20) Siyah → Sorun yok ✓',
+              vars: '<code>x = 10</code> → <code>KIRMIZI</code> · <code>parent(20) == SİYAH</code> → bitti ✓',
+              cap: '2) <strong>10</strong> ekledik: Her yeni düğüm <strong>Kırmızı</strong> doğar (Siyah sayısını bozmamak için!). Babası 20 Siyah → <strong>Sorun yok ✓</strong>'
+            },
+            {
+              show: ['20', '10', '30'], edges: ['rbe1', 'rbe2'], c: { 20: BLACK, 10: RED, 30: RED }, lbl: { 20: 'Siyah', 10: 'Kırmızı', 30: 'Yeni → KIRMIZI ✓' },
+              bar: 'Adım 3: 30 Kırmızı doğdu → Babası (20) Siyah → Sorun yok ✓',
+              vars: '<code>x = 30</code> → <code>KIRMIZI</code> · <code>parent(20) == SİYAH</code> → bitti ✓',
+              cap: '3) <strong>30</strong> ekledik: Yine <strong>Kırmızı</strong> doğdu. Babası 20 Siyah olduğu için hiç kural bozulmadı ✓'
+            },
+            {
+              show: ['20', '10', '30', '5'], edges: ['rbe1', 'rbe2', 'rbe3'], badEdge: 'rbe3',
+              c: { 20: BLACK, 10: RED, 30: RED, 5: RED }, lbl: { 20: 'Dede', 10: 'Baba (Kırmızı!)', 30: 'Amca (Kırmızı!)', 5: 'Yeni (Kırmızı!) ✕' },
+              bar: 'HATA ✕: 5 (Kırmızı) + Babası 10 (Kırmızı) üst üste geldi! Amcaya (30) bak!',
+              vars: '<code>x=5 (K)</code> + <code>baba=10 (K)</code> → ÇAKIŞMA! <code>amca=30 (KIRMIZI)</code>',
+              cap: '4) <strong>5</strong> ekledik (Kırmızı doğdu). AMA babası <strong>10 da Kırmızı!</strong> İki Kırmızı üst üste yasak → hemen <strong>Amcaya (30)</strong> baktık: Amca Kırmızı!'
+            },
+            {
+              show: ['20', '10', '30', '5'], edges: ['rbe1', 'rbe2', 'rbe3'],
+              c: { 20: BLACK, 10: BLACK, 30: BLACK, 5: RED }, lbl: { 20: 'Dede (Kök → Siyah)', 10: 'SİYAH oldu ✓', 30: 'SİYAH oldu ✓', 5: 'Kırmızı ✓' },
+              bar: 'DÜZELDİ ✓: Amca Kırmızı olduğu için ROTASYON YOK — sadece Baba + Amca Siyah boyandı!',
+              vars: '<code>baba(10)=SİYAH</code> · <code>amca(30)=SİYAH</code> · <code>root(20)=SİYAH</code> ✓',
+              cap: '5) <strong>Çözüm (Recolor):</strong> Baba (10) ve Amca (30) <strong>Siyah</strong> yapıldı, kök (20) Siyah kaldı. <strong>Tek bir rotasyon bile yapmadan düzeldi ✓</strong>'
+            }
+          ],
+          (s) => {
+            ['20', '10', '30', '5'].forEach((id) => {
+              const g = stage.querySelector('#rbg' + id);
+              g.style.opacity = s.show.includes(id) ? '1' : '0';
+              const col = s.c[id];
+              if (col) {
+                const ci = stage.querySelector('#rbc' + id);
+                ci.setAttribute('fill', col.fill);
+                ci.setAttribute('stroke', col.stroke);
+              }
+              stage.querySelector('#rbl' + id).textContent = s.lbl[id] || '';
+            });
+            ['rbe1', 'rbe2', 'rbe3'].forEach((e) => {
+              const el = stage.querySelector('#' + e);
+              el.style.opacity = s.edges.includes(e) ? '1' : '0';
+              el.setAttribute('class', e === s.badEdge ? 'sv-edge danger' : 'sv-edge');
+            });
+            stage.querySelector('#rbBuildBar').textContent = s.bar;
+          }
+        );
+        break;
+      }
+
+      /* ---------------- 8b. RED-BLACK ROTATE + RECOLOR (When Uncle is NIL/Black) ---------------- */
+      case 'rb-rotate': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 460 225" role="img">
+            <g class="sv-edges"></g>
+            <g class="sv-overlay"></g>
+            <g class="sv-nodes">
+              <g id="rrg30" class="sv-node" style="transform:translate(270px,46px)"><circle id="rrc30" r="20" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">30</text><text id="rrl30" y="-26" text-anchor="middle" class="sv-callout"></text></g>
+              <g id="rrg20" class="sv-node" style="transform:translate(190px,112px)"><circle id="rrc20" r="20" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">20</text><text id="rrl20" x="-58" y="4" text-anchor="middle" class="sv-callout"></text></g>
+              <g id="rrg10" class="sv-node" style="transform:translate(115px,178px)"><circle id="rrc10" r="20" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">10</text><text id="rrl10" y="32" text-anchor="middle" class="sv-callout"></text></g>
+              <g id="rrgNil" class="sv-node" style="transform:translate(345px,112px)"><rect x="-26" y="-12" width="52" height="24" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-dasharray="3 3"/><text y="4" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="700">NIL (S)</text><text id="rrlNil" y="27" text-anchor="middle" class="sv-callout"></text></g>
+            </g>
+          </svg>
+        `;
+        const gEdges = stage.querySelector('.sv-edges');
+        const gOver = stage.querySelector('.sv-overlay');
+        const BLACK = { fill: '#1e293b', stroke: '#94a3b8' };
+        const RED = { fill: '#dc2626', stroke: '#fca5a5' };
+        setupSim(
+          [
+            {
+              pos: { 30: [270, 46], 20: [190, 112], 10: [115, 178], Nil: [345, 112] },
+              col: { 30: BLACK, 20: RED, 10: RED }, showNil: true,
+              edges: [[270, 46, 190, 112, ''], [190, 112, 115, 178, 'danger'], [270, 46, 345, 112, 'dashed']],
+              lbl: { 30: 'Dede (Siyah)', 20: 'Baba (K!)', 10: 'Yeni (K!) ✕', Nil: 'Amca = SİYAH (NIL)' },
+              overlay: '',
+              cap: '1) <strong>10</strong> Kırmızı doğdu → Babası <strong>20</strong> de Kırmızı (HATA ✕)! Amcaya (30\'un sağı) baktık: boş yani <strong>NIL (Siyah)</strong>.'
+            },
+            {
+              pos: { 30: [270, 46], 20: [190, 112], 10: [115, 178], Nil: [345, 112] },
+              col: { 30: BLACK, 20: RED, 10: RED }, showNil: true,
+              edges: [[270, 46, 190, 112, 'active'], [190, 112, 115, 178, 'active'], [270, 46, 345, 112, 'dashed']],
+              lbl: { 30: 'RightRotate(30)', 20: 'Tepeye çık', 10: '', Nil: '' },
+              overlay: '<path class="sv-rot-arc" d="M 205 56 Q 260 18 308 78" fill="none"/><polygon points="312,84 301,78 310,71" fill="var(--primary)"/>',
+              cap: '2) Amca Siyah/NIL olduğu için <strong>sadece boyama yetmez</strong> → AVL\'deki gibi <strong>RightRotate(30)</strong> yapacağız!'
+            },
+            {
+              pos: { 20: [230, 56], 10: [140, 152], 30: [320, 152], Nil: [380, 205] },
+              col: { 20: RED, 10: RED, 30: BLACK }, showNil: false,
+              edges: [[230, 56, 140, 152, 'active'], [230, 56, 320, 152, 'active']],
+              lbl: { 20: 'Şimdi boya → SİYAH!', 10: 'Kırmızı', 30: 'Şimdi boya → KIRMIZI!' },
+              overlay: '',
+              cap: '3) Döndükten sonra 20 tepeye çıktı, 30 sağa indi. Şimdi son hamle: <strong>Yeni tepe Siyah, iki çocuğu Kırmızı</strong>!'
+            },
+            {
+              pos: { 20: [230, 56], 10: [140, 152], 30: [320, 152], Nil: [380, 205] },
+              col: { 20: BLACK, 10: RED, 30: RED }, showNil: false,
+              edges: [[230, 56, 140, 152, 'success'], [230, 56, 320, 152, 'success']],
+              lbl: { 20: 'Siyah ✓', 10: 'Kırmızı ✓', 30: 'Kırmızı ✓' },
+              overlay: '',
+              cap: '4) Tamam! Art arda 2 Kırmızı yok, her yolda 1 Siyah (20) var → <strong>Tertemiz dengeli Red-Black ✓</strong>'
+            }
+          ],
+          (s) => {
+            ['30', '20', '10', 'Nil'].forEach((k) => {
+              const g = stage.querySelector('#rrg' + k);
+              const [x, y] = s.pos[k];
+              g.style.transform = `translate(${x}px, ${y}px)`;
+              if (k === 'Nil') g.style.opacity = s.showNil ? '1' : '0';
+              if (s.col[k]) {
+                const ci = stage.querySelector('#rrc' + k);
+                ci.setAttribute('fill', s.col[k].fill);
+                ci.setAttribute('stroke', s.col[k].stroke);
+              }
+              stage.querySelector('#rrl' + k).textContent = s.lbl[k] || '';
+            });
+            gEdges.innerHTML = s.edges
+              .map(([x1, y1, x2, y2, cls]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="sv-edge ${cls}"/>`)
+              .join('');
+            gOver.innerHTML = s.overlay || '';
+          }
+        );
+        break;
+      }
+
+      /* ---------------- 8c. RED-BLACK PATH COMPARISON (Why Long=4 & Short=2 Both Have 2 Blacks!) ---------------- */
+      case 'rb-paths': {
         stage.innerHTML = `
           <svg class="sv-svg" viewBox="0 0 460 250" role="img">
-            <!-- Edges -->
             <line id="rbb-1" x1="250" y1="32" x2="150" y2="86" class="sv-edge"/>
             <line id="rbb-2" x1="250" y1="32" x2="350" y2="86" class="sv-edge"/>
             <line id="rbb-3" x1="150" y1="86" x2="90" y2="142" class="sv-edge"/>
@@ -1192,7 +1357,6 @@ window.StudyStory = (() => {
             <line id="rbb-7" x1="350" y1="86" x2="305" y2="142" class="sv-edge dashed"/>
             <line id="rbb-8" x1="350" y1="86" x2="395" y2="142" class="sv-edge"/>
 
-            <!-- Nodes -->
             <g transform="translate(250,32)"><circle id="rbn40" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">40</text><text id="rbl40" y="-23" text-anchor="middle" class="sv-callout"></text></g>
             <g transform="translate(150,86)"><circle id="rbn20" r="18" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">20</text><text id="rbl20" x="-52" y="4" text-anchor="middle" class="sv-callout"></text></g>
             <g transform="translate(350,86)"><circle id="rbn60" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">60</text><text id="rbl60" x="58" y="4" text-anchor="middle" class="sv-callout"></text></g>
@@ -1208,28 +1372,28 @@ window.StudyStory = (() => {
         setupSim(
           [
             {
-              hi: ['#rbn40', '#rbn60'], edges: ['#rbb-2'], eCls: 'success',
-              lbl: { 40: 'Siyah', 60: 'Siyah (Serbest!)' },
-              bar: 'Edge Case 1: Siyah → Siyah üst üste gelebilir! Çocuksuz olmak şart DEĞİL.',
-              cap: '1) <strong>40 (Siyah) → 60 (Siyah)</strong>: Siyah düğümün çocuğu olabilir ve <strong>iki Siyah üst üste gelebilir ✓</strong> (yasak olan sadece iki Kırmızı!).'
-            },
-            {
-              hi: ['#rbn40', '#rbn60'], edges: ['#rbb-2', '#rbb-7'], eCls: 'active',
-              lbl: { 40: '+1', 60: '+1', Nil60: 'Tek boş uç = NIL!' },
-              bar: 'Edge Case 2 (Kısa Yol — 2 düğüm): 40(S) → 60(S) → NIL = 2 Siyah ✓',
-              cap: '2) <strong>60</strong>\'ın sağında 70 var ama <strong>solu boş</strong> → o tek boş uç bir <strong>NIL</strong> sayılır! Bu kısa yol (40→60→NIL) = <strong>2 Siyah ✓</strong>'
+              hi: ['#rbn40', '#rbn5', '#rbn60'], edges: ['#rbb-1', '#rbb-3', '#rbb-5', '#rbb-2', '#rbb-7'], eCls: 'active',
+              lbl: { 5: 'Derinlik = 4', Nil60: 'Derinlik = 2' },
+              bar: 'Soru: Sol yol 4 düğüm uzun, Sağ yol 2 düğüm kısa! Bu ağaç dengeli mi?',
+              cap: '1) Kıyaslama <strong>derinliğe göre DEĞİL</strong>: Sol yol 4 düğüm, sağ yol 2 düğüm! Biz <strong>kökten en alttaki HER NIL çıkışına</strong> giden yollardaki <strong>Siyah sayısını</strong> kıyaslıyoruz.'
             },
             {
               hi: ['#rbn40', '#rbn20', '#rbn10', '#rbn5'], edges: ['#rbb-1', '#rbb-3', '#rbb-5'], eCls: 'success',
               lbl: { 40: '+1 (S)', 20: '+0 (K)', 10: '+1 (S)', 5: '+0 (K)' },
-              bar: 'Edge Case 3 (En Uzun Yol — 4 düğüm): 40(+1) → 20(+0) → 10(+1) → 5(+0) = 2 Siyah ✓',
-              cap: '3) En uzun sol dal (<strong>h=4</strong>: 40→20→10→5): Kırmızılar (+0) sayılmaz → <strong>1 + 0 + 1 + 0 = 2 Siyah ✓</strong>'
+              bar: 'En Uzun Yol (4 düğüm): 40(+1) → 20(+0) → 10(+1) → 5(+0) = 2 SİYAH ✓',
+              cap: '2) <strong>En Uzun Sol Yolu</strong> saydık: Kırmızılar (+0) sayılmaz → <strong>1 + 0 + 1 + 0 = 2 Siyah</strong>!'
             },
             {
-              hi: ['#rbn40', '#rbn20', '#rbn30', '#rbn60', '#rbn70'], edges: ['#rbb-1', '#rbb-4', '#rbb-2', '#rbb-8'], eCls: 'success',
-              lbl: { 40: 'Tüm yollar = 2 ✓', 30: '2 Siyah ✓', 70: '2 Siyah ✓' },
-              bar: 'SONUÇ: En uzun dal (4) = 2 × En kısa dal (2), ama HER yolda tam 2 Siyah var ✓',
-              cap: '4) <strong>40→20→30</strong> (2 Siyah), <strong>40→60→70</strong> (2 Siyah) — tüm yollar eşit, en uzun yol en kısanın en fazla 2 katı ✓'
+              hi: ['#rbn40', '#rbn60'], edges: ['#rbb-2', '#rbb-7'], eCls: 'success',
+              lbl: { 40: '+1 (S)', 60: '+1 (S, üst üste serbest!)', Nil60: 'Boş uç = NIL' },
+              bar: 'En Kısa Yol (2 düğüm): 40(+1) → 60(+1) → NIL = 2 SİYAH ✓',
+              cap: '3) <strong>En Kısa Sağ Yolu</strong> saydık: 40(S) → 60(S) → boş sol uç (NIL). İki Siyah üst üste serbest! Toplam = <strong>2 Siyah</strong>!'
+            },
+            {
+              hi: ['#rbn40', '#rbn20', '#rbn10', '#rbn5', '#rbn60'], edges: ['#rbb-1', '#rbb-3', '#rbb-5', '#rbb-2', '#rbb-7'], eCls: 'success',
+              lbl: { 40: '2 = 2 ✓', 5: 'Max 4 düğüm', Nil60: 'Min 2 düğüm' },
+              bar: 'SIRRI BU: 2 Siyahlı yola en fazla 2 Kırmızı sığar ⇒ En uzun (4) ≤ 2 × En kısa (2) ✓',
+              cap: '4) <strong>İşte bütün mantık:</strong> İki Kırmızı yan yana gelemediği için 2 Siyahlı bir yol en fazla 4 düğüm uzayabilir → <strong>en uzun yol en kısanın asla 2 katını geçmez ✓</strong>'
             }
           ],
           (s) => {
