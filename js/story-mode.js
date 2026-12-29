@@ -1551,6 +1551,48 @@ window.StudyStory = (() => {
         break;
       }
 
+      /* ---------------- 9b. 2-3 TREE SPLIT SIMULATION ---------------- */
+      case 'tree-23': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 440 195" role="img">
+            <g id="t23-s1">
+              <rect x="170" y="72" width="100" height="36" rx="8" class="sv-null-rect" style="stroke-dasharray:none;stroke:var(--primary);fill:var(--primary-soft)"/>
+              <text x="220" y="95" text-anchor="middle" class="sv-label">10  |  20</text>
+              <text x="220" y="58" text-anchor="middle" class="sv-callout">3-Düğüm (2 anahtar)</text>
+            </g>
+            <g id="t23-s2" style="opacity:0">
+              <rect x="145" y="72" width="150" height="36" rx="8" class="sv-null-rect" style="stroke-dasharray:none;stroke:var(--danger);fill:var(--danger-soft)"/>
+              <text x="220" y="95" text-anchor="middle" class="sv-label">10  |  20  |  30</text>
+              <text x="220" y="58" text-anchor="middle" class="sv-callout" style="fill:var(--danger)">TAŞTI! Ortanca 20 yukarı çıkar ↑</text>
+            </g>
+            <g id="t23-s3" style="opacity:0">
+              <line x1="220" y1="68" x2="145" y2="142" class="sv-edge success"/>
+              <line x1="220" y1="68" x2="295" y2="142" class="sv-edge success"/>
+              <rect x="190" y="36" width="60" height="34" rx="8" class="sv-null-rect" style="stroke-dasharray:none;stroke:var(--success);fill:var(--success-soft)"/>
+              <text x="220" y="58" text-anchor="middle" class="sv-label">20</text>
+              <rect x="115" y="136" width="60" height="34" rx="8" class="sv-null-rect" style="stroke-dasharray:none;stroke:var(--primary);fill:var(--bg-page)"/>
+              <text x="145" y="158" text-anchor="middle" class="sv-label">10</text>
+              <rect x="265" y="136" width="60" height="34" rx="8" class="sv-null-rect" style="stroke-dasharray:none;stroke:var(--primary);fill:var(--bg-page)"/>
+              <text x="295" y="158" text-anchor="middle" class="sv-label">30</text>
+              <text x="220" y="24" text-anchor="middle" class="sv-callout" style="fill:var(--success)">Tüm yapraklar aynı seviyede ✓</text>
+            </g>
+          </svg>
+        `;
+        setupSim(
+          [
+            { a: 1, b: 0, c: 0, cap: '1) Bir düğüm en fazla 2 anahtar (10 | 20) tutabilir — buna <strong>3-Düğüm</strong> denir.' },
+            { a: 0, b: 1, c: 0, cap: '2) <strong>30</strong> eklenince düğüm 3 anahtara ulaşıp <strong>taşar (10 | 20 | 30)</strong>!' },
+            { a: 0, b: 0, c: 1, cap: '3) <strong>Bölünme (Split):</strong> Ortanca <strong>20 yukarı</strong> yeni kök olur; 10 ve 30 eşit derinlikte iki yaprak olur ✓' }
+          ],
+          (s) => {
+            stage.querySelector('#t23-s1').style.opacity = s.a;
+            stage.querySelector('#t23-s2').style.opacity = s.b;
+            stage.querySelector('#t23-s3').style.opacity = s.c;
+          }
+        );
+        break;
+      }
+
       /* ---------------- 10. TRIE BUILD (Word-by-Word Interactive + Live Status Bar) ---------------- */
       case 'trie-build': {
         stage.innerHTML = `
@@ -1698,6 +1740,50 @@ window.StudyStory = (() => {
             }
             stage.querySelector('#bpConflict')?.setAttribute('class', `sv-edge ${s.conf}`);
             stage.querySelector('#bpConfLbl').textContent = s.clbl;
+          }
+        );
+        break;
+      }
+
+      /* ---------------- 13b. EULER vs HAMILTON ---------------- */
+      case 'euler-hamilton': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 440 195" role="img">
+            <text x="110" y="22" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">Euler (Her KENAR 1 kez)</text>
+            <line id="eh-e1" x1="65" y1="62" x2="155" y2="62" class="sv-edge"/>
+            <line id="eh-e2" x1="155" y1="62" x2="155" y2="148" class="sv-edge"/>
+            <line id="eh-e3" x1="155" y1="148" x2="65" y2="148" class="sv-edge"/>
+            <line id="eh-e4" x1="65" y1="148" x2="65" y2="62" class="sv-edge"/>
+            <g transform="translate(65,62)"><circle r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">2</text></g>
+            <g transform="translate(155,62)"><circle r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">2</text></g>
+            <g transform="translate(155,148)"><circle r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">2</text></g>
+            <g transform="translate(65,148)"><circle r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">2</text></g>
+            <text x="110" y="180" text-anchor="middle" class="sv-badge">Tüm dereceler çift (2) → Euler Devresi ✓</text>
+
+            <line x1="220" y1="18" x2="220" y2="182" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <text x="330" y="22" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">Hamilton (Her DÜĞÜM 1 kez)</text>
+            <line id="eh-h1" x1="280" y1="62" x2="380" y2="62" class="sv-edge"/>
+            <line id="eh-h2" x1="380" y1="62" x2="380" y2="148" class="sv-edge"/>
+            <line id="eh-h3" x1="380" y1="148" x2="280" y2="148" class="sv-edge"/>
+            <line id="eh-h4" x1="280" y1="148" x2="280" y2="62" class="sv-edge"/>
+            <line x1="280" y1="62" x2="380" y2="148" class="sv-edge dashed"/>
+            <g transform="translate(280,62)"><circle id="ehn1" r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">A</text></g>
+            <g transform="translate(380,62)"><circle id="ehn2" r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">B</text></g>
+            <g transform="translate(380,148)"><circle id="ehn3" r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">C</text></g>
+            <g transform="translate(280,148)"><circle id="ehn4" r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">D</text></g>
+            <text x="330" y="180" text-anchor="middle" class="sv-badge">A→B→C→D→A (ortadaki kenar şart değil!)</text>
+          </svg>
+        `;
+        setupSim(
+          [
+            { e: ['eh-e1', 'eh-e2', 'eh-e3', 'eh-e4'], h: [], hn: [], cap: '1) <strong>Euler:</strong> Tüm <strong>kenarlardan</strong> tam 1 kez geç! Tüm dereceler çift (2) olduğu için başladığın yere dönersin (Euler Devresi ✓).' },
+            { e: [], h: ['eh-h1', 'eh-h2', 'eh-h3', 'eh-h4'], hn: ['ehn1', 'ehn2', 'ehn3', 'ehn4'], cap: '2) <strong>Hamilton:</strong> Tüm <strong>düğümlerden</strong> (A, B, C, D) tam 1 kez geç! Ortadaki köşegen kenarı kullanmak zorunda değilsin ✓' }
+          ],
+          (s) => {
+            ['eh-e1', 'eh-e2', 'eh-e3', 'eh-e4'].forEach((id) => stage.querySelector('#' + id).setAttribute('class', `sv-edge ${s.e.includes(id) ? 'active' : ''}`));
+            ['eh-h1', 'eh-h2', 'eh-h3', 'eh-h4'].forEach((id) => stage.querySelector('#' + id).setAttribute('class', `sv-edge ${s.h.includes(id) ? 'success' : ''}`));
+            ['ehn1', 'ehn2', 'ehn3', 'ehn4'].forEach((id) => stage.querySelector('#' + id).setAttribute('class', `sv-circle ${s.hn.includes(id) ? 'success' : ''}`));
           }
         );
         break;
@@ -2069,30 +2155,61 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 27. HASH & HEAP PREREQ ---------------- */
-      case 'hash-heap-prereq': {
+      /* ---------------- 27a. HASH INTRO (k mod m Direct Indexing) ---------------- */
+      case 'hash-intro': {
         stage.innerHTML = `
-          <div class="sv-cards-row">
-            <div class="sv-mini-card" id="hh1">
-              <div class="sv-mini-title" style="color:var(--primary)">Mod (k mod m)</div>
-              <div class="sv-struct-bar">15 mod 7 = 1 · 22 mod 7 = 1</div>
-              <div class="sv-mini-body">Bölmeden kalan = dizi indeksi. İkisi de 1 çıkarsa <strong>Çakışma</strong> olur!</div>
-            </div>
-            <div class="sv-mini-card" id="hh2">
-              <div class="sv-mini-title" style="color:var(--success)">Tam İkili Ağaç (Dizi)</div>
-              <div class="sv-struct-bar">[5, 10, 14, 20]</div>
-              <div class="sv-mini-body">İndeks <code>i</code>\'nin sol çocuğu <strong>2i+1</strong>, sağ çocuğu <strong>2i+2</strong> (boşluksuz).</div>
+          <div class="sv-hash-wrap">
+            <div class="sv-hash-formula" id="hiFormula">h(k) = k mod 7</div>
+            <div class="sv-hash-slots">
+              <div class="sv-slot" id="hiW0"><span>0</span><div id="hi0">—</div></div>
+              <div class="sv-slot" id="hiW1"><span>1</span><div id="hi1">—</div></div>
+              <div class="sv-slot" id="hiW2"><span>2</span><div id="hi2">—</div></div>
+              <div class="sv-slot" id="hiW3"><span>3</span><div id="hi3">—</div></div>
             </div>
           </div>
         `;
         setupSim(
           [
-            { a: 1, b: 0.35, cap: '1) Hash: Anahtarın modunu al → doğrudan dizi indeksine atla.' },
-            { a: 1, b: 1, cap: '2) Heap: Boşluksuz tam ikili ağaç olduğu için işaretçisiz tek bir dizide tutulabilir.' }
+            { f: 'h(14) = 14 mod 7 = 0', s: { 0: '14', 1: '—', 2: '—', 3: '—' }, hi: 'hiW0', cap: '1) <strong>14</strong> geldi: 14 ÷ 7 kalan <strong>0</strong> → doğrudan 0. hücreye konur (O(1))!' },
+            { f: 'h(15) = 15 mod 7 = 1', s: { 0: '14', 1: '15', 2: '—', 3: '—' }, hi: 'hiW1', cap: '2) <strong>15</strong> geldi: 15 ÷ 7 kalan <strong>1</strong> → doğrudan 1. hücreye konur!' },
+            { f: 'Arama: h(15) = 1 → table[1] = 15 ✓', s: { 0: '14', 1: '15 ✓', 2: '—', 3: '—' }, hi: 'hiW1', cap: '3) 15\'i ararken tek tek gezmiyoruz: <code>15 mod 7 = 1</code> deyip <strong>tek adımda</strong> buluyoruz!' }
+          ],
+          (st) => {
+            stage.querySelector('#hiFormula').textContent = st.f;
+            ['0', '1', '2', '3'].forEach((k) => {
+              stage.querySelector('#hi' + k).textContent = st.s[k];
+              stage.querySelector('#hiW' + k).className = `sv-slot ${st.hi === 'hiW' + k ? 'hi' : ''}`;
+            });
+          }
+        );
+        break;
+      }
+
+      /* ---------------- 27b. HEAP INTRO (Complete Binary Tree → Array Mapping) ---------------- */
+      case 'heap-intro': {
+        stage.innerHTML = `
+          <svg class="sv-svg" viewBox="0 0 420 155" role="img">
+            <line x1="210" y1="36" x2="135" y2="96" class="sv-edge"/>
+            <line x1="210" y1="36" x2="285" y2="96" class="sv-edge"/>
+            <line x1="135" y1="96" x2="92" y2="140" class="sv-edge"/>
+            <g transform="translate(210,36)"><circle id="hpi0" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">5</text><text y="-22" text-anchor="middle" class="sv-badge">i = 0</text></g>
+            <g transform="translate(135,96)"><circle id="hpi1" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">10</text><text x="-34" y="4" text-anchor="middle" class="sv-badge">i = 1</text></g>
+            <g transform="translate(285,96)"><circle id="hpi2" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">14</text><text x="34" y="4" text-anchor="middle" class="sv-badge">i = 2</text></g>
+            <g transform="translate(92,140)"><circle id="hpi3" r="15" class="sv-circle"/><text y="4" text-anchor="middle" class="sv-label">20</text><text x="-32" y="4" text-anchor="middle" class="sv-badge">i = 3</text></g>
+          </svg>
+          <div class="sv-struct-bar" id="hpiBar">Dizi H = [ 5 (0), 10 (1), 14 (2), 20 (3) ]</div>
+        `;
+        setupSim(
+          [
+            { hi: ['hpi0'], bar: 'H[0] = 5 (En küçük eleman her zaman kökte — O(1) okuma!)', cap: '1) Min-Heap\'te her ebeveyn çocuklarından küçüktür; en küçük eleman daima <strong>H[0]</strong>\'dadır.' },
+            { hi: ['hpi0', 'hpi1', 'hpi2'], bar: 'i=0 → Sol çocuk 2(0)+1 = 1 (10) · Sağ çocuk 2(0)+2 = 2 (14)', cap: '2) Boşluksuz dolduğu için ağaç <strong>tek bir dizide</strong> saklanır: <code>2i+1</code> sol, <code>2i+2</code> sağ çocuktur!' },
+            { hi: ['hpi1', 'hpi3'], bar: 'i=3 (20) → Ebeveyn ⌊(3−1)/2⌋ = 1 (10) ✓', cap: '3) Herhangi bir çocuğun ebeveyni <code>⌊(i−1)/2⌋</code> formülüyle anında bulunur ✓' }
           ],
           (s) => {
-            stage.querySelector('#hh1').style.opacity = s.a;
-            stage.querySelector('#hh2').style.opacity = s.b;
+            ['hpi0', 'hpi1', 'hpi2', 'hpi3'].forEach((id) => {
+              stage.querySelector('#' + id).setAttribute('class', `sv-circle ${s.hi.includes(id) ? 'primary' : ''}`);
+            });
+            stage.querySelector('#hpiBar').textContent = s.bar;
           }
         );
         break;

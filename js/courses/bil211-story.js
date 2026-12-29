@@ -302,14 +302,25 @@ RB_Insert(root, x):
         },
         {
           tag: 'Karşılaştırma',
-          title: 'AVL vs Red-Black & 2-3 Ağacı',
+          title: 'AVL vs Red-Black Karşılaştırması',
           lead: 'Az önce gördün: Red-Black çoğu eklemede sadece renk değiştirerek (rotasyonsuz) dengeyi koruyor. Bu yüzden okuma/yazma dengesine göre seçim yapılır.',
           bullets: [
             '<strong>AVL:</strong> Daha katı dengeli, daha sığ → <strong>Arama / okuma yoğun</strong> sistemlerde hızlı.',
-            '<strong>Red-Black:</strong> Gevşek dengeli, daha az rotasyon → <strong>Sık ekleme / silme</strong> yapılan yapılarda hızlı.',
-            '<strong>2-3 Ağacı:</strong> Her düğümde 1–2 anahtar, 2–3 çocuk; tüm yapraklar aynı derinliktedir.'
+            '<strong>Red-Black:</strong> Gevşek dengeli, daha az rotasyon → <strong>Sık ekleme / silme</strong> yapılan yapılarda hızlı (Java TreeMap, C++ map).',
+            'İkisi de tüm işlemlerde <strong>O(log n)</strong> zaman garantisi verir.'
           ],
           visual: 'rb-compare'
+        },
+        {
+          tag: '2-3 Ağacı',
+          title: '2-3 Ağacı Nedir, Nasıl Dengede Kalır?',
+          lead: 'Basitçe: Her düğümde 1 yerine 2 sayıya kadar tutabilen ve tüm yaprakları aynı hizada tutan çok-yollu ağaçtır. Bir düğüm 3 sayıya ulaşıp taşınca ortanca sayı yukarı fırlar — böylece ağaç hiç çarpılmaz!',
+          bullets: [
+            '<strong>2-Düğüm:</strong> 1 anahtar, 2 çocuk (küçük sol, büyük sağ).',
+            '<strong>3-Düğüm:</strong> 2 anahtar (ör. 10 | 20), 3 çocuk (küçük, arası, büyük).',
+            '<strong>Taşma (Split):</strong> 3. anahtar gelirse (10 | 20 | 30) <strong>ortanca 20 yukarı çıkar</strong>, 10 ve 30 iki ayrı düğüme bölünür. Tüm yapraklar hep aynı seviyededir!'
+          ],
+          visual: 'tree-23'
         },
         {
           tag: 'Trie (Önek Ağacı)',
@@ -376,13 +387,12 @@ Trie_Search(root, word):
           visual: 'graph-rep'
         },
         {
-          tag: 'Özel Graf',
+          tag: 'Özel Graf · Bipartite',
           title: 'İki Parçalı (Bipartite) Graf Nedir?',
           lead: 'Basitçe: Düğümleri iki ayrı gruba bölüp tüm bağlantıların yalnızca iki grup arasında olmasını sağlayan graftır (ör. öğrenciler–dersler, işçi–görev eşleştirme). Kullanım amacı: İki karşıt küme arasında çakışmasız eşleştirme yapılabilir mi diye kontrol etmektir.',
           bullets: [
             'Altın kural: 2 renk yeterlidir <strong>⇔ tek uzunluklu çevrim (3, 5, ... kenarlı döngü) yoktur</strong>.',
-            'Test yöntemi: <strong>BFS</strong> ile katman katman 2 renge boya; komşuyla aynı renk çakışırsa Bipartite değildir.',
-            'Euler = her <strong>kenardan</strong> 1 kez · Hamilton = her <strong>düğümden</strong> 1 kez.'
+            'Test yöntemi: <strong>BFS</strong> ile katman katman 2 renge boya; komşuyla aynı renk çakışırsa Bipartite değildir.'
           ],
           pseudocode: {
             title: 'Bipartite (2-Renk BFS) Testi Pseudocode',
@@ -401,6 +411,17 @@ IsBipartite(G, start):
   return true                       // Hiç çakışma çıkmadı → Bipartite ✓`
           },
           visual: 'bipartite'
+        },
+        {
+          tag: 'Özel Yol · Euler/Hamilton',
+          title: 'Euler vs Hamilton Yolu / Devresi',
+          lead: 'Sınavda en çok karıştırılan iki kavram: Euler her KENARDAN tam 1 kez geçmeyi, Hamilton ise her DÜĞÜMDEN tam 1 kez geçmeyi ister.',
+          bullets: [
+            '<strong>Euler Devresi (her kenar 1 kez, başladığın yere dön):</strong> Tüm düğümlerin derecesi <strong>ÇİFT</strong> olmalı.',
+            '<strong>Euler Yolu (her kenar 1 kez, farklı yerde bit):</strong> Tam <strong>2 düğümün</strong> derecesi tek olmalı (biri başlangıç, biri bitiş).',
+            '<strong>Hamilton Yolu / Devresi:</strong> Her <strong>düğümden</strong> (noktadan) tam 1 kez geçer (bazı kenarlar kullanılmayabilir).'
+          ],
+          visual: 'euler-hamilton'
         },
         {
           tag: 'Renklendirme',
@@ -706,24 +727,24 @@ Kruskal(G):
       ],
       scenes: [
         {
-          tag: 'Önbilgi · Yapıtaşı',
-          title: 'Mod Alma, Çakışma & Tam İkili Ağaç',
-          lead: 'Hash ve Heap\'in temelinde 3 küçük kavram yatar: bölmeden kalanla indeks bulma, aynı hücreye düşme ve boşluksuz ağaç dizilimi.',
+          tag: 'Hash 1/2 · Temel',
+          title: 'Hash Tablosu Nedir & Mod (k mod m) Nasıl Çalışır?',
+          lead: 'Basitçe: Veriyi tek tek aramak yerine bir matematik formülüyle (k mod m) doğrudan raftaki yerine koyup ortalama tek adımda (O(1)) geri alan yapıdır. Kullanıcı ID, şifre ve önbellek (cache) aramalarında kullanılır.',
           bullets: [
-            '<strong>Mod (k mod m):</strong> k\'nin tablo boyutu m\'ye bölümünden kalandır (ör. 15 mod 7 = <strong>1</strong> → 1. hücre).',
-            '<strong>Çakışma (Collision):</strong> Farklı iki anahtarın aynı indekse düşmesidir (ör. 15 ve 22 → ikisi de 1).',
-            '<strong>Tam İkili Ağaç:</strong> Üstten alta, soldan sağa boşluksuz dolar; Heap bu yüzden diziye (2i+1, 2i+2) sığar.'
+            '<strong>Hash Fonksiyonu:</strong> <code>h(k) = k mod m</code> (k\'nin tablo boyutu m\'ye bölümünden kalan = dizi indeksi).',
+            '<strong>Örnek:</strong> Tablo boyutu m = 7 iken <code>15 mod 7 = 1</code> → 15 doğrudan 1. hücreye konur.',
+            '<strong>Neden hızlı?</strong> Döngüyle aramaya gerek yok; formülü hesapla, doğrudan indekse zıpla → <strong>O(1)</strong>!'
           ],
-          visual: 'hash-heap-prereq'
+          visual: 'hash-intro'
         },
         {
-          tag: 'Hash Tablosu',
-          title: 'Hash Tablosu Nedir, Ne İşe Yarar?',
-          lead: 'Basitçe: Veriyi tek tek aramak yerine bir formülle (k mod m) doğrudan raftaki yerine koyup anında geri alan yapıdır. Kullanım amacı: Kullanıcı ID, şifre veya önbellek (cache) aramalarında kaç milyon kayıt olursa olsun ortalama tek adımda (O(1)) erişim sağlamaktır.',
+          tag: 'Hash 2/2 · Çakışma',
+          title: 'Çakışma (Collision) & 2 Çözüm Yöntemi',
+          lead: 'İki farklı anahtar (ör. 15 ve 22) aynı indekse düşerse çakışma (collision) olur. Bunu çözmenin iki ana yolu vardır: Separate Chaining ve Open Addressing.',
           bullets: [
-            '<strong>Separate Chaining:</strong> Aynı hücreye düşenler o indekste bir <strong>bağlı listeye</strong> eklenir.',
-            '<strong>Open Addressing:</strong> Tabloda sonraki boş hücre aranır — Linear (h+i), Quadratic (h+i²), Double Hashing.',
-            'Ortalama erişim <strong>O(1)</strong>; kötü hash / aşırı dolulukta en kötü durum <strong>O(n)</strong>.'
+            '<strong>1) Separate Chaining (Zincirleme):</strong> Aynı hücreye düşenler o indekste bir <strong>bağlı listeye</strong> eklenir.',
+            '<strong>2) Open Addressing (Açık Adresleme):</strong> Tabloda sonraki boş hücre aranır — Linear (h+i), Quadratic (h+i²), Double Hashing.',
+            'Ortalama erişim <strong>O(1)</strong>; aşırı çakışmada en kötü durum <strong>O(n)</strong>.'
           ],
           pseudocode: {
             title: 'Hash Ekleme (Chaining vs Linear Probing)',
@@ -743,13 +764,24 @@ Hash_Insert_Probe(table, key, m):
           visual: 'hash-anim'
         },
         {
-          tag: 'Heap Yapısı',
-          title: 'Heap Nedir, Ne İşe Yarar?',
-          lead: 'Basitçe: En küçük (Min-Heap) veya en büyük (Max-Heap) elemanı her zaman en tepede tutan tam ikili ağaçtır. Kullanım amacı: Acil servis sırası, CPU görev zamanlayıcısı ve Dijkstra/Prim gibi yerlerde sıradaki en öncelikli elemanı anında (O(1)) çekmektir.',
+          tag: 'Heap 1/2 · Temel',
+          title: 'Heap Nedir & Diziyle Nasıl Tutulur?',
+          lead: 'Basitçe: En küçük (Min-Heap) veya en büyük (Max-Heap) elemanı her zaman en tepede tutan tam ikili ağaçtır. Acil servis sırası ve görev önceliğinde "en acil kim?" sorusunu anında (O(1)) yanıtlar.',
           bullets: [
-            'Kök okuma: <strong>O(1)</strong> · Ekleme (yukarı süzme / bubble-up): <strong>O(log n)</strong> · Silme: <strong>O(log n)</strong>.',
-            'Dizi temsili: çocukları <strong>2i + 1</strong> ve <strong>2i + 2</strong>, ebeveyn <strong>⌊(i−1)/2⌋</strong>.',
-            'Kullanım: <strong>Acil servis / CPU zamanlayıcı</strong>, Dijkstra ve Prim hızlandırma.'
+            '<strong>Tam İkili Ağaç:</strong> Üstten alta, soldan sağa hiç boşluk bırakmadan dolar.',
+            '<strong>Dizi Formülü:</strong> İndeks <code>i</code>\'nin sol çocuğu <strong>2i + 1</strong>, sağ çocuğu <strong>2i + 2</strong>, ebeveyni <strong>⌊(i−1)/2⌋</strong>.',
+            '<strong>Min-Heap Kuralı:</strong> Her ebeveyn kendi çocuklarından küçüktür (en küçük eleman daima kök <code>H[0]</code>\'dadır).'
+          ],
+          visual: 'heap-intro'
+        },
+        {
+          tag: 'Heap 2/2 · Ekleme',
+          title: 'Min-Heap Ekleme (Yukarı Süzme / Bubble-Up)',
+          lead: 'Heap\'e yeni eleman her zaman en son boş yaprağa eklenir, sonra kuralı bozuyorsa ebeveyniyle yer değiştirerek yukarı süzülür (bubble-up).',
+          bullets: [
+            'Kök okuma: <strong>O(1)</strong> · Ekleme (bubble-up): <strong>O(log n)</strong> · Silme: <strong>O(log n)</strong>.',
+            'Yeni değer ebeveyninden küçük olduğu sürece takas edilir; köke veya uygun yere gelince durur.',
+            'Kullanım: <strong>Öncelik Kuyruğu (Priority Queue)</strong>, Dijkstra ve Prim hızlandırma.'
           ],
           pseudocode: {
             title: 'Min-Heap Ekleme (Bubble-Up / Yukarı Süzme)',
