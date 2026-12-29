@@ -4,7 +4,8 @@
  */
 window.STUDYHUB_COURSES = [
   window.COURSE_MAT203,
-  window.COURSE_BIL211
+  window.COURSE_BIL211,
+  window.COURSE_MAT105
 ];
 
 /**
@@ -13,7 +14,8 @@ window.STUDYHUB_COURSES = [
 window.STUDYHUB_WIZARDS = Object.assign(
   {},
   window.MAT203_WIZARD || {},
-  window.BIL211_WIZARD || {}
+  window.BIL211_WIZARD || {},
+  window.MAT105_WIZARD || {}
 );
 
 /**
@@ -22,7 +24,8 @@ window.STUDYHUB_WIZARDS = Object.assign(
 window.STUDYHUB_NOTES = Object.assign(
   {},
   window.MAT203_NOTES || {},
-  window.BIL211_NOTES || {}
+  window.BIL211_NOTES || {},
+  window.MAT105_NOTES || {}
 );
 
 /**
@@ -31,7 +34,8 @@ window.STUDYHUB_NOTES = Object.assign(
 window.STUDYHUB_PRACTICE = Object.assign(
   {},
   window.MAT203_PRACTICE || {},
-  window.BIL211_PRACTICE || {}
+  window.BIL211_PRACTICE || {},
+  window.MAT105_PRACTICE || {}
 );
 
 /**
@@ -39,7 +43,8 @@ window.STUDYHUB_PRACTICE = Object.assign(
  */
 window.STUDYHUB_EXAMS = {
   mat203: window.MAT203_EXAM,
-  bil211: window.BIL211_EXAM
+  bil211: window.BIL211_EXAM,
+  mat105: window.MAT105_EXAM
 };
 
 /**
