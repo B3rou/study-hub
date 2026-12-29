@@ -13,6 +13,8 @@
   let activeTimestampSec = null;
   let chaptersCollapsed = false;
   let activeSummaryTab = '0';
+  let activeContentTab = 'overview';
+  let isHomeMenuOpen = false;
   let sidebarFilter = 'all';
   let collapsedModules = new Set();
   let noteSaveTimer = null;
@@ -237,10 +239,102 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       startId = firstIncomplete ? firstIncomplete.id : flatLessons[0]?.id;
     }
 
+    const savedVidIdx =
+      typeof courseState.lastVideoIndex === 'number' && courseState.lastLessonId === startId
+        ? courseState.lastVideoIndex
+        : null;
+
+    closeHomeMenu();
     StudyStorage.saveState(state);
     renderCurriculum();
-    if (startId) selectLesson(startId);
+    if (startId) selectLesson(startId, savedVidIdx, { restoreTab: true });
     updateProgressUI();
+  }
+
+  function openHomeMenu() {
+    isHomeMenuOpen = true;
+    document.body.classList.add('home-menu-open');
+    closeMobileSidebar();
+    $('lessonWrap').classList.add('hidden');
+    $('homeMenuView').classList.remove('hidden');
+    renderHomeMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeHomeMenu() {
+    isHomeMenuOpen = false;
+    document.body.classList.remove('home-menu-open');
+    if ($('homeMenuView')) $('homeMenuView').classList.add('hidden');
+    if ($('lessonWrap')) $('lessonWrap').classList.remove('hidden');
+  }
+
+  function renderHomeMenu() {
+    const grid = $('homeCourseGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    const resumeBtn = $('homeResumeBtn');
+    if (resumeBtn && currentCourse) {
+      resumeBtn.textContent = `${currentCourse.code} — Kaldığın Yerden Devam Et →`;
+    }
+
+    getAllCourses().forEach((c) => {
+      const cs = StudyStorage.ensureCourse(state, c.id);
+      const lessons = (c.modules || []).flatMap((m) => m.lessons || []);
+      const total = lessons.length;
+      const done = (cs.completed || []).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const lastLesson = lessons.find((l) => l.id === cs.lastLessonId);
+
+      const card = document.createElement('div');
+      card.className = `home-course-card${currentCourse && c.id === currentCourse.id ? ' is-active' : ''}`;
+      card.innerHTML = `
+        <div class="course-card-top">
+          <strong style="color:var(--primary)">${c.code}</strong>
+          <span class="res-tag">%${pct} (${done}/${total})</span>
+        </div>
+        <h3>${c.title}</h3>
+        <p>${c.description || ''}</p>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="home-course-last">
+          ${lastLesson ? `Son kalınan: <strong>${lastLesson.title}</strong>` : 'Henüz başlanmadı'}
+        </div>
+        <div class="home-course-foot">
+          <button type="button" class="btn btn-primary btn-sm home-enter-btn">${done > 0 || lastLesson ? 'Devam Et →' : 'Başla →'}</button>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm home-export-btn">Dışa Aktar</button>
+            ${c.isCustom ? '<button type="button" class="btn btn-danger-outline btn-sm home-del-btn">Sil</button>' : ''}
+          </div>
+        </div>
+      `;
+
+      card.querySelector('.home-export-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadCoursePackage(c);
+      });
+      const delBtn = card.querySelector('.home-del-btn');
+      if (delBtn) {
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!confirm(`"${c.title}" özel ders paketi silinsin mi?`)) return;
+          StudyStorage.deleteCustomCourse(state, c.id);
+          if (currentCourse && currentCourse.id === c.id) {
+            loadCourse(getAllCourses()[0].id);
+            openHomeMenu();
+          } else {
+            renderHomeMenu();
+          }
+        });
+      }
+      card.addEventListener('click', () => {
+        if (currentCourse && c.id === currentCourse.id) {
+          closeHomeMenu();
+        } else {
+          loadCourse(c.id);
+        }
+      });
+      grid.appendChild(card);
+    });
   }
 
   function getCourseState() {
@@ -1026,15 +1120,15 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     StudyWhiteboard.setLesson(lesson.id, lesson.title, pages);
   }
 
-  function selectLesson(lessonId, requestedVideoIndex = null) {
+  function selectLesson(lessonId, requestedVideoIndex = null, options = {}) {
     const lesson = flatLessons.find((l) => l.id === lessonId);
     if (!lesson) return;
 
+    closeHomeMenu();
     const isSameLesson = activeLessonId === lesson.id;
     activeLessonId = lesson.id;
     const cs = getCourseState();
     cs.lastLessonId = lesson.id;
-    StudyStorage.saveState(state);
 
     // Ensure parent module is expanded
     collapsedModules.delete(lesson.module.id);
@@ -1061,6 +1155,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     } else {
       activeVideoIndex = 0;
     }
+    cs.lastVideoIndex = activeVideoIndex;
+    StudyStorage.saveState(state);
     activeTimestampSec = null;
     activeSummaryTab = activeVideoIndex < activeLectureCount ? String(activeVideoIndex) : 'all';
     renderVideoTheater(lesson);
@@ -1102,7 +1198,16 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     renderWizard(lesson, wizardTopics);
     renderLessonQuiz(lesson);
     renderReadingSummary(lesson);
-    switchContentTab('overview');
+
+    // Restore last active tab on reload/course switch (if that tab is available on this lesson)
+    let targetTab = 'overview';
+    if (options && options.restoreTab && cs.lastTab) {
+      const tabBtn = document.querySelector(`.ctab[data-ctab="${cs.lastTab}"]`);
+      if (tabBtn && !tabBtn.classList.contains('hidden')) {
+        targetTab = cs.lastTab;
+      }
+    }
+    switchContentTab(targetTab, !(options && options.restoreTab));
 
     // Notes
     $('lessonNotes').value = (cs.notes && cs.notes[lesson.id]) || '';
@@ -1115,7 +1220,13 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function switchContentTab(tab) {
+  function switchContentTab(tab, persist = true) {
+    activeContentTab = tab;
+    if (persist && currentCourse) {
+      const cs = getCourseState();
+      cs.lastTab = tab;
+      StudyStorage.saveState(state);
+    }
     document.querySelectorAll('.ctab').forEach((b) => {
       b.classList.toggle('active', b.dataset.ctab === tab);
     });
@@ -1634,6 +1745,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
             activeVideoIndex -= 1;
             activeTimestampSec = null;
             activeSummaryTab = String(activeVideoIndex);
+            getCourseState().lastVideoIndex = activeVideoIndex;
+            StudyStorage.saveState(state);
             renderVideoTheater(lesson);
             renderLessonSummaryArea(lesson);
             updateCompleteButtonUI();
@@ -1652,6 +1765,8 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
             activeVideoIndex += 1;
             activeTimestampSec = null;
             activeSummaryTab = String(activeVideoIndex);
+            getCourseState().lastVideoIndex = activeVideoIndex;
+            StudyStorage.saveState(state);
             renderVideoTheater(lesson);
             renderLessonSummaryArea(lesson);
             updateCompleteButtonUI();
@@ -2112,9 +2227,15 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
     });
     $('brandHomeBtn').addEventListener('click', (e) => {
       e.preventDefault();
-      renderCourseModal();
-      $('courseModal').classList.remove('hidden');
+      if (isHomeMenuOpen) closeHomeMenu();
+      else openHomeMenu();
     });
+    if ($('homeResumeBtn')) {
+      $('homeResumeBtn').addEventListener('click', () => closeHomeMenu());
+    }
+    if ($('homeOpenStudioBtn')) {
+      $('homeOpenStudioBtn').addEventListener('click', () => openPackageStudio('import'));
+    }
     $('closeCourseModal').addEventListener('click', () => $('courseModal').classList.add('hidden'));
     $('courseModal').addEventListener('click', (e) => {
       if (e.target.id === 'courseModal') $('courseModal').classList.add('hidden');
