@@ -39,11 +39,40 @@
     });
   }
 
+  function parseUrlHash() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw || raw === 'hub') return {};
+    const params = new URLSearchParams(raw);
+    return {
+      course: params.get('course') || null,
+      lesson: params.get('lesson') || null,
+      tab: params.get('tab') || null
+    };
+  }
+
+  function syncUrlHash() {
+    if (!currentCourse || isHomeMenuOpen) return;
+    try {
+      const params = new URLSearchParams();
+      params.set('course', currentCourse.id);
+      if (activeLessonId) params.set('lesson', activeLessonId);
+      if (activeContentTab) params.set('tab', activeContentTab);
+      history.replaceState(null, '', '#' + params.toString());
+    } catch (_) {}
+  }
+
   function init() {
     applyTheme(state.theme || 'light');
     if (window.StudyWhiteboard) StudyWhiteboard.init();
     bindGlobalEvents();
-    loadCourse(state.activeCourseId || 'mat203');
+    const hashState = parseUrlHash();
+    const initialCourseId = hashState.course || state.activeCourseId || 'mat203';
+    if (hashState.course && (hashState.lesson || hashState.tab)) {
+      const cs = StudyStorage.ensureCourse(state, hashState.course);
+      if (hashState.lesson) cs.lastLessonId = hashState.lesson;
+      if (hashState.tab) cs.lastTab = hashState.tab;
+    }
+    loadCourse(initialCourseId);
     if (window.StudyTour) StudyTour.init();
     // Re-render math once deferred KaTeX scripts finish loading
     window.addEventListener('load', () => renderMathIn($('panelOverview')));
@@ -1227,6 +1256,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       cs.lastTab = tab;
       StudyStorage.saveState(state);
     }
+    syncUrlHash();
     document.querySelectorAll('.ctab').forEach((b) => {
       b.classList.toggle('active', b.dataset.ctab === tab);
     });

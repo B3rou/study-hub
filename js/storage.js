@@ -54,10 +54,6 @@ const StudyStorage = (() => {
     // 2. Fallback / hydrate from cookies if localStorage was cleared
     if (!state) {
       state = defaultState();
-      const themeCookie = getCookie('theme');
-      if (themeCookie) state.theme = themeCookie;
-      const activeCourseCookie = getCookie('active_course');
-      if (activeCourseCookie) state.activeCourseId = activeCourseCookie;
       const completedCookie = getCookie('completed_map');
       if (completedCookie) {
         try {
@@ -69,7 +65,28 @@ const StudyStorage = (() => {
       }
     }
 
-    return { ...defaultState(), ...state };
+    const merged = { ...defaultState(), ...state };
+
+    // 3. Always overlay lightweight navigation preferences from cookies
+    //    (protects against localStorage QuotaExceededError from large whiteboard data)
+    const themeCookie = getCookie('theme');
+    if (themeCookie) merged.theme = themeCookie;
+    const activeCourseCookie = getCookie('active_course');
+    if (activeCourseCookie) merged.activeCourseId = activeCourseCookie;
+    const activeCid = merged.activeCourseId || 'mat203';
+    const lastLessonCookie = getCookie('last_lesson');
+    const lastTabCookie = getCookie('last_tab');
+    if (lastLessonCookie || lastTabCookie) {
+      const cs = ensureCourse(merged, activeCid);
+      if (lastLessonCookie && lastLessonCookie.startsWith(activeCid + ':')) {
+        cs.lastLessonId = lastLessonCookie.slice(activeCid.length + 1);
+      }
+      if (lastTabCookie && lastTabCookie.startsWith(activeCid + ':')) {
+        cs.lastTab = lastTabCookie.slice(activeCid.length + 1);
+      }
+    }
+
+    return merged;
   }
 
   function saveState(state) {
@@ -78,9 +95,17 @@ const StudyStorage = (() => {
       localStorage.setItem(LS_KEY, JSON.stringify(state));
     } catch (_) {}
 
-    // 2. Sync compact progress + preferences into Cookies
+    // 2. Sync compact progress + navigation preferences into Cookies
+    const activeCid = state.activeCourseId || 'mat203';
     setCookie('theme', state.theme || 'light');
-    setCookie('active_course', state.activeCourseId || 'mat203');
+    setCookie('active_course', activeCid);
+    const activeCs = (state.courses && state.courses[activeCid]) || null;
+    if (activeCs && activeCs.lastLessonId) {
+      setCookie('last_lesson', `${activeCid}:${activeCs.lastLessonId}`);
+    }
+    if (activeCs && activeCs.lastTab) {
+      setCookie('last_tab', `${activeCid}:${activeCs.lastTab}`);
+    }
 
     const compactCompleted = {};
     for (const [cid, cdata] of Object.entries(state.courses || {})) {
