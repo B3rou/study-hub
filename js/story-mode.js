@@ -166,6 +166,32 @@ window.StudyStory = (() => {
     $('lessonWrap')?.classList.remove('hidden');
   }
 
+  function highlightPseudo(code) {
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const kwRe = /\b(if|else|and|or|not|for|each|in|while|repeat|times|return|break|new|true|false|NULL|INFINITY|is|empty|char|edge|neighbor|of)\b/g;
+    const fnRe = /\b(RightRotate|LeftRotate|LR_Fix|RL_Fix|Trie_Insert|Trie_Search|TrieNode|BFS|DFS|Dijkstra|Kruskal|findSet|unionSet|enqueue|dequeue|print|weight|max|h|bf)\b(?=\s*\()/g;
+    const numRe = /\b(-?\d+)\b/g;
+
+    return String(code)
+      .split('\n')
+      .map((line) => {
+        const cmIdx = line.indexOf('//');
+        const codePart = cmIdx >= 0 ? line.slice(0, cmIdx) : line;
+        const cmPart = cmIdx >= 0 ? line.slice(cmIdx) : '';
+
+        let html = esc(codePart)
+          .replace(fnRe, '<span class="tok-fn">$1</span>')
+          .replace(kwRe, '<span class="tok-kw">$1</span>')
+          .replace(numRe, '<span class="tok-num">$1</span>');
+
+        if (cmPart) {
+          html += `<span class="tok-cm">${esc(cmPart)}</span>`;
+        }
+        return html;
+      })
+      .join('\n');
+  }
+
   function renderScenePseudocode(pseudo) {
     const box = $('storyPseudoBox');
     const sum = $('storyPseudoSummary');
@@ -183,8 +209,7 @@ window.StudyStory = (() => {
     const stepsHtml = Array.isArray(pseudo.steps) && pseudo.steps.length
       ? `<ol class="story-pseudo-steps">${pseudo.steps.map((s) => `<li>${s}</li>`).join('')}</ol>`
       : '';
-    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    body.innerHTML = `${stepsHtml}<pre class="pseudo-code">${esc(pseudo.code)}</pre>`;
+    body.innerHTML = `${stepsHtml}<pre class="pseudo-code pseudo-hl">${highlightPseudo(pseudo.code)}</pre>`;
   }
 
   function renderChapterVideos(ch, isLastScene) {

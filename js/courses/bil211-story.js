@@ -54,14 +54,21 @@ window.BIL211_STORY = {
               '<strong>3)</strong> Eski kökü (<code>z</code>) <code>y</code>\'nin sağ çocuğu yap; <code>T2</code>\'yi <code>z</code>\'nin soluna bağla.',
               '<strong>4)</strong> Önce <code>z</code>, sonra <code>y</code>\'nin yüksekliğini güncelle.'
             ],
-            code: `RightRotate(z):
-  y  = z.left
-  T2 = y.right
-  y.right = z
-  z.left  = T2
+            code: `// SAĞA ROTASYON (LL durumunu tek hamlede düzeltir)
+// z: BF = +2 olan bozulan kök (ör. 30)
+RightRotate(z):
+  y  = z.left        // 1) Sol çocuk (ör. 20) yeni kök olmaya aday seçilir
+  T2 = y.right       // 2) y'nin sağ alt ağacı kaybolmasın diye kenara alınır
+
+  // Bağlantıları çevir (asıl dönme anı!)
+  y.right = z        // 3) Eski kök (30), yeni kökün (20) sağ çocuğu olur
+  z.left  = T2       // 4) Kenara alınan T2, z'nin boşalan soluna bağlanır (y < T2 < z korunur!)
+
+  // Önce aşağı inen z'nin, sonra yukarı çıkan y'nin yüksekliğini güncelle
   z.height = 1 + max(h(z.left), h(z.right))
   y.height = 1 + max(h(y.left), h(y.right))
-  return y   // yeni kök`
+
+  return y           // 5) Yeni kökü (20) üst düğüme geri döndür`
           },
           visual: 'avl-ll'
         },
@@ -82,14 +89,21 @@ window.BIL211_STORY = {
               '<strong>3)</strong> Eski kökü (<code>z</code>) <code>y</code>\'nin sol çocuğu yap; <code>T2</code>\'yi <code>z</code>\'nin sağına bağla.',
               '<strong>4)</strong> Önce <code>z</code>, sonra <code>y</code>\'nin yüksekliğini güncelle.'
             ],
-            code: `LeftRotate(z):
-  y  = z.right
-  T2 = y.left
-  y.left  = z
-  z.right = T2
+            code: `// SOLA ROTASYON (RR durumunu tek hamlede düzeltir — RightRotate'in tam aynası)
+// z: BF = -2 olan bozulan kök (ör. 10)
+LeftRotate(z):
+  y  = z.right       // 1) Sağ çocuk (ör. 20) yeni kök olmaya aday seçilir
+  T2 = y.left        // 2) y'nin sol alt ağacı kaybolmasın diye kenara alınır
+
+  // Bağlantıları çevir (asıl dönme anı!)
+  y.left  = z        // 3) Eski kök (10), yeni kökün (20) sol çocuğu olur
+  z.right = T2       // 4) Kenara alınan T2, z'nin boşalan sağına bağlanır (z < T2 < y korunur!)
+
+  // Önce aşağı inen z'nin, sonra yukarı çıkan y'nin yüksekliğini güncelle
   z.height = 1 + max(h(z.left), h(z.right))
   y.height = 1 + max(h(y.left), h(y.right))
-  return y   // yeni kök`
+
+  return y           // 5) Yeni kökü (20) üst düğüme geri döndür`
           },
           visual: 'avl-rr'
         },
@@ -109,10 +123,16 @@ window.BIL211_STORY = {
               '<strong>1. Adım:</strong> Sol çocuk (10) üzerine <code>LeftRotate(10)</code> uygula → 20 yukarı çıkar, 10 sola iner (artık düz 30–20–10 LL oldu).',
               '<strong>2. Adım:</strong> Kök (30) üzerine <code>RightRotate(30)</code> uygula → 20 köke çıkar, 30 sağa iner.'
             ],
-            code: `// LR Şartı: BF(z) > 1 ve key > z.left.key (veya BF(z.left) < 0)
+            code: `// LR ÇİFT ROTASYON (Sol–Sağ Zikzak: ör. 30 -> 10 -> 20)
+// Neden 2 hamle? Çünkü tek dönüşte 20 arada sıkışır; önce zikzağı düz çizgiye (LL) çeviririz!
 LR_Fix(z):
-  z.left = LeftRotate(z.left)   // 1. Hamle: alttaki zikzağı LL'ye düzleştir
-  return RightRotate(z)         // 2. Hamle: LL'yi tek sağa dönüşle dengele`
+  // 1. HAMLE: Sadece sol çocuk (10) üzerine Sola Rotasyon uygula
+  //    Sonuç: 20 yukarı çıkar, 10 sola iner → ağaç artık düz 30 -> 20 -> 10 (LL) oldu!
+  z.left = LeftRotate(z.left)
+
+  // 2. HAMLE: Düzleşen LL ağacında köke (30) Sağa Rotasyon uygula
+  //    Sonuç: Ortanca değer 20 köke oturur, 10 sol, 30 sağ olur!
+  return RightRotate(z)`
           },
           visual: 'avl-lr'
         },
@@ -131,16 +151,34 @@ LR_Fix(z):
               '<strong>1. Adım:</strong> Sağ çocuk (30) üzerine <code>RightRotate(30)</code> uygula → 20 yukarı çıkar, 30 sağa iner (artık düz 10–20–30 RR oldu).',
               '<strong>2. Adım:</strong> Kök (10) üzerine <code>LeftRotate(10)</code> uygula → 20 köke çıkar, 10 sola iner.'
             ],
-            code: `// RL Şartı: BF(z) < -1 ve key < z.right.key (veya BF(z.right) > 0)
+            code: `// RL ÇİFT ROTASYON (Sağ–Sol Zikzak: ör. 10 -> 30 -> 20 — LR'nin tam aynası!)
 RL_Fix(z):
-  z.right = RightRotate(z.right)  // 1. Hamle: alttaki zikzağı RR'ye düzleştir
-  return LeftRotate(z)            // 2. Hamle: RR'yi tek sola dönüşle dengele
+  // 1. HAMLE: Sadece sağ çocuk (30) üzerine Sağa Rotasyon uygula
+  //    Sonuç: 20 yukarı çıkar, 30 sağa iner → ağaç artık düz 10 -> 20 -> 30 (RR) oldu!
+  z.right = RightRotate(z.right)
 
-// Tüm 4 Durumun Tek Özet Kararı (AVL_Insert sonu):
-if bf >  1 and bf(z.left)  >= 0: return RightRotate(z)            // LL
-if bf < -1 and bf(z.right) <= 0: return LeftRotate(z)             // RR
-if bf >  1 and bf(z.left)  <  0: z.left=LeftRotate(z.left);   return RightRotate(z) // LR
-if bf < -1 and bf(z.right) >  0: z.right=RightRotate(z.right); return LeftRotate(z)  // RL`
+  // 2. HAMLE: Düzleşen RR ağacında köke (10) Sola Rotasyon uygula
+  //    Sonuç: Ortanca değer 20 köke oturur, 10 sol, 30 sağ olur!
+  return LeftRotate(z)
+
+// ------------------------------------------------------------------
+// TÜM 4 DURUMUN TEK ÖZET KARAR AĞACI (Her ekleme sonrası yukarı çıkarken)
+// ------------------------------------------------------------------
+bf = h(z.left) - h(z.right)                     // Önce bu düğümün denge faktörünü hesapla
+
+if bf > 1 and bf(z.left) >= 0:                  // Sol ağır + sol çocuk da sola yatık (LL)
+  return RightRotate(z)                         // → Tek Sağa
+
+if bf < -1 and bf(z.right) <= 0:                // Sağ ağır + sağ çocuk da sağa yatık (RR)
+  return LeftRotate(z)                          // → Tek Sola
+
+if bf > 1 and bf(z.left) < 0:                   // Sol ağır + sol çocuk sağa kıvrık (LR Zikzak)
+  z.left = LeftRotate(z.left)                   // → 1) Sol çocuğu sola düzleştir
+  return RightRotate(z)                         // → 2) Kökü sağa çevir
+
+if bf < -1 and bf(z.right) > 0:                 // Sağ ağır + sağ çocuk sola kıvrık (RL Zikzak)
+  z.right = RightRotate(z.right)                // → 1) Sağ çocuğu sağa düzleştir
+  return LeftRotate(z)                          // → 2) Kökü sola çevir`
           },
           visual: 'avl-rl'
         },
@@ -210,20 +248,23 @@ if bf < -1 and bf(z.right) >  0: z.right=RightRotate(z.right); return LeftRotate
           ],
           pseudocode: {
             title: 'Trie Ekleme & Arama Pseudocode',
-            code: `Trie_Insert(root, word):
-  curr = root
-  for each char c in word:
-    if curr.children[c] == NULL:
-      curr.children[c] = new TrieNode()
-    curr = curr.children[c]
-  curr.isEndOfWord = true
+            code: `// TRIE KELİME EKLEME — Zaman: O(L), L = kelime uzunluğu
+Trie_Insert(root, word):
+  curr = root                             // 1) Daima boş kökten başla
+  for each char c in word:                // 2) Kelimenin her harfini sırayla gez
+    if curr.children[c] == NULL:          //    Bu harf için henüz dal yoksa:
+      curr.children[c] = new TrieNode()   //    yeni düğüm oluştur
+    curr = curr.children[c]               // 3) Bir alt harf düğümüne in
+  curr.isEndOfWord = true                 // 4) Son harfe "*" (kelime bitti) işareti koy!
 
+// TRIE KELİME ARAMA — Zaman: O(L) (toplam kelime sayısından bağımsız!)
 Trie_Search(root, word):
   curr = root
   for each char c in word:
-    if curr.children[c] == NULL: return false
+    if curr.children[c] == NULL:          // Harf dalı yoksa kelime kesinlikle yoktur
+      return false
     curr = curr.children[c]
-  return curr.isEndOfWord`
+  return curr.isEndOfWord                 // Sadece harflerin olması yetmez, "*" işareti olmalı!`
           },
           visual: 'trie-build'
         }
@@ -315,16 +356,18 @@ Trie_Search(root, word):
           ],
           pseudocode: {
             title: 'BFS Pseudocode (Kuyruk ile)',
-            code: `BFS(G, start):
-  visited[start] = true
-  Q.enqueue(start)
-  while Q is not empty:
-    u = Q.dequeue()
-    print(u)
-    for each neighbor v of u:
-      if not visited[v]:
-        visited[v] = true
-        Q.enqueue(v)`
+            code: `// BFS (GENİŞLİK ÖNCELİKLİ ARAMA) — Kuyruk (FIFO) kullanır · O(V + E)
+BFS(G, start):
+  visited[start] = true            // 1) Başlangıcı hemen işaretle (tekrar kuyruğa girmesin!)
+  Q.enqueue(start)                 // 2) Başlangıç düğümünü kuyruğa at
+
+  while Q is not empty:            // 3) Kuyruk boşalana kadar dön
+    u = Q.dequeue()                //    Öndeki en eski düğümü çıkar (katman katman!)
+    print(u)                       //    Ziyaret sırasına yaz
+    for each neighbor v of u:      // 4) Tüm komşularına bak (alfabetik / küçükten büyüğe)
+      if not visited[v]:           //    Henüz gidilmediyse:
+        visited[v] = true          //    işaretle ve
+        Q.enqueue(v)               //    kuyruğun arkasına ekle`
           },
           visual: 'bfs-anim'
         },
@@ -339,12 +382,14 @@ Trie_Search(root, word):
           ],
           pseudocode: {
             title: 'DFS Pseudocode (Özyineleme ile)',
-            code: `DFS(G, u):
-  visited[u] = true
-  print(u)
-  for each neighbor v of u:
-    if not visited[v]:
-      DFS(G, v)`
+            code: `// DFS (DERİNLİK ÖNCELİKLİ ARAMA) — Yığın / Özyineleme (LIFO) · O(V + E)
+DFS(G, u):
+  visited[u] = true                // 1) Geldiğin düğümü işaretle (sonsuz döngüyü önler)
+  print(u)                         // 2) Ziyaret sırasına yaz
+
+  for each neighbor v of u:        // 3) Komşulara sırayla bak
+    if not visited[v]:             //    Gidilmemiş ilk komşuyu bulduğun an
+      DFS(G, v)                    //    durmadan o dalın en dibine in! (Çıkmazda otomatik geri döner)`
           },
           visual: 'dfs-anim'
         },
@@ -392,18 +437,25 @@ Trie_Search(root, word):
           ],
           pseudocode: {
             title: 'Dijkstra Pseudocode',
-            code: `Dijkstra(G, start):
+            code: `// DIJKSTRA EN KISA YOL — Şart: Tüm kenar ağırlıkları w >= 0!
+Dijkstra(G, start):
+  // 1) Başlangıç hazırlığı: herkes sonsuz, sadece başlangıç 0
   for each v in G:
-    dist[v] = INFINITY; prev[v] = NULL; visited[v] = false
+    dist[v] = INFINITY             // Henüz yol bilinmiyor
+    prev[v] = NULL                 // Önceki düğüm boş
+    visited[v] = false             // Kimse kesinleşmedi
   dist[start] = 0
 
+  // 2) Her turda en yakın ziyaret edilmemiş düğümü kesinleştir
   repeat |V| times:
     u = ziyaret edilmemiş en küçük dist[u]
-    visited[u] = true
+    visited[u] = true              // u'nun en kısa mesafesi artık KİLİTLENDİ
+
+    // 3) GEVŞETME (Relaxation): u üzerinden daha ucuz yol var mı?
     for each neighbor v of u (not visited):
       if dist[u] + weight(u, v) < dist[v]:
-        dist[v] = dist[u] + weight(u, v)
-        prev[v] = u`
+        dist[v] = dist[u] + weight(u, v)   // Daha kısa yol bulundu, güncelle!
+        prev[v] = u                        // Rota geri izleme için nereden geldiğimizi kaydet`
           },
           visual: 'dijkstra-anim'
         },
@@ -473,14 +525,19 @@ Trie_Search(root, word):
           ],
           pseudocode: {
             title: 'Kruskal Pseudocode (Union-Find ile)',
-            code: `Kruskal(G):
-  MST = {}
+            code: `// KRUSKAL MST — Seyrek graflarda ideal · O(E log E)
+Kruskal(G):
+  MST = {}                                   // Seçilen kenarlar kümesi
   kenarları ağırlığa göre küçükten büyüğe sırala
-  for each edge (u, v, w):
-    if findSet(u) != findSet(v):   // çevrim oluşturmuyorsa
-      MST.add((u, v, w))
-      unionSet(u, v)
-    if |MST| == |V| - 1: break
+
+  for each edge (u, v, w):                   // En ucuz kenardan başlayarak tek tek dene
+    if findSet(u) != findSet(v):             // u ve v farklı parçalardaysa ÇEVRİM YAPMAZ!
+      MST.add((u, v, w))                     // Kenarı ağaca al ✓
+      unionSet(u, v)                         // İki parçayı birleştir
+    // (Aynı kümedelerse çevrim oluşturur → hiçbir şey yapmadan ATLA!)
+
+    if |MST| == |V| - 1:                     // V - 1 kenara ulaşınca tüm düğümler bağlanmıştır
+      break                                  // Erken çık!
   return MST`
           },
           visual: 'mst-kruskal'
