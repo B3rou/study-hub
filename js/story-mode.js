@@ -166,6 +166,27 @@ window.StudyStory = (() => {
     $('lessonWrap')?.classList.remove('hidden');
   }
 
+  function renderScenePseudocode(pseudo) {
+    const box = $('storyPseudoBox');
+    const sum = $('storyPseudoSummary');
+    const body = $('storyPseudoBody');
+    if (!box || !sum || !body) return;
+    if (!pseudo || !pseudo.code) {
+      box.classList.add('hidden');
+      box.removeAttribute('open');
+      body.innerHTML = '';
+      return;
+    }
+    box.classList.remove('hidden');
+    box.removeAttribute('open');
+    sum.textContent = `Merak Edenler İçin: ${pseudo.title || 'Algoritma & Pseudocode'}`;
+    const stepsHtml = Array.isArray(pseudo.steps) && pseudo.steps.length
+      ? `<ol class="story-pseudo-steps">${pseudo.steps.map((s) => `<li>${s}</li>`).join('')}</ol>`
+      : '';
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    body.innerHTML = `${stepsHtml}<pre class="pseudo-code">${esc(pseudo.code)}</pre>`;
+  }
+
   function renderChapterVideos(ch, isLastScene) {
     const shelf = $('storyVideoShelf');
     if (!shelf) return;
@@ -340,6 +361,9 @@ window.StudyStory = (() => {
 
     // Initialize interactive step-by-step simulation at Step 1 (index 0)
     runVisual(scene.visual);
+
+    // Optional collapsible algorithm & pseudocode block below bullets
+    renderScenePseudocode(scene.pseudocode);
 
     // Optional short recap videos at end of chapter
     renderChapterVideos(ch, sceneIdx === ch.scenes.length - 1);
@@ -848,26 +872,37 @@ window.StudyStory = (() => {
                 { id: '20', x: 220, y: 164, cls: 'success', bf: 'Yeni · 0 ✓' }
               ],
               edges: [['30', '10'], ['10', '20']],
-              cap: '1) 20 eklendi. Yukarı çık: <strong>BF(20)=0 ✓</strong>, <strong>BF(10)=−1 ✓</strong> (sorun yok).'
+              cap: '1) 20 eklendi. Yukarı çık: <strong>BF(20)=0 ✓</strong>, <strong>BF(10)=−1 ✓</strong> (henüz kırılma yok).'
             },
             {
               nodes: [
                 { id: '30', x: 245, y: 42, cls: 'danger', bf: 'KIRILMA! BF = +2' },
-                { id: '10', x: 155, y: 104, cls: 'warn', bf: 'BF = −1 (ters işaret!)' },
+                { id: '10', x: 155, y: 104, cls: 'warn', bf: 'BF = −1 (ters!)' },
                 { id: '20', x: 220, y: 164, cls: 'primary', bf: '0' }
               ],
               edges: [['30', '10', 'danger'], ['10', '20', 'danger']],
               overlay: '<text x="184" y="68" fill="var(--danger)" font-size="11" font-weight="700">L</text><text x="202" y="130" fill="var(--danger)" font-size="11" font-weight="700">R</text>',
-              cap: '2) 30\'a çık: <strong>BF(30) = +2</strong>! Yön <strong>Sol (L) → Sağ (R) = LR Zikzak</strong> (tek dönüş yetmez!).'
+              cap: '2) 30\'da <strong>BF = +2</strong> kırıldı! 30\'dan <strong>Sol (L) → Sağ (R) = LR Zikzak</strong> (tek dönüş yetmez, önce alttaki ikiliyi düzleştir!).'
             },
             {
               nodes: [
-                { id: '30', x: 255, y: 42, cls: 'danger', bf: 'Hâlâ +2' },
-                { id: '20', x: 185, y: 104, cls: 'primary', bf: '1. Hamle: LeftRotate(10)' },
+                { id: '30', x: 245, y: 42, cls: '', bf: 'Bekle' },
+                { id: '10', x: 155, y: 104, cls: 'warn', bf: 'Sola in' },
+                { id: '20', x: 220, y: 164, cls: 'primary', bf: 'Yukarı çık' }
+              ],
+              edges: [['30', '10'], ['10', '20', 'active']],
+              overlay: '<path class="sv-rot-arc" d="M 218 140 Q 175 100 132 148" fill="none"/><polygon points="128,153 139,148 131,141" fill="var(--primary)"/>',
+              cap: '3) <strong>1. Hamle: LeftRotate(10)</strong> — Sadece alttaki (10, 20) ikilisini sola çeviriyoruz: 20 yukarı çıkacak, 10 sola inecek.'
+            },
+            {
+              nodes: [
+                { id: '30', x: 255, y: 42, cls: 'danger', bf: 'Şimdi düz LL!' },
+                { id: '20', x: 185, y: 104, cls: 'primary', bf: 'BF = +1' },
                 { id: '10', x: 115, y: 164, cls: '', bf: '0' }
               ],
               edges: [['30', '20', 'active'], ['20', '10', 'active']],
-              cap: '3) <strong>1. Hamle:</strong> Sol çocuk 10\'a <strong>Sola Rotasyon</strong> → Zikzak düzleşip bildiğimiz <strong>LL</strong> oldu!'
+              overlay: '<path class="sv-rot-arc" d="M 195 52 Q 245 20 288 76" fill="none"/><polygon points="292,82 281,76 290,69" fill="var(--primary)"/>',
+              cap: '4) Zikzak düzleşti ve bildiğimiz <strong>LL</strong> oldu! Şimdi <strong>2. Hamle: RightRotate(30)</strong> ile 20\'yi köke alıyoruz.'
             },
             {
               nodes: [
@@ -876,7 +911,70 @@ window.StudyStory = (() => {
                 { id: '30', x: 290, y: 148, cls: 'success', bf: '0 ✓' }
               ],
               edges: [['20', '10', 'active'], ['20', '30', 'active']],
-              cap: '4) <strong>2. Hamle:</strong> Köke <strong>Sağa Rotasyon (RightRotate(30))</strong> → Ortanca 20 köke oturdu ✓'
+              cap: '5) Tamamlandı! <strong>LeftRotate(10) + RightRotate(30)</strong> → Ortanca 20 köke oturdu, ağaç tam dengeli ✓'
+            }
+          ],
+          apply
+        );
+        break;
+      }
+
+      /* ---------------- 5b. AVL RL (Track Up → Detect R→L Zigzag → 2-Step Rotate) ---------------- */
+      case 'avl-rl': {
+        const apply = createTreeCanvas([
+          { id: '10', label: '10', x: 175, y: 42 },
+          { id: '30', label: '30', x: 265, y: 104 },
+          { id: '20', label: '20', x: 200, y: 164 }
+        ]);
+        setupSim(
+          [
+            {
+              nodes: [
+                { id: '10', x: 175, y: 42, cls: '', bf: '' },
+                { id: '30', x: 265, y: 104, cls: 'success', bf: 'BF = 1−0 = +1 ✓' },
+                { id: '20', x: 200, y: 164, cls: 'success', bf: 'Yeni · 0 ✓' }
+              ],
+              edges: [['10', '30'], ['30', '20']],
+              cap: '1) 20 eklendi. Yukarı çık: <strong>BF(20)=0 ✓</strong>, <strong>BF(30)=+1 ✓</strong> (henüz kırılma yok).'
+            },
+            {
+              nodes: [
+                { id: '10', x: 175, y: 42, cls: 'danger', bf: 'KIRILMA! BF = −2' },
+                { id: '30', x: 265, y: 104, cls: 'warn', bf: 'BF = +1 (ters!)' },
+                { id: '20', x: 200, y: 164, cls: 'primary', bf: '0' }
+              ],
+              edges: [['10', '30', 'danger'], ['30', '20', 'danger']],
+              overlay: '<text x="232" y="68" fill="var(--danger)" font-size="11" font-weight="700">R</text><text x="218" y="130" fill="var(--danger)" font-size="11" font-weight="700">L</text>',
+              cap: '2) 10\'da <strong>BF = −2</strong> kırıldı! 10\'dan <strong>Sağ (R) → Sol (L) = RL Zikzak</strong> (LR\'nin tam aynası!).'
+            },
+            {
+              nodes: [
+                { id: '10', x: 175, y: 42, cls: '', bf: 'Bekle' },
+                { id: '30', x: 265, y: 104, cls: 'warn', bf: 'Sağa in' },
+                { id: '20', x: 200, y: 164, cls: 'primary', bf: 'Yukarı çık' }
+              ],
+              edges: [['10', '30'], ['30', '20', 'active']],
+              overlay: '<path class="sv-rot-arc" d="M 202 140 Q 245 100 288 148" fill="none"/><polygon points="292,153 281,148 289,141" fill="var(--primary)"/>',
+              cap: '3) <strong>1. Hamle: RightRotate(30)</strong> — Sadece alttaki (30, 20) ikilisini sağa çeviriyoruz: 20 yukarı çıkacak, 30 sağa inecek.'
+            },
+            {
+              nodes: [
+                { id: '10', x: 155, y: 42, cls: 'danger', bf: 'Şimdi düz RR!' },
+                { id: '20', x: 225, y: 104, cls: 'primary', bf: 'BF = −1' },
+                { id: '30', x: 295, y: 164, cls: '', bf: '0' }
+              ],
+              edges: [['10', '20', 'active'], ['20', '30', 'active']],
+              overlay: '<path class="sv-rot-arc" d="M 225 52 Q 175 20 132 76" fill="none"/><polygon points="128,82 139,76 130,69" fill="var(--primary)"/>',
+              cap: '4) Zikzak düzleşti ve bildiğimiz <strong>RR</strong> oldu! Şimdi <strong>2. Hamle: LeftRotate(10)</strong> ile 20\'yi köke alıyoruz.'
+            },
+            {
+              nodes: [
+                { id: '20', x: 210, y: 54, cls: 'success', bf: 'Yeni Kök · BF=0 ✓' },
+                { id: '10', x: 130, y: 148, cls: 'success', bf: '0 ✓' },
+                { id: '30', x: 290, y: 148, cls: 'success', bf: '0 ✓' }
+              ],
+              edges: [['20', '10', 'active'], ['20', '30', 'active']],
+              cap: '5) Tamamlandı! <strong>RightRotate(30) + LeftRotate(10)</strong> → Ortanca 20 köke oturdu, ağaç tam dengeli ✓'
             }
           ],
           apply

@@ -3404,6 +3404,50 @@ body.wb-open .tour-help-fab {
   border: 1px dashed var(--border-strong);
   background: var(--bg-subtle);
 }
+
+.story-pseudo-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.story-pseudo-box summary {
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.story-pseudo-box summary::-webkit-details-marker { display: none; }
+.story-pseudo-box summary::after {
+  content: 'Göster ▾';
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.story-pseudo-box[open] summary::after {
+  content: 'Gizle ▴';
+}
+.story-pseudo-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+}
+.story-pseudo-steps {
+  margin: 10px 0 8px;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.story-pseudo-steps strong { color: var(--text-main); }
+.story-pseudo-body .pseudo-code {
+  margin: 6px 0 0;
+}
 .story-video-shelf-head {
   display: flex;
   align-items: baseline;
