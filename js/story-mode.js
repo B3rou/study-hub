@@ -733,37 +733,42 @@ window.StudyStory = (() => {
       /* ---------------- 1. AVL PREREQ (Count Height & Subtract BF) ---------------- */
       case 'avl-prereq': {
         stage.innerHTML = `
-          <svg class="sv-svg" viewBox="0 0 420 205" role="img">
-            <line id="ape1" x1="210" y1="42" x2="128" y2="104" class="sv-edge"/>
-            <line id="ape2" x1="210" y1="42" x2="292" y2="104" class="sv-edge"/>
-            <line id="ape3" x1="128" y1="104" x2="82" y2="164" class="sv-edge"/>
-            <line id="ape4" x1="128" y1="104" x2="174" y2="164" class="sv-edge" stroke-dasharray="4 4"/>
-            <g transform="translate(210,42)"><circle id="apR" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">20</text><text id="apRb" y="-24" text-anchor="middle" class="sv-badge"></text></g>
-            <g transform="translate(128,104)"><circle id="apL" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">10</text><text id="apLb" x="-48" y="5" text-anchor="middle" class="sv-badge"></text></g>
-            <g transform="translate(292,104)"><circle id="apRt" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">30</text><text id="apRtb" x="42" y="5" text-anchor="middle" class="sv-badge"></text></g>
-            <g transform="translate(82,164)"><circle id="apLL" r="17" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">5</text><text id="apLLb" y="30" text-anchor="middle" class="sv-badge"></text></g>
-            <g transform="translate(174,164)"><rect id="apNbox" x="-18" y="-12" width="36" height="24" rx="4" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-dasharray="3 3"/><text y="4" text-anchor="middle" class="sv-badge">NULL</text><text id="apNb" y="28" text-anchor="middle" class="sv-badge"></text></g>
+          <svg class="sv-svg" viewBox="0 0 440 218" role="img">
+            <line id="ape1" x1="220" y1="42" x2="136" y2="104" class="sv-edge"/>
+            <line id="ape2" x1="220" y1="42" x2="304" y2="104" class="sv-edge"/>
+            <line id="ape3" x1="136" y1="104" x2="88" y2="168" class="sv-edge"/>
+            <line id="ape4" x1="136" y1="104" x2="184" y2="168" class="sv-edge dashed"/>
+            <g transform="translate(220,42)"><circle id="apR" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">20</text><text id="apRb" y="-25" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(136,104)"><circle id="apL" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">10</text><text id="apLb" x="-64" y="4" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(304,104)"><circle id="apRt" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">30</text><text id="apRtb" x="56" y="4" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(88,168)"><circle id="apLL" r="17" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">5</text><text id="apLLb" y="32" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(184,168)"><rect x="-20" y="-12" width="40" height="24" rx="4" class="sv-null-rect"/><text y="4" text-anchor="middle" class="sv-null-lbl">NULL</text><text id="apNb" y="30" text-anchor="middle" class="sv-callout"></text></g>
           </svg>
+          <div class="sv-struct-bar" id="apBar"></div>
         `;
         setupSim(
           [
             {
               r: '', rb: 'h=?', l: '', lb: 'h=?', rt: '', rtb: 'h=?', ll: '', llb: 'h=?', nb: 'h = 0',
+              bar: 'Başlangıç: En alttaki boş uçlar (NULL) daima h = 0 sayılır.',
               vars: '<code>u = NULL</code> → <code>return 0</code>',
               cap: '1) En alttan başlanır: Boş çocuk (NULL) yüksekliği daima <strong>h = 0</strong> sayılır.'
             },
             {
               r: '', rb: 'h=?', l: '', lb: 'h=?', rt: 'primary', rtb: 'h = 1', ll: 'primary', llb: 'Yaprak: h = 1', nb: 'h = 0',
+              bar: 'Yapraklar (5 ve 30): h = 1 + max(0, 0) = 1 · BF = 0 − 0 = 0 ✓',
               vars: '<code>height(5) = 1 + max(0, 0) = 1</code> · <code>height(30) = 1</code>',
               cap: '2) Çocuğu olmayan yapraklar (5 ve 30): <strong>h = 1 + max(0, 0) = 1</strong>.'
             },
             {
-              r: '', rb: 'h=?', l: 'warn', lb: 'h=2, BF=+1', rt: 'success', rtb: 'h=1, BF=0', ll: 'success', llb: 'h=1, BF=0', nb: 'h = 0',
+              r: '', rb: 'h=?', l: 'warn', lb: 'h=2 · BF=+1', rt: 'success', rtb: 'h=1 · 0', ll: 'success', llb: 'h=1 · 0', nb: 'h = 0',
+              bar: 'Düğüm 10: sol=1, sağ=0 → max(1,0)=1 ⇒ h=2 · BF = 1 − 0 = +1 ✓',
               vars: '<code>height(10) = 1 + max(1, 0) = 2</code> · <code>BF(10) = 1 - 0 = +1</code>',
               cap: '3) 10 düğümü: sol h=1, sağ h=0 → büyük olanı al: <strong>max(1, 0) = 1</strong> → <strong>h(10) = 1 + 1 = 2</strong> · <strong>BF(10) = 1 − 0 = +1 ✓</strong>'
             },
             {
-              r: 'success', rb: 'h=3 · BF = 2−1 = +1 ✓', l: 'success', lb: 'h=2, BF=+1', rt: 'success', rtb: 'h=1, BF=0', ll: 'success', llb: 'h=1, BF=0', nb: 'h = 0',
+              r: 'success', rb: 'h=3 · BF = 2−1 = +1 ✓', l: 'success', lb: 'h=2 · +1', rt: 'success', rtb: 'h=1 · 0', ll: 'success', llb: 'h=1 · 0', nb: 'h = 0',
+              bar: 'Kök 20: sol=2, sağ=1 → max(2,1)=2 ⇒ h=3 · BF = 2 − 1 = +1 (Dengeli ✓)',
               vars: '<code>height(20) = 1 + max(2, 1) = 3</code> · <code>BF(20) = 2 - 1 = +1</code>',
               cap: '4) Kök 20: sol h=2, sağ h=1 → büyük olan <strong>max(2, 1) = 2</strong> → <strong>h(20) = 3</strong> · <strong>BF = 2 − 1 = +1 ✓</strong>'
             }
@@ -778,6 +783,7 @@ window.StudyStory = (() => {
             stage.querySelector('#apRtb').textContent = s.rtb;
             stage.querySelector('#apLLb').textContent = s.llb;
             stage.querySelector('#apNb').textContent = s.nb;
+            stage.querySelector('#apBar').textContent = s.bar;
           }
         );
         break;
@@ -786,51 +792,51 @@ window.StudyStory = (() => {
       /* ---------------- 2. AVL BF (Why BST Breaks) ---------------- */
       case 'avl-bf': {
         const apply = createTreeCanvas([
-          { id: '10', label: '10', x: 115, y: 42 },
-          { id: '20', label: '20', x: 190, y: 100 },
-          { id: '30', label: '30', x: 265, y: 158 }
+          { id: '10', label: '10', x: 155, y: 48 },
+          { id: '20', label: '20', x: 230, y: 112 },
+          { id: '30', label: '30', x: 305, y: 176 }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '10', x: 115, y: 42, cls: '', bf: '' },
-                { id: '20', x: 190, y: 100, cls: '', bf: '' },
-                { id: '30', x: 265, y: 158, cls: 'primary', bf: 'Yeni (BF=0)', vtag: 'u=30' }
+                { id: '10', x: 155, y: 48, cls: '', bf: '' },
+                { id: '20', x: 230, y: 112, cls: '', bf: '' },
+                { id: '30', x: 305, y: 176, cls: 'primary', bf: 'Yeni · BF=0', by: 34, vtag: 'u' }
               ],
               edges: [['10', '20'], ['20', '30']],
-              vars: '<code>u=30</code> → <code>bf = 0 - 0 = 0</code> (sorun yok ✓)',
-              cap: '10, 20, 30 sırayla eklendi. Aşağıdan yukarı BF kontrolü yapalım: <strong>BF(30) = 0</strong> (sorun yok).'
+              vars: '<code>u = 30</code> → <code>bf = 0 - 0 = 0</code> (sorun yok ✓)',
+              cap: '1) 10, 20, 30 sırayla eklendi. Aşağıdan yukarı BF kontrolü yapalım: <strong>BF(30) = 0</strong> (sorun yok).'
             },
             {
               nodes: [
-                { id: '10', x: 115, y: 42, cls: '', bf: '' },
-                { id: '20', x: 190, y: 100, cls: 'success', bf: 'BF = 0−1 = −1 ✓', vtag: 'u=20' },
-                { id: '30', x: 265, y: 158, cls: 'success', bf: '0 ✓' }
+                { id: '10', x: 155, y: 48, cls: '', bf: '' },
+                { id: '20', x: 230, y: 112, cls: 'success', bf: 'BF = −1 ✓', vtag: 'u' },
+                { id: '30', x: 305, y: 176, cls: 'success', bf: '0 ✓', by: 34 }
               ],
               edges: [['10', '20'], ['20', '30']],
-              vars: '<code>u=20</code> → <code>bf = 0 - 1 = -1</code> (sınırda ✓)',
-              cap: '20\'ye çık: sol 0, sağ 1 → <strong>BF(20) = −1</strong> (sınır içinde, sorun yok ✓).'
+              vars: '<code>u = 20</code> → <code>bf = 0 - 1 = -1</code> (sınır içinde ✓)',
+              cap: '2) 20\'ye çık: sol 0, sağ 1 → <strong>BF(20) = −1</strong> (sınır içinde, sorun yok ✓).'
             },
             {
               nodes: [
-                { id: '10', x: 115, y: 42, cls: 'danger', bf: 'BF = 0−2 = −2 ✕', vtag: 'u=10!' },
-                { id: '20', x: 190, y: 100, cls: 'warn', bf: '−1' },
-                { id: '30', x: 265, y: 158, cls: '', bf: '0' }
+                { id: '10', x: 155, y: 48, cls: 'danger', bf: 'BF = 0−2 = −2 ✕', vtag: 'u', vside: 'left' },
+                { id: '20', x: 230, y: 112, cls: 'warn', bf: '−1' },
+                { id: '30', x: 305, y: 176, cls: '', bf: '0', by: 34 }
               ],
               edges: [['10', '20', 'danger'], ['20', '30', 'danger']],
-              vars: '<code>u=10</code> → <code>bf = -2</code> → <code>Rebalance(10)</code> çağrılır!',
-              cap: '10\'a çık: sol 0, sağ 2 → <strong>BF(10) = −2</strong>! |BF| > 1 olduğu için ilk kırılma burada!'
+              vars: '<code>u = 10</code> → <code>bf = -2</code> → <code>Rebalance(10)</code> çağrılır!',
+              cap: '3) 10\'a çık: sol 0, sağ 2 → <strong>BF(10) = −2</strong>! |BF| > 1 olduğu için ilk kırılma burada!'
             },
             {
               nodes: [
-                { id: '20', x: 210, y: 54, cls: 'success', bf: 'BF = 0 ✓', vtag: 'return 20' },
-                { id: '10', x: 130, y: 148, cls: 'success', bf: '0 ✓' },
-                { id: '30', x: 290, y: 148, cls: 'success', bf: '0 ✓' }
+                { id: '20', x: 230, y: 60, cls: 'success', bf: 'Yeni Kök · BF = 0 ✓', vtag: 'u' },
+                { id: '10', x: 140, y: 156, cls: 'success', bf: '0 ✓', by: 34 },
+                { id: '30', x: 320, y: 156, cls: 'success', bf: '0 ✓', by: 34 }
               ],
               edges: [['20', '10', 'active'], ['20', '30', 'active']],
-              vars: '<code>Rebalance(10)</code> → yeni kök <code>20</code>, tüm <code>bf = 0</code>',
-              cap: 'AVL rotasyonla 20\'yi köke alır → yükseklik 3\'ten 2\'ye düşer, arama <strong>O(log n)</strong> kalır ✓'
+              vars: '<code>Rebalance(10)</code> → yeni kök <code>20</code>, tüm <code>bf = 0</code> ✓',
+              cap: '4) AVL rotasyonla 20\'yi köke alır → yükseklik 3\'ten 2\'ye düşer, arama <strong>O(log n)</strong> kalır ✓'
             }
           ],
           apply
@@ -1121,56 +1127,68 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 5c. AVL BIG EXAMPLE (h=4, mid-tree break + NON-NULL T2=25 move!) ---------------- */
+      /* ---------------- 5c. AVL BIG EXAMPLE (100% Valid AVL before insert + mid-tree break + NON-NULL T2=25 move!) ---------------- */
       case 'avl-big': {
         const apply = createTreeCanvas([
-          { id: '50', label: '50', x: 310, y: 34 },
-          { id: '70', label: '70', x: 390, y: 92 },
-          { id: '30', label: '30', x: 215, y: 92 },
-          { id: '20', label: '20', x: 135, y: 150 },
-          { id: '10', label: '10', x: 72, y: 208 },
-          { id: '25', label: '25', x: 192, y: 208 }
+          { id: '50', label: '50', x: 325, y: 28 },
+          { id: '70', label: '70', x: 405, y: 78 },
+          { id: '80', label: '80', x: 432, y: 132 },
+          { id: '30', label: '30', x: 225, y: 78 },
+          { id: '40', label: '40', x: 295, y: 132 },
+          { id: '20', label: '20', x: 140, y: 132 },
+          { id: '10', label: '10', x: 82, y: 184 },
+          { id: '25', label: '25', x: 192, y: 184 },
+          { id: '5', label: '5', x: 44, y: 230 }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '50', x: 310, y: 34, cls: '', bf: 'Kök (BF=+1)' },
-                { id: '70', x: 390, y: 92, cls: '', bf: 'h=1' },
-                { id: '30', x: 215, y: 92, cls: '', bf: 'BF=+1' },
-                { id: '20', x: 135, y: 150, cls: '', bf: 'h=1' },
-                { id: '10', x: 72, y: 208, cls: 'primary', bf: 'Yeni eklendi!', by: 30 },
-                { id: '25', x: 192, y: 208, cls: 'warn', bf: 'Dolu T2!', by: 30, vtag: 'T2' }
+                { id: '50', x: 325, y: 28, cls: '', bf: 'Kök (BF=+1)' },
+                { id: '70', x: 405, y: 78, cls: '', bf: '' },
+                { id: '80', x: 432, y: 132, cls: '', bf: '' },
+                { id: '30', x: 225, y: 78, cls: '', bf: 'BF=+1' },
+                { id: '40', x: 295, y: 132, cls: '', bf: '' },
+                { id: '20', x: 140, y: 132, cls: '', bf: 'BF=0' },
+                { id: '10', x: 82, y: 184, cls: '', bf: '' },
+                { id: '25', x: 192, y: 184, cls: 'warn', bf: 'Dolu T2', by: 28, vtag: 'T2' },
+                { id: '5', x: 44, y: 230, cls: 'primary', bf: 'Yeni!', by: -23 }
               ],
-              edges: [['50', '30'], ['50', '70'], ['30', '20'], ['20', '10'], ['20', '25', 'active']],
-              vars: '4 katlı ağaçta <code>10</code> eklendi · <code>25</code> = 20\'nin dolu sağ çocuğu (<strong>T2</strong>)',
-              cap: '1) 4 katlı ağaçta <strong>10</strong> eklendi. Dikkat: 20\'nin sağında bu kez NULL değil, dolu <strong>25 (T2)</strong> var!'
+              edges: [['50', '30'], ['50', '70'], ['70', '80'], ['30', '20'], ['30', '40'], ['20', '10'], ['20', '25', 'active'], ['10', '5', 'active']],
+              vars: 'Dengeli 4 katlı ağaca <code>5</code> eklendi · <code>25</code> = 20\'nin dolu sağ çocuğu (<strong>T2</strong>)',
+              cap: '1) Başlangıçta tam dengeli olan ağaca <strong>5</strong> eklendi. Dikkat: 20\'nin sağında bu kez NULL değil, dolu <strong>25 (T2)</strong> var!'
             },
             {
               nodes: [
-                { id: '50', x: 310, y: 34, cls: '', bf: 'Buraya bakma!' },
-                { id: '70', x: 390, y: 92, cls: '', bf: '' },
-                { id: '30', x: 215, y: 92, cls: 'danger', bf: 'İLK KIRILMA! BF=+2', vtag: 'z' },
-                { id: '20', x: 135, y: 150, cls: 'success', bf: 'BF = 1−1 = 0 ✓', vtag: 'y', vside: 'left' },
-                { id: '10', x: 72, y: 208, cls: 'success', bf: '0 ✓', by: 30 },
-                { id: '25', x: 192, y: 208, cls: 'warn', bf: 'T2 (20<25<30)', by: 30, vtag: 'T2' }
+                { id: '50', x: 325, y: 28, cls: '', bf: 'Dokunma!' },
+                { id: '70', x: 405, y: 78, cls: '', bf: '' },
+                { id: '80', x: 432, y: 132, cls: '', bf: '' },
+                { id: '30', x: 225, y: 78, cls: 'danger', bf: 'İLK KIRILMA (+2)', vtag: 'z' },
+                { id: '40', x: 295, y: 132, cls: '', bf: 'h=1', by: 28 },
+                { id: '20', x: 140, y: 132, cls: 'success', bf: 'BF=+1 ✓', vtag: 'y', vside: 'left' },
+                { id: '10', x: 82, y: 184, cls: 'success', bf: '+1 ✓', by: -24 },
+                { id: '25', x: 192, y: 184, cls: 'warn', bf: 'T2', by: 28, vtag: 'T2' },
+                { id: '5', x: 44, y: 230, cls: 'success', bf: '0 ✓', by: -23 }
               ],
-              edges: [['50', '30'], ['50', '70'], ['30', '20', 'danger'], ['20', '10', 'danger'], ['20', '25', 'active']],
-              vars: '<code>BF(20)=0 ✓</code> → yukarı çık → <code>BF(30)=2-0=+2</code> (<strong>İLK KIRILMA</strong> → 50\'ye dokunma!)',
-              cap: '2) Yukarı çık: <strong>BF(20)=0 ✓</strong>, <strong>BF(30)=+2 ✕</strong>! Kök 50\'ye değil, <strong>ilk bozulan 30\'a</strong> RightRotate(30) yapacağız.'
+              edges: [['50', '30'], ['50', '70'], ['70', '80'], ['30', '20', 'danger'], ['30', '40'], ['20', '10', 'danger'], ['20', '25', 'active'], ['10', '5']],
+              vars: '<code>BF(5)=0 ✓</code> → <code>BF(10)=+1 ✓</code> → <code>BF(20)=2-1=+1 ✓</code> → <code>BF(30)=3-1=+2 ✕</code> (LL!)',
+              cap: '2) Yukarı çık: 5(0 ✓) → 10(+1 ✓) → 20(+1 ✓) → <strong>30\'da BF = 3−1 = +2 ✕</strong>! Kök 50\'ye değil, <strong>ilk bozulan 30\'a</strong> RightRotate(30) yapacağız.'
             },
             {
               nodes: [
-                { id: '50', x: 310, y: 34, cls: 'success', bf: '50.left → 20 olur!' },
-                { id: '70', x: 390, y: 92, cls: 'success', bf: '0 ✓' },
-                { id: '20', x: 205, y: 96, cls: 'success', bf: 'Yeni alt kök ✓', vtag: 'y', vside: 'left' },
-                { id: '10', x: 120, y: 162, cls: 'success', bf: '0 ✓', by: 30 },
-                { id: '30', x: 285, y: 162, cls: 'success', bf: 'BF=+1 ✓', vtag: 'z' },
-                { id: '25', x: 235, y: 222, cls: 'primary', bf: '30.left oldu!', by: 24, vtag: 'T2', vside: 'left' }
+                { id: '50', x: 330, y: 28, cls: 'success', bf: '50.left=20 · +1 ✓' },
+                { id: '70', x: 405, y: 78, cls: 'success', bf: '' },
+                { id: '80', x: 432, y: 132, cls: 'success', bf: '' },
+                { id: '20', x: 205, y: 84, cls: 'success', bf: 'BF = 0 ✓', vtag: 'y', vside: 'left' },
+                { id: '10', x: 115, y: 146, cls: 'success', bf: '+1 ✓', by: -24 },
+                { id: '5', x: 65, y: 210, cls: 'success', bf: '0 ✓', by: 28 },
+                { id: '30', x: 290, y: 146, cls: 'success', bf: 'BF = 0 ✓', vtag: 'z' },
+                { id: '25', x: 242, y: 210, cls: 'primary', bf: '30.left oldu!', by: 28, vtag: 'T2', vside: 'left' },
+                { id: '40', x: 342, y: 210, cls: 'success', bf: '0 ✓', by: 28 }
               ],
-              edges: [['50', '20', 'active'], ['50', '70'], ['20', '10', 'active'], ['20', '30', 'active'], ['30', '25', 'active']],
-              vars: '<code>50.left = 20</code> · <code>20.right = 30</code> · <code>30.left = 25 (T2)</code> · Inorder: 10,20,25,30,50,70 ✓',
-              cap: '3) <strong>RightRotate(30)</strong> bitti! <strong>25 (T2)</strong> 20\'nin sağından 30\'un soluna taşındı ve kök 50 otomatik dengede kaldı ✓'
+              edges: [['50', '20', 'active'], ['50', '70'], ['70', '80'], ['20', '10', 'active'], ['10', '5'], ['20', '30', 'active'], ['30', '25', 'active'], ['30', '40']],
+              vars: '<code>50.left=20</code> · <code>20.right=30</code> · <code>30.left=25 (T2)</code> · Inorder: 5,10,20,25,30,40,50,70,80 ✓',
+              cap: '3) <strong>RightRotate(30)</strong> bitti! Dolu <strong>25 (T2)</strong> 20\'nin sağından 30\'un soluna taşındı, kök 50 otomatik dengede kaldı ✓'
             }
           ],
           apply
@@ -1464,17 +1482,17 @@ window.StudyStory = (() => {
       /* ---------------- 6. AVL INORDER ---------------- */
       case 'avl-inorder': {
         const apply = createTreeCanvas([
-          { id: '20', label: '20', x: 210, y: 54 },
-          { id: '10', label: '10', x: 130, y: 148 },
-          { id: '30', label: '30', x: 290, y: 148 }
+          { id: '20', label: '20', x: 230, y: 58 },
+          { id: '10', label: '10', x: 140, y: 158 },
+          { id: '30', label: '30', x: 320, y: 158 }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '20', x: 210, y: 54, cls: '', bf: 'Kök (2.)' },
-                { id: '10', x: 130, y: 148, cls: 'primary', bf: 'Sol (1.)', vtag: 'u=10' },
-                { id: '30', x: 290, y: 148, cls: '', bf: 'Sağ (3.)' }
+                { id: '20', x: 230, y: 58, cls: '', bf: 'Kök (2.)' },
+                { id: '10', x: 140, y: 158, cls: 'primary', bf: 'Sol (1.)', by: 34, vtag: 'u', vside: 'left' },
+                { id: '30', x: 320, y: 158, cls: '', bf: 'Sağ (3.)', by: 34 }
               ],
               edges: [['20', '10'], ['20', '30']],
               vars: '<code>Inorder(20.left)</code> → <code>print(10)</code>',
@@ -1482,9 +1500,9 @@ window.StudyStory = (() => {
             },
             {
               nodes: [
-                { id: '20', x: 210, y: 54, cls: 'primary', bf: 'Kök (2.)', vtag: 'u=20' },
-                { id: '10', x: 130, y: 148, cls: 'success', bf: '✓ 10' },
-                { id: '30', x: 290, y: 148, cls: '', bf: 'Sağ (3.)' }
+                { id: '20', x: 230, y: 58, cls: 'primary', bf: 'Kök (2.)', vtag: 'u' },
+                { id: '10', x: 140, y: 158, cls: 'success', bf: '✓ 10', by: 34 },
+                { id: '30', x: 320, y: 158, cls: '', bf: 'Sağ (3.)', by: 34 }
               ],
               edges: [['20', '10', 'active'], ['20', '30']],
               vars: '<code>print(20)</code> → çıktı: <code>10, 20</code>',
@@ -1492,9 +1510,9 @@ window.StudyStory = (() => {
             },
             {
               nodes: [
-                { id: '20', x: 210, y: 54, cls: 'success', bf: '✓ 20' },
-                { id: '10', x: 130, y: 148, cls: 'success', bf: '✓ 10' },
-                { id: '30', x: 290, y: 148, cls: 'success', bf: '✓ 30', vtag: 'u=30' }
+                { id: '20', x: 230, y: 58, cls: 'success', bf: '✓ 20' },
+                { id: '10', x: 140, y: 158, cls: 'success', bf: '✓ 10', by: 34 },
+                { id: '30', x: 320, y: 158, cls: 'success', bf: '✓ 30', by: 34, vtag: 'u' }
               ],
               edges: [['20', '10', 'active'], ['20', '30', 'active']],
               vars: '<code>Inorder(20.right)</code> → <code>print(30)</code> → <code>[10, 20, 30]</code> ✓',
@@ -1502,138 +1520,6 @@ window.StudyStory = (() => {
             }
           ],
           apply
-        );
-        break;
-      }
-
-      /* ---------------- 7. RB & TRIE PREREQ ---------------- */
-      case 'rb-trie-prereq': {
-        stage.innerHTML = `
-          <div class="sv-cards-row">
-            <div class="sv-mini-card" id="rtp1">
-              <div class="sv-mini-title" style="color:var(--primary)">NIL &amp; Siyah Yükseklik</div>
-              <div class="sv-mini-body">• Boş çocuk ucu = <strong>NIL (Siyah)</strong><br>• Kök → NIL yolundaki Siyah düğümler sayılır<br>• Kırmızılar sayıma <strong>girmez</strong></div>
-            </div>
-            <div class="sv-mini-card" id="rtp2">
-              <div class="sv-mini-title" style="color:var(--success)">Önek (Prefix) &amp; *</div>
-              <div class="sv-mini-body">• <strong>"al"</strong> → "ali" ve "alt"ın önekidir<br>• Ortak önekler Trie\'de aynı dalı paylaşır<br>• <strong>*</strong> = burada bir kelime biter</div>
-            </div>
-          </div>
-        `;
-        setupSim(
-          [
-            { a: 1, b: 0.35, cap: '1) Red-Black\'te boş uçlara <strong>NIL</strong> denir ve Siyah sayılır; Siyah yükseklikte kırmızılar sayılmaz.' },
-            { a: 1, b: 1, cap: '2) Trie\'de ortak başlangıç harfleri (önek) tek dalda birleşir, kelime sonuna <strong>*</strong> konur.' }
-          ],
-          (s) => {
-            stage.querySelector('#rtp1').style.opacity = s.a;
-            stage.querySelector('#rtp2').style.opacity = s.b;
-          }
-        );
-        break;
-      }
-
-      /* ---------------- 8. RED-BLACK 5 RULES (Active Step-by-Step Counting Simulation) ---------------- */
-      case 'rb-rules': {
-        stage.innerHTML = `
-          <svg class="sv-svg" viewBox="0 0 460 235" role="img">
-            <line id="rbe1" x1="230" y1="48" x2="140" y2="118" class="sv-edge"/>
-            <line id="rbe2" x1="230" y1="48" x2="320" y2="118" class="sv-edge"/>
-            <line id="rbe3" x1="140" y1="118" x2="90" y2="188" class="sv-edge"/>
-            <line id="rbe4" x1="140" y1="118" x2="190" y2="188" class="sv-edge"/>
-            <line id="rbe5" x1="320" y1="118" x2="275" y2="188" class="sv-edge"/>
-            <line id="rbe6" x1="320" y1="118" x2="365" y2="188" class="sv-edge"/>
-
-            <g transform="translate(230,48)">
-              <circle id="rbRoot" r="20" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">20</text>
-              <text id="rbtRoot" y="-26" text-anchor="middle" class="sv-callout"></text>
-            </g>
-            <g transform="translate(140,118)">
-              <circle id="rbL" r="20" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
-              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">10</text>
-              <text id="rbtL" x="-78" y="4" text-anchor="middle" class="sv-callout"></text>
-            </g>
-            <g transform="translate(320,118)">
-              <circle id="rbR" r="20" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-              <text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">30</text>
-              <text id="rbtR" x="68" y="4" text-anchor="middle" class="sv-callout"></text>
-            </g>
-            <g transform="translate(90,188)">
-              <circle id="rbLL" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-              <text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text>
-              <text id="rbtLL" y="32" text-anchor="middle" class="sv-callout"></text>
-            </g>
-            <g transform="translate(190,188)">
-              <circle id="rbLR" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-              <text y="5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">15</text>
-              <text id="rbtLR" y="32" text-anchor="middle" class="sv-callout"></text>
-            </g>
-            <g transform="translate(275,188)"><rect x="-16" y="-11" width="32" height="22" rx="4" fill="#1e293b"/><text y="4" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">NIL</text></g>
-            <g transform="translate(365,188)"><rect x="-16" y="-11" width="32" height="22" rx="4" fill="#1e293b"/><text y="4" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">NIL</text></g>
-          </svg>
-          <div class="sv-struct-bar" id="rbCounterBar"></div>
-        `;
-        setupSim(
-          [
-            {
-              hi: ['#rbRoot'], edges: [], eCls: 'active',
-              txt: { Root: 'Kök = Siyah ✓', L: '', R: '', LL: '', LR: '' },
-              bar: 'Kontrol 1/3: Kök Siyah mı? → EVET ✓',
-              cap: '1) Önce köke (<strong>20</strong>) bakarız: Siyah mı? <strong>Evet ✓</strong> (Kök asla kırmızı olamaz).'
-            },
-            {
-              hi: ['#rbL', '#rbLL', '#rbLR'], edges: ['#rbe3', '#rbe4'], eCls: 'active',
-              txt: { Root: '', L: 'Kırmızı → çocuklara bak!', R: '', LL: 'Siyah ✓', LR: 'Siyah ✓' },
-              bar: 'Kontrol 2/3: Kırmızı (10) → Çocukları 5 ve 15 Siyah ✓',
-              cap: '2) Kırmızı düğüm (<strong>10</strong>) bulduk → hemen çocuklarına baktık: <strong>5 Siyah ✓</strong>, <strong>15 Siyah ✓</strong> (art arda iki kırmızı yok!).'
-            },
-            {
-              hi: ['#rbRoot'], edges: [], eCls: 'active',
-              txt: { Root: '+1 (Siyah!)', L: '', R: '', LL: '', LR: '' },
-              bar: 'Sol Yol (20 → 10 → 5): Siyah Sayacı = 1',
-              cap: '3) Şimdi <strong>Sol Yoldaki</strong> siyahları tek tek sayalım: <strong>20 Siyah</strong> → sayaca <strong>+1</strong> ekledik (Toplam = 1).'
-            },
-            {
-              hi: ['#rbRoot', '#rbL'], edges: ['#rbe1'], eCls: 'active',
-              txt: { Root: '+1', L: '+0 (Kırmızı, atla!)', R: '', LL: '', LR: '' },
-              bar: 'Sol Yol (20 → 10 → 5): Siyah Sayacı = 1 + 0 = 1',
-              cap: '4) <strong>10</strong>\'a indik: Kırmızı olduğu için <strong>TOPLAMADIK (+0)</strong>! Sayacımız hâlâ <strong>1</strong>.'
-            },
-            {
-              hi: ['#rbRoot', '#rbL', '#rbLL'], edges: ['#rbe1', '#rbe3'], eCls: 'success',
-              txt: { Root: '+1', L: '+0 (atla)', R: '', LL: '+1 (Siyah!)', LR: '' },
-              bar: 'Sol Yol Bitti: 1 + 0 + 1 = 2 Siyah ✓',
-              cap: '5) <strong>5</strong>\'e indik: Siyah → <strong>+1</strong> ekledik! <strong>Sol taraf okey: Toplam 2 Siyah ✓</strong>'
-            },
-            {
-              hi: ['#rbRoot', '#rbR'], edges: ['#rbe2', '#rbe5'], eCls: 'success',
-              txt: { Root: '+1 (Siyah)', L: '', R: '+1 (Siyah!)', LL: '', LR: '' },
-              bar: 'Sağ Yol (20 → 30 → NIL): 1 + 1 = 2 Siyah ✓',
-              cap: '6) Şimdi <strong>Sağ Yolu</strong> sayalım: 20 Siyah (<strong>+1</strong>) → 30 Siyah (<strong>+1</strong>) → <strong>Sağ taraf da 2 Siyah ✓</strong>'
-            },
-            {
-              hi: ['#rbRoot', '#rbR', '#rbLL'], edges: ['#rbe1', '#rbe3', '#rbe2', '#rbe5'], eCls: 'success',
-              txt: { Root: '2 = 2 ✓', L: 'Sol = 2', R: 'Sağ = 2', LL: '✓', LR: '✓' },
-              bar: 'SONUÇ: Sol (2) = Sağ (2) → Geçerli Red-Black Ağacı ✓',
-              cap: '7) Sol taraf <strong>2</strong>, sağ taraf <strong>2</strong> — her yolda siyah sayısı eşit, kurallar tamam → <strong>Geçerli Red-Black ✓</strong>'
-            }
-          ],
-          (s) => {
-            ['#rbRoot', '#rbL', '#rbR', '#rbLL', '#rbLR'].forEach((id) => {
-              const el = stage.querySelector(id);
-              const active = s.hi.includes(id);
-              el.setAttribute('stroke-width', active ? '4' : '2');
-              el.setAttribute('stroke', active ? '#f59e0b' : (id === '#rbL' ? '#fca5a5' : '#94a3b8'));
-            });
-            stage.querySelectorAll('.sv-edge').forEach((e) => e.setAttribute('class', 'sv-edge'));
-            s.edges.forEach((id) => stage.querySelector(id)?.setAttribute('class', `sv-edge ${s.eCls}`));
-            Object.entries(s.txt).forEach(([k, v]) => {
-              const t = stage.querySelector('#rbt' + k);
-              if (t) t.textContent = v;
-            });
-            stage.querySelector('#rbCounterBar').textContent = s.bar;
-          }
         );
         break;
       }
@@ -1671,7 +1557,7 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 10. TRIE BUILD (Word-by-Word Interactive) ---------------- */
+      /* ---------------- 10. TRIE BUILD (Word-by-Word Interactive + Live Status Bar) ---------------- */
       case 'trie-build': {
         stage.innerHTML = `
           <svg class="sv-svg" viewBox="0 0 420 205" role="img">
@@ -1690,20 +1576,22 @@ window.StudyStory = (() => {
             <g id="tn-e" class="sv-pop" transform="translate(295,78)"><circle r="15" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">e</text></g>
             <g id="tn-v" class="sv-pop" transform="translate(295,128)"><circle r="15" class="sv-circle success"/><text y="5" text-anchor="middle" class="sv-label">v*</text></g>
           </svg>
+          <div class="sv-struct-bar" id="trieBar"></div>
         `;
         const allIds = ['te-a', 'tn-a', 'te-l', 'tn-l', 'te-i', 'tn-i', 'te-t', 'tn-t', 'te-e', 'tn-e', 'te-v', 'tn-v'];
         setupSim(
           [
-            { show: [], vars: '<code>curr = root</code>', cap: '1) Başlangıç: Yalnızca boş <strong>Kök</strong> düğümü var.' },
-            { show: ['te-a', 'tn-a', 'te-l', 'tn-l'], vars: '<code>word="al"</code> → <code>curr=l</code> · <code>isEndOfWord=true</code>', cap: '2) <strong>"al"</strong> eklendi → Kök → a → <strong>l*</strong> (kelime sonu işaretlendi).' },
-            { show: ['te-a', 'tn-a', 'te-l', 'tn-l', 'te-i', 'tn-i'], vars: '<code>word="ali"</code> → <code>curr=i</code> · <code>isEndOfWord=true</code>', cap: '3) <strong>"ali"</strong> eklendi → mevcut <strong>a → l</strong> dalı paylaşıldı, altına <strong>i*</strong> eklendi!' },
-            { show: ['te-a', 'tn-a', 'te-l', 'tn-l', 'te-i', 'tn-i', 'te-t', 'tn-t'], vars: '<code>word="at"</code> → <code>curr=t</code> · <code>isEndOfWord=true</code>', cap: '4) <strong>"at"</strong> eklendi → <strong>a</strong> düğümünden sağa yeni dal açıldı: <strong>t*</strong>.' },
-            { show: allIds, vars: '<code>word="ev"</code> → <code>curr=v</code> · <code>isEndOfWord=true</code>', cap: '5) <strong>"ev"</strong> eklendi → Kökten yeni <strong>e → v*</strong> dalı. Her arama yalnızca <strong>O(L)</strong>!' }
+            { show: [], bar: 'Eklenen kelimeler: [ ] (Sadece boş kök var)', vars: '<code>curr = root</code>', cap: '1) Başlangıç: Yalnızca boş <strong>Kök</strong> düğümü var.' },
+            { show: ['te-a', 'tn-a', 'te-l', 'tn-l'], bar: 'Eklendi: "al" (2 adım) · Sözlük: [al]', vars: '<code>word="al"</code> → <code>curr=l</code> · <code>isEndOfWord=true</code>', cap: '2) <strong>"al"</strong> eklendi → Kök → a → <strong>l*</strong> (kelime sonu işaretlendi).' },
+            { show: ['te-a', 'tn-a', 'te-l', 'tn-l', 'te-i', 'tn-i'], bar: 'Eklendi: "ali" ("al" dalını paylaştı!) · Sözlük: [al, ali]', vars: '<code>word="ali"</code> → <code>curr=i</code> · <code>isEndOfWord=true</code>', cap: '3) <strong>"ali"</strong> eklendi → mevcut <strong>a → l</strong> dalı paylaşıldı, altına <strong>i*</strong> eklendi!' },
+            { show: ['te-a', 'tn-a', 'te-l', 'tn-l', 'te-i', 'tn-i', 'te-t', 'tn-t'], bar: 'Eklendi: "at" ("a" ortak, sağa ayrıldı) · Sözlük: [al, ali, at]', vars: '<code>word="at"</code> → <code>curr=t</code> · <code>isEndOfWord=true</code>', cap: '4) <strong>"at"</strong> eklendi → <strong>a</strong> düğümünden sağa yeni dal açıldı: <strong>t*</strong>.' },
+            { show: allIds, bar: 'Eklendi: "ev" · Toplam 4 kelime, her arama daima O(L) ✓', vars: '<code>word="ev"</code> → <code>curr=v</code> · <code>isEndOfWord=true</code>', cap: '5) <strong>"ev"</strong> eklendi → Kökten yeni <strong>e → v*</strong> dalı. Her arama yalnızca <strong>O(L)</strong>!' }
           ],
           (s) => {
             allIds.forEach((id) => {
               stage.querySelector('#' + id)?.classList.toggle('shown', s.show.includes(id));
             });
+            stage.querySelector('#trieBar').textContent = s.bar;
           }
         );
         break;
@@ -1941,19 +1829,28 @@ window.StudyStory = (() => {
       case 'bfs-dfs-compare': {
         stage.innerHTML = `
           <div class="sv-cards-row">
-            <div class="sv-mini-card">
-              <div class="sv-mini-title" style="color:var(--primary)">BFS (Kuyruk)</div>
+            <div class="sv-mini-card" id="bdc1">
+              <div class="sv-mini-title" style="color:var(--primary)">BFS (Kuyruk · FIFO)</div>
               <div class="sv-mini-body">• Katman katman yayılır<br>• Ağırlıksız en kısa yol<br>• Bipartite 2-renk testi</div>
               <div class="sv-mini-foot">Liste: O(V+E) · Matris: O(V²)</div>
             </div>
-            <div class="sv-mini-card">
-              <div class="sv-mini-title" style="color:var(--success)">DFS (Yığın / Özyineleme)</div>
+            <div class="sv-mini-card" id="bdc2">
+              <div class="sv-mini-title" style="color:var(--success)">DFS (Yığın / Özyineleme · LIFO)</div>
               <div class="sv-mini-body">• Dal sonuna kadar iner<br>• Çevrim (cycle) tespiti<br>• Topolojik sıralama</div>
               <div class="sv-mini-foot">Liste: O(V+E) · Matris: O(V²)</div>
             </div>
           </div>
         `;
-        setupSim([{ cap: 'İkisi de her düğümü ve kenarı 1 kez gezer: Liste <strong>O(V + E)</strong>, Matris <strong>O(V²)</strong>.' }], () => {});
+        setupSim(
+          [
+            { a: 1, b: 0.35, cap: '1) <strong>BFS (Kuyruk):</strong> En az adımlı (ağırlıksız) yol veya 2-renk testi sorulunca seç.' },
+            { a: 0.35, b: 1, cap: '2) <strong>DFS (Yığın):</strong> Çevrim tespiti, labirent veya topolojik sıralama sorulunca seç. İkisi de <strong>O(V+E)</strong>!' }
+          ],
+          (s) => {
+            stage.querySelector('#bdc1').style.opacity = s.a;
+            stage.querySelector('#bdc2').style.opacity = s.b;
+          }
+        );
         break;
       }
 
@@ -2043,23 +1940,27 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 22. DIJKSTRA NEGATIVE EDGE ---------------- */
+      /* ---------------- 22. DIJKSTRA NEGATIVE EDGE (Directed Arrowheads!) ---------------- */
       case 'dijkstra-neg': {
         stage.innerHTML = `
-          <svg class="sv-svg" viewBox="0 0 420 175" role="img">
-            <line id="ne-ab" x1="85" y1="90" x2="320" y2="50" class="sv-edge"/><text x="200" y="55" class="sv-w">2</text>
-            <line id="ne-ac" x1="85" y1="90" x2="210" y2="145" class="sv-edge"/><text x="135" y="136" class="sv-w">5</text>
-            <line id="ne-cb" x1="210" y1="145" x2="320" y2="50" class="sv-edge"/><text x="284" y="114" class="sv-w" style="fill:var(--danger)">−10</text>
+          <svg class="sv-svg" viewBox="0 0 430 185" role="img">
+            <defs>
+              <marker id="arrGray" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="var(--border-strong)"/></marker>
+              <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="var(--danger)"/></marker>
+            </defs>
+            <line id="ne-ab" x1="104" y1="88" x2="306" y2="54" class="sv-edge" marker-end="url(#arrGray)"/><text x="202" y="56" class="sv-w">+2</text>
+            <line id="ne-ac" x1="102" y1="98" x2="195" y2="140" class="sv-edge" marker-end="url(#arrGray)"/><text x="132" y="136" class="sv-w">+5</text>
+            <line id="ne-cb" x1="226" y1="136" x2="310" y2="66" class="sv-edge" marker-end="url(#arrRed)"/><text x="290" y="116" class="sv-w" style="fill:var(--danger);font-size:12.5px">−10</text>
             <g transform="translate(85,90)"><circle r="19" class="sv-circle success"/><text y="5" text-anchor="middle" class="sv-label">A</text></g>
-            <g transform="translate(320,50)"><circle id="nn-B" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B</text><text id="nl-B" y="-24" text-anchor="middle" class="sv-badge"></text></g>
-            <g transform="translate(210,145)"><circle r="19" class="sv-circle warn"/><text y="5" text-anchor="middle" class="sv-label">C</text><text y="34" text-anchor="middle" class="sv-badge">d=5</text></g>
+            <g transform="translate(325,50)"><circle id="nn-B" r="19" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B</text><text id="nl-B" y="-24" text-anchor="middle" class="sv-callout"></text></g>
+            <g transform="translate(212,148)"><circle r="19" class="sv-circle warn"/><text y="5" text-anchor="middle" class="sv-label">C</text><text y="33" text-anchor="middle" class="sv-badge">d = 5</text></g>
           </svg>
         `;
         setupSim(
           [
-            { b: '', lb: 'd=2', ab: '', bad: '', cap: '1) A\'dan çıkınca B=2, C=5 görünür. C→B arasında <strong>−10</strong> ağırlıklı negatif kenar var.' },
-            { b: 'primary', lb: 'd=2 (KİLİTLENDİ!)', ab: 'active', bad: '', cap: '2) Dijkstra açgözlüdür: en küçük B(2)\'yi seçer ve <strong>kesinleştirip kilitler</strong>.' },
-            { b: 'danger', lb: 'Gerçek: 5−10 = −5!', ab: 'active', bad: 'danger', cap: '3) Sonradan C\'den B\'ye <strong>−5</strong> yolu çıksa bile B kilitli olduğu için Dijkstra YANLIŞ bulur → <strong>Bellman-Ford</strong> gerekir!' }
+            { b: '', lb: 'd = 2', ab: '', bad: '', cap: '1) Yönlü grafta A→B (+2), A→C (+5) ve C→B (<strong>−10</strong>) var.' },
+            { b: 'primary', lb: 'd = 2 (KİLİTLENDİ!)', ab: 'active', bad: '', cap: '2) Dijkstra açgözlüdür: en küçük B(2)\'yi seçer ve <strong>kesinleştirip kilitler</strong> (bir daha dönmez!).' },
+            { b: 'danger', lb: 'Gerçek: 5 − 10 = −5!', ab: 'active', bad: 'danger', cap: '3) Sonradan A → C → B yolu <strong>−5</strong> verse bile B kilitli olduğu için Dijkstra YANLIŞ bulur → <strong>Bellman-Ford</strong> gerekir!' }
           ],
           (s) => {
             stage.querySelector('#nn-B').setAttribute('class', `sv-circle ${s.b}`);
@@ -2100,36 +2001,37 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 24 & 25. PRIM & KRUSKAL STEP-BY-STEP ---------------- */
+      /* ---------------- 24 & 25. PRIM & KRUSKAL STEP-BY-STEP (With Live Total Cost Bar!) ---------------- */
       case 'mst-prim':
       case 'mst-kruskal': {
         const isPrim = key === 'mst-prim';
         stage.innerHTML = `
-          <svg class="sv-svg" viewBox="0 0 420 190" role="img">
-            <line id="me-ab" x1="80" y1="55" x2="210" y2="40" class="sv-edge"/><text x="145" y="36" class="sv-w">1</text>
-            <line id="me-ac" x1="80" y1="55" x2="100" y2="150" class="sv-edge"/><text x="72" y="108" class="sv-w">4</text>
-            <line id="me-bc" x1="210" y1="40" x2="100" y2="150" class="sv-edge"/><text x="144" y="104" class="sv-w">3</text>
-            <line id="me-bd" x1="210" y1="40" x2="335" y2="85" class="sv-edge"/><text x="278" y="52" class="sv-w">2</text>
-            <line id="me-cd" x1="100" y1="150" x2="335" y2="85" class="sv-edge"/><text x="230" y="138" class="sv-w">5</text>
-            <g transform="translate(80,55)"><circle id="mn-A" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">A</text></g>
-            <g transform="translate(210,40)"><circle id="mn-B" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B</text></g>
-            <g transform="translate(100,150)"><circle id="mn-C" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">C</text></g>
-            <g transform="translate(335,85)"><circle id="mn-D" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">D</text></g>
+          <svg class="sv-svg" viewBox="0 0 430 195" role="img">
+            <line id="me-ab" x1="85" y1="55" x2="215" y2="40" class="sv-edge"/><text x="150" y="34" class="sv-w">1</text>
+            <line id="me-ac" x1="85" y1="55" x2="105" y2="155" class="sv-edge"/><text x="68" y="110" class="sv-w">4</text>
+            <line id="me-bc" x1="215" y1="40" x2="105" y2="155" class="sv-edge"/><text x="148" y="106" class="sv-w">3</text>
+            <line id="me-bd" x1="215" y1="40" x2="345" y2="85" class="sv-edge"/><text x="285" y="50" class="sv-w">2</text>
+            <line id="me-cd" x1="105" y1="155" x2="345" y2="85" class="sv-edge"/><text x="235" y="140" class="sv-w">5</text>
+            <g transform="translate(85,55)"><circle id="mn-A" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">A</text></g>
+            <g transform="translate(215,40)"><circle id="mn-B" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">B</text></g>
+            <g transform="translate(105,155)"><circle id="mn-C" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">C</text></g>
+            <g transform="translate(345,85)"><circle id="mn-D" r="18" class="sv-circle"/><text y="5" text-anchor="middle" class="sv-label">D</text></g>
           </svg>
+          <div class="sv-struct-bar" id="mstBar"></div>
         `;
         const steps = isPrim
           ? [
-              { n: ['A'], e: [], bad: [], vars: '<code>inMST = {A}</code> · <code>MST_edges = {}</code>', cap: '1) Prim <strong>A</strong> düğümünden başlar. A\'dan dışarı çıkan kenarlar: 1 (B) ve 4 (C).' },
-              { n: ['A', 'B'], e: ['me-ab'], bad: [], vars: '<code>min=(A,B,1)</code> → <code>inMST = {A, B}</code>', cap: '2) En ucuz dış kenar <strong>A–B (1)</strong> seçildi. Artık {A, B} kümesinden dışarı bakıyoruz.' },
-              { n: ['A', 'B', 'D'], e: ['me-ab', 'me-bd'], bad: [], vars: '<code>min=(B,D,2)</code> → <code>inMST = {A, B, D}</code>', cap: '3) Dışarı gidenler {2, 3, 4} → en ucuz <strong>B–D (2)</strong> eklendi.' },
-              { n: ['A', 'B', 'D', 'C'], e: ['me-ab', 'me-bd', 'me-bc'], bad: [], vars: '<code>min=(B,C,3)</code> → <code>|inMST|==|V|</code> · toplam = 6', cap: '4) En ucuz <strong>B–C (3)</strong> eklendi → V−1 = 3 kenar tamam! Toplam Maliyet = <strong>6</strong> ✓' }
+              { n: ['A'], e: [], bad: [], bar: 'Seçilen Kenar: 0 / 3 · Toplam Maliyet = 0 · Ağaç = {A}', vars: '<code>inMST = {A}</code> · <code>MST_edges = {}</code>', cap: '1) Prim <strong>A</strong> düğümünden başlar. A\'dan dışarı çıkan kenarlar: 1 (B) ve 4 (C).' },
+              { n: ['A', 'B'], e: ['me-ab'], bad: [], bar: 'Seçilen Kenar: 1 / 3 (A–B: 1) · Toplam Maliyet = 1', vars: '<code>min=(A,B,1)</code> → <code>inMST = {A, B}</code>', cap: '2) En ucuz dış kenar <strong>A–B (1)</strong> seçildi. Artık {A, B} kümesinden dışarı bakıyoruz.' },
+              { n: ['A', 'B', 'D'], e: ['me-ab', 'me-bd'], bad: [], bar: 'Seçilen Kenar: 2 / 3 (+ B–D: 2) · Toplam Maliyet = 3', vars: '<code>min=(B,D,2)</code> → <code>inMST = {A, B, D}</code>', cap: '3) Dışarı gidenler {2, 3, 4} → en ucuz <strong>B–D (2)</strong> eklendi.' },
+              { n: ['A', 'B', 'D', 'C'], e: ['me-ab', 'me-bd', 'me-bc'], bad: [], bar: 'TAMAM ✓: 3 / 3 Kenar (V − 1) · Toplam Maliyet = 1 + 2 + 3 = 6', vars: '<code>min=(B,C,3)</code> → <code>|inMST|==|V|</code> · toplam = 6', cap: '4) En ucuz <strong>B–C (3)</strong> eklendi → V−1 = 3 kenar tamam! Toplam Maliyet = <strong>6</strong> ✓' }
             ]
           : [
-              { n: [], e: [], bad: [], vars: '<code>MST={}</code> · <code>sorted=[AB:1, BD:2, BC:3, AC:4, CD:5]</code>', cap: '1) Kruskal tüm kenarları küçükten büyüğe sıralar: <strong>1(AB), 2(BD), 3(BC), 4(AC), 5(CD)</strong>.' },
-              { n: ['A', 'B'], e: ['me-ab'], bad: [], vars: '<code>findSet(A)!=findSet(B)</code> → <code>union(A,B)</code> · <code>|MST|=1</code>', cap: '2) En küçük <strong>w=1 (A–B)</strong>: çevrim yok → AL ✓' },
-              { n: ['A', 'B', 'D'], e: ['me-ab', 'me-bd'], bad: [], vars: '<code>findSet(B)!=findSet(D)</code> → <code>union(B,D)</code> · <code>|MST|=2</code>', cap: '3) Sıradaki <strong>w=2 (B–D)</strong>: çevrim yok → AL ✓' },
-              { n: ['A', 'B', 'D', 'C'], e: ['me-ab', 'me-bd', 'me-bc'], bad: [], vars: '<code>findSet(B)!=findSet(C)</code> → <code>|MST|=3 == |V|-1</code> → <code>break</code>', cap: '4) Sıradaki <strong>w=3 (B–C)</strong>: çevrim yok → AL ✓ (V−1 = 3 kenar tamam!)' },
-              { n: ['A', 'B', 'D', 'C'], e: ['me-ab', 'me-bd', 'me-bc'], bad: ['me-ac'], vars: '<code>edge=(A,C,4)</code> · <code>findSet(A)==findSet(C)</code> → ÇEVRİM (atla!)', cap: '5) <strong>w=4 (A–C)</strong> denenseydi A–B–C–A <strong>çevrimi</strong> oluşurdu → ATLA! Toplam = <strong>6</strong> ✓' }
+              { n: [], e: [], bad: [], bar: 'Sıralı Kenarlar: [AB:1, BD:2, BC:3, AC:4, CD:5] · Seçilen: 0 / 3', vars: '<code>MST={}</code> · <code>sorted=[AB:1, BD:2, BC:3, AC:4, CD:5]</code>', cap: '1) Kruskal tüm kenarları küçükten büyüğe sıralar: <strong>1(AB), 2(BD), 3(BC), 4(AC), 5(CD)</strong>.' },
+              { n: ['A', 'B'], e: ['me-ab'], bad: [], bar: 'AB(1): Çevrim yok → AL ✓ · Seçilen: 1 / 3 · Maliyet = 1', vars: '<code>findSet(A)!=findSet(B)</code> → <code>union(A,B)</code> · <code>|MST|=1</code>', cap: '2) En küçük <strong>w=1 (A–B)</strong>: çevrim yok → AL ✓' },
+              { n: ['A', 'B', 'D'], e: ['me-ab', 'me-bd'], bad: [], bar: 'BD(2): Çevrim yok → AL ✓ · Seçilen: 2 / 3 · Maliyet = 3', vars: '<code>findSet(B)!=findSet(D)</code> → <code>union(B,D)</code> · <code>|MST|=2</code>', cap: '3) Sıradaki <strong>w=2 (B–D)</strong>: çevrim yok → AL ✓' },
+              { n: ['A', 'B', 'D', 'C'], e: ['me-ab', 'me-bd', 'me-bc'], bad: [], bar: 'BC(3): Çevrim yok → AL ✓ · Seçilen: 3 / 3 (V − 1 TAMAM!) · Maliyet = 6', vars: '<code>findSet(B)!=findSet(C)</code> → <code>|MST|=3 == |V|-1</code> → <code>break</code>', cap: '4) Sıradaki <strong>w=3 (B–C)</strong>: çevrim yok → AL ✓ (V−1 = 3 kenar tamam!)' },
+              { n: ['A', 'B', 'D', 'C'], e: ['me-ab', 'me-bd', 'me-bc'], bad: ['me-ac'], bar: 'AC(4): A–B–C–A ÇEVRİMİ ✕ ATLA! · Final MST Maliyeti = 6 ✓', vars: '<code>edge=(A,C,4)</code> · <code>findSet(A)==findSet(C)</code> → ÇEVRİM (atla!)', cap: '5) <strong>w=4 (A–C)</strong> denenseydi A–B–C–A <strong>çevrimi</strong> oluşurdu → ATLA! Toplam = <strong>6</strong> ✓' }
             ];
         setupSim(steps, (s) => {
           ['A', 'B', 'C', 'D'].forEach((k) => {
@@ -2139,6 +2041,7 @@ window.StudyStory = (() => {
             const cls = s.bad.includes(id) ? 'danger' : s.e.includes(id) ? 'success' : '';
             stage.querySelector('#' + id).setAttribute('class', `sv-edge ${cls}`);
           });
+          stage.querySelector('#mstBar').textContent = s.bar;
         });
         break;
       }
@@ -2147,19 +2050,28 @@ window.StudyStory = (() => {
       case 'mst-compare': {
         stage.innerHTML = `
           <div class="sv-cards-row">
-            <div class="sv-mini-card">
+            <div class="sv-mini-card" id="mc1">
               <div class="sv-mini-title" style="color:var(--primary)">Prim</div>
               <div class="sv-mini-body">• Tek düğümden büyür<br>• Bağlı ağaç olarak genişler<br>• Yoğun graflarda ideal</div>
               <div class="sv-mini-foot">O(V²) / O(E log V)</div>
             </div>
-            <div class="sv-mini-card">
+            <div class="sv-mini-card" id="mc2">
               <div class="sv-mini-title" style="color:var(--success)">Kruskal</div>
               <div class="sv-mini-body">• Kenarları küçükten sıralar<br>• Union-Find ile çevrim eler<br>• Seyrek graflarda ideal</div>
               <div class="sv-mini-foot">O(E log E)</div>
             </div>
           </div>
         `;
-        setupSim([{ cap: 'İkisi de V − 1 kenarla aynı minimum toplam ağırlığa ulaşır: Yoğun → Prim, Seyrek → Kruskal.' }], () => {});
+        setupSim(
+          [
+            { a: 1, b: 0.35, cap: '1) <strong>Prim:</strong> Çok kenarlı (yoğun) graflarda tek düğümden büyümek çok hızlıdır.' },
+            { a: 0.35, b: 1, cap: '2) <strong>Kruskal:</strong> Az kenarlı (seyrek) graflarda kenarları sıralamak çok hızlıdır. İkisi de <strong>aynı toplam maliyeti</strong> bulur!' }
+          ],
+          (s) => {
+            stage.querySelector('#mc1').style.opacity = s.a;
+            stage.querySelector('#mc2').style.opacity = s.b;
+          }
+        );
         break;
       }
 
@@ -2225,19 +2137,19 @@ window.StudyStory = (() => {
       /* ---------------- 29. HEAP BUBBLE-UP STEP-BY-STEP ---------------- */
       case 'heap-anim': {
         const apply = createTreeCanvas([
-          { id: '5', label: '5', x: 210, y: 42 },
-          { id: '10', label: '10', x: 130, y: 112 },
-          { id: '14', label: '14', x: 290, y: 112 },
-          { id: '3', label: '3', x: 85, y: 175 }
+          { id: '5', label: '5', x: 230, y: 48 },
+          { id: '10', label: '10', x: 145, y: 120 },
+          { id: '14', label: '14', x: 315, y: 120 },
+          { id: '3', label: '3', x: 95, y: 192 }
         ]);
         setupSim(
           [
             {
               nodes: [
-                { id: '5', x: 210, y: 42, cls: 'primary', bf: 'Min (Kök)' },
-                { id: '10', x: 130, y: 112, cls: '', bf: '', vtag: 'p=1' },
-                { id: '14', x: 290, y: 112, cls: '', bf: '' },
-                { id: '3', x: 85, y: 175, cls: 'warn', bf: 'Yeni eklendi!', vtag: 'i=3' }
+                { id: '5', x: 230, y: 48, cls: 'primary', bf: 'Min (Kök)' },
+                { id: '10', x: 145, y: 120, cls: '', bf: '', vtag: 'p=1', vside: 'left' },
+                { id: '14', x: 315, y: 120, cls: '', bf: '' },
+                { id: '3', x: 95, y: 192, cls: 'warn', bf: 'Yeni eklendi!', by: 34, vtag: 'i=3' }
               ],
               edges: [['5', '10'], ['5', '14'], ['10', '3', 'danger']],
               vars: '<code>i=3 (val=3)</code>, <code>p=1 (val=10)</code> → <code>3 &lt; 10</code> → <code>swap(H[3], H[1])</code>',
@@ -2245,10 +2157,10 @@ window.StudyStory = (() => {
             },
             {
               nodes: [
-                { id: '5', x: 210, y: 42, cls: 'primary', bf: '5', vtag: 'p=0' },
-                { id: '3', x: 130, y: 112, cls: 'warn', bf: '3 < 5!', vtag: 'i=1' },
-                { id: '14', x: 290, y: 112, cls: '', bf: '' },
-                { id: '10', x: 85, y: 175, cls: '', bf: '' }
+                { id: '5', x: 230, y: 48, cls: 'primary', bf: '5', vtag: 'p=0' },
+                { id: '3', x: 145, y: 120, cls: 'warn', bf: '3 < 5!', vtag: 'i=1', vside: 'left' },
+                { id: '14', x: 315, y: 120, cls: '', bf: '' },
+                { id: '10', x: 95, y: 192, cls: '', bf: '', by: 34 }
               ],
               edges: [['5', '3', 'danger'], ['5', '14'], ['3', '10']],
               vars: '<code>i=1 (val=3)</code>, <code>p=0 (val=5)</code> → <code>3 &lt; 5</code> → <code>swap(H[1], H[0])</code>',
@@ -2256,10 +2168,10 @@ window.StudyStory = (() => {
             },
             {
               nodes: [
-                { id: '3', x: 210, y: 42, cls: 'success', bf: 'Yeni Min Kök ✓', vtag: 'i=0 ✓' },
-                { id: '5', x: 130, y: 112, cls: '', bf: '' },
-                { id: '14', x: 290, y: 112, cls: '', bf: '' },
-                { id: '10', x: 85, y: 175, cls: '', bf: '' }
+                { id: '3', x: 230, y: 48, cls: 'success', bf: 'Yeni Min Kök ✓', vtag: 'i=0' },
+                { id: '5', x: 145, y: 120, cls: '', bf: '' },
+                { id: '14', x: 315, y: 120, cls: '', bf: '' },
+                { id: '10', x: 95, y: 192, cls: '', bf: '', by: 34 }
               ],
               edges: [['3', '5', 'active'], ['3', '14'], ['5', '10']],
               vars: '<code>i == 0</code> → döngü biter · <code>H = [3, 5, 14, 10]</code> ✓',
