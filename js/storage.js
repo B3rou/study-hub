@@ -54,25 +54,30 @@ const StudyStorage = (() => {
     // 2. Fallback / hydrate from cookies if localStorage was cleared
     if (!state) {
       state = defaultState();
-      const completedCookie = getCookie('completed_map');
-      if (completedCookie) {
-        try {
-          const parsed = JSON.parse(completedCookie);
-          for (const [cid, list] of Object.entries(parsed)) {
-            state.courses[cid] = { completed: list, lastLessonId: null, notes: {} };
-          }
-        } catch (_) {}
-      }
     }
 
     const merged = { ...defaultState(), ...state };
 
-    // 3. Always overlay lightweight navigation preferences from cookies
+    // 3. Always overlay lightweight navigation & completion state from cookies
     //    (protects against localStorage QuotaExceededError from large whiteboard data)
     const themeCookie = getCookie('theme');
     if (themeCookie) merged.theme = themeCookie;
     const activeCourseCookie = getCookie('active_course');
     if (activeCourseCookie) merged.activeCourseId = activeCourseCookie;
+
+    const completedCookie = getCookie('completed_map');
+    if (completedCookie) {
+      try {
+        const parsed = JSON.parse(completedCookie);
+        for (const [cid, list] of Object.entries(parsed)) {
+          if (Array.isArray(list)) {
+            const cs = ensureCourse(merged, cid);
+            cs.completed = list;
+          }
+        }
+      } catch (_) {}
+    }
+
     const activeCid = merged.activeCourseId || 'mat203';
     const lastLessonCookie = getCookie('last_lesson');
     const lastTabCookie = getCookie('last_tab');
@@ -89,11 +94,45 @@ const StudyStorage = (() => {
     return merged;
   }
 
-  function saveState(state) {
-    // 1. Save full state to localStorage
+  function freeWhiteboardQuota() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify(state));
-    } catch (_) {}
+      const wbKey = 'studyhub_whiteboard_v1';
+      const raw = localStorage.getItem(wbKey);
+      if (!raw) return false;
+      const boards = JSON.parse(raw);
+      const keys = Object.keys(boards || {});
+      if (keys.length > 1) {
+        // Drop oldest half of whiteboard scratchpad pages to make room for course progress
+        const dropCount = Math.max(1, Math.ceil(keys.length / 2));
+        for (let i = 0; i < dropCount; i++) delete boards[keys[i]];
+        localStorage.setItem(wbKey, JSON.stringify(boards));
+        return true;
+      }
+      localStorage.removeItem(wbKey);
+      return true;
+    } catch (_) {
+      try { localStorage.removeItem('studyhub_whiteboard_v1'); } catch (__) {}
+      return true;
+    }
+  }
+
+  function saveState(state) {
+    // 1. Save full state to localStorage (auto-trimming old whiteboard cache if quota is full)
+    const serialized = JSON.stringify(state);
+    try {
+      localStorage.setItem(LS_KEY, serialized);
+    } catch (_) {
+      if (freeWhiteboardQuota()) {
+        try {
+          localStorage.setItem(LS_KEY, serialized);
+        } catch (__) {
+          try {
+            localStorage.removeItem('studyhub_whiteboard_v1');
+            localStorage.setItem(LS_KEY, serialized);
+          } catch (___) {}
+        }
+      }
+    }
 
     // 2. Sync compact progress + navigation preferences into Cookies
     const activeCid = state.activeCourseId || 'mat203';
