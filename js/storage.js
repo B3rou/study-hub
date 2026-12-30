@@ -119,16 +119,20 @@ const StudyStorage = (() => {
   function saveState(state) {
     // 1. Save full state to localStorage (auto-trimming old whiteboard cache if quota is full)
     const serialized = JSON.stringify(state);
+    let lsSaved = false;
     try {
       localStorage.setItem(LS_KEY, serialized);
+      lsSaved = true;
     } catch (_) {
       if (freeWhiteboardQuota()) {
         try {
           localStorage.setItem(LS_KEY, serialized);
+          lsSaved = true;
         } catch (__) {
           try {
             localStorage.removeItem('studyhub_whiteboard_v1');
             localStorage.setItem(LS_KEY, serialized);
+            lsSaved = true;
           } catch (___) {}
         }
       }
@@ -151,6 +155,7 @@ const StudyStorage = (() => {
       compactCompleted[cid] = cdata.completed || [];
     }
     setCookie('completed_map', JSON.stringify(compactCompleted));
+    return lsSaved;
   }
 
   function ensureCourse(state, courseId) {
@@ -277,6 +282,7 @@ const StudyStorage = (() => {
           priority: ['base', 'high', 'critical', 'guaranteed'].includes(l.priority) ? l.priority : 'high',
           priorityLabel: String(l.priorityLabel || 'Ders'),
           isOverviewWidget: Boolean(l.isOverviewWidget),
+          isPracticeExam: Boolean(l.isPracticeExam),
           estimatedPracticeHours: Number(l.estimatedPracticeHours) || 10,
           targetDays: Number(l.targetDays) || 7,
           mainVideo: mainVid,
@@ -312,6 +318,67 @@ const StudyStorage = (() => {
       });
     }
 
+    const firstLessonId = modules[0] && modules[0].lessons[0] ? modules[0].lessons[0].id : `${id}-1-1`;
+    const allLessonIds = new Set();
+    let practiceExamLessonId = null;
+    modules.forEach((m) =>
+      m.lessons.forEach((l) => {
+        allLessonIds.add(l.id);
+        if (l.isPracticeExam) practiceExamLessonId = l.id;
+      })
+    );
+
+    // Optional embedded Final Practice Exam simulator ({ sets: [...] })
+    let exam = null;
+    if (raw.exam && typeof raw.exam === 'object' && Array.isArray(raw.exam.sets) && raw.exam.sets.length > 0) {
+      const sets = raw.exam.sets
+        .filter((s) => s && Array.isArray(s.questions) && s.questions.length > 0)
+        .map((s, si) => ({
+          ...s,
+          id: slugify(s.id, `set-${si + 1}`),
+          label: String(s.label || `Set ${si + 1}`),
+          title: String(s.title || `Final Provası ${si + 1}`)
+        }));
+      if (sets.length > 0) {
+        exam = { ...raw.exam, sets };
+      }
+    }
+
+    // Optional embedded Interactive Story / Step-by-Step Simulator
+    let story = null;
+    if (raw.story && typeof raw.story === 'object' && Array.isArray(raw.story.chapters) && raw.story.chapters.length > 0) {
+      const chapters = raw.story.chapters
+        .filter((ch) => ch && Array.isArray(ch.scenes) && ch.scenes.length > 0)
+        .map((ch, ci) => {
+          const targetLid = ch.lessonId && allLessonIds.has(ch.lessonId) ? ch.lessonId : firstLessonId;
+          return {
+            ...ch,
+            lessonId: targetLid,
+            shortTitle: String(ch.shortTitle || `Bölüm ${ci + 1}`),
+            moduleLabel: String(ch.moduleLabel || ch.shortTitle || `Bölüm ${ci + 1}`),
+            scenes: ch.scenes.filter((sc) => sc && typeof sc === 'object')
+          };
+        })
+        .filter((ch) => ch.scenes.length > 0);
+
+      if (chapters.length > 0) {
+        const finalLid =
+          raw.story.finalExamLessonId && allLessonIds.has(raw.story.finalExamLessonId)
+            ? raw.story.finalExamLessonId
+            : (practiceExamLessonId || chapters[chapters.length - 1].lessonId);
+        story = {
+          ...raw.story,
+          courseId: id,
+          title: String(raw.story.title || `${code} — Adım Adım Simülatör`),
+          badge: String(raw.story.badge || 'Soru Simülatörü'),
+          launchLabel: String(raw.story.launchLabel || 'Adım Adım Soru Simülatörü'),
+          minimalMode: raw.story.minimalMode !== false,
+          finalExamLessonId: finalLid,
+          chapters
+        };
+      }
+    }
+
     return {
       ok: true,
       course: {
@@ -323,7 +390,9 @@ const StudyStorage = (() => {
         description: String(raw.description || 'İçe aktarılmış özel ders paketi.'),
         classroomUrl: String(raw.classroomUrl || ''),
         isCustom: true,
-        modules
+        modules,
+        ...(exam ? { exam } : {}),
+        ...(story ? { story } : {})
       }
     };
   }
@@ -331,9 +400,11 @@ const StudyStorage = (() => {
   function upsertCustomCourse(state, course) {
     state.customCourses = state.customCourses || [];
     const idx = state.customCourses.findIndex((c) => c.id === course.id);
-    if (idx >= 0) state.customCourses[idx] = course;
+    const replaced = idx >= 0;
+    if (replaced) state.customCourses[idx] = course;
     else state.customCourses.push(course);
-    saveState(state);
+    const saved = saveState(state);
+    return { saved, replaced };
   }
 
   function deleteCustomCourse(state, courseId) {

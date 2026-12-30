@@ -2484,7 +2484,10 @@ window.StudyStory = (() => {
             .join('');
 
           const promptImgHtml = item.promptImg
-            ? `<div class="ms-prompt-img"><img src="${esc(item.promptImg)}" alt="Kâğıttaki Formül" /></div>`
+            ? `<div class="ms-prompt-img"><img src="${esc(item.promptImg)}" alt="Görsel" /></div>`
+            : '';
+          const diagramSvgHtml = item.diagramSvg
+            ? `<div class="ms-svg-diagram">${item.diagramSvg}</div>`
             : '';
 
           let fbHtml = '';
@@ -2524,6 +2527,7 @@ window.StudyStory = (() => {
             <div class="ms-flow">
               <div class="ms-question">${item.prompt}</div>
               ${promptImgHtml}
+              ${diagramSvgHtml}
               <div class="ms-choices ${mq.mode === 'tf' ? 'is-tf' : ''}">${optsHtml}</div>
               ${!isAnswered ? '<div class="ms-quiet-row"><button type="button" class="ms-link-btn ms-reveal-btn">Cevabı göster</button></div>' : ''}
               ${fbHtml}
@@ -2592,8 +2596,12 @@ window.StudyStory = (() => {
               </div>
             `;
           } else {
+            const svgHtml = it.diagramSvg ? `<div class="ms-svg-diagram">${it.diagramSvg}</div>` : '';
+            const imgHtml = it.promptImg ? `<div class="ms-prompt-img"><img src="${esc(it.promptImg)}" alt="${esc(it.name || 'Görsel')}" /></div>` : '';
             stage.innerHTML = `
               <div class="ms-flow">
+                ${svgHtml}
+                ${imgHtml}
                 <p class="ms-prose">${it.body || ''}</p>
                 ${exHtml}
               </div>
@@ -2645,7 +2653,9 @@ window.StudyStory = (() => {
           `;
         } else {
           const listItems = (intro.roadmap || []).concat(intro.points || []);
+          const svgHtml = intro.diagramSvg ? `<div class="ms-svg-diagram">${intro.diagramSvg}</div>` : '';
           visualHtml = `
+            ${svgHtml}
             <p class="ms-prose">${intro.lead || ''}</p>
             ${listItems.length ? `<div class="ms-examples"><ul>${listItems.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}
           `;
@@ -2709,9 +2719,14 @@ window.StudyStory = (() => {
             `;
           }
 
+          const demoSvgHtml = demo.diagramSvg ? `<div class="ms-svg-diagram">${demo.diagramSvg}</div>` : '';
+          const demoImgHtml = demo.promptImg ? `<div class="ms-prompt-img"><img src="${esc(demo.promptImg)}" alt="Soru Görseli" /></div>` : '';
+
           stage.innerHTML = `
             <div class="ms-flow">
               <div class="ms-question" id="msDemoQ">${demo.question || ''}</div>
+              ${demoSvgHtml}
+              ${demoImgHtml}
               <div class="ms-stream">${streamHtml}</div>
             </div>
           `;
@@ -2851,9 +2866,14 @@ window.StudyStory = (() => {
             ? `<div class="ms-verdict-line">${pr.verdict}</div>`
             : '';
 
+          const pracSvgHtml = pr.diagramSvg ? `<div class="ms-svg-diagram">${pr.diagramSvg}</div>` : '';
+          const pracImgHtml = pr.promptImg ? `<div class="ms-prompt-img"><img src="${esc(pr.promptImg)}" alt="Soru Görseli" /></div>` : '';
+
           stage.innerHTML = `
             <div class="ms-flow">
               <div class="ms-question" id="msPracQ">${pr.question || ''}</div>
+              ${pracSvgHtml}
+              ${pracImgHtml}
               <div class="ms-quiet-row">
                 ${hasSheet ? `<button type="button" class="ms-link-btn ms-toggle-sheet">${stateP.showSheet ? 'Kâğıdı gizle' : 'Kâğıtta yerini gör'}</button>` : ''}
                 <button type="button" class="ms-link-btn ms-toggle-hint">${stateP.showAllHints ? 'İpucunu gizle' : 'Verileri işaretle'}</button>
@@ -2892,6 +2912,19 @@ window.StudyStory = (() => {
               t.fields.forEach((f, fi) => {
                 const key = `${ti}-${fi}`;
                 const raw = stateP.values[key] ?? '';
+                if (f.textAnswer !== undefined) {
+                  const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+                  const accepted = Array.isArray(f.textAnswer) ? f.textAnswer.map(norm) : [norm(f.textAnswer)];
+                  if (accepted.includes(norm(raw))) {
+                    delete stateP.badFields[key];
+                  } else {
+                    allOk = false;
+                    stateP.badFields[key] = true;
+                    if (f.hl) stateP.hintHls.add(f.hl);
+                    errMsgs.push(f.wrongHint || `<strong>${f.label}</strong> alanını tekrar kontrol et.`);
+                  }
+                  return;
+                }
                 const num = parseNum(raw);
                 const tol = f.tol !== undefined ? f.tol : Math.max(0.03, Math.abs(f.answer) * 0.015);
                 if (!Number.isNaN(num) && Math.abs(num - f.answer) <= tol) {
@@ -2984,7 +3017,10 @@ window.StudyStory = (() => {
               if (Array.isArray(t.fields)) {
                 t.fields.forEach((f, fi) => {
                   const key = `${ti}-${fi}`;
-                  stateP.values[key] = String(f.answer);
+                  const fillVal = f.textAnswer !== undefined
+                    ? (Array.isArray(f.textAnswer) ? f.textAnswer[0] : f.textAnswer)
+                    : f.answer;
+                  stateP.values[key] = String(fillVal);
                   delete stateP.badFields[key];
                 });
               }

@@ -3769,6 +3769,21 @@ body.wb-open .tour-help-fab {
   display: block;
 }
 
+.ms-svg-diagram {
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.ms-svg-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
 .ms-fb-body {
   display: flex;
   flex-direction: column;

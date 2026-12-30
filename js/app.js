@@ -61,7 +61,35 @@
     } catch (_) {}
   }
 
+  const BUILTIN_STORY_IDS = new Set(Object.keys(window.STUDYHUB_STORIES || {}));
+  const BUILTIN_EXAM_IDS = new Set(Object.keys(window.STUDYHUB_EXAMS || {}));
+
+  function syncCustomCourseRegistries() {
+    window.STUDYHUB_STORIES = window.STUDYHUB_STORIES || {};
+    window.STUDYHUB_EXAMS = window.STUDYHUB_EXAMS || {};
+
+    // Clear stale dynamic entries while preserving built-in courses
+    Object.keys(window.STUDYHUB_STORIES).forEach((cid) => {
+      if (!BUILTIN_STORY_IDS.has(cid)) delete window.STUDYHUB_STORIES[cid];
+    });
+    Object.keys(window.STUDYHUB_EXAMS).forEach((cid) => {
+      if (!BUILTIN_EXAM_IDS.has(cid)) delete window.STUDYHUB_EXAMS[cid];
+    });
+
+    const builtInCourseIds = new Set((window.STUDYHUB_COURSES || []).map((c) => c.id));
+    (state.customCourses || []).forEach((c) => {
+      if (!c || !c.id || builtInCourseIds.has(c.id)) return;
+      if (c.story && Array.isArray(c.story.chapters) && c.story.chapters.length > 0) {
+        window.STUDYHUB_STORIES[c.id] = { ...c.story, courseId: c.id };
+      }
+      if (c.exam && Array.isArray(c.exam.sets) && c.exam.sets.length > 0) {
+        window.STUDYHUB_EXAMS[c.id] = c.exam;
+      }
+    });
+  }
+
   function init() {
+    syncCustomCourseRegistries();
     applyTheme(state.theme || 'light');
     if (window.StudyWhiteboard) StudyWhiteboard.init();
     if (window.StudyStory) {
@@ -220,6 +248,7 @@ Kurallar:
 - mainVideo.id ve extraVideos[].id alanlarına gerçek YouTube video ID'si veya tam YouTube linki yaz (asla uydurma ID yazma).
 - priority alanı sadece "base", "high", "critical" veya "guaranteed" olabilir.
 - Her ana derse öğrencinin takılabileceği yapıtaşlarını içeren "troubleshooter" teşhis ağacı ekle.
+- İsteğe bağlı olarak kökte "story" (Adım Adım Soru Simülatörü: minimalMode: true, launchLabel, chapters -> scenes -> mat-intro / mat-sheet-tour / mat-demo / mat-practice / mat-match + diagramSvg) ve "exam" (Final Provası: sets -> questions, derslerde isPracticeExam: true) bloklarını da ekleyebilirsin.
 - Özel/telifli PDF, özel Drive linki veya şahsi bilgi koyma.
 
 ŞEMA ÖRNEĞİ:
@@ -269,6 +298,10 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
         })
       }))
     };
+    const courseStory = (window.STUDYHUB_STORIES && window.STUDYHUB_STORIES[course.id]) || course.story || null;
+    const courseExam = (window.STUDYHUB_EXAMS && window.STUDYHUB_EXAMS[course.id]) || course.exam || null;
+    if (courseStory) portable.story = courseStory;
+    if (courseExam) portable.exam = courseExam;
     downloadJsonFile(portable, `studyhub-${course.id}.json`);
   }
 
@@ -407,6 +440,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           e.stopPropagation();
           if (!confirm(`"${c.title}" özel ders paketi silinsin mi?`)) return;
           StudyStorage.deleteCustomCourse(state, c.id);
+          syncCustomCourseRegistries();
           if (currentCourse && currentCourse.id === c.id) {
             loadCourse(getAllCourses()[0].id);
             openHomeMenu();
@@ -2094,6 +2128,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           e.stopPropagation();
           if (!confirm(`"${c.title}" özel ders paketi silinsin mi?`)) return;
           StudyStorage.deleteCustomCourse(state, c.id);
+          syncCustomCourseRegistries();
           if (currentCourse.id === c.id) {
             loadCourse(getAllCourses()[0].id);
           }
@@ -2190,8 +2225,22 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
       return;
     }
 
-    StudyStorage.upsertCustomCourse(state, result.course);
-    showImportFeedback('success', `✓ "${result.course.title}" başarıyla eklendi! Derse geçiliyor...`);
+    const saveRes = StudyStorage.upsertCustomCourse(state, result.course);
+    syncCustomCourseRegistries();
+
+    const lessonCount = result.course.modules.reduce((acc, m) => acc + m.lessons.length, 0);
+    const extras = [];
+    if (result.course.story) extras.push('Adım Adım Simülatör');
+    if (result.course.exam) extras.push('Final Provası');
+    const summaryTxt = `${lessonCount} ders${extras.length ? ' · ' + extras.join(' · ') : ''}`;
+    const actionTxt = saveRes.replaced ? 'güncellendi' : 'eklendi';
+
+    if (!saveRes.saved) {
+      showImportFeedback('error', `Tarayıcı hafızası dolu olduğu için "${result.course.title}" kaydedilemedi. Eski tahta çizimlerini veya kullanılmayan özel dersleri silip tekrar dene.`);
+      return;
+    }
+
+    showImportFeedback('success', `✓ "${result.course.title}" ${actionTxt}! (${summaryTxt}) Derse geçiliyor...`);
     renderExportCourseList();
     setTimeout(() => {
       $('packageModal').classList.add('hidden');
@@ -2396,6 +2445,7 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
           const imported = JSON.parse(reader.result);
           state = imported;
           StudyStorage.saveState(state);
+          syncCustomCourseRegistries();
           loadCourse(state.activeCourseId || 'mat203');
           $('backupModal').classList.add('hidden');
         } catch (_) {
