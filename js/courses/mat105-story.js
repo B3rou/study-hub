@@ -1,875 +1,1670 @@
 /**
- * MAT105 — Sınav Pratiği & Formül Simülatörü (Story / Drill Mode)
- * Konu anlatımı yerine: Vize Quick-Recap interaktif eşleştirmeleri + her formül bloğu için
- * kağıttaki yerini (sheet.png highlight + zoom-in) ve Z/t/F tablosu okumasını adım adım gösteren
- * Python ile doğrulanmış 23 sınav simülasyonu.
+ * MAT105 — Adım Adım Sınav & Formül Simülatörü
+ * Ultra-sade akış: Vize Quick-Recap · Grafikler · Formül 1/8 → 8/8 (her biri: Tanıtım + 1 Highlightlı Örnek + 4 İnteraktif Asistanlı Soru = 5 Soru).
+ * Tüm 40 sayısal soru Python ile tek tek doğrulanmıştır.
  */
-window.MAT105_STORY = {
-  courseId: 'mat105',
-  title: 'MAT105 — Adım Adım Sınav & Formül Simülatörü',
-  badge: 'Sınav & Formül Simülatörü',
-  launchLabel: 'Adım Adım Soru Simülatörü',
-  finalExamLessonId: 'mat105-5-1',
-  chapters: [
-    /* =====================================================================
-     * BÖLÜM 1 — VİZE QUICK RECAP: İNTERAKTİF EŞLEŞTİRME & DOĞRU/YANLIŞ
-     * ===================================================================== */
-    {
-      lessonId: 'mat105-1-1',
-      shortTitle: 'Vize Recap & D/Y',
-      moduleLabel: 'Sözel Ezberler',
-      scenes: [
-        {
-          tag: 'Eşleştirme 1/2 · Kesikli',
-          title: 'Vize Quick Recap: 6 Kesikli Dağılımı Eşleştir',
-          lead: 'Sınavdaki ilk büyük blok olan Eşleştirme sorusunun provası! Her cümleyi okuyup hangi dağılım olduğuna tıkla — anında doğru/yanlış ve hafıza kancası gelsin.',
-          bullets: [
-            '<strong>İade var + sabit n</strong> → Binom · <strong>İadesiz çekim</strong> → Hipergeometrik',
-            '<strong>İlk başarıya kadar</strong> → Geometrik · <strong>k. başarıya kadar</strong> → Negatif Binom',
-            '<strong>Tek deneme (0/1)</strong> → Bernoulli · <strong>Zaman/alanda nadir olay sayısı</strong> → Poisson'
-          ],
-          visual: 'mat-match',
-          matchQuiz: {
-            mode: 'match',
-            options: ['Bernoulli', 'Binom', 'Geometrik', 'Negatif Binom', 'Hipergeometrik', 'Poisson'],
-            items: [
-              { prompt: 'Bir kutudaki 10 sağlam, 4 bozuk ampulden iadesiz 3 tane çekildiğinde bozuk sayısı:', answer: 'Hipergeometrik', hint: 'İadesiz çekim = Hipergeometrik!' },
-              { prompt: 'Bir çağrı merkezine 1 saatte gelen ortalama acil arama sayısı:', answer: 'Poisson', hint: 'Belirli zaman/alan/hacimde olay sayısı = Poisson.' },
-              { prompt: 'Hilesiz zar atıldığında ilk kez 6 gelene kadar yapılan atış sayısı:', answer: 'Geometrik', hint: 'İlk başarıya kadar deneme sayısı = Geometrik.' },
-              { prompt: 'Bir basketbolcu 3. başarılı atışını yapana kadar kullandığı toplam atış sayısı:', answer: 'Negatif Binom', hint: 'k. başarıya kadar deneme sayısı = Negatif Binom.' },
-              { prompt: '20 bağımsız denemede (her birinde p=0.3) toplam başarı sayısı:', answer: 'Binom', hint: 'Sabit n bağımsız denemede toplam başarı = Binom.' },
-              { prompt: 'Tek bir ürünün sağlam (1) veya kusurlu (0) çıkması:', answer: 'Bernoulli', hint: 'Tek deneme, 2 sonuç (0/1) = Bernoulli.' }
-            ]
-          }
-        },
-        {
-          tag: 'Eşleştirme 2/2 · Sürekli & Örnekleme',
-          title: 'Sürekli Dağılımlar & 4 Örnekleme Türü Eşleştirme',
-          lead: 'Vize sürekli dağılımları (Düzgün, Üstel, Normal) ile final örnekleme türlerini (Rastgele, Tabakalı, Küme, Sistematik) karıştırmadan eşleştir.',
-          bullets: [
-            '<strong>Poisson olayları arası bekleme süresi</strong> → Üstel (belleksiz!)',
-            '<strong>Her tabakadan örnek</strong> → Tabakalı · <strong>Seçilen kümelerin tamamı</strong> → Küme · <strong>Her k. birim</strong> → Sistematik'
-          ],
-          visual: 'mat-match',
-          matchQuiz: {
-            mode: 'match',
-            options: ['Üstel', 'Düzgün', 'Normal', 'Tabakalı', 'Küme', 'Sistematik'],
-            items: [
-              { prompt: 'Bankaya ardışık gelen iki müşteri arasında geçen bekleme süresi (belleksizlik):', answer: 'Üstel', hint: 'İki Poisson olayı arası süre = Üstel dağılım.' },
-              { prompt: 'Otobüsün 0 ile 15 dk arasında her an eşit olasılıkla gelmesi:', answer: 'Düzgün', hint: '[a, b] aralığında eşit olasılık = Sürekli Düzgün.' },
-              { prompt: 'Üniversitedeki her bölümden kendi oranına göre rastgele öğrenci seçmek:', answer: 'Tabakalı', hint: 'Homojen grupların her birinden çekim = Tabakalı.' },
-              { prompt: 'Şehirdeki mahallelerden 5 mahalle seçip o mahallelerdeki TÜM evleri incelemek:', answer: 'Küme', hint: 'Seçilen grupların tamamını inceleme = Küme.' },
-              { prompt: 'Üretim bandından rastgele başlayıp her 20. ürünü kontrole almak:', answer: 'Sistematik', hint: 'Sabit aralıkla her k. birim = Sistematik.' },
-              { prompt: 'Çan eğrisi şeklinde simetrik, ortalama = medyan = mod olan dağılım:', answer: 'Normal', hint: 'Simetrik çan eğrisi = Normal.' }
-            ]
-          }
-        },
-        {
-          tag: 'Doğru / Yanlış 1/2 · Tuzaklar',
-          title: 'Sınav Tuzakları: Olasılık & Tip I / Tip II Hata',
-          lead: 'Hocanın Doğru/Yanlış sorusunda en sık kurduğu 5 tuzak! Tıkla, hangisi doğru hangisi yanlış refleks kazan.',
-          bullets: [
-            '<strong>Ayrık ≠ Bağımsız!</strong> Sıfırdan farklı iki ayrık olay asla bağımsız olamaz.',
-            '<strong>Tip I (α):</strong> Doğru $H_0$\'ı reddetmek · <strong>Tip II (β):</strong> Yanlış $H_0$\'ı reddetmemek · Güç $= 1 - \\beta$.'
-          ],
-          visual: 'mat-match',
-          matchQuiz: {
-            mode: 'tf',
-            options: ['Doğru', 'Yanlış'],
-            items: [
-              { prompt: 'A ve B boş olmayan iki ayrık (bağdaşmayan) olaysa aynı zamanda bağımsızdırlar.', answer: 'Yanlış', hint: 'Ayrık ise P(A∩B)=0 ama P(A)P(B)>0 olduğundan asla bağımsız olamazlar!' },
-              { prompt: 'Gerçekte doğru olan H₀ hipotezini yanlışlıkla reddetmek Tip I Hata (α) olarak adlandırılır.', answer: 'Doğru', hint: 'Doğru H₀\'ı reddetmek = Tip I Hata (anlamlılık düzeyi α).' },
-              { prompt: 'Testin gücü (1 − β), gerçekte yanlış olan H₀ hipotezini doğru biçimde reddetme olasılığıdır.', answer: 'Doğru', hint: 'β = yanlış H₀\'ı kaçırma; 1 − β = yakalama gücü.' },
-              { prompt: 'Örneklem genişliği n arttırıldığında hem Tip I (α) hem Tip II (β) hata olasılığı azalır.', answer: 'Doğru', hint: 'Daha büyük n = daha az belirsizlik = iki hata da azalır.' },
-              { prompt: 'A ve B bağımsız olaylar ise P(A | B) = P(A) + P(B) olur.', answer: 'Yanlış', hint: 'Bağımsızsa P(A | B) = P(A) ve P(A ∩ B) = P(A)·P(B) olur.' }
-            ]
-          }
-        },
-        {
-          tag: 'Doğru / Yanlış 2/2 · n & Regresyon',
-          title: 'Örneklem Genişliği (n), CLT & Regresyon D/Y',
-          lead: 'Final konularından gelen sözel D/Y kalıpları: n büyüyünce ne olur, r ile R² nasıl yorumlanır?',
-          bullets: [
-            '<strong>n büyürse:</strong> Standart hata ($\\sigma/\\sqrt{n}$) küçülür, güven aralığı <strong>daralır</strong>.',
-            'Basit doğrusal regresyonda daima <strong>$R^2 = r^2$</strong> ve <strong>$t_{\\hat{\\beta}_1}^2 = F$</strong>.'
-          ],
-          visual: 'mat-match',
-          matchQuiz: {
-            mode: 'tf',
-            options: ['Doğru', 'Yanlış'],
-            items: [
-              { prompt: 'Örneklem büyüklüğü n arttıkça örneklem ortalamasının standart hatası büyür.', answer: 'Yanlış', hint: 'SE = σ/√n — paydadaki √n büyüdükçe standart hata KÜÇÜLÜR!' },
-              { prompt: 'Güven düzeyi sabitken örneklem büyüklüğü n artarsa güven aralığı daralır.', answer: 'Doğru', hint: 'Standart hata küçüldüğü için aralık daha hassas (dar) olur.' },
-              { prompt: 'Korelasyon katsayısı r = −0.90 ise X ile Y arasında çok zayıf bir ilişki vardır.', answer: 'Yanlış', hint: 'Eksi işareti yönü (negatif) gösterir; |−0.90| = 0.90 ÇOK GÜÇLÜ negatif ilişkidir!' },
-              { prompt: 'Basit doğrusal regresyonda R² = 0.81 ise Y\'deki değişimin %81\'i X ile açıklanır.', answer: 'Doğru', hint: 'R²\'nin birebir sınav yorum cümlesidir.' },
-              { prompt: 'Merkezi Limit Teoremi (CLT) gereği n ≥ 30 iken örneklem ortalaması normale yaklaşır.', answer: 'Doğru', hint: 'Kitle dağılımı ne olursa olsun n ≥ 30 için X̄ ~ Normal.' }
-            ]
-          }
-        }
-      ]
-    },
+window.MAT105_STORY = (() => {
+  const BOX = {
+    f1: { left: '2.0%', top: '4.8%', width: '85.7%', height: '16.2%', label: 'Formül 1/8 · Standart Hata & Sp²' },
+    f2: { left: '2.0%', top: '21.0%', width: '63.3%', height: '5.5%', label: 'Formül 2/8 · Tek Örneklem' },
+    f3: { left: '2.0%', top: '26.2%', width: '66.3%', height: '8.0%', label: 'Formül 3/8 · İki Örneklem' },
+    f4: { left: '2.0%', top: '34.6%', width: '34.2%', height: '7.3%', label: 'Formül 4/8 · İki Oran' },
+    f5: { left: '2.0%', top: '41.9%', width: '89.8%', height: '19.8%', label: 'Formül 5/8 · Sxx, Syy, Sxy & Korelasyon' },
+    f6: { left: '2.0%', top: '61.5%', width: '81.1%', height: '5.3%', label: 'Formül 6/8 · Regresyon B ve A' },
+    f7: { left: '2.0%', top: '66.6%', width: '81.1%', height: '17.1%', label: 'Formül 7/8 · ANOVA & F Testi' },
+    f8: { left: '2.0%', top: '83.6%', width: '96.4%', height: '15.5%', label: 'Formül 8/8 · Katsayı t-Testi & GA' }
+  };
 
-    /* =====================================================================
-     * BÖLÜM 2 — FORMÜL 1/8: HAM VERİDEN VARYANS, STANDART HATA & Sp²
-     * ===================================================================== */
-    {
-      lessonId: 'mat105-2-1',
-      shortTitle: 'Formül 1/8 · Varyans & SE',
-      moduleLabel: 'Grafikler & Standart Hata',
-      scenes: [
-        {
-          tag: 'Soru 1/3 · Ham Varyans',
-          title: 'Ham Veri Verilince s² ve s Nasıl Bulunur?',
-          lead: 'Sınavda ortalama/varyans hazır verilmez, 5–6 sayı verirlerse ilk işin budur! Adım adım hesap makinesiyle nasıl çözülür görelim.',
-          bullets: [
-            'Paydada daima <strong>n − 1</strong> vardır (asla n\'ye bölme!).',
-            'Kısa formül: $s^2 = \\dfrac{\\sum x_i^2 - (\\sum x_i)^2 / n}{n - 1}$, ardından <strong>$s = \\sqrt{s^2}$</strong>!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> Bir makineden alınan 5 ölçüm: <code>10, 12, 14, 16, 18</code>. Örneklem ortalaması ($\\bar{x}$), varyansı ($s^2$) ve standart sapmasını ($s$) bulunuz.',
-            steps: [
-              {
-                badge: 'Adım 1 · İki Toplamı Çıkar',
-                body: 'Hesap makinesinde sayıların kendilerini ve karelerini topla ($n = 5$):',
-                calc: '∑x = 10 + 12 + 14 + 16 + 18 = 70\n∑x² = 100 + 144 + 196 + 256 + 324 = 1020',
-                cap: '1) Önce $\\sum x = 70$ ve $\\sum x^2 = 1020$ toplamlarını çıkar.'
-              },
-              {
-                badge: 'Adım 2 · Ortalama (x̄)',
-                body: 'Toplamı $n = 5$\'e böl:',
-                calc: 'x̄ = 70 / 5 = 14',
-                cap: '2) Ortalama $\\bar{x} = 14$.'
-              },
-              {
-                badge: 'Adım 3 · Varyans (s²) — Payda n − 1!',
-                body: 'Kısa formüle yerleştir (paydada $n - 1 = 4$):',
-                calc: 's² = (1020 - 70² / 5) / (5 - 1)\n   = (1020 - 980) / 4 = 40 / 4 = 10',
-                cap: '3) Varyans $s^2 = 10$. (Dikkat: 5\'e değil <strong>4</strong>\'e böldük!)'
-              },
-              {
-                badge: 'Adım 4 · Standart Sapma (s) — Karekök!',
-                body: 'Hipotez testine koyacağın değer $s^2$ değil $s$\'dir — mutlaka karekök al:',
-                calc: 's = √10 = 3.1623',
-                verdict: '✓ Sonuç: x̄ = 14 · s² = 10 · s = 3.1623',
-                cap: '4) Karekökü al: $s = 3.1623$. Artık hipotez testine hazırsın!'
-              }
-            ]
-          }
-        },
-        {
-          tag: 'Soru 2/3 · Formül 1/8 (SE)',
-          title: 'Kağıtta 1–3. Satır: Standart Hata (σ vs S) Seçimi',
-          lead: 'Soruyu okuduğun an kağıdın en üstüne (Formül 1/8) bakıp σ mı verilmiş S mi verilmiş ayırt edeceksin.',
-          bullets: [
-            '<strong>"Kitle standart sapması σ"</strong> diyorsa → $\\sigma_{\\bar{X}} = \\sigma/\\sqrt{n}$ ($Z$ tablosu).',
-            '<strong>"Örneklem standart sapması S"</strong> diyorsa → $S_{\\bar{X}} = S/\\sqrt{n}$ ($t$ tablosu).'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> (a) Kitle standart sapması $\\sigma = 12$ olan kitleden $n = 36$ örnek çekiliyor. (b) Kitle $\\sigma$ bilinmiyor, $n = 16$ örneklemin standart sapması $s = 8$. İkisinin standart hatasını ve kullanılacak dağılımı bulun.',
-            sheetBox: { left: '2.0%', top: '4.8%', width: '85.7%', height: '16.2%', label: 'Formül 1/8 (Üst 1–3. Satır)' },
-            zoomImg: 'assets/mat105/zoom_se.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıtta Nereye Bakacaksın?',
-                showSheet: true,
-                body: 'Formül kâğıdının <strong>en üst bloğuna (1–3. satır)</strong> bak: solda $\\sigma_{\\bar{X}}$ (kitle $\\sigma$ biliniyor), hemen yanında $S_{\\bar{X}}$ (örneklem $S$ verilmiş).',
-                cap: '1) Kağıdın en üstüne bak: (a) şıkkında σ verildiği için sol formül, (b) şıkkında S verildiği için sağ formül!'
-              },
-              {
-                badge: 'Adım 2 · (a) Şıkkı Hesabı',
-                body: '$\\sigma = 12$, $n = 36$ → $\\sigma$ bilindiği için <strong>Z dağılımı</strong>:',
-                calc: 'σ_x̄ = σ / √n = 12 / √36 = 12 / 6 = 2.00',
-                table: 'Kullanılacak Tablo: Z-Tablosu',
-                cap: '2) (a) şıkkı: Standart hata $= 2.00$ (Z tablosu).'
-              },
-              {
-                badge: 'Adım 3 · (b) Şıkkı Hesabı',
-                body: '$\\sigma$ bilinmiyor, $s = 8$, $n = 16 < 30$ → <strong>t dağılımı</strong> ($sd = n - 1 = 15$):',
-                calc: 'S_x̄ = S / √n = 8 / √16 = 8 / 4 = 2.00',
-                table: 'Kullanılacak Tablo: t-Tablosu (sd = 15)',
-                verdict: '✓ İkisi de 2.00 ama (a) → Z-Tablosu, (b) → t-Tablosu (sd=15)!',
-                cap: '3) Sayı aynı çıksa bile <strong>σ bilinmediği için (b)\'de t-tablosu</strong> kullanılır!'
-              }
-            ]
-          }
-        },
-        {
-          tag: 'Soru 3/3 · Formül 1/8 (Sp²)',
-          title: 'Birleştirilmiş Varyans (Sp²) Nasıl Hesaplanır?',
-          lead: 'İki bağımsız küçük grupta σ₁, σ₂ bilinmiyorsa hipotez testine geçmeden önce kağıdın 2. satırından Sp² hesaplamak zorundasın!',
-          bullets: [
-            'Formül 1/8 içinde 2. satırda durur: $S_p^2 = \\dfrac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1 + n_2 - 2}$.',
-            'Soruda $S$ verildiyse karesini al ($S^2$), zaten $S^2$ (varyans) verildiyse tekrar karesini ALMA!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> İki bağımsız gruptan 1. grupta $n_1 = 10, s_1 = 4$; 2. grupta $n_2 = 12, s_2 = 5$ elde edilmiştir. Kitle varyansları eşit varsayımıyla $S_p^2$ ve $S_p$\'yi bulunuz.',
-            sheetBox: { left: '2.0%', top: '4.8%', width: '85.7%', height: '16.2%', label: 'Formül 1/8 (2. Satır — Sp²)' },
-            zoomImg: 'assets/mat105/zoom_se.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıttan Sp² Formülünü Bul',
-                showSheet: true,
-                body: 'İki bağımsız küçük grup + <em>"varyanslar eşit"</em> ifadesini görünce <strong>Formül 1/8 (2. satır)</strong> içindeki $S_p^2$ formülünü seç.',
-                cap: '1) "İki bağımsız grup + varyanslar eşit" → Formül kâğıdının 2. satırındaki $S_p^2$!'
-              },
-              {
-                badge: 'Adım 2 · Pay ve Paydayı Kur',
-                body: 'Burada $s_1 = 4$ ve $s_2 = 5$ (standart sapma) verildiği için karelerini alıyoruz ($16$ ve $25$). Payda serbestlik derecesidir ($n_1 + n_2 - 2 = 20$):',
-                calc: 'Sp² = [ (10 - 1)·4² + (12 - 1)·5² ] / (10 + 12 - 2)\n    = [ 9·16 + 11·25 ] / 20\n    = (144 + 275) / 20 = 419 / 20 = 20.95',
-                cap: '2) $S_p^2 = 419 / 20 = 20.95$.'
-              },
-              {
-                badge: 'Adım 3 · Karekök Al (Sp)',
-                body: 'İki kitle $t_H$ testinin paydasına koymak için $S_p = \\sqrt{S_p^2}$ hesapla:',
-                calc: 'Sp = √20.95 = 4.5771',
-                verdict: '✓ Sp² = 20.95 · Sp = 4.5771 (sd = 20)',
-                cap: '3) Bu $S_p = 4.5771$ değerini birazdan Bölüm 4\'te doğrudan iki kitle $t_H$ testinde kullanacağız!'
-              }
-            ]
-          }
-        }
-      ]
-    },
+  const IMG = {
+    f1: 'assets/mat105/zoom_se.png',
+    f2: 'assets/mat105/zoom_hyp_one.png',
+    f3: 'assets/mat105/zoom_hyp_two.png',
+    f4: 'assets/mat105/zoom_hyp_prop2.png',
+    f5: 'assets/mat105/zoom_ss_corr.png',
+    f6: 'assets/mat105/zoom_reg_coef.png',
+    f7: 'assets/mat105/zoom_anova.png',
+    f8: 'assets/mat105/zoom_reg_inf.png'
+  };
 
-    /* =====================================================================
-     * BÖLÜM 3 — FORMÜL 2/8: TEK KİTLE HİPOTEZ TESTLERİ (4 TAM SORU!)
-     * ===================================================================== */
-    {
-      lessonId: 'mat105-3-1',
-      shortTitle: 'Formül 2/8 · Tek Kitle',
-      moduleLabel: 'Hipotez Testleri',
-      scenes: [
-        {
-          tag: 'Soru 1/4 · Tek Ortalama Z',
-          title: 'Tek Kitle Ortalama Testi (Z_H — Çift Kuyruk)',
-          lead: 'Soru ipucu: "Kitle standart sapması σ = 25" açıkça verilmiş ve "farklı mıdır?" diye soruyor → Formül 2/8 sol (Z_H) + çift kuyruk!',
-          bullets: [
-            'Her hipotez testinde 5 adımı mutlaka yaz: <strong>(1) $H_0, H_1$ → (2) $\\alpha$/yön → (3) $Z_H$ → (4) Tablo → (5) Karar</strong>.',
-            'Çift kuyrukta ($\\neq$) $\\alpha$\'yı ikiye böl: $\\alpha/2 = 0.025 \\implies Z_{0.025} = \\pm 1.96$.'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> Bir pil üreticisi ortalama ömrün $500$ saat olduğunu iddia ediyor ($\\sigma = 25$ saat). $n = 36$ pil test edildiğinde $\\bar{x} = 490$ saat bulunmuştur. $\\alpha = 0.05$ düzeyinde ortalama ömür $500$\'den <strong>farklı mıdır</strong>?',
-            sheetBox: { left: '2.0%', top: '21.0%', width: '63.3%', height: '5.5%', label: 'Formül 2/8 (4. Satır — Sol: Z_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_one.png',
-            steps: [
-              {
-                badge: 'Adım 1 · İpucunu Yakala → Kağıda Bak',
-                showSheet: true,
-                body: '<strong>Tek örneklem</strong> + <strong>$\\sigma = 25$ biliniyor</strong> → Kağıdın 4. satırındaki (Formül 2/8) <strong>en soldaki $Z_H$</strong> formülünü seç!',
-                cap: '1) Tek grup + σ biliniyor → 4. satır, en soldaki Z_H formülü!'
-              },
-              {
-                badge: 'Adım 2 · Hipotez & Yön',
-                body: 'Soruda <em>"farklı mıdır?"</em> dediği için <strong>çift kuyruk ($\\neq$)</strong>:',
-                calc: 'H₀: μ = 500\nH₁: μ ≠ 500   (Çift kuyruk, α = 0.05 → α/2 = 0.025)',
-                cap: '2) "Farklı mı?" = çift kuyruk ($\\neq$). $\\alpha = 0.05$ iki kuyruğa bölünür ($0.025$).'
-              },
-              {
-                badge: 'Adım 3 · Hesap Makinesi (Z_H)',
-                body: 'Verileri ($\\bar{x}=490, \\mu_0=500, \\sigma=25, n=36$) yerleştir:',
-                calc: 'SE = 25 / √36 = 25 / 6 = 4.1667\nZ_H = (490 - 500) / 4.1667 = -10 / 4.1667 = -2.40',
-                cap: '3) Test istatistiği $Z_H = -2.40$ çıktı.'
-              },
-              {
-                badge: 'Adım 4 · Z-Tablosu Okuma',
-                body: 'Z-tablosunda çift kuyruk $\\alpha/2 = 0.025$ kritik değerini oku (ezberle — en çok çıkan sayı!):',
-                table: 'Z-Tablosu (α = 0.05 çift kuyruk): Z_kritik = ±1.96',
-                cap: '4) Kritik sınır $\\pm 1.96$. Red bölgesi: $|Z_H| > 1.96$.'
-              },
-              {
-                badge: 'Adım 5 · Karar & Sınav Cümlesi',
-                body: '$|-2.40| = 2.40 > 1.96$ olduğu için red bölgesine düştü!',
-                verdict: '✓ H₀ RED — %95 güvenle ortalama pil ömrü 500 saatten istatistiksel olarak farklıdır.',
-                cap: '5) 2.40 > 1.96 → H₀ RED! Sonuç cümlesini kağıda tam puanlık yaz.'
-              }
-            ]
+  return {
+    courseId: 'mat105',
+    title: 'MAT105 — Adım Adım Sınav & Formül Simülatörü',
+    badge: 'Formül & Sınav Simülatörü',
+    launchLabel: 'Adım Adım Soru Simülatörü',
+    finalExamLessonId: 'mat105-5-1',
+    minimalMode: true,
+    chapters: [
+      /* =====================================================================
+       * BÖLÜM 1 — VİZE QUICK RECAP & SÖZEL EZBERLER
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-1-1',
+        shortTitle: 'Vize & Ezber',
+        moduleLabel: 'Sözel Ezberler',
+        scenes: [
+          {
+            tag: 'Eşleştirme 1/2',
+            title: 'Vize Hızlı Hatırlatma: 6 Kesikli Dağılım',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['Bernoulli', 'Binom', 'Geometrik', 'Negatif Binom', 'Hipergeometrik', 'Poisson'],
+              items: [
+                { prompt: 'Bir kutudaki 10 sağlam, 4 bozuk ampulden iadesiz 3 tane çekildiğinde bozuk sayısı:', answer: 'Hipergeometrik', hint: 'İadesiz çekim = Hipergeometrik.' },
+                { prompt: 'Bir çağrı merkezine 1 saatte gelen ortalama acil arama sayısı:', answer: 'Poisson', hint: 'Belirli zaman/alan/hacimde nadir olay sayısı = Poisson.' },
+                { prompt: 'Hilesiz zar atıldığında ilk kez 6 gelene kadar yapılan atış sayısı:', answer: 'Geometrik', hint: 'İlk başarıya kadar deneme sayısı = Geometrik.' },
+                { prompt: 'Bir basketbolcu 3. isabetli atışını yapana kadar kullandığı toplam atış sayısı:', answer: 'Negatif Binom', hint: 'k. başarıya kadar toplam deneme = Negatif Binom.' },
+                { prompt: '20 bağımsız denemede (her birinde p=0.3) toplam başarı sayısı:', answer: 'Binom', hint: 'Sabit n bağımsız denemede toplam başarı = Binom.' },
+                { prompt: 'Tek bir ürünün sağlam (1) veya kusurlu (0) çıkması:', answer: 'Bernoulli', hint: 'Tek deneme, 2 sonuç (0/1) = Bernoulli.' }
+              ]
+            }
+          },
+          {
+            tag: 'Eşleştirme 2/2',
+            title: 'Sürekli Dağılımlar & 4 Örnekleme Türü',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['Üstel', 'Düzgün', 'Normal', 'Tabakalı', 'Küme', 'Sistematik'],
+              items: [
+                { prompt: 'Bankaya ardışık gelen iki müşteri arasında geçen bekleme süresi (belleksizlik):', answer: 'Üstel', hint: 'İki Poisson olayı arası süre = Üstel dağılım.' },
+                { prompt: 'Otobüsün 0 ile 15 dk arasında her an eşit olasılıkla gelmesi:', answer: 'Düzgün', hint: '[a, b] aralığında eşit olasılık = Düzgün.' },
+                { prompt: 'Üniversitedeki her bölümden kendi oranına göre rastgele öğrenci seçmek:', answer: 'Tabakalı', hint: 'Homojen grupların her birinden oranlı çekim = Tabakalı.' },
+                { prompt: 'Şehirdeki mahallelerden 5 mahalle seçip o mahallelerdeki TÜM evleri incelemek:', answer: 'Küme', hint: 'Seçilen kümelerin tamamını inceleme = Küme.' },
+                { prompt: 'Üretim bandından rastgele başlayıp her 20. ürünü kontrole almak:', answer: 'Sistematik', hint: 'Sabit aralıkla her k. birim = Sistematik.' },
+                { prompt: 'Simetrik çan eğrisi: ortalama = medyan = mod olan dağılım:', answer: 'Normal', hint: 'Simetrik çan eğrisi = Normal.' }
+              ]
+            }
+          },
+          {
+            tag: 'Doğru / Yanlış 1/2',
+            title: 'Olasılık & Tip I / Tip II Hata Tuzakları',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'tf',
+              options: ['Doğru', 'Yanlış'],
+              items: [
+                { prompt: 'A ve B boş olmayan iki ayrık (bağdaşmayan) olaysa aynı zamanda bağımsızdırlar.', answer: 'Yanlış', hint: 'Ayrık ise P(A∩B)=0 ama P(A)P(B)>0; asla bağımsız olamazlar.' },
+                { prompt: 'Gerçekte doğru olan H₀ hipotezini yanlışlıkla reddetmek Tip I Hata (α) olarak adlandırılır.', answer: 'Doğru', hint: 'Doğru H₀ reddi = Tip I Hata (α).' },
+                { prompt: 'Testin gücü (1 − β), gerçekte yanlış olan H₀ hipotezini doğru biçimde reddetme olasılığıdır.', answer: 'Doğru', hint: 'β = yanlış H₀\'ı kaçırma; 1 − β = yakalama gücü.' },
+                { prompt: 'Örneklem büyüklüğü n arttırıldığında hem Tip I (α) hem Tip II (β) hata olasılığı azalır.', answer: 'Doğru', hint: 'Büyük n = daha az hata.' },
+                { prompt: 'A ve B bağımsız olaylar ise P(A | B) = P(A) + P(B) olur.', answer: 'Yanlış', hint: 'Bağımsızsa P(A | B) = P(A) olur.' }
+              ]
+            }
+          },
+          {
+            tag: 'Doğru / Yanlış 2/2',
+            title: 'Örneklem Genişliği (n), CLT & Korelasyon',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'tf',
+              options: ['Doğru', 'Yanlış'],
+              items: [
+                { prompt: 'Örneklem büyüklüğü n arttıkça örneklem ortalamasının standart hatası büyür.', answer: 'Yanlış', hint: 'SE = σ/√n — payda büyüdükçe standart hata KÜÇÜLÜR.' },
+                { prompt: 'Güven düzeyi sabitken örneklem büyüklüğü n artarsa güven aralığı daralır.', answer: 'Doğru', hint: 'Standart hata küçülür, aralık daralır.' },
+                { prompt: 'Korelasyon katsayısı r = −0.90 ise X ile Y arasında çok zayıf bir ilişki vardır.', answer: 'Yanlış', hint: 'Eksi yönü gösterir; |−0.90| = 0.90 çok güçlü negatif ilişkidir.' },
+                { prompt: 'Basit doğrusal regresyonda r = −0.80 ise R² = 0.64 (yani %64) olur.', answer: 'Doğru', hint: 'R² = (−0.80)² = 0.64; daima pozitiftir.' },
+                { prompt: 'Merkezi Limit Teoremi\'ne göre n ≥ 30 olduğunda örneklem ortalaması yaklaşık normal dağılır.', answer: 'Doğru', hint: 'Kitle şekli ne olursa olsun n ≥ 30 için X̄ ~ Normal.' }
+              ]
+            }
           }
-        },
-        {
-          tag: 'Soru 2/4 · Tek Ortalama t (Soru 9 İkizi)',
-          title: 'Tek Kitle t_H — Varyans (s²) Tuzağı & Sağ Kuyruk!',
-          lead: 'Çalışma sorularındaki Soru 9\'un birebir ikizi! İki şeye dikkat: (1) σ yok, örneklem varyansı s² = 0.64 verilmiş (karekök al!), (2) "13\'ten fazla mı?" = sağ kuyruk.',
-          bullets: [
-            '<strong>Büyük tuzak:</strong> Varyans $s^2 = 0.64 \\implies$ standart sapma <strong>$s = \\sqrt{0.64} = 0.8$</strong>!',
-            'Tek kuyrukta $\\alpha$ bölünmez; $t$-tablosunda <strong>$sd = n - 1 = 13$</strong> satırına bak.'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Çalışma S9 İkizi):</strong> $n = 14$ makine denenmiş, ortalama $\\bar{x} = 13.3$ ve <strong>örneklem varyansı $s^2 = 0.64$</strong> bulunmuştur. $\\alpha = 0.05$ düzeyinde ortalamanın <strong>13\'ten fazla</strong> olduğu söylenebilir mi?',
-            sheetBox: { left: '2.0%', top: '21.0%', width: '63.3%', height: '5.5%', label: 'Formül 2/8 (4. Satır — Orta: t_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_one.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıttan Formülü Seç',
-                showSheet: true,
-                body: '<strong>Tek örneklem</strong> + <strong>$\\sigma$ yok, örneklem $s^2$ var</strong> + $n = 14 < 30$ → 4. satır <strong>ortadaki $t_H$</strong>!',
-                cap: '1) σ bilinmiyor, örneklem s² var → 4. satır ortadaki t_H!'
-              },
-              {
-                badge: 'Adım 2 · Tuzağı Yakala + Hipotez',
-                body: '<em>"13\'ten fazla mı?"</em> → <strong>Sağ kuyruk ($>$)</strong>. Önce varyansın karekökünü al:',
-                calc: 'H₀: μ ≤ 13   |   H₁: μ > 13   (Sağ kuyruk, α = 0.05)\nTUZAK: s² = 0.64  ⇒  s = √0.64 = 0.80 !',
-                cap: '2) Sakın 0.64 yazma! $s = \\sqrt{0.64} = 0.80$ olarak alıyoruz.'
-              },
-              {
-                badge: 'Adım 3 · Hesap Makinesi (t_H)',
-                body: '$\\bar{x}=13.3$, $\\mu_0=13$, $s=0.8$, $n=14$:',
-                calc: 'SE = 0.8 / √14 = 0.8 / 3.7417 = 0.2138\nt_H = (13.3 - 13) / 0.2138 = 0.3 / 0.2138 = 1.403',
-                cap: '3) Hesap makinesi sonucu: $t_H = 1.403$.'
-              },
-              {
-                badge: 'Adım 4 · t-Tablosu Okuma',
-                body: 't-tablosunda satır $sd = n - 1 = 14 - 1 = 13$, sütun tek kuyruk $\\alpha = 0.05$ kesişimini oku:',
-                table: 't-Tablosu (sd = 13, tek kuyruk α = 0.05): t_kritik = 1.771',
-                cap: '4) Sağ kuyruk kritik değeri $1.771$. Red için $t_H > 1.771$ olmalı.'
-              },
-              {
-                badge: 'Adım 5 · Karar & Sınav Cümlesi',
-                body: '$1.403 < 1.771$ → Red bölgesine DÜŞMEDİ!',
-                verdict: '✓ H₀ REDDEDİLEMEZ — %95 güvenle ortalamanın 13\'ten fazla olduğunu söylemek için yeterli kanıt yoktur.',
-                cap: '5) 1.403 < 1.771 → H₀ reddedilemez! Tam puanlık soru.'
-              }
-            ]
-          }
-        },
-        {
-          tag: 'Soru 3/4 · Ham Veriden t_H',
-          title: 'Ham Veri Verilip Sol Kuyruk t_H Sorulursa!',
-          lead: 'Hocanın sevdiği birleşik soru: x̄ ve s hazır verilmez; önce 5 sayıdan x̄ ve s bulursun, sonra t_H testine sokarsın!',
-          bullets: [
-            'Önce ham veriden $\\bar{x}$ ve $s$ (payda $n - 1$) hesapla.',
-            '<strong>"21\'den küçük mü?"</strong> = sol kuyruk ($<$) → kritik değer <strong>eksili ($-t_{\\alpha, n-1}$)</strong> alınır!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> 5 paketin ağırlığı <code>18, 19, 20, 17, 21</code> kg ölçülmüştür. $\\alpha = 0.05$ düzeyinde ortalama ağırlığın <strong>21 kg\'dan az</strong> olduğu iddia edilebilir mi?',
-            sheetBox: { left: '2.0%', top: '21.0%', width: '63.3%', height: '5.5%', label: 'Formül 2/8 (4. Satır — Orta: t_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_one.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Ham Veriden x̄ ve s Bul',
-                body: '$n = 5$ sayı için ortalama ve örneklem standart sapması:',
-                calc: 'x̄ = (18+19+20+17+21) / 5 = 95 / 5 = 19\nFarklar² = (-1)² + 0² + 1² + (-2)² + 2² = 10\ns² = 10 / (5 - 1) = 2.5   ⇒   s = √2.5 = 1.5811',
-                cap: '1) Önce $\\bar{x} = 19$ ve $s = 1.5811$ hesaplandı.'
-              },
-              {
-                badge: 'Adım 2 · Hipotez & Sol Kuyruk',
-                showSheet: true,
-                body: '<em>"21\'den az mı?"</em> → <strong>Sol kuyruk ($<$)</strong>, 4. satır ortadaki $t_H$:',
-                calc: 'H₀: μ ≥ 21   |   H₁: μ < 21   (Sol kuyruk, α = 0.05)',
-                cap: '2) Sol kuyruk olduğu için red bölgesi grafiğin SOL tarafında (negatif tarafta)!'
-              },
-              {
-                badge: 'Adım 3 · Hesap Makinesi (t_H)',
-                body: 'Değerleri yerleştir:',
-                calc: 'SE = 1.5811 / √5 = 0.7071\nt_H = (19 - 21) / 0.7071 = -2 / 0.7071 = -2.828',
-                cap: '3) Test istatistiği $t_H = -2.828$.'
-              },
-              {
-                badge: 'Adım 4 · t-Tablosu (Sol Kuyruk = Eksi!)',
-                body: '$sd = 5 - 1 = 4$, tek kuyruk $\\alpha = 0.05$ → tablodan $2.132$ okunur, sol kuyruk olduğu için <strong>$-2.132$</strong> alınır:',
-                table: 't-Tablosu (sd = 4, sol kuyruk α = 0.05): -t_kritik = -2.132',
-                verdict: '✓ -2.828 < -2.132 ⇒ H₀ RED! Ortalama ağırlık 21 kg\'dan anlamlı derecede azdır.',
-                cap: '4) $-2.828$ sola doğru $-2.132$\'yi geçtiği için red bölgesinde → H₀ RED ✓'
-              }
-            ]
-          }
-        },
-        {
-          tag: 'Soru 4/4 · Tek Oran Z_H',
-          title: 'Tek Kitle Oranı Testi (Paydada P₀ Tuzağı!)',
-          lead: 'Soruda ortalama/standart sapma yok; yüzde veya "100 üründen 48\'i" varsa hemen 4. satır EN SAĞDAKİ oran formülüne git!',
-          bullets: [
-            '<strong>En büyük tuzak:</strong> Paydadaki karekök içinde $\\hat{p}$ DEĞİL, daima iddia edilen <strong>$P_0$</strong> kullanılır!',
-            'Oran testlerinde her zaman <strong>Z-Tablosu</strong> kullanılır (asla t-tablosu değil).'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> Bir mağaza ürünlerin en fazla %40\'ının iade edildiğini söylüyor. İncelenen $n = 100$ üründen $48$\'i iade edilmiştir. $\\alpha = 0.05$ düzeyinde iade oranının <strong>%40\'tan fazla</strong> olduğu söylenebilir mi?',
-            sheetBox: { left: '2.0%', top: '21.0%', width: '63.3%', height: '5.5%', label: 'Formül 2/8 (4. Satır — Sağ: Oran Z_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_one.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıttan Tek Oran Formülünü Seç',
-                showSheet: true,
-                body: 'Yüzde/oran sorusu ($P_0 = 0.40$, $\\hat{p} = 48/100 = 0.48$) → <strong>4. satır en sağdaki $Z_H$</strong>!',
-                cap: '1) Ortalama değil oran soruluyor → 4. satır en sağdaki formül!'
-              },
-              {
-                badge: 'Adım 2 · Hipotez & P₀ Tuzağı',
-                body: '<em>"%40\'tan fazla mı?"</em> → Sağ kuyruk ($>$). Paydada $0.48$ değil <strong>$P_0 = 0.40$</strong> koy:',
-                calc: 'H₀: P ≤ 0.40   |   H₁: P > 0.40   (Sağ kuyruk, α = 0.05)\np̂ = 48 / 100 = 0.48   |   P₀ = 0.40,  1 - P₀ = 0.60',
-                cap: '2) Paydaya $P_0(1-P_0)/n = 0.40 \\times 0.60 / 100$ koyacağız.'
-              },
-              {
-                badge: 'Adım 3 · Hesap Makinesi (Z_H)',
-                body: 'Standart hatayı ve $Z_H$\'yi hesapla:',
-                calc: 'SE = √(0.40 × 0.60 / 100) = √0.0024 = 0.0490\nZ_H = (0.48 - 0.40) / 0.0490 = 0.08 / 0.0490 = 1.633',
-                cap: '3) Test istatistiği $Z_H = 1.633$.'
-              },
-              {
-                badge: 'Adım 4 · Z-Tablosu & Sınırda Karar!',
-                body: 'Tek kuyruk $\\alpha = 0.05$ için $Z_{0.05} = 1.645$. Bak ne kadar yakın:',
-                table: 'Z-Tablosu (tek kuyruk α = 0.05): Z_kritik = 1.645',
-                verdict: '✓ 1.633 < 1.645 ⇒ H₀ REDDEDİLEMEZ! (%40\'tan fazla demek için kıl payı yeterli kanıt yok.)',
-                cap: '4) $1.633 < 1.645$ olduğu için red bölgesinin hemen dışında kaldı → H₀ REDDEDİLEMEZ!'
-              }
-            ]
-          }
-        }
-      ]
-    },
+        ]
+      },
 
-    /* =====================================================================
-     * BÖLÜM 4 — FORMÜL 3–4/8: İKİ KİTLE TESTLERİ (4 TAM SORU!)
-     * ===================================================================== */
-    {
-      lessonId: 'mat105-3-2',
-      shortTitle: 'Formül 3–4/8 · İki Kitle',
-      moduleLabel: 'Hipotez Testleri',
-      scenes: [
-        {
-          tag: 'Soru 1/4 · İki Bağımsız Z_H',
-          title: 'İki Bağımsız Grup — σ₁, σ₂ Biliniyorsa (Z_H)',
-          lead: 'İki farklı fabrika/makine karşılaştırılıyor ve ikisinin de kitle standart sapması (σ₁, σ₂) verilmiş → 5. satır EN SOLDAKİ Z_H!',
-          bullets: [
-            'Paydada iki varyansı kendi $n$\'lerine bölüp topla ve karekök al: $\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}$.',
-            'İki bağımsız grup + $\\sigma$ var = <strong>Z-Tablosu</strong>.'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> A fabrikasından $n_1=36$ ampul ($\\bar{x}_1=1040, \\sigma_1=60$) ve B fabrikasından $n_2=25$ ampul ($\\bar{x}_2=1000, \\sigma_2=50$) seçiliyor. $\\alpha=0.05$ düzeyinde iki fabrika arasında <strong>fark var mıdır</strong>?',
-            sheetBox: { left: '2.0%', top: '26.2%', width: '66.3%', height: '8.0%', label: 'Formül 3/8 (5. Satır — Sol: Z_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_two.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıttan Formülü Seç',
-                showSheet: true,
-                body: '<strong>İki farklı grup</strong> (A vs B) + <strong>$\\sigma_1, \\sigma_2$ biliniyor</strong> → 5. satır <strong>soldaki $Z_H$</strong>!',
-                cap: '1) İki bağımsız grup + σ biliniyor → 5. satır en soldaki Z_H.'
-              },
-              {
-                badge: 'Adım 2 · Hipotez & Hesap',
-                body: '<em>"Fark var mı?"</em> → Çift kuyruk ($\\neq$):',
-                calc: 'H₀: μ₁ = μ₂   |   H₁: μ₁ ≠ μ₂   (Çift kuyruk, α = 0.05)\nSE = √(60²/36 + 50²/25) = √(100 + 100) = √200 = 14.142\nZ_H = (1040 - 1000) / 14.142 = 40 / 14.142 = 2.828',
-                cap: '2) $Z_H = 2.828$ çıktı.'
-              },
-              {
-                badge: 'Adım 3 · Z-Tablosu & Karar',
-                body: 'Çift kuyruk $\\alpha = 0.05$ için $Z_{0.025} = \\pm 1.96$:',
-                table: 'Z-Tablosu (α = 0.05 çift kuyruk): Z_kritik = ±1.96',
-                verdict: '✓ 2.828 > 1.96 ⇒ H₀ RED! İki fabrikanın ortalama ampul ömrü anlamlı biçimde farklıdır.',
-                cap: '3) $2.828 > 1.96$ → H₀ RED ✓'
-              }
-            ]
+      /* =====================================================================
+       * BÖLÜM 2 — ÇİZİLECEK GRAFİKLER (HİSTOGRAM · BOX-PLOT · SCATTER)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-2-1',
+        shortTitle: 'Grafikler',
+        moduleLabel: 'Grafik Çizimi',
+        scenes: [
+          {
+            tag: 'Grafik 1/4 · Histogram',
+            title: 'Histogram & Frekans Poligonu Nasıl Çizilir?',
+            visual: 'mat-graph',
+            graph: {
+              kind: 'histogram',
+              prompt: 'Sınıflanmış veri: 0–10 (f=4), 10–20 (f=8), 20–30 (f=12), 30–40 (f=6), 40–50 (f=2).',
+              steps: [
+                { text: 'Yatay eksene <strong>sınıf aralıklarını</strong> (0–10, 10–20...), dikey eksene <strong>frekansları (f)</strong> yerleştir.' },
+                { text: '<strong>Histogram:</strong> Çubukları <strong>bitişik</strong> çiz (arada boşluk bırakma — boşluk bırakırsan sütun grafiği olur!). Her çubuğun yüksekliği o sınıfın frekansı kadardır.' },
+                { text: '<strong>Frekans Poligonu:</strong> Her çubuğun üst <strong>orta noktasına</strong> (5, 15, 25, 35, 45) nokta koy, çizgiyle birleştir ve iki ucu eksene (0\'a) indir.' }
+              ]
+            }
+          },
+          {
+            tag: 'Grafik 2/4 · Box-Plot',
+            title: 'Kutu Grafiği (Box-Plot) & Aykırı Değer Nasıl Çizilir?',
+            visual: 'mat-graph',
+            graph: {
+              kind: 'boxplot',
+              prompt: 'Sıralı veri (n = 9): <strong>10, 12, 14, 16, 18, 20, 22, 24, 42</strong>.',
+              steps: [
+                { text: 'Önce veriyi küçükten büyüğe sırala ve yatay bir <strong>sayı doğrusu</strong> çiz.' },
+                { text: '<strong>Kutuyu çiz:</strong> Ortadaki sayı $Q_2 = 18$ (medyan). Alt yarının [10,12,14,16] medyanı $Q_1 = 13$, üst yarının [20,22,24,42] medyanı $Q_3 = 23$. Kutuyu $Q_1$\'den $Q_3$\'e çizip içine $Q_2$ çizgisini at.' },
+                { text: '<strong>Bıyıklar & Sınırlar:</strong> $IQR = Q_3 - Q_1 = 23 - 13 = 10$. Alt sınır $= 13 - 1.5(10) = -2$, Üst sınır $= 23 + 1.5(10) = 38$. Bıyıkları sınırların içindeki en uç verilere (sol: 10, sağ: 24) uzat.' },
+                { text: '<strong>Aykırı Değer:</strong> $42 > 38$ olduğu için bıyığı 42\'ye uzatma — <strong>42\'yi ayrı bir nokta (*)</strong> olarak işaretle!' }
+              ]
+            }
+          },
+          {
+            tag: 'Grafik 3/4 · Sen Çöz',
+            title: 'Kutu Grafiği (Box-Plot) Hesabını Sen Yap',
+            visual: 'mat-practice',
+            practice: {
+              question: 'Sıralı veri ($n=9$): <mark data-hl="all">10, 12, 14, 16, 18, 20, 22, 24, 42</mark>. Kutu grafiğini çizmek için $Q_1, Q_2, Q_3$, $IQR$ ve üst aykırı sınırını hesapla.',
+              tasks: [
+                {
+                  prompt: 'Ortanca ($Q_2$), alt çeyrek ($Q_1$) ve üst çeyreği ($Q_3$) bul:',
+                  fields: [
+                    { label: 'Q₁', answer: 13, tol: 0.05, hl: 'all', wrongHint: 'Alt yarı [10, 12, 14, 16] — ortadaki ikisinin ortalaması (12+14)/2 = 13.' },
+                    { label: 'Q₂', answer: 18, tol: 0.05, hl: 'all', wrongHint: '9 sayının tam ortasındaki (5. sıradaki) sayı 18.' },
+                    { label: 'Q₃', answer: 23, tol: 0.05, hl: 'all', wrongHint: 'Üst yarı [20, 22, 24, 42] — ortadaki ikisinin ortalaması (22+24)/2 = 23.' }
+                  ],
+                  okMsg: 'Doğru! Kutu 13 ile 23 arasında, ortanca çizgisi 18\'de.'
+                },
+                {
+                  prompt: 'Çeyrekler açıklığı ($IQR = Q_3 - Q_1$) ve üst aykırı sınırını ($Q_3 + 1.5 \\cdot IQR$) hesapla:',
+                  fields: [
+                    { label: 'IQR', answer: 10, tol: 0.05, wrongHint: 'IQR = Q₃ − Q₁ = 23 − 13 = 10.' },
+                    { label: 'Üst sınır', answer: 38, tol: 0.05, wrongHint: 'Üst sınır = Q₃ + 1.5 × IQR = 23 + 15 = 38.' }
+                  ],
+                  okMsg: 'Süper! 42 > 38 olduğu için 42 aykırı değerdir (ayrı nokta olarak çizilir).',
+                  work: 'IQR = 23 - 13 = 10  |  Üst sınır = 23 + 1.5×10 = 38  →  42 > 38 (Aykırı!)'
+                }
+              ],
+              verdict: 'Kutu [13, 23], Medyan = 18, Bıyıklar 10 ve 24\'e uzanır, 42 ayrı nokta (aykırı) olarak çizilir.'
+            }
+          },
+          {
+            tag: 'Grafik 4/4 · Serpilme',
+            title: 'Serpilme Diyagramı (Scatter Plot) & r Yorumu',
+            visual: 'mat-graph',
+            graph: {
+              kind: 'scatter',
+              prompt: 'Regresyon veya korelasyon sorusunda "serpilme diyagramını çizip yorumlayın" denirse:',
+              steps: [
+                { text: 'Yatay eksene <strong>X (bağımsız)</strong>, dikey eksene <strong>Y (bağımlı)</strong> yazıp her $(x_i, y_i)$ çiftini nokta olarak koy. Noktalar sağa yukarı çıkıyorsa <strong>pozitif doğrusal ilişki ($r > 0$)</strong>.' },
+                { text: 'Noktalar sağa aşağı iniyorsa <strong>negatif doğrusal ilişki ($r < 0$)</strong> — eğim $B$ de eksi çıkar.' },
+                { text: 'Noktalar rastgele dağınıksa doğrusal ilişki yoktur ($r \\approx 0$). Sınavda regresyon doğrusu istenirse bulduğun $\\hat{Y} = A + BX$ doğrusunu iki noktadan geçirip noktaların üstüne çiz.' }
+              ]
+            }
           }
-        },
-        {
-          tag: 'Soru 2/4 · İki Bağımsız t_H (Sp²)',
-          title: 'İki Bağımsız Küçük Grup — Sp² ile t_H Testi',
-          lead: 'En klasik 2-grup sınav sorusu! σ yok, iki küçük grup (n₁=10, n₂=12) var → önce 2. satırdan Sp² bul, sonra 5. satır ortadaki t_H\'ye koy!',
-          bullets: [
-            '<strong>Adım A:</strong> Formül 1/8\'den $S_p^2$ ve $S_p = \\sqrt{S_p^2}$ hesapla.',
-            '<strong>Adım B:</strong> Formül 3/8 (5. satır orta) $t_H$\'ye koy · <strong>$sd = n_1 + n_2 - 2$</strong>!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> A yöntemiyle çalışan $n_1=10$ öğrencinin ortalaması $\\bar{x}_1=78, s_1=4$; B yöntemiyle çalışan $n_2=12$ öğrencinin ortalaması $\\bar{x}_2=73, s_2=5$. $\\alpha=0.05$ (varyanslar eşit) iki yöntem arasında <strong>fark var mıdır</strong>?',
-            sheetBox: { left: '2.0%', top: '26.2%', width: '66.3%', height: '8.0%', label: 'Formül 3/8 (5. Satır — Orta: t_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_two.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıttan Formülü Seç',
-                showSheet: true,
-                body: '<strong>İki farklı grup</strong> (farklı öğrenciler!) + <strong>$s_1, s_2$ verilmiş</strong> → 5. satır <strong>ortadaki $t_H$</strong> (+ 2. satırdan $S_p^2$)!',
-                cap: '1) Farklı iki küçük grup + S verilmiş → Sp² + 5. satır ortadaki t_H!'
-              },
-              {
-                badge: 'Adım 2 · Önce Sp² ve Sp Hesapla',
-                body: 'Bölüm 2\'de yaptığımız gibi $sd = 10 + 12 - 2 = 20$:',
-                calc: 'Sp² = (9·4² + 11·5²) / (10 + 12 - 2) = 419 / 20 = 20.95\nSp  = √20.95 = 4.5771',
-                cap: '2) Birleştirilmiş standart sapma $S_p = 4.5771$.'
-              },
-              {
-                badge: 'Adım 3 · t_H Formülüne Yerleştir',
-                body: '5. satır ortadaki formülde $S_p\\sqrt{1/n_1 + 1/n_2}$ paydasını hesapla:',
-                calc: 'SE  = 4.5771 × √(1/10 + 1/12) = 4.5771 × √0.1833 = 1.9598\nt_H = (78 - 73) / 1.9598 = 5 / 1.9598 = 2.551',
-                cap: '3) Test istatistiği $t_H = 2.551$.'
-              },
-              {
-                badge: 'Adım 4 · t-Tablosu (sd = n₁+n₂−2 = 20) & Karar',
-                body: 'Çift kuyruk $\\alpha = 0.05$ ($\\alpha/2 = 0.025$) ve $sd = 20$ satırını oku:',
-                table: 't-Tablosu (sd = 20, çift kuyruk α = 0.05): t_kritik = ±2.086',
-                verdict: '✓ 2.551 > 2.086 ⇒ H₀ RED! A ve B yöntemleri arasında anlamlı fark vardır.',
-                cap: '4) $2.551 > 2.086$ → H₀ RED ✓'
-              }
-            ]
-          }
-        },
-        {
-          tag: 'Soru 3/4 · Bağımlı (Eşleştirilmiş) t_H',
-          title: 'Öncesi vs Sonrası (Bağımlı) t_H Testi!',
-          lead: 'AYNI 5 kişiye eğitim öncesi ve sonrası puan verilmiş! Sakın bağımsız yapma — farklar dizisi Dᵢ çıkarıp 5. satır EN SAĞDAKİ t_H\'yi kullan!',
-          bullets: [
-            'Aynı kişi/nesne üzerinde 2 ölçüm = <strong>Bağımlı (Eşleştirilmiş)</strong> → $D_i = \\text{Sonra}_i - \\text{Önce}_i$.',
-            'Artık elinde tek bir $D$ dizisi var: $\\bar{D}$ ve $S_D$ bul, $t_H = \\bar{D}/(S_D/\\sqrt{n})$, <strong>$sd = n - 1$</strong>!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> Aynı 5 öğrencinin kurs öncesi notları <code>60, 65, 70, 55, 75</code>; kurs sonrası <code>66, 70, 74, 62, 78</code>. $\\alpha = 0.05$ düzeyinde kurs notları <strong>artırmış mıdır</strong>?',
-            sheetBox: { left: '2.0%', top: '26.2%', width: '66.3%', height: '8.0%', label: 'Formül 3/8 (5. Satır — Sağ: Bağımlı t_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_two.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Bağımlı İpucunu Yakala',
-                showSheet: true,
-                body: '<em>"Aynı 5 öğrenci — öncesi ve sonrası"</em> → 5. satır <strong>en sağdaki $t_H = \\bar{D}/(S_D/\\sqrt{n})$</strong>!',
-                cap: '1) Aynı kişilere iki ölçüm → Bağımlı t-testi (5. satır en sağdaki)!'
-              },
-              {
-                badge: 'Adım 2 · Farklar Dizisini (Dᵢ) Çıkar',
-                body: 'Her öğrenci için $D_i = \\text{Sonra}_i - \\text{Önce}_i$ farkını yaz:',
-                calc: 'D = [66-60, 70-65, 74-70, 62-55, 78-75] = [6, 5, 4, 7, 3]\nD̄ = (6+5+4+7+3) / 5 = 25 / 5 = 5.0\nSD² = ((1)²+0²+(-1)²+2²+(-2)²) / (5-1) = 10 / 4 = 2.5\nSD  = √2.5 = 1.5811',
-                cap: '2) Farkların ortalaması $\\bar{D} = 5.0$, standart sapması $S_D = 1.5811$.'
-              },
-              {
-                badge: 'Adım 3 · Hipotez & t_H Hesabı',
-                body: '<em>"Artırmış mı?"</em> ($\\text{Sonra} - \\text{Önce} > 0$) → Sağ kuyruk:',
-                calc: 'H₀: μ_D ≤ 0   |   H₁: μ_D > 0   (Sağ kuyruk, α = 0.05)\nSE  = 1.5811 / √5 = 0.7071\nt_H = 5.0 / 0.7071 = 7.071',
-                cap: '3) Test istatistiği $t_H = 7.071$ (çok büyük!).'
-              },
-              {
-                badge: 'Adım 4 · t-Tablosu (sd = n − 1 = 4) & Karar',
-                body: 'Bağımlı testte $sd = n - 1 = 5 - 1 = 4$ (asla $10-2$ değil!):',
-                table: 't-Tablosu (sd = 4, tek kuyruk α = 0.05): t_kritik = 2.132',
-                verdict: '✓ 7.071 > 2.132 ⇒ H₀ RED! Kurs notları istatistiksel olarak anlamlı biçimde artırmıştır.',
-                cap: '4) $7.071 > 2.132$ → H₀ RED ✓'
-              }
-            ]
-          }
-        },
-        {
-          tag: 'Soru 4/4 · İki Oran Z_H (Soru 15 İkizi)',
-          title: 'Formül 4/8: İki Kitle Oranı Karşılaştırması',
-          lead: 'Çalışma Soru 15\'in birebir kalıbı! İki grubun başarı oranlarını kıyaslarken önce ortak oran p̄ hesaplanır, sonra 6. satırdaki Z_H\'ye konur.',
-          bullets: [
-            '<strong>Ortak oran:</strong> $\\bar{p} = \\dfrac{x_1 + x_2}{n_1 + n_2}$ (paydadaki karekökün içine $\\bar{p}(1-\\bar{p})$ girer!).',
-            'İki oran testi daima <strong>Z-Tablosu</strong> ile çözülür.'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Çalışma S15 İkizi):</strong> 1. ilacı kullanan $n_1=100$ hastadan $45$\'i, 2. ilacı kullanan $n_2=100$ hastadan $30$\'u iyileşmiştir. $\\alpha=0.05$ düzeyinde 1. ilacın iyileştirme oranı <strong>daha yüksek midir</strong>?',
-            sheetBox: { left: '2.0%', top: '34.6%', width: '34.2%', height: '7.3%', label: 'Formül 4/8 (6. Satır — İki Oran Z_H)' },
-            zoomImg: 'assets/mat105/zoom_hyp_prop2.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıtta 6. Satıra Git',
-                showSheet: true,
-                body: 'İki farklı grubun yüzdesi/oranı kıyaslanıyor → <strong>Formül 4/8 (6. satır)</strong>!',
-                cap: '1) İki grubun oranları karşılaştırılıyor → 6. satırdaki $Z_H$!'
-              },
-              {
-                badge: 'Adım 2 · p₁, p₂ ve Ortak Oran p̄',
-                body: 'Hipotez sağ kuyruk ($H_1: p_1 > p_2$). Önce 3 oranı çıkar:',
-                calc: 'p₁ = 45 / 100 = 0.45   |   p₂ = 30 / 100 = 0.30\np̄  = (45 + 30) / (100 + 100) = 75 / 200 = 0.375\n1 - p̄ = 0.625',
-                cap: '2) Ortak oran $\\bar{p} = 0.375$ bulundu.'
-              },
-              {
-                badge: 'Adım 3 · Hesap Makinesi (Z_H)',
-                body: '6. satırdaki formüle yerleştir:',
-                calc: 'SE  = √[ 0.375 × 0.625 × (1/100 + 1/100) ] = √0.004688 = 0.0685\nZ_H = (0.45 - 0.30) / 0.0685 = 0.15 / 0.0685 = 2.191',
-                cap: '3) Test istatistiği $Z_H = 2.191$.'
-              },
-              {
-                badge: 'Adım 4 · Z-Tablosu & Karar',
-                body: 'Tek kuyruk $\\alpha = 0.05$ kritik değeri $Z_{0.05} = 1.645$:',
-                table: 'Z-Tablosu (tek kuyruk α = 0.05): Z_kritik = 1.645',
-                verdict: '✓ 2.191 > 1.645 ⇒ H₀ RED! 1. ilacın iyileştirme oranı anlamlı derecede daha yüksektir.',
-                cap: '4) $2.191 > 1.645$ → H₀ RED ✓'
-              }
-            ]
-          }
-        }
-      ]
-    },
+        ]
+      },
 
-    /* =====================================================================
-     * BÖLÜM 5 — FORMÜL 5/8: Sxx, Syy, Sxy, KORELASYON (r, tr) & R²
-     * ===================================================================== */
-    {
-      lessonId: 'mat105-4-1',
-      shortTitle: 'Formül 5/8 · Korelasyon',
-      moduleLabel: 'Regresyon & ANOVA',
-      scenes: [
-        {
-          tag: 'Soru 1/3 · 5 Toplam & Sxx/Syy/Sxy',
-          title: 'Regresyonun Motoru: Sxx, Syy, Sxy Çıkarma',
-          lead: 'Sınavdaki 25–30 puanlık Regresyon–ANOVA sorusunun tüm formülleri şu 3 sayıdan (Sxx, Syy, Sxy) çıkar! Bu 5 noktalı veri setini Bölüm 6 sonuna kadar birlikte çözeceğiz.',
-          bullets: [
-            'İlk iş: Verilen $(x, y)$ tablosunun yanına <strong>$x^2, y^2, xy$</strong> sütunlarını açıp 5 toplamı bul.',
-            'Kağıtta <strong>7–10. satır (Formül 5/8)</strong>: $S_{xx}, S_{yy}, S_{xy}$ hesaplandı mı gerisi 2 dakika!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Ana Veri Seti):</strong> 5 öğrencinin çalışma saati $X = [1, 2, 3, 4, 5]$ ve aldığı puan $Y = [4, 5, 7, 9, 10]$ verilmiştir. $S_{xx}, S_{yy}, S_{xy}$ değerlerini bulunuz.',
-            sheetBox: { left: '2.0%', top: '41.9%', width: '89.8%', height: '19.8%', label: 'Formül 5/8 (7–10. Satırlar)' },
-            zoomImg: 'assets/mat105/zoom_ss_corr.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıtta 7–10. Satıra Bak',
-                showSheet: true,
-                body: 'Formül kâğıdının tam ortasındaki (7–10. satır) <strong>$S_{xx}, S_{yy}, S_{xy}$</strong> bloklarını aç. Önce 5 toplamı tablodan çıkaracağız.',
-                cap: '1) Tüm regresyon ve ANOVA bu bloktan (Formül 5/8) başlar!'
-              },
-              {
-                badge: 'Adım 2 · Altın 5 Toplamı Hesapla (n = 5)',
-                body: 'Hesap makinesiyle sütun toplamlarını al:',
-                calc: '∑x  = 1+2+3+4+5 = 15       (x̄ = 15/5 = 3)\n∑y  = 4+5+7+9+10 = 35      (ȳ = 35/5 = 7)\n∑x² = 1+4+9+16+25 = 55\n∑y² = 16+25+49+81+100 = 271\n∑xy = 4+10+21+36+50 = 121',
-                cap: '2) 5 toplam hazır: 15, 35, 55, 271, 121 (ve $\\bar{x}=3, \\bar{y}=7$).'
-              },
-              {
-                badge: 'Adım 3 · Sxx, Syy, Sxy Hesabı',
-                body: '7–8. satırdaki kısa formüllere koy:',
-                calc: 'Sxx = 55  - (15² / 5)     = 55  - 45  = 10\nSyy = 271 - (35² / 5)     = 271 - 245 = 26\nSxy = 121 - (15 × 35 / 5) = 121 - 105 = 16',
-                verdict: '✓ Sxx = 10 · Syy = 26 · Sxy = 16 (Sxx ve Syy asla negatif olamaz!)',
-                cap: '3) Tertemiz tam sayılar: $S_{xx}=10$, $S_{yy}=26$, $S_{xy}=16$!'
-              }
-            ]
+      /* =====================================================================
+       * BÖLÜM 3 — FORMÜL 1/8: STANDART HATA (σ/√n, S/√n) & Sp² (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-2-1',
+        shortTitle: 'Formül 1/8',
+        moduleLabel: 'Standart Hata & Sp²',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 1/8 — Standart Hata ve Birleştirilmiş Varyans (Sp²)',
+            visual: 'mat-intro',
+            intro: {
+              name: 'Standart Hata & Sp²',
+              lead: 'Bunun adı <strong>Standart Hata ve Birleştirilmiş Varyans</strong> — şimdi bunu öğreneceğiz. Kâğıdın en üstündeki ilk bloktur; hipotez testlerinin paydasındaki sayıyı buradan alırsın.',
+              sheetBox: BOX.f1,
+              zoomImg: IMG.f1,
+              points: [
+                'Soruda <strong>"kitle standart sapması σ"</strong> diyorsa → $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$ ($Z$ tablosu).',
+                'Soruda <strong>"örneklem standart sapması S"</strong> (veya varyansı $S^2$) diyorsa → $S_{\\bar{X}} = S / \\sqrt{n}$ ($t$ tablosu).',
+                '<strong>İki bağımsız küçük grupta</strong> $\\sigma_1, \\sigma_2$ bilinmiyorsa önce $S_p^2$ (birleştirilmiş varyans) hesaplanır.'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: Sorudan Standart Hatayı Çıkarma',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f1,
+              zoomImg: IMG.f1,
+              question: '<mark data-hl="sig">Kitle standart sapması σ = 12</mark> olan bir popülasyondan <mark data-hl="n">n = 36</mark> büyüklüğünde rastgele örneklem çekiliyor. <mark data-hl="ask">Örneklem ortalamasının standart hatasını</mark> bulunuz.',
+              steps: [
+                {
+                  highlights: ['sig', 'ask'],
+                  text: 'Soruda <strong>"kitle standart sapması σ = 12"</strong> ve <strong>"standart hata"</strong> ifadelerini gördün → kitle σ bilindiği için Formül 1/8\'deki $\\sigma_{\\bar{X}}$ formülünü kullanacaksın.'
+                },
+                {
+                  highlights: ['n'],
+                  showSheet: true,
+                  text: 'Kâğıdı aç, en üst sol satırdaki formülü gör: $\\sigma_{\\bar{X}} = \\dfrac{\\sigma}{\\sqrt{n}}$. Verilerimiz: $\\sigma = 12$, $n = 36$.'
+                },
+                {
+                  highlights: ['sig', 'n'],
+                  text: 'Sayıları yerine koyup hesapla:',
+                  calc: 'σ_x̄ = 12 / √36 = 12 / 6 = 2.00',
+                  verdict: 'Standart hata = 2.00 (kitle σ bilindiği için Z dağılımı kullanılır).'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: Kitle σ Verilince Standart Hata',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f1,
+              zoomImg: IMG.f1,
+              question: '<mark data-hl="sig">Kitle standart sapması σ = 15</mark> olan bir kitleden <mark data-hl="n">n = 25</mark> birimlik örneklem seçiliyor. Örneklem ortalamasının standart hatasını ve kullanılacak tabloyu bulunuz.',
+              tasks: [
+                {
+                  prompt: 'Verileri gir ve hangi tablonun kullanılacağını seç:',
+                  fields: [
+                    { label: 'σ', answer: 15, tol: 0.01, hl: 'sig', wrongHint: 'Kitle standart sapması σ = 15.' },
+                    { label: 'n', answer: 25, tol: 0.01, hl: 'n', wrongHint: 'Örneklem sayısı n = 25.' }
+                  ],
+                  choice: { options: ['Z Tablosu', 't Tablosu'], answer: 'Z Tablosu', wrongHint: 'Kitle standart sapması σ verildiği için Z tablosu seçilir.' },
+                  okMsg: 'Doğru! σ bilindiği için Z tablosu.'
+                },
+                {
+                  prompt: 'Formülü uygula: $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$',
+                  fields: [
+                    { label: 'Standart Hata', answer: 3, tol: 0.02, wrongHint: '15 / √25 = 15 / 5 = 3.' }
+                  ],
+                  okMsg: 'Tam isabet!',
+                  work: 'σ_x̄ = 15 / √25 = 15 / 5 = 3.00'
+                }
+              ],
+              verdict: 'Standart hata = 3.00 (Z Tablosu).'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: Varyans (s²) Tuzağı!',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f1,
+              zoomImg: IMG.f1,
+              question: 'Kitle standart sapması bilinmiyor. <mark data-hl="n">n = 9</mark> kişilik bir örneklemin <mark data-hl="s2">varyansı s² = 36</mark> bulunmuştur. Örneklem ortalamasının standart hatasını ($S_{\\bar{X}}$) ve kullanılacak tabloyu bulunuz.',
+              tasks: [
+                {
+                  prompt: 'Formüle girecek standart sapma $S$ ve örneklem $n$ değerlerini yaz:',
+                  fields: [
+                    {
+                      label: 'S',
+                      answer: 6,
+                      tol: 0.01,
+                      hl: 's2',
+                      traps: [{ val: 36, msg: 'Dikkat! 36 varyanstır (s²). Formüle standart sapma S = √36 = 6 yazmalısın!' }],
+                      wrongHint: 'Soruda varyans s² = 36 verilmiş, karekökünü al: S = √36 = 6.'
+                    },
+                    { label: 'n', answer: 9, tol: 0.01, hl: 'n', wrongHint: 'n = 9.' }
+                  ],
+                  choice: { options: ['Z Tablosu', 't Tablosu'], answer: 't Tablosu', wrongHint: 'Kitle σ bilinmiyor ve n = 9 < 30 → t Tablosu!' },
+                  okMsg: 'Harika, varyans tuzağına düşmedin! S = 6 ve t Tablosu.'
+                },
+                {
+                  prompt: 'Standart hatayı hesapla: $S_{\\bar{X}} = S / \\sqrt{n}$',
+                  fields: [
+                    { label: 'S_x̄', answer: 2, tol: 0.02, traps: [{ val: 12, msg: '36/3 yapmışsın — paya S = 6 koymalısın: 6 / √9 = 2.' }], wrongHint: '6 / √9 = 6 / 3 = 2.' }
+                  ],
+                  okMsg: 'Doğru!',
+                  work: 'S = √36 = 6  |  S_x̄ = 6 / √9 = 6 / 3 = 2.00'
+                }
+              ],
+              verdict: 'S_x̄ = 2.00 ve t Tablosu (sd = n − 1 = 8) kullanılır.'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Birleştirilmiş Varyans (Sp²)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f1,
+              zoomImg: IMG.f1,
+              question: 'İki bağımsız örneklem: 1. grupta <mark data-hl="g1">n₁ = 10, s₁² = 20</mark>; 2. grupta <mark data-hl="g2">n₂ = 8, s₂² = 12</mark>. Kitle varyansları eşit kabul edildiğine göre birleştirilmiş varyansı ($S_p^2$) bulunuz.',
+              tasks: [
+                {
+                  prompt: 'Payda olan serbestlik derecesini ($n_1 + n_2 - 2$) hesapla:',
+                  formula: '$S_p^2 = \\dfrac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}$',
+                  fields: [
+                    { label: 'sd = n₁+n₂−2', answer: 16, tol: 0.01, hl: 'g1', traps: [{ val: 18, msg: '2 çıkarmayı unuttun! n₁ + n₂ − 2 = 10 + 8 − 2 = 16.' }], wrongHint: '10 + 8 − 2 = 16.' }
+                  ],
+                  okMsg: 'Doğru! Payda 16.'
+                },
+                {
+                  prompt: 'Şimdi $S_p^2$ değerini hesapla:',
+                  fields: [
+                    { label: 'Sp²', answer: 16.5, tol: 0.05, wrongHint: '[(10−1)×20 + (8−1)×12] / 16 = (180 + 84) / 16 = 264 / 16 = 16.5.' }
+                  ],
+                  okMsg: 'Kusursuz!',
+                  work: 'Sp² = (9×20 + 7×12) / (10 + 8 - 2) = (180 + 84) / 16 = 264 / 16 = 16.5'
+                }
+              ],
+              verdict: 'Birleştirilmiş varyans Sp² = 16.5 (sd = 16).'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Sp² (Standart Sapma s Verilirse Karesini Al!)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f1,
+              zoomImg: IMG.f1,
+              question: '1. grupta <mark data-hl="g1">n₁ = 6 ve standart sapma s₁ = 4</mark>; 2. grupta <mark data-hl="g2">n₂ = 6 ve standart sapma s₂ = 2</mark>. Birleştirilmiş varyansı ($S_p^2$) hesaplayınız.',
+              tasks: [
+                {
+                  prompt: 'Formülde $S_1^2$ ve $S_2^2$ (kareleri!) kullanılır. Önce karelerini yaz:',
+                  fields: [
+                    { label: 's₁²', answer: 16, tol: 0.01, hl: 'g1', traps: [{ val: 4, msg: '4 standart sapmadır (s₁) — karesini al: 4² = 16!' }], wrongHint: 's₁ = 4 → s₁² = 16.' },
+                    { label: 's₂²', answer: 4, tol: 0.01, hl: 'g2', traps: [{ val: 2, msg: '2 standart sapmadır (s₂) — karesini al: 2² = 4!' }], wrongHint: 's₂ = 2 → s₂² = 4.' }
+                  ],
+                  okMsg: 'Doğru! s₁² = 16, s₂² = 4.'
+                },
+                {
+                  prompt: '$S_p^2$ değerini hesapla:',
+                  fields: [
+                    { label: 'Sp²', answer: 10, tol: 0.05, wrongHint: '(5×16 + 5×4) / (6+6−2) = (80 + 20) / 10 = 10.' }
+                  ],
+                  okMsg: 'Mükemmel — Formül 1/8 tamamen oturdu!',
+                  work: 'Sp² = (5×16 + 5×4) / (6 + 6 - 2) = 100 / 10 = 10'
+                }
+              ],
+              verdict: 'Sp² = 10 (s verildiğinde mutlaka karesini alıp formüle koy!).'
+            }
           }
-        },
-        {
-          tag: 'Soru 2/3 · Korelasyon r & t_r Testi',
-          title: 'Korelasyon (r), Yorum & t_r Anlamlılık Testi',
-          lead: 'Sxx=10, Syy=26, Sxy=16 elimizde! Şimdi 9. satırdan r\'yi, hemen altından t_r testini (sd = n − 2) yapalım.',
-          bullets: [
-            '<strong>$r$ yorumu:</strong> İşaret yönü ($+$ pozitif, $-$ negatif), $|r|$ gücü ($0.80+$ çok güçlü) anlatır.',
-            '<strong>Anlamlılık testi ($H_0: \\rho = 0$):</strong> $t_r = \\dfrac{r\\sqrt{n-2}}{\\sqrt{1-r^2}}$ ($sd = n - 2$!).'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Devam):</strong> $n=5, S_{xx}=10, S_{yy}=26, S_{xy}=16$ için korelasyon katsayısını ($r$) ve belirtme katsayısını ($R^2$) hesaplayıp yorumlayınız; $\\alpha=0.05$ düzeyinde korelasyon anlamlı mıdır?',
-            sheetBox: { left: '2.0%', top: '41.9%', width: '89.8%', height: '19.8%', label: 'Formül 5/8 (9–10. Satır — r, t_r, R²)' },
-            zoomImg: 'assets/mat105/zoom_ss_corr.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Korelasyon (r) & R² Hesabı',
-                showSheet: true,
-                body: '9. satırdaki $r$ ve 10. satırdaki $R^2 = r^2$ formüllerine koy:',
-                calc: 'r  = 16 / √(10 × 26) = 16 / √260 = 16 / 16.1245 = +0.9923\nR² = r² = (0.9923)² = 0.9846  (%98.46)',
-                cap: '1) $r = +0.9923$ (çok güçlü pozitif ilişki) ve $R^2 = 0.9846$!'
-              },
-              {
-                badge: 'Adım 2 · Ezber R² Yorum Cümlesi',
-                body: 'Sınavda $R^2$ yorumu sorulursa kelimesi kelimesine şu şablonu yaz:',
-                verdict: '✓ "Puan (Y) değişkenindeki toplam değişimin %98.46\'sı çalışma saati (X) tarafından açıklanmaktadır."',
-                cap: '2) Bu tek cümle sınavda R² yorumundan tam puan getirir!'
-              },
-              {
-                badge: 'Adım 3 · Korelasyon Anlamlılık Testi (t_r)',
-                body: '$H_0: \\rho = 0$ vs $H_1: \\rho \\neq 0$ (çift kuyruk, $sd = n - 2 = 3$):',
-                calc: 't_r = (0.9923 × √3) / √(1 - 0.9846)\n    = 1.7187 / √0.0154 = 1.7187 / 0.1240 = 13.856',
-                table: 't-Tablosu (sd = n - 2 = 3, çift kuyruk α = 0.05): t_kritik = ±3.182',
-                verdict: '✓ 13.856 > 3.182 ⇒ H₀ RED! X ile Y arasındaki doğrusal korelasyon anlamlıdır.',
-                cap: '3) $13.856 > 3.182$ → Korelasyon istatistiksel olarak anlamlıdır ✓'
-              }
-            ]
-          }
-        },
-        {
-          tag: 'Soru 3/3 · Negatif İlişki Pratiği',
-          title: 'Sxy Negatif Çıkarsa Ne Olur? (Hızlı Prova)',
-          lead: 'Her soru pozitif çıkmaz! X artarken Y azalıyorsa Sxy negatif çıkar — dolayısıyla hem r hem eğim B negatif olur.',
-          bullets: [
-            '$S_{xx}$ ve $S_{yy}$ kareler toplamı olduğu için <strong>asla negatif çıkamaz</strong>.',
-            '$S_{xy} < 0$ ise $r < 0$ ve $B < 0$ olur (ama $R^2 = r^2$ her zaman pozitiftir!).'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru:</strong> $n = 4$ veri için $S_{xx} = 5$, $S_{yy} = 46$, $S_{xy} = -15$ ve $\\bar{x} = 2.5, \\bar{y} = 6$ bulunmuştur. $r$, $R^2$ ve regresyon doğrusunu ($\\hat{y} = A + Bx$) bulunuz.',
-            sheetBox: { left: '2.0%', top: '41.9%', width: '89.8%', height: '19.8%', label: 'Formül 5/8 — Negatif Sxy' },
-            zoomImg: 'assets/mat105/zoom_ss_corr.png',
-            steps: [
-              {
-                badge: 'Adım 1 · r ve R² (İşarete Dikkat!)',
-                body: '$S_{xy} = -15$ olduğu için $r$ negatif, ama $R^2 = r^2$ pozitiftir:',
-                calc: 'r  = -15 / √(5 × 46) = -15 / √230 = -0.9891\nR² = (-0.9891)² = 0.9783  (%97.83)',
-                cap: '1) $r = -0.9891$ → çok güçlü <strong>negatif</strong> doğrusal ilişki!'
-              },
-              {
-                badge: 'Adım 2 · Negatif Eğim B ve Kesim A',
-                body: 'Eğim $B = S_{xy}/S_{xx}$ negatif çıkar; $A = \\bar{y} - B\\bar{x}$ hesabında <strong>eksi–eksi artı</strong> olur:',
-                calc: 'B = -15 / 5 = -3.0\nA = 6 - (-3.0)(2.5) = 6 + 7.5 = 13.5\nModel: ŷ = 13.5 - 3x',
-                verdict: '✓ Yorum: X 1 birim arttığında Y ortalama 3 birim AZALIR.',
-                cap: '2) Eksi–eksi işaret tuzağına düşme: $6 - (-7.5) = 13.5$ ✓'
-              }
-            ]
-          }
-        }
-      ]
-    },
+        ]
+      },
 
-    /* =====================================================================
-     * BÖLÜM 6 — FORMÜL 6–8/8: REGRESYON (B,A), ANOVA (F) & KATSAYI TESTLERİ
-     * ===================================================================== */
-    {
-      lessonId: 'mat105-4-2',
-      shortTitle: 'Formül 6–8/8 · ANOVA',
-      moduleLabel: 'Regresyon & ANOVA',
-      scenes: [
-        {
-          tag: 'Soru 1/4 · Formül 6/8 (B ve A)',
-          title: 'Regresyon Katsayıları (B, A), Tahmin & Yorum',
-          lead: 'Ana veri setimize devam ediyoruz (Sxx=10, Sxy=16, x̄=3, ȳ=7). Kağıdın 11. satırından (Formül 6/8) doğruyu kurup yorumlayalım.',
-          bullets: [
-            'Önce <strong>$B = S_{xy}/S_{xx}$</strong>, sonra <strong>$A = \\bar{y} - B\\bar{x}$</strong>.',
-            '<strong>Eğim ($B$) yorumu:</strong> "X 1 birim artınca Y ortalama $B$ birim artar."'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Devam):</strong> $S_{xx}=10, S_{xy}=16, \\bar{x}=3, \\bar{y}=7$ için regresyon denklemini ($\\hat{y} = A + Bx$) kurun, $B$ ve $A$\'yı yorumlayın ve $x = 6$ saat çalışan öğrencinin puanını tahmin edin.',
-            sheetBox: { left: '2.0%', top: '61.5%', width: '81.1%', height: '5.3%', label: 'Formül 6/8 (11. Satır — B ve A)' },
-            zoomImg: 'assets/mat105/zoom_reg_coef.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıtta 11. Satıra Git',
-                showSheet: true,
-                body: 'Formül 6/8 (11. satır): Önce eğim $B = \\hat{\\beta}_1$, sonra kesim $A = \\hat{\\beta}_0$!',
-                cap: '1) Kağıdın 11. satırı: B ve A katsayıları.'
-              },
-              {
-                badge: 'Adım 2 · B, A ve x=6 Tahmini',
-                body: 'Değerleri yerleştir:',
-                calc: 'B = Sxy / Sxx = 16 / 10 = 1.6\nA = ȳ - B·x̄   = 7 - (1.6)(3) = 7 - 4.8 = 2.2\nModel:  ŷ = 2.2 + 1.6x\nx = 6 için tahmin: ŷ(6) = 2.2 + 1.6(6) = 11.8',
-                cap: '2) Model $\\hat{y} = 2.2 + 1.6x$ ve $x=6$ için tahmin $11.8$.'
-              },
-              {
-                badge: 'Adım 3 · Tam Puanlık Sözel Yorumlar',
-                body: 'Sınav kağıdına bu 2 cümleyi mutlaka yaz:',
-                verdict: '✓ B=1.6: Çalışma süresi 1 saat artınca puan ortalama 1.6 puan artar. | A=2.2: Hiç çalışmayan (X=0) birinin tahmini puanı 2.2\'dir.',
-                cap: '3) Katsayıları yorumlamayı asla unutma — hocanın özel puan ayırdığı yer!'
-              }
-            ]
+      /* =====================================================================
+       * BÖLÜM 4 — FORMÜL 2/8: TEK ÖRNEKLEM HİPOTEZ TESTİ (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-3-1',
+        shortTitle: 'Formül 2/8',
+        moduleLabel: 'Tek Örneklem Testi',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 2/8 — Tek Örneklem Hipotez Testleri (Z_H, t_H ve Oran)',
+            visual: 'mat-intro',
+            intro: {
+              name: 'Tek Örneklem Hipotez Testi',
+              lead: 'Bunun adı <strong>Tek Örneklem Hipotez Testi</strong> — şimdi bunu öğreneceğiz. Soruda <strong>tek bir grup</strong> verilir ve bu grubun ortalamasının (veya oranının) iddia edilen bir değere ($\\mu_0$ veya $P_0$) eşit olup olmadığı test edilir.',
+              sheetBox: BOX.f2,
+              zoomImg: IMG.f2,
+              points: [
+                '<strong>Kitle $\\sigma$ biliniyorsa</strong> → Soldaki $Z_H$ formülü (Z tablosu).',
+                '<strong>Kitle $\\sigma$ bilinmiyorsa</strong> (örneklem $s$ veya ham veri verilmişse) → Ortadaki $t_H$ formülü (t tablosu, $sd = n - 1$).',
+                '<strong>Oran / yüzde (%)</strong> soruluyorsa → Sağdaki $Z_H$ oran formülü (paydada daima <strong>$P_0$</strong> kullanılır!).'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: Tek Örneklem Z Testi (Çift Kuyruk)',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f2,
+              zoomImg: IMG.f2,
+              question: '<mark data-hl="sig">Kitle standart sapması σ = 15</mark> olan bir sınavda <mark data-hl="n">n = 36</mark> öğrencinin <mark data-hl="xbar">ortalaması x̄ = 85</mark> çıkmıştır. <mark data-hl="h1">Kitle ortalamasının μ₀ = 80\'den farklı olup olmadığını</mark> $\\alpha = 0.05$ anlamlılık düzeyinde test ediniz.',
+              steps: [
+                {
+                  highlights: ['sig', 'h1'],
+                  text: 'Soruda tek bir grup var, <strong>"kitle standart sapması σ = 15"</strong> verilmiş ve <strong>"80\'den farklı mı"</strong> (çift yönlü: $H_1: \\mu \\neq 80$) diye soruyor → Tek örneklem <strong>Z testi</strong>!'
+                },
+                {
+                  highlights: ['n', 'xbar'],
+                  showSheet: true,
+                  text: 'Kâğıdı aç, Formül 2/8\'in en soluna bak: $Z_H = \\dfrac{\\bar{X} - \\mu_0}{\\sigma / \\sqrt{n}}$. Veriler: $\\bar{X} = 85$, $\\mu_0 = 80$, $\\sigma = 15$, $n = 36$.'
+                },
+                {
+                  highlights: ['sig', 'n', 'xbar'],
+                  text: 'Hipotezler $H_0: \\mu = 80$, $H_1: \\mu \\neq 80$. Sayıları yerine koy:',
+                  calc: 'Z_H = (85 - 80) / (15 / √36) = 5 / 2.5 = 2.00'
+                },
+                {
+                  highlights: ['h1'],
+                  text: 'Çift kuyruk ($\\neq$) olduğu için $\\alpha/2 = 0.025$ kritik değerine bakılır:',
+                  table: 'Z tablosu, α = 0.05 çift kuyruk → ±1.96',
+                  verdict: '|2.00| > 1.96 → H₀ RED! Kitle ortalaması %95 güvenle 80\'den istatistiksel olarak farklıdır.'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: Tek Örneklem Z Testi (Sol Kuyruk)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f2,
+              zoomImg: IMG.f2,
+              question: 'Bir kargonun teslimat süresinin <mark data-hl="sig">kitle standart sapması σ = 10</mark> saattir. <mark data-hl="n">n = 25</mark> pakette <mark data-hl="xbar">ortalama x̄ = 47</mark> saat ölçülmüştür. Sürenin <mark data-hl="mu0">50 saatten az</mark> olduğunu $\\alpha = 0.05$ düzeyinde test ediniz ($Z_{0.05} = -1.645$).',
+              tasks: [
+                {
+                  prompt: 'Sorudan verileri çıkar ve kuyruk yönünü seç:',
+                  fields: [
+                    { label: 'x̄', answer: 47, tol: 0.01, hl: 'xbar', wrongHint: 'Örneklem ortalaması x̄ = 47.' },
+                    { label: 'μ₀', answer: 50, tol: 0.01, hl: 'mu0', wrongHint: 'İddia edilen değer μ₀ = 50.' },
+                    { label: 'σ', answer: 10, tol: 0.01, hl: 'sig', wrongHint: 'σ = 10.' },
+                    { label: 'n', answer: 25, tol: 0.01, hl: 'n', wrongHint: 'n = 25.' }
+                  ],
+                  choice: { options: ['Sol kuyruk (<)', 'Çift kuyruk (≠)', 'Sağ kuyruk (>)'], answer: 'Sol kuyruk (<)', wrongHint: '"50 saatten az" ifadesi sol kuyruktur (H₁: μ < 50).' },
+                  okMsg: 'Doğru! H₀: μ = 50, H₁: μ < 50 (sol kuyruk).'
+                },
+                {
+                  prompt: 'Test istatistiği $Z_H$\'yi hesapla:',
+                  formula: '$Z_H = \\dfrac{\\bar{X} - \\mu_0}{\\sigma / \\sqrt{n}}$',
+                  fields: [
+                    { label: 'Z_H', answer: -1.5, tol: 0.03, traps: [{ val: 1.5, msg: 'İşarete dikkat! x̄ − μ₀ = 47 − 50 = −3, yani Z_H = −1.50 (eksi!).' }], wrongHint: '(47 − 50) / (10 / √25) = −3 / 2 = −1.50.' }
+                  ],
+                  okMsg: 'Doğru! Z_H = −1.50.',
+                  work: 'Z_H = (47 - 50) / (10 / √25) = -3 / 2 = -1.50'
+                },
+                {
+                  prompt: 'Sol kuyruk kritik değeri $Z_{0.05} = -1.645$. $Z_H = -1.50$ için kararın ne?',
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ REDDEDİLEMEZ', wrongHint: 'Sol kuyrukta red için Z_H < −1.645 olmalı; −1.50 daha sağda (kabul bölgesinde) kalır!' },
+                  okMsg: 'Tam doğru! −1.50 > −1.645 olduğu için kabul bölgesinde kalır.'
+                }
+              ],
+              verdict: 'Z_H = −1.50 > −1.645 → H₀ REDDEDİLEMEZ. Sürenin 50 saatten az olduğuna dair yeterli kanıt yoktur.'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: Tek Örneklem t Testi (s² Tuzağı!)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f2,
+              zoomImg: IMG.f2,
+              question: 'Kitle varyansı bilinmiyor. <mark data-hl="n">n = 16</mark> örneklemin <mark data-hl="xbar">ortalaması x̄ = 3.2</mark> ve <mark data-hl="s2">örneklem varyansı s² = 0.64</mark> bulunmuştur. Ortalamanın <mark data-hl="mu0">μ₀ = 3.0\'ten farklı</mark> olup olmadığını $\\alpha = 0.05$ düzeyinde test ediniz ($t_{0.025, 15} = 2.131$).',
+              tasks: [
+                {
+                  prompt: 'Formüle girecek $s$ (dikkat: $s^2$ değil!) ve serbestlik derecesi $sd = n - 1$ değerlerini gir:',
+                  fields: [
+                    { label: 's', answer: 0.8, tol: 0.01, hl: 's2', traps: [{ val: 0.64, msg: '0.64 varyanstır (s²)! Formüle s = √0.64 = 0.80 yazmalısın.' }], wrongHint: 's = √0.64 = 0.80.' },
+                    { label: 'sd (n−1)', answer: 15, tol: 0.01, hl: 'n', traps: [{ val: 16, msg: 'sd = n − 1 = 16 − 1 = 15.' }], wrongHint: 'sd = n − 1 = 15.' }
+                  ],
+                  okMsg: 'Tuzak geçildi! s = 0.80, sd = 15.'
+                },
+                {
+                  prompt: '$t_H$ değerini hesapla:',
+                  formula: '$t_H = \\dfrac{\\bar{X} - \\mu_0}{s / \\sqrt{n}}$',
+                  fields: [
+                    { label: 't_H', answer: 1.0, tol: 0.03, wrongHint: '(3.2 − 3.0) / (0.8 / √16) = 0.2 / 0.2 = 1.00.' }
+                  ],
+                  okMsg: 'Doğru! t_H = 1.00.',
+                  work: 's = √0.64 = 0.80  |  t_H = (3.2 - 3.0) / (0.80 / 4) = 0.20 / 0.20 = 1.00'
+                },
+                {
+                  prompt: 'Tablo değeri $t_{0.025, 15} = \\pm 2.131$. $t_H = 1.00$ için karar:',
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ REDDEDİLEMEZ', wrongHint: '|1.00| < 2.131 olduğu için H₀ reddedilemez.' },
+                  okMsg: 'Aynen öyle!'
+                }
+              ],
+              verdict: '|t_H| = 1.00 < 2.131 → H₀ REDDEDİLEMEZ. Ortalama 3.0\'ten istatistiksel olarak farklı değildir.'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Ham Veriden Tek Örneklem t Testi',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f2,
+              zoomImg: IMG.f2,
+              question: 'Bir makineden alınan 5 ölçüm: <mark data-hl="raw">10, 12, 14, 16, 18</mark>. Kitle ortalamasının <mark data-hl="mu0">10\'dan büyük</mark> olduğunu $\\alpha = 0.05$ düzeyinde test ediniz ($t_{0.05, 4} = 2.132$).',
+              tasks: [
+                {
+                  prompt: 'Önce ham veriden $\\bar{x}$ ve $s^2$ (payda $n - 1 = 4$!) değerlerini bul:',
+                  formula: '$s^2 = \\dfrac{\\sum x^2 - (\\sum x)^2 / n}{n - 1}$',
+                  fields: [
+                    { label: 'x̄', answer: 14, tol: 0.02, hl: 'raw', wrongHint: '(10+12+14+16+18) / 5 = 70 / 5 = 14.' },
+                    { label: 's²', answer: 10, tol: 0.05, hl: 'raw', traps: [{ val: 8, msg: '5\'e (n\'ye) bölmüşsün! Örneklem varyansında payda n − 1 = 4 olmalıdır: 40/4 = 10.' }], wrongHint: 'Sapmalar: −4, −2, 0, +2, +4 → kareler toplamı 40 → 40 / 4 = 10.' }
+                  ],
+                  okMsg: 'Doğru! x̄ = 14, s² = 10 → s = √10 = 3.1623.',
+                  work: 'x̄ = 70/5 = 14  |  s² = (16+4+0+4+16)/4 = 10  |  s = √10 = 3.1623'
+                },
+                {
+                  prompt: 'Şimdi $t_H$\'yi hesapla ($n = 5, \\mu_0 = 10$):',
+                  fields: [
+                    { label: 't_H', answer: 2.83, tol: 0.05, wrongHint: '(14 − 10) / (3.1623 / √5) = 4 / 1.4142 = 2.83.' }
+                  ],
+                  okMsg: 'Harika! t_H = 2.83.',
+                  work: 't_H = (14 - 10) / (3.1623 / √5) = 4 / 1.4142 = 2.8284'
+                },
+                {
+                  prompt: 'Sağ kuyruk tablo değeri $t_{0.05, 4} = 2.132$. Kararın:',
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '2.83 > 2.132 → red bölgesinde (H₀ RED)!' },
+                  okMsg: 'Süper!'
+                }
+              ],
+              verdict: 't_H = 2.83 > 2.132 → H₀ RED! Kitle ortalaması 10\'dan anlamlı düzeyde büyüktür.'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Tek Oran Z Testi (Paydada P₀!)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f2,
+              zoomImg: IMG.f2,
+              question: 'Bir anket firması seçmenlerin <mark data-hl="p0">%50\'sinin</mark> projeyi desteklediğini iddia ediyor. <mark data-hl="n">n = 100</mark> kişiden <mark data-hl="x">60 kişi</mark> desteklediğini söylüyor. Destek oranının %50\'den farklı olup olmadığını $\\alpha = 0.05$ düzeyinde test ediniz ($Z_{0.025} = 1.96$).',
+              tasks: [
+                {
+                  prompt: 'Örneklem oranı $\\hat{p} = x/n$ ve iddia edilen $P_0$ değerlerini ondalık yaz:',
+                  fields: [
+                    { label: 'p̂', answer: 0.6, tol: 0.01, hl: 'x', wrongHint: '60 / 100 = 0.60.' },
+                    { label: 'P₀', answer: 0.5, tol: 0.01, hl: 'p0', wrongHint: '%50 = 0.50.' }
+                  ],
+                  okMsg: 'Doğru! Paydada p̂ değil P₀ = 0.50 kullanılır.'
+                },
+                {
+                  prompt: 'Oran test istatistiği $Z_H$\'yi hesapla:',
+                  formula: '$Z_H = \\dfrac{\\hat{p} - P_0}{\\sqrt{P_0(1 - P_0)/n}}$',
+                  fields: [
+                    { label: 'Z_H', answer: 2.0, tol: 0.04, wrongHint: '(0.60 − 0.50) / √(0.50×0.50 / 100) = 0.10 / 0.05 = 2.00.' }
+                  ],
+                  okMsg: 'Tam isabet! Z_H = 2.00.',
+                  work: 'Z_H = (0.60 - 0.50) / √(0.50×0.50 / 100) = 0.10 / 0.05 = 2.00'
+                },
+                {
+                  prompt: 'Çift kuyruk kritik değer $\\pm 1.96$. Kararın:',
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '|2.00| > 1.96 → H₀ RED!' },
+                  okMsg: 'Formül 2/8 tamamlandı!'
+                }
+              ],
+              verdict: '|Z_H| = 2.00 > 1.96 → H₀ RED! Destek oranı %50\'den anlamlı biçimde farklıdır.'
+            }
           }
-        },
-        {
-          tag: 'Soru 2/4 · Formül 7/8 (ANOVA & F)',
-          title: '4 Satırlı ANOVA Tablosu Kurma & F-Tablosu Okuma',
-          lead: 'Sınavın en büyük puanlı adımı! Kağıdın 12–15. satırından (Formül 7/8) SST, SSR, SSE hesaplayıp 4 satırlı ANOVA tablosunu tek seferde dolduralım.',
-          bullets: [
-            '<strong>Kısayol zinciri:</strong> $SST = S_{yy}$ · $SSR = B \\cdot S_{xy}$ · $SSE = SST - SSR$.',
-            '<strong>$F$ testi:</strong> $MSR = SSR/1$, $MSE = SSE/(n-2)$, $F = MSR/MSE$ → <strong>F-Tablosu $(1,\\; n-2)$</strong>!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Devam):</strong> $n=5, S_{yy}=26, S_{xy}=16, B=1.6$ için ANOVA tablosunu kurunuz ve $\\alpha=0.05$ düzeyinde regresyon modelinin anlamlı olup olmadığını ($F$ testi) belirleyiniz.',
-            sheetBox: { left: '2.0%', top: '66.6%', width: '81.1%', height: '17.1%', label: 'Formül 7/8 (12–15. Satır — ANOVA)' },
-            zoomImg: 'assets/mat105/zoom_anova.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıtta 12–15. Satıra Bak',
-                showSheet: true,
-                body: 'Formül 7/8: $SST, SSR, SSE$ ve $F = MSR / MSE$ burada!',
-                cap: '1) Formül 7/8 ile önce 3 kareler toplamını buluyoruz.'
-              },
-              {
-                badge: 'Adım 2 · SST, SSR, SSE Hesabı',
-                body: 'Hepsi hazır sayılardan 10 saniyede çıkar:',
-                calc: 'SST = Syy = 26.0\nSSR = B × Sxy = 1.6 × 16 = 25.6\nSSE = SST - SSR = 26.0 - 25.6 = 0.4',
-                cap: '2) Sağlama: $SSR/SST = 25.6/26 = 0.9846 = R^2$ — birebir tuttu ✓'
-              },
-              {
-                badge: 'Adım 3 · ANOVA Tablosunu Doldur',
-                body: 'Sınav kağıdına tam olarak bu tabloyu çiz ($sd_1 = 1$, $sd_2 = n - 2 = 3$):',
-                calc: 'Kaynak     | sd |  KT (SS) |  KO (MS)       |   F\n-----------+----+----------+----------------+---------\nRegresyon  |  1 |   25.6   | 25.6 / 1 = 25.6| 192.0\nHata       |  3 |    0.4   | 0.4 / 3 = 0.133|\nToplam     |  4 |   26.0   |                |',
-                cap: '3) $F = 25.6 / 0.1333 = 192.0$ çıktı!'
-              },
-              {
-                badge: 'Adım 4 · F-Tablosu Okuma & Karar',
-                body: 'F-tablosunda (α=0.05) <strong>üst sütun $sd_1 = 1$</strong>, <strong>sol satır $sd_2 = n - 2 = 3$</strong> kesişimini oku:',
-                table: 'F-Tablosu (α = 0.05; sd₁ = 1, sd₂ = 3): F_kritik = 10.13',
-                verdict: '✓ 192.0 > 10.13 ⇒ H₀ RED! Kurulan regresyon modeli istatistiksel olarak anlamlıdır.',
-                cap: '4) $F$ testinde her zaman tek (sağ) kuyruk bakılır: $192 > 10.13$ → Model anlamlı ✓'
-              }
-            ]
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 5 — FORMÜL 3/8: İKİ ÖRNEKLEM TESTLERİ (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-3-2',
+        shortTitle: 'Formül 3/8',
+        moduleLabel: 'İki Örneklem Testi',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 3/8 — İki Örneklem Ortalaması (Bağımsız Z / t ve Bağımlı D̄)',
+            visual: 'mat-intro',
+            intro: {
+              name: 'İki Örneklem Testleri',
+              lead: 'Bunun adı <strong>İki Örneklem Ortalama Testleri</strong> — şimdi bunu öğreneceğiz. Soruda <strong>iki grup</strong> (A vs B) veya <strong>aynı kişilerin öncesi/sonrası</strong> karşılaştırılır.',
+              sheetBox: BOX.f3,
+              zoomImg: IMG.f3,
+              points: [
+                '<strong>İki bağımsız grup, $\\sigma_1, \\sigma_2$ biliniyorsa</strong> (veya büyük $n \\ge 30$) → Üst soldaki $Z_H$.',
+                '<strong>İki bağımsız küçük grup, $\\sigma$ bilinmiyorsa</strong> → Önce Formül 1/8\'den $S_p^2$ bul, sonra üst sağdaki $t_H$ ($sd = n_1 + n_2 - 2$).',
+                '<strong>Aynı kişilerin öncesi/sonrası (eşleştirilmiş)</strong> → Farkları al ($d_i$), alttaki $\\bar{D}$ formülü ($sd = n - 1$).'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: İki Bağımsız Grup Z Testi',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f3,
+              zoomImg: IMG.f3,
+              question: '<mark data-hl="g1">A grubu: n₁ = 40, x̄₁ = 78, σ₁² = 64</mark>. <mark data-hl="g2">B grubu: n₂ = 50, x̄₂ = 74, σ₂² = 45</mark>. <mark data-hl="ask">İki grubun kitle ortalamalarının farklı olup olmadığını</mark> $\\alpha = 0.05$ düzeyinde test ediniz.',
+              steps: [
+                {
+                  highlights: ['g1', 'g2', 'ask'],
+                  text: 'Soruda <strong>iki bağımsız grup</strong> var, ikisinin de kitle varyansları ($\\sigma_1^2, \\sigma_2^2$) biliniyor ve <strong>"farklı mı"</strong> diyor → İki bağımsız örneklem <strong>Z testi</strong> ($H_1: \\mu_1 \\neq \\mu_2$).'
+                },
+                {
+                  highlights: ['g1', 'g2'],
+                  showSheet: true,
+                  text: 'Kâğıdı aç, Formül 3/8 üst sol satır: $Z_H = \\dfrac{(\\bar{X}_1 - \\bar{X}_2) - 0}{\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}}$. Dikkat: Soruda doğrudan kareleri ($\\sigma_1^2=64, \\sigma_2^2=45$) verilmiş — tekrar kare alma!'
+                },
+                {
+                  highlights: ['g1', 'g2'],
+                  text: 'Sayıları yerine koyup hesapla:',
+                  calc: 'SE = √(64/40 + 45/50) = √(1.6 + 0.9) = √2.5 = 1.5811\nZ_H = (78 - 74) / 1.5811 = 4 / 1.5811 = 2.53'
+                },
+                {
+                  highlights: ['ask'],
+                  text: 'Çift kuyruk kritik değeriyle karşılaştır:',
+                  table: 'Z tablosu, α = 0.05 çift kuyruk → ±1.96',
+                  verdict: '|2.53| > 1.96 → H₀ RED! İki grubun ortalamaları arasında anlamlı fark vardır.'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: İki Bağımsız Grup Z Testi (σ vs σ² Dikkat!)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f3,
+              zoomImg: IMG.f3,
+              question: '1. fabrika: <mark data-hl="g1">n₁ = 25, x̄₁ = 86, kitle standart sapması σ₁ = 10</mark>. 2. fabrika: <mark data-hl="g2">n₂ = 20, x̄₂ = 80, kitle varyansı σ₂² = 100</mark>. Ortalamalar farklı mıdır? ($\\alpha = 0.05, Z_{0.025} = 1.96$)',
+              tasks: [
+                {
+                  prompt: 'Paydadaki standart hatayı $\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}$ hesapla (1. grupta $\\sigma_1 = 10$, karesini al!):',
+                  fields: [
+                    { label: 'SE', answer: 3, tol: 0.03, hl: 'g1', wrongHint: 'σ₁²/n₁ = 100/25 = 4, σ₂²/n₂ = 100/20 = 5 → √(4 + 5) = √9 = 3.' }
+                  ],
+                  okMsg: 'Harika! SE = √(4 + 5) = 3.',
+                  work: 'SE = √(10²/25 + 100/20) = √(4 + 5) = √9 = 3.00'
+                },
+                {
+                  prompt: '$Z_H$ değerini hesapla ve kararını ver:',
+                  fields: [
+                    { label: 'Z_H', answer: 2, tol: 0.03, wrongHint: '(86 − 80) / 3 = 6 / 3 = 2.00.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '|2.00| > 1.96 → H₀ RED.' },
+                  okMsg: 'Doğru! Z_H = 2.00 > 1.96 → H₀ RED.',
+                  work: 'Z_H = (86 - 80) / 3 = 2.00 > 1.96 → H₀ RED'
+                }
+              ],
+              verdict: 'Z_H = 2.00 > 1.96 → H₀ RED! İki fabrikanın ortalamaları anlamlı şekilde farklıdır.'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: İki Bağımsız Küçük Grup t Testi (Sp² ile)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f3,
+              zoomImg: IMG.f3,
+              question: 'Kitle varyansları bilinmiyor (eşit varsayılıyor). <mark data-hl="g1">Grup 1: n₁ = 10, x̄₁ = 25, s₁² = 12</mark>. <mark data-hl="g2">Grup 2: n₂ = 10, x̄₂ = 21, s₂² = 8</mark>. İki ortalama farklı mı? ($\\alpha = 0.05, t_{0.025, 18} = 2.101$)',
+              tasks: [
+                {
+                  prompt: 'Önce Formül 1/8\'den birleştirilmiş varyansı ($S_p^2$) bul:',
+                  formula: '$S_p^2 = \\dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$',
+                  fields: [
+                    { label: 'Sp²', answer: 10, tol: 0.05, hl: 'g1', wrongHint: '(9×12 + 9×8) / 18 = (108 + 72) / 18 = 180 / 18 = 10.' }
+                  ],
+                  okMsg: 'Doğru! Sp² = 10.',
+                  work: 'Sp² = (9×12 + 9×8) / (10 + 10 - 2) = 180 / 18 = 10'
+                },
+                {
+                  prompt: 'Şimdi Formül 3/8\'den $t_H$\'yi hesapla ve karar ver:',
+                  formula: '$t_H = \\dfrac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{S_p^2 (1/n_1 + 1/n_2)}}$',
+                  fields: [
+                    { label: 't_H', answer: 2.83, tol: 0.05, wrongHint: 'SE = √(10×(0.1+0.1)) = √2 = 1.4142 → t_H = (25 − 21) / 1.4142 = 2.83.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '|2.83| > 2.101 → H₀ RED.' },
+                  okMsg: 'Mükemmel! t_H = 2.83 > 2.101 → H₀ RED.',
+                  work: 'SE = √(10 × (1/10 + 1/10)) = √2 = 1.4142  |  t_H = 4 / 1.4142 = 2.83'
+                }
+              ],
+              verdict: 't_H = 2.83 > 2.101 → H₀ RED! İki grubun ortalamaları anlamlı olarak farklıdır.'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Bağımlı (Eşleştirilmiş) Örneklem D̄ t-Testi',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f3,
+              zoomImg: IMG.f3,
+              question: '<mark data-hl="dep">Aynı n = 9 öğrencinin</mark> kurs öncesi ve sonrası puan farkları alınmış: <mark data-hl="dbar">ortalama fark D̄ = 3</mark> ve <mark data-hl="sd">farkların standart sapması s_D = 4.5</mark>. Kursun puanları artırdığını $\\alpha = 0.05$ düzeyinde test ediniz ($t_{0.05, 8} = 1.860$).',
+              tasks: [
+                {
+                  prompt: '"Aynı 9 öğrenci" dendiği için hangi test ve hangi serbestlik derecesi ($sd$)?',
+                  fields: [
+                    { label: 'sd', answer: 8, tol: 0.01, hl: 'dep', traps: [{ val: 16, msg: 'Bağımlı örneklemde tek bir fark dizisi vardır: sd = n − 1 = 9 − 1 = 8!' }], wrongHint: 'sd = n − 1 = 8.' }
+                  ],
+                  choice: { options: ['Bağımlı t-Testi (D̄)', 'İki Bağımsız t-Testi'], answer: 'Bağımlı t-Testi (D̄)', wrongHint: 'Aynı kişilerin öncesi/sonrası = Bağımlı (eşleştirilmiş) t-Testi!' },
+                  okMsg: 'Doğru! Bağımlı t-testi, sd = 8.'
+                },
+                {
+                  prompt: '$t_H = \\bar{D} / (s_D / \\sqrt{n})$ hesapla ve kararını seç:',
+                  fields: [
+                    { label: 't_H', answer: 2, tol: 0.03, hl: 'dbar', wrongHint: '3 / (4.5 / √9) = 3 / 1.5 = 2.00.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: 'Sağ kuyruk: 2.00 > 1.860 → H₀ RED.' },
+                  okMsg: 'Tam puan!',
+                  work: 't_H = 3 / (4.5 / √9) = 3 / 1.5 = 2.00 > 1.860 → H₀ RED'
+                }
+              ],
+              verdict: 't_H = 2.00 > 1.860 → H₀ RED! Kurs öğrenci puanlarını anlamlı biçimde artırmıştır.'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Öncesi/Sonrası Ham Farklardan Bağımlı t-Testi',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f3,
+              zoomImg: IMG.f3,
+              question: 'Aynı 4 hastanın ilaç sonrası − öncesi değişimleri: <mark data-hl="d">d = {0, 4, 4, 4}</mark>. İlacın pozitif etki ($\\mu_D > 0$) yaptığını $\\alpha = 0.05$ düzeyinde test ediniz ($t_{0.05, 3} = 2.353$).',
+              tasks: [
+                {
+                  prompt: 'Fark dizisi {0, 4, 4, 4} için $\\bar{D}$ ve $s_D$ değerlerini bul:',
+                  fields: [
+                    { label: 'D̄', answer: 3, tol: 0.02, hl: 'd', wrongHint: '(0 + 4 + 4 + 4) / 4 = 12 / 4 = 3.' },
+                    { label: 's_D', answer: 2, tol: 0.03, hl: 'd', traps: [{ val: 4, msg: '4 varyans (s_D²)! Karekökünü al: s_D = √4 = 2.' }], wrongHint: 's_D² = [(0−3)² + 3×(4−3)²] / 3 = (9+3)/3 = 4 → s_D = 2.' }
+                  ],
+                  okMsg: 'Süper! D̄ = 3, s_D = 2.',
+                  work: 'D̄ = 12/4 = 3  |  s_D² = (9 + 1 + 1 + 1)/3 = 4  |  s_D = 2'
+                },
+                {
+                  prompt: '$t_H$ değerini hesapla ve kararını ver:',
+                  fields: [
+                    { label: 't_H', answer: 3, tol: 0.03, wrongHint: '3 / (2 / √4) = 3 / 1 = 3.00.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '3.00 > 2.353 → H₀ RED!' },
+                  okMsg: 'Formül 3/8 tamamen cepte!',
+                  work: 't_H = 3 / (2 / √4) = 3.00 > 2.353 → H₀ RED'
+                }
+              ],
+              verdict: 't_H = 3.00 > 2.353 → H₀ RED! İlaç anlamlı bir pozitif değişim sağlamıştır.'
+            }
           }
-        },
-        {
-          tag: 'Soru 3/4 · Formül 8/8 (t_β₁ Testi)',
-          title: 'Katsayı t-Testi & Altın Sağlama (t² = F!)',
-          lead: 'Kağıdın en alt bloğu (Formül 8/8): Önce hata standart sapması s = √MSE, sonra eğimin standart hatası s_B ve t_B bulunur. Ve mükemmel sağlama: t² tam F\'ye eşit çıkar!',
-          bullets: [
-            '$s = \\sqrt{MSE}$, $s_{\\hat{\\beta}_1} = s / \\sqrt{S_{xx}}$, $t_{\\hat{\\beta}_1} = \\hat{\\beta}_1 / s_{\\hat{\\beta}_1}$.',
-            '<strong>Altın sağlama:</strong> $t_{\\hat{\\beta}_1}^2 = F$ tutuyorsa bütün regresyon ve ANOVA hesapların %100 doğrudur!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Devam):</strong> $MSE = 0.1333, S_{xx} = 10, \\hat{\\beta}_1 = 1.6, n = 5$ için eğim katsayısının anlamlılık testini ($H_0: \\beta_1 = 0$, $\\alpha=0.05$) yapınız.',
-            sheetBox: { left: '2.0%', top: '83.6%', width: '96.4%', height: '15.5%', label: 'Formül 8/8 (16–18. Satırlar)' },
-            zoomImg: 'assets/mat105/zoom_reg_inf.png',
-            steps: [
-              {
-                badge: 'Adım 1 · Kağıdın En Altına Bak (Formül 8/8)',
-                showSheet: true,
-                body: '16–18. satırlar: $s$, $s_{\\hat{\\beta}_1}$, $t_{\\hat{\\beta}_1}$ ve Güven Aralığı formülleri burada!',
-                cap: '1) Kağıdın en son bloğu (Formül 8/8)!'
-              },
-              {
-                badge: 'Adım 2 · s, s_B ve t_B Hesabı',
-                body: 'Adım adım hesap makinesi:',
-                calc: 's   = √MSE = √0.1333 = 0.3651\ns_B = s / √Sxx = 0.3651 / √10 = 0.1155\nt_B = B / s_B  = 1.6 / 0.1155 = 13.856',
-                cap: '2) Bak: $t_B = 13.856$ — hem $t_r = 13.856$ ile aynı, hem de $13.856^2 = 192.0 = F$!!'
-              },
-              {
-                badge: 'Adım 3 · t-Tablosu (sd = n − 2 = 3) & Karar',
-                body: 'Çift kuyruk $\\alpha = 0.05$ ve $sd = 3$:',
-                table: 't-Tablosu (sd = 3, çift kuyruk α = 0.05): t_kritik = ±3.182',
-                verdict: '✓ 13.856 > 3.182 ⇒ H₀ RED! Eğim katsayısı β₁ anlamlıdır (Sağlama: t² = 192 = F ✓).',
-                cap: '3) Sınavda $t_B^2 = F$ sağlaman tuttuysa bu 25–30 puanlık sorudan %100 emin olabilirsin!'
-              }
-            ]
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 6 — FORMÜL 4/8: İKİ ORAN TESTİ (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-3-2',
+        shortTitle: 'Formül 4/8',
+        moduleLabel: 'İki Oran Testi',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 4/8 — İki Kitle Oranı Karşılaştırma (Z_H & p̂)',
+            visual: 'mat-intro',
+            intro: {
+              name: 'İki Oran Testi',
+              lead: 'Bunun adı <strong>İki Oran Testi</strong> — şimdi bunu öğreneceğiz. İki farklı gruptaki başarı oranlarını ($p_1$ ve $p_2$) karşılaştırırken önce iki grubu tek havuzda toplayıp <strong>birleştirilmiş oran $\\hat{p}$</strong> bulunur.',
+              sheetBox: BOX.f4,
+              zoomImg: IMG.f4,
+              points: [
+                'Adım 1: İki grubun başarılarını topla → $\\hat{p} = \\dfrac{X_1 + X_2}{n_1 + n_2}$.',
+                'Adım 2: Paydada daima <strong>$\\hat{p}(1 - \\hat{p})$</strong> kullanılır (ayrı $p_1, p_2$ değil!).',
+                'İki oran testi <strong>daima Z tablosu</strong> ile yapılır.'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: İki Oran Z Testi',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f4,
+              zoomImg: IMG.f4,
+              question: '<mark data-hl="g1">A ilacında 100 hastadan 60\'ı</mark>, <mark data-hl="g2">B ilacında 100 hastadan 40\'ı</mark> iyileşmiştir. <mark data-hl="ask">İki ilacın iyileşme oranlarının farklı olup olmadığını</mark> $\\alpha = 0.05$ düzeyinde test ediniz.',
+              steps: [
+                {
+                  highlights: ['g1', 'g2', 'ask'],
+                  text: 'İki ayrı grup ve her grupta <strong>başarı sayısı / toplam kişi</strong> verilmiş → <strong>İki Oran Z Testi</strong>! ($p_1 = 0.60$, $p_2 = 0.40$).'
+                },
+                {
+                  highlights: ['g1', 'g2'],
+                  showSheet: true,
+                  text: 'Kâğıtta Formül 4/8\'i aç: önce alttaki formülden <strong>birleştirilmiş oran $\\hat{p}$</strong>, sonra üstteki $Z_H$ hesaplanır.'
+                },
+                {
+                  highlights: ['g1', 'g2'],
+                  text: 'Sayıları yerine koy:',
+                  calc: 'p̂ = (60 + 40) / (100 + 100) = 100 / 200 = 0.50\nSE = √(0.50 × 0.50 × (1/100 + 1/100)) = √0.005 = 0.0707\nZ_H = (0.60 - 0.40) / 0.0707 = 2.83'
+                },
+                {
+                  highlights: ['ask'],
+                  text: 'Çift kuyruk Z kritik değeriyle karşılaştır:',
+                  table: 'Z tablosu, α = 0.05 çift kuyruk → ±1.96',
+                  verdict: '|2.83| > 1.96 → H₀ RED! İki ilacın iyileşme oranları anlamlı olarak farklıdır.'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: İki Oran Z Testi (n₁ = n₂ = 50)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f4,
+              zoomImg: IMG.f4,
+              question: '<mark data-hl="g1">Kadınların 50\'sinden 35\'i</mark>, <mark data-hl="g2">erkeklerin 50\'sinden 25\'i</mark> yeni tasarımı beğenmiştir. Beğenme oranları farklı mı? ($\\alpha = 0.05, Z_{0.025} = 1.96$)',
+              tasks: [
+                {
+                  prompt: '$p_1, p_2$ ve birleştirilmiş oran $\\hat{p}$ değerlerini hesapla:',
+                  fields: [
+                    { label: 'p₁', answer: 0.7, tol: 0.01, hl: 'g1', wrongHint: '35 / 50 = 0.70.' },
+                    { label: 'p₂', answer: 0.5, tol: 0.01, hl: 'g2', wrongHint: '25 / 50 = 0.50.' },
+                    { label: 'p̂', answer: 0.6, tol: 0.01, wrongHint: '(35 + 25) / (50 + 50) = 60 / 100 = 0.60.' }
+                  ],
+                  okMsg: 'Doğru! p̂ = 0.60.'
+                },
+                {
+                  prompt: '$Z_H$ değerini hesapla ve karar ver:',
+                  fields: [
+                    { label: 'Z_H', answer: 2.04, tol: 0.05, wrongHint: 'SE = √(0.6×0.4×(1/50+1/50)) = √0.0096 = 0.098 → Z_H = 0.20 / 0.098 = 2.04.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '|2.04| > 1.96 → H₀ RED.' },
+                  okMsg: 'Tam doğru!',
+                  work: 'SE = √(0.6×0.4×0.04) = 0.0980  |  Z_H = (0.70 - 0.50) / 0.0980 = 2.04'
+                }
+              ],
+              verdict: '|Z_H| = 2.04 > 1.96 → H₀ RED! Beğenme oranları anlamlı düzeyde farklıdır.'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: İki Oran Testi (H₀ Reddedilemez Örneği)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f4,
+              zoomImg: IMG.f4,
+              question: '<mark data-hl="g1">1. makinede 100 parçadan 24\'ü</mark>, <mark data-hl="g2">2. makinede 100 parçadan 16\'sı</mark> hatalıdır. Hata oranları arasında fark var mıdır? ($\\alpha = 0.05, Z_{0.025} = 1.96$)',
+              tasks: [
+                {
+                  prompt: 'Birleştirilmiş oran $\\hat{p}$ değerini bul:',
+                  fields: [
+                    { label: 'p̂', answer: 0.2, tol: 0.01, hl: 'g1', wrongHint: '(24 + 16) / (100 + 100) = 40 / 200 = 0.20.' }
+                  ],
+                  okMsg: 'Doğru! p̂ = 0.20.'
+                },
+                {
+                  prompt: '$Z_H$ değerini hesapla ve kararını seç:',
+                  fields: [
+                    { label: 'Z_H', answer: 1.41, tol: 0.05, wrongHint: 'SE = √(0.2×0.8×0.02) = √0.0032 = 0.0566 → Z_H = (0.24 − 0.16) / 0.0566 = 1.41.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ REDDEDİLEMEZ', wrongHint: '|1.41| < 1.96 → H₀ REDDEDİLEMEZ.' },
+                  okMsg: 'Doğru! |1.41| < 1.96 olduğu için fark istatistiksel olarak anlamlı değil.',
+                  work: 'SE = √(0.20×0.80×0.02) = 0.0566  |  Z_H = 0.08 / 0.0566 = 1.41'
+                }
+              ],
+              verdict: '|Z_H| = 1.41 < 1.96 → H₀ REDDEDİLEMEZ. Hata oranları arasında anlamlı fark yoktur.'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Yüzde (%) Verilirse X₁, X₂ Nasıl Bulunur?',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f4,
+              zoomImg: IMG.f4,
+              question: '<mark data-hl="g1">Gündüz vardiyasında n₁ = 200 üründen %50\'si</mark>, <mark data-hl="g2">gece vardiyasında n₂ = 200 üründen %40\'ı</mark> A sınıfıdır. Gündüz oranının daha yüksek ($p_1 > p_2$) olduğunu $\\alpha = 0.05$ düzeyinde test ediniz ($Z_{0.05} = 1.645$).',
+              tasks: [
+                {
+                  prompt: 'Yüzdeden adetleri çıkarıp ($X = n \\cdot p$) birleştirilmiş oran $\\hat{p}$ değerini bul:',
+                  fields: [
+                    { label: 'X₁', answer: 100, tol: 0.1, hl: 'g1', wrongHint: '200 × 0.50 = 100.' },
+                    { label: 'X₂', answer: 80, tol: 0.1, hl: 'g2', wrongHint: '200 × 0.40 = 80.' },
+                    { label: 'p̂', answer: 0.45, tol: 0.01, wrongHint: '(100 + 80) / 400 = 180 / 400 = 0.45.' }
+                  ],
+                  okMsg: 'Doğru! p̂ = 0.45.'
+                },
+                {
+                  prompt: '$Z_H$ değerini hesapla ve sağ kuyruk ($Z_{0.05} = 1.645$) kararını ver:',
+                  fields: [
+                    { label: 'Z_H', answer: 2.01, tol: 0.05, wrongHint: 'SE = √(0.45×0.55×(1/200+1/200)) = 0.0497 → Z_H = 0.10 / 0.0497 = 2.01.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '2.01 > 1.645 → H₀ RED.' },
+                  okMsg: 'Harika!',
+                  work: 'SE = √(0.45×0.55×0.01) = 0.0497  |  Z_H = 0.10 / 0.0497 = 2.01 > 1.645'
+                }
+              ],
+              verdict: 'Z_H = 2.01 > 1.645 → H₀ RED! Gündüz vardiyasında A sınıfı oranı anlamlı olarak daha yüksektir.'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Eşit Olmayan Örneklem (n₁ ≠ n₂) Tuzağı!',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f4,
+              zoomImg: IMG.f4,
+              question: '<mark data-hl="g1">1. şubede n₁ = 60 müşteriden 42\'si</mark>, <mark data-hl="g2">2. şubede n₂ = 40 müşteriden 18\'i</mark> memnun kalmıştır. Memnuniyet oranları farklı mı? ($\\alpha = 0.05, Z_{0.025} = 1.96$)',
+              tasks: [
+                {
+                  prompt: 'Dikkat: $n_1 \\neq n_2$ olduğu için $\\hat{p}$ basit ortalama DEĞİLDİR! $\\hat{p} = (X_1 + X_2) / (n_1 + n_2)$ hesapla:',
+                  fields: [
+                    { label: 'p₁', answer: 0.7, tol: 0.01, hl: 'g1', wrongHint: '42 / 60 = 0.70.' },
+                    { label: 'p₂', answer: 0.45, tol: 0.01, hl: 'g2', wrongHint: '18 / 40 = 0.45.' },
+                    { label: 'p̂', answer: 0.6, tol: 0.01, traps: [{ val: 0.575, msg: '(0.70+0.45)/2 yapmışsın! n₁ ≠ n₂ iken ağırlıklı hesapla: (42+18)/(60+40) = 0.60!' }], wrongHint: '(42 + 18) / (60 + 40) = 60 / 100 = 0.60.' }
+                  ],
+                  okMsg: 'Tuzak geçildi! p̂ = 0.60.'
+                },
+                {
+                  prompt: '$Z_H$ değerini hesapla ve kararını ver:',
+                  fields: [
+                    { label: 'Z_H', answer: 2.5, tol: 0.04, wrongHint: 'SE = √(0.6×0.4×(1/60 + 1/40)) = √(0.24 × 1/24) = √0.01 = 0.10 → Z_H = (0.70−0.45)/0.10 = 2.50.' }
+                  ],
+                  choice: { options: ['H₀ RED', 'H₀ REDDEDİLEMEZ'], answer: 'H₀ RED', wrongHint: '|2.50| > 1.96 → H₀ RED.' },
+                  okMsg: 'Formül 4/8 tamam!',
+                  work: 'SE = √(0.24 × (1/60 + 1/40)) = √0.01 = 0.10  |  Z_H = 0.25 / 0.10 = 2.50'
+                }
+              ],
+              verdict: '|Z_H| = 2.50 > 1.96 → H₀ RED! İki şubenin memnuniyet oranları anlamlı düzeyde farklıdır.'
+            }
           }
-        },
-        {
-          tag: 'Soru 4/4 · Formül 8/8 (Güven Aralığı)',
-          title: 'Eğim (β₁) İçin %95 Güven Aralığı & 0 Yorumu',
-          lead: 'Aynı Formül 8/8\'in en son satırı: Katsayı için güven aralığı kurup "aralık 0\'ı içeriyor mu?" kontrolünü yapalım.',
-          bullets: [
-            'Formül: $\\hat{\\beta}_1 \\pm t_{\\alpha/2,\\; n-2} \\cdot s_{\\hat{\\beta}_1}$.',
-            '<strong>0 Kuralı:</strong> Aralık <strong>0\'ı içermiyorsa</strong> (ikisi de $+$ veya ikisi de $-$) katsayı anlamlıdır!'
-          ],
-          visual: 'mat-drill',
-          drill: {
-            question: '<strong>Soru (Devam):</strong> $\\hat{\\beta}_1 = 1.6$, $s_{\\hat{\\beta}_1} = 0.1155$ ve $n = 5$ ($sd = 3$) için $\\beta_1$\'in %95 güven aralığını bulun ve yorumlayın.',
-            sheetBox: { left: '2.0%', top: '83.6%', width: '96.4%', height: '15.5%', label: 'Formül 8/8 (En Alt Satır — GA)' },
-            zoomImg: 'assets/mat105/zoom_reg_inf.png',
-            steps: [
-              {
-                badge: 'Adım 1 · En Alt Satırdaki GA Formülü',
-                showSheet: true,
-                body: 'Formül 8/8\'in en son satırından $\\hat{\\beta}_1 \\pm t_{\\alpha/2,\\; n-2}\\, s_{\\hat{\\beta}_1}$ formülünü al.',
-                cap: '1) Az önce bulduğun $B = 1.6$, $s_B = 0.1155$ ve $t_{0.025;3} = 3.182$ hazır!'
-              },
-              {
-                badge: 'Adım 2 · Alt ve Üst Sınırı Hesapla',
-                body: 'Hata payını ($t \\times s_B$) çıkarıp ekle:',
-                calc: 'Hata Payı = 3.182 × 0.1155 = 0.3675\nAlt Sınır = 1.6 - 0.3675 = 1.2325\nÜst Sınır = 1.6 + 0.3675 = 1.9675',
-                table: 't-Tablosu (sd = 3, çift kuyruk α = 0.05): t = 3.182',
-                cap: '2) %95 Güven Aralığı: $[1.2325,\\; 1.9675]$.'
-              },
-              {
-                badge: 'Adım 3 · 0 İçerme Yorumu',
-                body: 'Aralığın iki ucu da pozitif — yani <strong>0 bu aralığın içinde DEĞİL</strong>:',
-                verdict: '✓ 0 ∉ [1.2325, 1.9675] ⇒ %95 güvenle gerçek eğim β₁ sıfırdan farklı (anlamlı) ve 1.23 ile 1.97 arasındadır!',
-                cap: '3) Tüm 8 formül bloğu (1/8 → 8/8) bitti! Sıradaki adım: Final Provası ✓'
-              }
-            ]
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 7 — FORMÜL 5/8: Sxx, Syy, Sxy, r, R², t_r (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-4-1',
+        shortTitle: 'Formül 5/8',
+        moduleLabel: 'Korelasyon',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 5/8 — Kareler Toplamı (Sxx, Syy, Sxy) & Korelasyon (r, R², t_r)',
+            visual: 'mat-intro',
+            intro: {
+              name: 'Kareler Toplamı & Korelasyon',
+              lead: 'Bunun adı <strong>Kareler Toplamı ve Korelasyon</strong> — sınavın en çok puan getiren motorudur. Çünkü burada bulduğun $S_{xx}, S_{yy}, S_{xy}$ sayıları sonraki <strong>Regresyon, ANOVA ve Güven Aralığı</strong> formüllerinin hepsini besler!',
+              sheetBox: BOX.f5,
+              zoomImg: IMG.f5,
+              points: [
+                'Önce 5 toplam çıkarılır: $\\sum X, \\sum Y, \\sum X^2, \\sum Y^2, \\sum XY$.',
+                '$S_{xx}$ ve $S_{yy}$ <strong>daima pozitif</strong>, $S_{xy}$ negatif olabilir (ilişkinin yönünü verir!).',
+                '$r = \\dfrac{S_{xy}}{\\sqrt{S_{xx} S_{yy}}}$ (−1 ile +1 arasında), $R^2 = r^2$, anlamlılık testi $t_r = r\\sqrt{\\dfrac{n-2}{1-r^2}}$ ($sd = n - 2$).'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: 5 Toplamdan Sxx, Syy, Sxy ve r Hesabı',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f5,
+              zoomImg: IMG.f5,
+              question: '<mark data-hl="n">n = 5</mark> çift gözlem için <mark data-hl="sums">∑X = 15, ∑Y = 35, ∑X² = 55, ∑Y² = 271, ∑XY = 121</mark> verilmiştir. <mark data-hl="ask">$S_{xx}, S_{yy}, S_{xy}$ ve korelasyon katsayısı $r$ ile $R^2$\'yi</mark> bulunuz.',
+              steps: [
+                {
+                  highlights: ['n', 'sums', 'ask'],
+                  text: 'Soruda <strong>5 toplam</strong> (veya X-Y tablosu) verilip <strong>korelasyon $r$</strong> soruluyor → doğrudan Formül 5/8\'e gidiyorsun.'
+                },
+                {
+                  highlights: ['sums'],
+                  showSheet: true,
+                  text: 'Kâğıtta Formül 5/8\'e bak: üstte $S_{xx}, S_{yy}, S_{xy}$ kısayolları, altta $r$ ve $t_r$ formülleri durur.'
+                },
+                {
+                  highlights: ['n', 'sums'],
+                  text: 'Önce 3 büyük kareler toplamını çıkar:',
+                  calc: 'Sxx = 55  - 15²/5    = 55  - 45  = 10\nSyy = 271 - 35²/5    = 271 - 245 = 26\nSxy = 121 - (15×35)/5 = 121 - 105 = 16'
+                },
+                {
+                  highlights: ['ask'],
+                  text: 'Şimdi $r$ ve $R^2$ değerlerini hesapla:',
+                  calc: 'r  = 16 / √(10 × 26) = 16 / √260 = 16 / 16.1245 = 0.9923\nR² = (0.9923)² = 0.9846 (%98.5)',
+                  verdict: 'r = +0.9923 → Çok güçlü pozitif doğrusal ilişki! Y\'deki değişimin %98.5\'i X ile açıklanır.'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: 5 Toplamdan Sxx, Syy, Sxy, r ve R²',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f5,
+              zoomImg: IMG.f5,
+              question: '<mark data-hl="n">n = 5</mark> veri çifti için <mark data-hl="sums">∑X = 15, ∑Y = 25, ∑X² = 55, ∑Y² = 165, ∑XY = 93</mark>. $S_{xx}, S_{yy}, S_{xy}$, $r$ ve $R^2$ değerlerini hesaplayınız.',
+              tasks: [
+                {
+                  prompt: 'Önce $S_{xx}, S_{yy}, S_{xy}$ değerlerini hesapla:',
+                  fields: [
+                    { label: 'Sxx', answer: 10, tol: 0.05, hl: 'sums', wrongHint: '55 − 15²/5 = 55 − 45 = 10.' },
+                    { label: 'Syy', answer: 40, tol: 0.05, hl: 'sums', wrongHint: '165 − 25²/5 = 165 − 125 = 40.' },
+                    { label: 'Sxy', answer: 18, tol: 0.05, hl: 'sums', wrongHint: '93 − (15×25)/5 = 93 − 75 = 18.' }
+                  ],
+                  okMsg: 'Üçü de tam doğru! Sxx=10, Syy=40, Sxy=18.',
+                  work: 'Sxx = 55 - 45 = 10  |  Syy = 165 - 125 = 40  |  Sxy = 93 - 75 = 18'
+                },
+                {
+                  prompt: 'Şimdi $r = S_{xy} / \\sqrt{S_{xx} S_{yy}}$ ve $R^2 = r^2$ değerlerini bul:',
+                  fields: [
+                    { label: 'r', answer: 0.9, tol: 0.02, wrongHint: '18 / √(10×40) = 18 / √400 = 18 / 20 = 0.90.' },
+                    { label: 'R²', answer: 0.81, tol: 0.02, wrongHint: '0.90² = 0.81.' }
+                  ],
+                  okMsg: 'Süper! r = 0.90, R² = 0.81 (%81).',
+                  work: 'r = 18 / √400 = 18 / 20 = 0.90  |  R² = 0.81 (%81)'
+                }
+              ],
+              verdict: 'r = 0.90 (güçlü pozitif ilişki), R² = 0.81 (Y\'deki değişimin %81\'i X ile açıklanır).'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: Negatif Sxy (Ters İlişki) Tuzağı!',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f5,
+              zoomImg: IMG.f5,
+              question: '<mark data-hl="n">n = 4</mark> gözlem için <mark data-hl="sums">∑X = 10, ∑Y = 24, ∑X² = 30, ∑Y² = 190, ∑XY = 45</mark>. $S_{xx}, S_{yy}, S_{xy}$ ve $r$ değerini bulunuz.',
+              tasks: [
+                {
+                  prompt: '$S_{xx}, S_{yy}, S_{xy}$ değerlerini hesapla (işarete dikkat!):',
+                  fields: [
+                    { label: 'Sxx', answer: 5, tol: 0.05, hl: 'sums', wrongHint: '30 − 10²/4 = 30 − 25 = 5.' },
+                    { label: 'Syy', answer: 46, tol: 0.05, hl: 'sums', wrongHint: '190 − 24²/4 = 190 − 144 = 46.' },
+                    { label: 'Sxy', answer: -15, tol: 0.05, hl: 'sums', traps: [{ val: 15, msg: 'İşareti atlamışsın! 45 − (10×24)/4 = 45 − 60 = −15 (eksi!).' }], wrongHint: '45 − 60 = −15.' }
+                  ],
+                  okMsg: 'Doğru! Sxy = −15 (negatif ilişki!).',
+                  work: 'Sxx = 5  |  Syy = 46  |  Sxy = 45 - 60 = -15'
+                },
+                {
+                  prompt: 'Korelasyon katsayısı $r$ değerini hesapla:',
+                  fields: [
+                    { label: 'r', answer: -0.99, tol: 0.03, traps: [{ val: 0.99, msg: 'Sxy negatif olduğu için r de NEGATİF (−0.989) olmalıdır!' }], wrongHint: '−15 / √(5×46) = −15 / √230 = −0.9891.' }
+                  ],
+                  okMsg: 'Tam isabet! r = −0.9891 (çok güçlü negatif ilişki).',
+                  work: 'r = -15 / √230 = -15 / 15.1658 = -0.9891'
+                }
+              ],
+              verdict: 'r = −0.989 → X arttıkça Y çok güçlü biçimde azalır (R² = 0.978 daima pozitif!).'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Ham 4 Noktadan (Tablo) Sxx, Syy, Sxy',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f5,
+              zoomImg: IMG.f5,
+              question: 'Ham tablo ($n = 4$): <mark data-hl="xy">(1, 2), (2, 3), (3, 5), (4, 6)</mark>. Önce 5 toplamı çıkarıp $S_{xx}, S_{yy}, S_{xy}$ ve $r$ değerlerini bulunuz.',
+              tasks: [
+                {
+                  prompt: '4 noktadan toplamları hesapla:',
+                  fields: [
+                    { label: '∑X', answer: 10, tol: 0.01, hl: 'xy', wrongHint: '1 + 2 + 3 + 4 = 10.' },
+                    { label: '∑Y', answer: 16, tol: 0.01, hl: 'xy', wrongHint: '2 + 3 + 5 + 6 = 16.' },
+                    { label: '∑XY', answer: 47, tol: 0.01, hl: 'xy', wrongHint: '1×2 + 2×3 + 3×5 + 4×6 = 2 + 6 + 15 + 24 = 47.' }
+                  ],
+                  okMsg: 'Doğru! ∑X² = 30 ve ∑Y² = 74.',
+                  work: '∑X = 10, ∑Y = 16, ∑X² = 30, ∑Y² = 74, ∑XY = 47'
+                },
+                {
+                  prompt: 'Şimdi $S_{xx}, S_{yy}, S_{xy}$ ve $r$ değerlerini bul:',
+                  fields: [
+                    { label: 'Sxx', answer: 5, tol: 0.05, wrongHint: '30 − 100/4 = 5.' },
+                    { label: 'Syy', answer: 10, tol: 0.05, wrongHint: '74 − 256/4 = 74 − 64 = 10.' },
+                    { label: 'Sxy', answer: 7, tol: 0.05, wrongHint: '47 − (10×16)/4 = 47 − 40 = 7.' },
+                    { label: 'r', answer: 0.99, tol: 0.03, wrongHint: '7 / √(5×10) = 7 / √50 = 0.9899.' }
+                  ],
+                  okMsg: 'Kusursuz!',
+                  work: 'Sxx = 5, Syy = 10, Sxy = 7  |  r = 7 / √50 = 0.9899'
+                }
+              ],
+              verdict: 'Sxx = 5, Syy = 10, Sxy = 7, r = 0.99 (R² = 0.98).'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Korelasyon Anlamlılık Testi (t_r)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f5,
+              zoomImg: IMG.f5,
+              question: '<mark data-hl="n">n = 11</mark> gözlemde korelasyon <mark data-hl="r">r = 0.60</mark> bulunmuştur. Bu korelasyonun $\\alpha = 0.05$ düzeyinde anlamlı ($H_1: \\rho \\neq 0$) olup olmadığını test ediniz ($t_{0.025, 9} = 2.262$).',
+              tasks: [
+                {
+                  prompt: 'Serbestlik derecesi $sd = n - 2$ ve $t_r$ değerini hesapla:',
+                  formula: '$t_r = r \\sqrt{\\dfrac{n - 2}{1 - r^2}}$',
+                  fields: [
+                    { label: 'sd', answer: 9, tol: 0.01, hl: 'n', traps: [{ val: 10, msg: 'Korelasyon/regresyonda sd = n − 2 = 11 − 2 = 9!' }], wrongHint: 'sd = n − 2 = 9.' },
+                    { label: 't_r', answer: 2.25, tol: 0.04, hl: 'r', wrongHint: '0.60 × √(9 / (1 − 0.36)) = 0.60 × √(9 / 0.64) = 0.60 × (3 / 0.8) = 2.25.' }
+                  ],
+                  okMsg: 'Tam isabet! t_r = 2.25.',
+                  work: 'sd = 11 - 2 = 9  |  t_r = 0.60 × √(9 / 0.64) = 0.60 × 3.75 = 2.25'
+                },
+                {
+                  prompt: 'Tablo değeri $t_{0.025, 9} = 2.262$. $t_r = 2.25$ için kararın ne?',
+                  choice: { options: ['H₀ RED (Anlamlı)', 'H₀ REDDEDİLEMEZ (Anlamlı Değil)'], answer: 'H₀ REDDEDİLEMEZ (Anlamlı Değil)', wrongHint: 'Kıl payı! 2.25 < 2.262 olduğu için H₀ reddedilemez.' },
+                  okMsg: 'Süper — Formül 5/8 tamamen oturdu!'
+                }
+              ],
+              verdict: 't_r = 2.25 < 2.262 → H₀ REDDEDİLEMEZ. Korelasyon %95 güvenle istatistiksel olarak anlamlı değildir.'
+            }
           }
-        }
-      ]
-    }
-  ]
-};
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 8 — FORMÜL 6/8: REGRESYON DENKLEMİ B, A, TAHMİN (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-4-2',
+        shortTitle: 'Formül 6/8',
+        moduleLabel: 'Regresyon Denklemi',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 6/8 — Basit Doğrusal Regresyon (Ŷ = A + BX)',
+            visual: 'mat-intro',
+            intro: {
+              name: 'Regresyon Katsayıları (B ve A)',
+              lead: 'Bunun adı <strong>Basit Doğrusal Regresyon Denklemi</strong> — şimdi bunu öğreneceğiz. Az önce bulduğun $S_{xy}$ ve $S_{xx}$ ile önce eğimi ($B$), sonra kesişimi ($A$) bulup tahmin yapacaksın.',
+              sheetBox: BOX.f6,
+              zoomImg: IMG.f6,
+              points: [
+                'Önce <strong>eğim</strong>: $B = \\dfrac{S_{xy}}{S_{xx}}$ (sakın ters bölme, paydada hep $S_{xx}$!).',
+                'Sonra <strong>kesişim</strong>: $A = \\bar{Y} - B\\bar{X}$ (doğru daima $(\\bar{X}, \\bar{Y})$ noktasından geçer).',
+                'Yorum cümlesi: <em>"X bir birim arttığında Y ortalama B birim artar/azalır."</em>'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: Regresyon Doğrusu Kurma ve Tahmin',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f6,
+              zoomImg: IMG.f6,
+              question: 'Çalışma saati ($X$) ile sınav notu ($Y$) için <mark data-hl="ss">Sxx = 10, Sxy = 16</mark> ve <mark data-hl="means">x̄ = 3, ȳ = 7</mark> bulunmuştur. <mark data-hl="ask">Regresyon denklemini kurup X = 6 için tahmin yapınız.</mark>',
+              steps: [
+                {
+                  highlights: ['ss', 'ask'],
+                  text: 'Soruda <strong>"regresyon denklemini kur"</strong> ve <strong>"X = 6 için tahmin"</strong> diyor → Formül 6/8!'
+                },
+                {
+                  highlights: ['ss', 'means'],
+                  showSheet: true,
+                  text: 'Kâğıtta Formül 6/8\'e bak: önce $B = S_{xy}/S_{xx}$, sonra $A = \\bar{Y} - B\\bar{X}$.'
+                },
+                {
+                  highlights: ['ss', 'means'],
+                  text: 'Katsayıları hesapla:',
+                  calc: 'B = 16 / 10 = 1.6\nA = 7 - 1.6 × 3 = 7 - 4.8 = 2.2\nDenklem: Ŷ = 2.2 + 1.6X'
+                },
+                {
+                  highlights: ['ask'],
+                  text: '$X = 6$ yerine koy ve eğimi yorumla:',
+                  calc: 'Ŷ(6) = 2.2 + 1.6 × 6 = 11.8',
+                  verdict: 'Ŷ = 2.2 + 1.6X · Ŷ(6) = 11.8 · Yorum: X bir saat artınca not ortalama 1.6 puan artar.'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: Pozitif Eğimli Regresyon & Tahmin',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f6,
+              zoomImg: IMG.f6,
+              question: '<mark data-hl="ss">Sxx = 20, Sxy = 50</mark> ve <mark data-hl="means">x̄ = 4, ȳ = 18</mark>. Regresyon katsayıları $B, A$ ve <mark data-hl="pred">X = 10 için $\\hat{Y}$</mark> tahminini bulunuz.',
+              tasks: [
+                {
+                  prompt: 'Önce eğim $B = S_{xy}/S_{xx}$ ve kesişim $A = \\bar{Y} - B\\bar{X}$ hesapla:',
+                  fields: [
+                    { label: 'B', answer: 2.5, tol: 0.02, hl: 'ss', traps: [{ val: 0.4, msg: 'Ters bölmüşsün! B = Sxy / Sxx = 50 / 20 = 2.5.' }], wrongHint: '50 / 20 = 2.5.' },
+                    { label: 'A', answer: 8, tol: 0.05, hl: 'means', wrongHint: 'A = 18 − 2.5 × 4 = 18 − 10 = 8.' }
+                  ],
+                  okMsg: 'Doğru! Denklem: Ŷ = 8 + 2.5X.'
+                },
+                {
+                  prompt: '$X = 10$ için $\\hat{Y}$ tahmini kaçtır?',
+                  fields: [
+                    { label: 'Ŷ(10)', answer: 33, tol: 0.05, hl: 'pred', wrongHint: '8 + 2.5 × 10 = 33.' }
+                  ],
+                  okMsg: 'Tam isabet!',
+                  work: 'B = 50/20 = 2.5  |  A = 18 - 2.5×4 = 8  |  Ŷ(10) = 8 + 25 = 33'
+                }
+              ],
+              verdict: 'Ŷ = 8 + 2.5X ve Ŷ(10) = 33.'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: Negatif Eğimde A Hesabı (Eksi-Eksi = Artı!)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f6,
+              zoomImg: IMG.f6,
+              question: '<mark data-hl="ss">Sxx = 5, Sxy = −15</mark> ve <mark data-hl="means">x̄ = 2.5, ȳ = 6</mark>. $B, A$ ve <mark data-hl="pred">X = 4 için $\\hat{Y}$</mark> değerini bulunuz.',
+              tasks: [
+                {
+                  prompt: '$B$ ve $A$ değerlerini bul ($A = \\bar{Y} - B\\bar{X}$ işleminde $B$ eksi olduğu için toplama olur!):',
+                  fields: [
+                    { label: 'B', answer: -3, tol: 0.02, hl: 'ss', traps: [{ val: 3, msg: 'Sxy = −15 olduğu için eğim B = −3!' }], wrongHint: '−15 / 5 = −3.' },
+                    { label: 'A', answer: 13.5, tol: 0.05, hl: 'means', traps: [{ val: -1.5, msg: 'İşaret tuzağı! A = 6 − (−3)(2.5) = 6 + 7.5 = 13.5!' }], wrongHint: '6 − (−3)×2.5 = 6 + 7.5 = 13.5.' }
+                  ],
+                  okMsg: 'Tuzak geçildi! Ŷ = 13.5 − 3X.'
+                },
+                {
+                  prompt: '$X = 4$ için tahmin $\\hat{Y}(4)$ kaçtır?',
+                  fields: [
+                    { label: 'Ŷ(4)', answer: 1.5, tol: 0.05, hl: 'pred', wrongHint: '13.5 − 3 × 4 = 13.5 − 12 = 1.5.' }
+                  ],
+                  okMsg: 'Harika!',
+                  work: 'B = -15/5 = -3  |  A = 6 - (-3)(2.5) = 13.5  |  Ŷ(4) = 13.5 - 12 = 1.5'
+                }
+              ],
+              verdict: 'Ŷ = 13.5 − 3X · Ŷ(4) = 1.5 · X bir birim artınca Y ortalama 3 birim azalır.'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Toplamlardan Ortalama Çıkarıp Denklem Kur',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f6,
+              zoomImg: IMG.f6,
+              question: '<mark data-hl="n">n = 5</mark> veri için <mark data-hl="sums">∑X = 20, ∑Y = 50</mark> ve <mark data-hl="ss">Sxx = 25, Sxy = 30</mark>. $B, A$ ve <mark data-hl="pred">X = 5 için $\\hat{Y}$</mark> değerini bulunuz.',
+              tasks: [
+                {
+                  prompt: 'Önce $\\bar{X}, \\bar{Y}$ ve eğim $B$ değerlerini hesapla:',
+                  fields: [
+                    { label: 'x̄', answer: 4, tol: 0.01, hl: 'sums', wrongHint: '20 / 5 = 4.' },
+                    { label: 'ȳ', answer: 10, tol: 0.01, hl: 'sums', wrongHint: '50 / 5 = 10.' },
+                    { label: 'B', answer: 1.2, tol: 0.02, hl: 'ss', wrongHint: '30 / 25 = 1.2.' }
+                  ],
+                  okMsg: 'Doğru! x̄ = 4, ȳ = 10, B = 1.2.'
+                },
+                {
+                  prompt: 'Kesişim $A$ ve $\\hat{Y}(5)$ tahminini hesapla:',
+                  fields: [
+                    { label: 'A', answer: 5.2, tol: 0.05, wrongHint: '10 − 1.2 × 4 = 10 − 4.8 = 5.2.' },
+                    { label: 'Ŷ(5)', answer: 11.2, tol: 0.05, hl: 'pred', wrongHint: '5.2 + 1.2 × 5 = 11.2.' }
+                  ],
+                  okMsg: 'Tam puan!',
+                  work: 'B = 1.2  |  A = 10 - 1.2×4 = 5.2  |  Ŷ(5) = 5.2 + 6 = 11.2'
+                }
+              ],
+              verdict: 'Ŷ = 5.2 + 1.2X ve Ŷ(5) = 11.2.'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Sıfırdan Toplamlarla Regresyon Denklemi',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f6,
+              zoomImg: IMG.f6,
+              question: '<mark data-hl="n">n = 4</mark> için <mark data-hl="sums">∑X = 12, ∑Y = 28, ∑X² = 46, ∑XY = 98</mark>. $S_{xx}, S_{xy}, B, A$ ve $X = 5$ tahminini bulunuz.',
+              tasks: [
+                {
+                  prompt: 'Önce $S_{xx}$ ve $S_{xy}$ hesapla:',
+                  fields: [
+                    { label: 'Sxx', answer: 10, tol: 0.05, hl: 'sums', wrongHint: '46 − 12²/4 = 46 − 36 = 10.' },
+                    { label: 'Sxy', answer: 14, tol: 0.05, hl: 'sums', wrongHint: '98 − (12×28)/4 = 98 − 84 = 14.' }
+                  ],
+                  okMsg: 'Doğru! Sxx = 10, Sxy = 14.'
+                },
+                {
+                  prompt: 'Şimdi $B, A$ ve $\\hat{Y}(5)$ değerlerini gir:',
+                  fields: [
+                    { label: 'B', answer: 1.4, tol: 0.02, wrongHint: '14 / 10 = 1.4.' },
+                    { label: 'A', answer: 2.8, tol: 0.05, wrongHint: 'x̄ = 3, ȳ = 7 → A = 7 − 1.4×3 = 2.8.' },
+                    { label: 'Ŷ(5)', answer: 9.8, tol: 0.05, wrongHint: '2.8 + 1.4 × 5 = 9.8.' }
+                  ],
+                  okMsg: 'Formül 6/8 tamamlandı!',
+                  work: 'Sxx = 10, Sxy = 14  |  B = 1.4, A = 2.8  |  Ŷ(5) = 9.8'
+                }
+              ],
+              verdict: 'Ŷ = 2.8 + 1.4X ve Ŷ(5) = 9.8.'
+            }
+          }
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 9 — FORMÜL 7/8: ANOVA TABLOSU & F TESTİ (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-4-2',
+        shortTitle: 'Formül 7/8',
+        moduleLabel: 'ANOVA & F Testi',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 7/8 — Regresyon ANOVA Tablosu ve F Testi',
+            visual: 'mat-intro',
+            intro: {
+              name: 'Regresyon ANOVA & F Testi',
+              lead: 'Bunun adı <strong>Regresyon ANOVA Tablosu</strong> — modelin bütün olarak anlamlı olup olmadığını <strong>F tablosuyla</strong> test eder. Kâğıtta en kolay formül bloğudur: hepsi toplama/çıkarma/bölmedir!',
+              sheetBox: BOX.f7,
+              zoomImg: IMG.f7,
+              points: [
+                '$SST = S_{yy}$ · $SSR = B \\cdot S_{xy}$ (veya $S_{xy}^2 / S_{xx}$) · $SSE = SST - SSR$.',
+                'Serbestlik dereceleri: Regresyon $= 1$, Hata $= n - 2$, Toplam $= n - 1$.',
+                '$MSR = SSR / 1$, $MSE = SSE / (n - 2)$, $F = MSR / MSE$ → <strong>F tablosunda (1, n−2)</strong> hücresine bakılır!'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: Regresyon ANOVA Tablosu & F Tablosu Okuma',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f7,
+              zoomImg: IMG.f7,
+              question: '<mark data-hl="n">n = 5</mark> veri için <mark data-hl="ss">Sxx = 10, Syy = 26, Sxy = 16 (B = 1.6)</mark> bulunmuştur. <mark data-hl="ask">Regresyon ANOVA tablosunu kurup modelin anlamlılığını F testiyle ($\\alpha = 0.05$) sınayınız.</mark>',
+              steps: [
+                {
+                  highlights: ['ask'],
+                  text: 'Soruda <strong>"ANOVA tablosu"</strong> veya <strong>"modelin anlamlılığını F testiyle sınayınız"</strong> gördün → Formül 7/8!'
+                },
+                {
+                  highlights: ['n', 'ss'],
+                  showSheet: true,
+                  text: 'Kâğıtta Formül 7/8\'i aç: önce $SST, SSR, SSE$, ardından $MSR, MSE$ ve $F = MSR/MSE$.'
+                },
+                {
+                  highlights: ['n', 'ss'],
+                  text: 'Tablo değerlerini sırayla hesapla ($sd_{\\text{hata}} = n - 2 = 3$):',
+                  calc: 'SST = Syy = 26\nSSR = B × Sxy = 1.6 × 16 = 25.6  →  MSR = 25.6 / 1 = 25.6\nSSE = 26 - 25.6 = 0.4            →  MSE = 0.4 / 3 = 0.1333\nF   = MSR / MSE = 25.6 / 0.1333 = 192.0'
+                },
+                {
+                  highlights: ['ask'],
+                  text: 'F tablosunda <strong>sütun (pay sd) = 1</strong>, <strong>satır (payda sd) = n − 2 = 3</strong> hücresini oku:',
+                  table: 'F tablosu (α = 0.05, sd₁ = 1, sd₂ = 3) → F_tablo = 10.13',
+                  verdict: 'F = 192.0 > 10.13 → H₀ RED! Regresyon modeli %95 güvenle istatistiksel olarak anlamlıdır.'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: SST ve SSR Verilince F Hesabı',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f7,
+              zoomImg: IMG.f7,
+              question: '<mark data-hl="n">n = 12</mark> gözlemli regresyonda <mark data-hl="ss">SST = 100 ve SSR = 80</mark> bulunmuştur. $SSE, MSE, F$ değerlerini bulup modeli test ediniz ($F_{0.05; 1, 10} = 4.96$).',
+              tasks: [
+                {
+                  prompt: '$SSE = SST - SSR$ ve $MSE = SSE / (n - 2)$ hesapla:',
+                  fields: [
+                    { label: 'SSE', answer: 20, tol: 0.05, hl: 'ss', wrongHint: '100 − 80 = 20.' },
+                    { label: 'MSE', answer: 2, tol: 0.05, hl: 'n', wrongHint: 'sd = n − 2 = 10 → MSE = 20 / 10 = 2.' }
+                  ],
+                  okMsg: 'Doğru! SSE = 20, MSE = 2.'
+                },
+                {
+                  prompt: '$F = MSR / MSE$ değerini bul ve kararını ver:',
+                  fields: [
+                    { label: 'F', answer: 40, tol: 0.1, wrongHint: 'MSR = SSR / 1 = 80 → F = 80 / 2 = 40.' }
+                  ],
+                  choice: { options: ['H₀ RED (Model Anlamlı)', 'H₀ REDDEDİLEMEZ (Anlamsız)'], answer: 'H₀ RED (Model Anlamlı)', wrongHint: '40 > 4.96 → H₀ RED.' },
+                  okMsg: 'Mükemmel!',
+                  work: 'SSE = 20  |  MSE = 20/10 = 2  |  F = 80/2 = 40 > 4.96 → H₀ RED'
+                }
+              ],
+              verdict: 'F = 40.0 > 4.96 → H₀ RED! Model istatistiksel olarak anlamlıdır.'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: Sxx, Syy, Sxy\'den Tam ANOVA',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f7,
+              zoomImg: IMG.f7,
+              question: '<mark data-hl="n">n = 10</mark> veri için <mark data-hl="ss">Sxx = 20, Syy = 120, Sxy = 40</mark>. $SSR, SSE, MSE$ ve $F$ değerlerini hesaplayıp modeli sınayınız ($F_{0.05; 1, 8} = 5.32$).',
+              tasks: [
+                {
+                  prompt: 'Önce $SSR = S_{xy}^2 / S_{xx}$ ve $SSE = S_{yy} - SSR$ değerlerini bul:',
+                  fields: [
+                    { label: 'SSR', answer: 80, tol: 0.1, hl: 'ss', wrongHint: 'B = 40/20 = 2 → SSR = 2 × 40 = 80.' },
+                    { label: 'SSE', answer: 40, tol: 0.1, hl: 'ss', wrongHint: '120 − 80 = 40.' }
+                  ],
+                  okMsg: 'Doğru! SSR = 80, SSE = 40.'
+                },
+                {
+                  prompt: 'Şimdi $MSE$ ($sd = n - 2 = 8$) ve $F$ değerini bulup karar ver:',
+                  fields: [
+                    { label: 'MSE', answer: 5, tol: 0.05, hl: 'n', wrongHint: '40 / 8 = 5.' },
+                    { label: 'F', answer: 16, tol: 0.1, wrongHint: '80 / 5 = 16.' }
+                  ],
+                  choice: { options: ['H₀ RED (Model Anlamlı)', 'H₀ REDDEDİLEMEZ (Anlamsız)'], answer: 'H₀ RED (Model Anlamlı)', wrongHint: '16 > 5.32 → H₀ RED.' },
+                  okMsg: 'Tam puan!',
+                  work: 'SSR = 80, SSE = 40  |  MSE = 40/8 = 5  |  F = 80/5 = 16 > 5.32'
+                }
+              ],
+              verdict: 'F = 16.0 > 5.32 → H₀ RED! Regresyon modeli anlamlıdır.'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Anlamsız Model Örneği (F < F_tablo)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f7,
+              zoomImg: IMG.f7,
+              question: '<mark data-hl="n">n = 7</mark> gözlem için <mark data-hl="ss">SST = 50 ve SSR = 15</mark> bulunmuştur. $F$ istatistiğini hesaplayıp modelin anlamlılığını test ediniz ($F_{0.05; 1, 5} = 6.61$).',
+              tasks: [
+                {
+                  prompt: '$SSE, MSE$ ($sd = 7 - 2 = 5$) ve $F$ değerlerini hesapla:',
+                  fields: [
+                    { label: 'SSE', answer: 35, tol: 0.05, hl: 'ss', wrongHint: '50 − 15 = 35.' },
+                    { label: 'MSE', answer: 7, tol: 0.05, hl: 'n', wrongHint: '35 / 5 = 7.' },
+                    { label: 'F', answer: 2.14, tol: 0.05, wrongHint: '15 / 7 = 2.1429.' }
+                  ],
+                  choice: { options: ['H₀ RED (Model Anlamlı)', 'H₀ REDDEDİLEMEZ (Anlamsız)'], answer: 'H₀ REDDEDİLEMEZ (Anlamsız)', wrongHint: '2.14 < 6.61 → H₀ REDDEDİLEMEZ!' },
+                  okMsg: 'Aynen öyle! F = 2.14 < 6.61 → model anlamlı değil.',
+                  work: 'SSE = 35  |  MSE = 35/5 = 7  |  F = 15/7 = 2.14 < 6.61 → H₀ REDDEDİLEMEZ'
+                }
+              ],
+              verdict: 'F = 2.14 < 6.61 → H₀ REDDEDİLEMEZ. Model istatistiksel olarak anlamlı değildir.'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Klasik Sınav Kalıbı — Eksik ANOVA Tablosu Tamamlama',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f7,
+              zoomImg: IMG.f7,
+              question: 'Eksik ANOVA tablosunda <mark data-hl="n">n = 14 (Hata sd = 12)</mark>, <mark data-hl="ssr">SSR = 60</mark> ve <mark data-hl="mse">MSE = 4</mark> verilmiş. Eksik olan $SSE, SST$ ve $F$ hücrelerini doldurunuz ($F_{0.05; 1, 12} = 4.75$).',
+              tasks: [
+                {
+                  prompt: 'Tersten git: $SSE = MSE \\times (n - 2)$, $SST = SSR + SSE$ ve $F = SSR / MSE$:',
+                  fields: [
+                    { label: 'SSE', answer: 48, tol: 0.1, hl: 'mse', wrongHint: 'MSE × sd = 4 × 12 = 48.' },
+                    { label: 'SST', answer: 108, tol: 0.1, hl: 'ssr', wrongHint: 'SSR + SSE = 60 + 48 = 108.' },
+                    { label: 'F', answer: 15, tol: 0.1, wrongHint: '60 / 4 = 15.' }
+                  ],
+                  choice: { options: ['H₀ RED (Model Anlamlı)', 'H₀ REDDEDİLEMEZ (Anlamsız)'], answer: 'H₀ RED (Model Anlamlı)', wrongHint: '15 > 4.75 → H₀ RED.' },
+                  okMsg: 'Harika — Formül 7/8 tamamen bitti!',
+                  work: 'SSE = 4×12 = 48  |  SST = 60 + 48 = 108  |  F = 60/4 = 15 > 4.75 → H₀ RED'
+                }
+              ],
+              verdict: 'SSE = 48, SST = 108, F = 15.0 > 4.75 → H₀ RED! Model anlamlıdır.'
+            }
+          }
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 10 — FORMÜL 8/8: s, s_β1, t_β1 & %95 GÜVEN ARALIĞI (GİRİŞ + 5 SORU)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-4-2',
+        shortTitle: 'Formül 8/8',
+        moduleLabel: 'Katsayı Testi & GA',
+        scenes: [
+          {
+            tag: 'Tanıtım',
+            title: 'Formül 8/8 — Eğim t-Testi (t_β₁) ve %95 Güven Aralığı',
+            visual: 'mat-intro',
+            intro: {
+              name: 'Regresyon Katsayı Testi & Güven Aralığı',
+              lead: 'Bunun adı <strong>Regresyon Eğim Testi ve Güven Aralığı</strong> — kâğıdın en alt bloğudur! 3 zincir adımdan oluşur: önce $s$, sonra $s_{\\hat{\\beta}_1}$, sonra $t$ testi ve %95 GA.',
+              sheetBox: BOX.f8,
+              zoomImg: IMG.f8,
+              points: [
+                '1) $s = \\sqrt{MSE} = \\sqrt{SSE/(n-2)}$ · 2) $s_{\\hat{\\beta}_1} = \\dfrac{s}{\\sqrt{S_{xx}}}$ · 3) $t_{\\hat{\\beta}_1} = \\dfrac{B}{s_{\\hat{\\beta}_1}}$.',
+                '<strong>Sınav Sağlaması:</strong> Hesabın doğruysa daima <strong>$t_{\\hat{\\beta}_1}^2 = F$</strong> çıkar!',
+                '<strong>%95 Güven Aralığı:</strong> $B \\pm t_{\\alpha/2, n-2} \\cdot s_{\\hat{\\beta}_1}$. Aralık <strong>0\'ı içermiyorsa</strong> eğim anlamlıdır ($H_0$ RED).'
+              ],
+              cta: '1. Örnek Soruya Geç →'
+            }
+          },
+          {
+            tag: 'Soru 1/5 · Örnek',
+            title: 'Örnek: Eğim t-Testi, t² = F Sağlaması & %95 GA',
+            visual: 'mat-demo',
+            demo: {
+              sheetBox: BOX.f8,
+              zoomImg: IMG.f8,
+              question: 'Az önceki modelde <mark data-hl="all">n = 5 (sd = 3), B = 1.6, Sxx = 10, SSE = 0.4</mark> idi. <mark data-hl="ask">Eğim için t-testini ve %95 güven aralığını hesaplayınız</mark> ($t_{0.025, 3} = 3.182$).',
+              steps: [
+                {
+                  highlights: ['ask'],
+                  text: 'Soruda <strong>"eğim (β₁) için t-testi"</strong> veya <strong>"β₁ için %95 güven aralığı"</strong> gördün → Kâğıdın en altına, Formül 8/8\'e git!'
+                },
+                {
+                  highlights: ['all'],
+                  showSheet: true,
+                  text: 'Kâğıtta Formül 8/8\'deki 3 zincir formülü sırayla kullan: $s \\to s_{\\hat{\\beta}_1} \\to t_{\\hat{\\beta}_1}$ ve GA.'
+                },
+                {
+                  highlights: ['all'],
+                  text: 'Zinciri hesapla (sağlamaya dikkat: $13.856^2 = 192.0 = F$!):',
+                  calc: 'MSE = 0.4 / 3 = 0.1333  →  s = √0.1333 = 0.3651\ns_β1 = 0.3651 / √10 = 0.1155\nt_β1 = 1.6 / 0.1155 = 13.86   (Sağlama: 13.856² = 192 = F ✓)'
+                },
+                {
+                  highlights: ['ask'],
+                  text: 'Şimdi %95 güven aralığını yaz ve 0 içeriyor mu kontrol et:',
+                  calc: 'GA = 1.6 ± 3.182 × 0.1155 = 1.6 ± 0.3675 = [1.23, 1.97]',
+                  table: 't tablosu (α/2 = 0.025, sd = 3) → 3.182',
+                  verdict: 't = 13.86 > 3.182 → H₀ RED! %95 GA = [1.23, 1.97] 0\'ı içermediği için β₁ anlamlıdır.'
+                }
+              ]
+            }
+          },
+          {
+            tag: 'Soru 2/5 · Sen Çöz',
+            title: 'Sen Çöz: Temiz Sayılarla s, s_β1, t_β1 & %95 GA',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f8,
+              zoomImg: IMG.f8,
+              question: '<mark data-hl="all">n = 12 (sd = 10), B = 3.0, Sxx = 16, SSE = 40</mark>. $s, s_{\\hat{\\beta}_1}, t_{\\hat{\\beta}_1}$ ve %95 güven aralığını hesaplayınız ($t_{0.025, 10} = 2.228$).',
+              tasks: [
+                {
+                  prompt: 'Adım 1: $s = \\sqrt{SSE/(n-2)}$ ve $s_{\\hat{\\beta}_1} = s / \\sqrt{S_{xx}}$ hesapla:',
+                  fields: [
+                    { label: 's', answer: 2, tol: 0.02, hl: 'all', traps: [{ val: 4, msg: '4 = MSE! Karekökünü al: s = √4 = 2.' }], wrongHint: 'MSE = 40/10 = 4 → s = √4 = 2.' },
+                    { label: 's_β1', answer: 0.5, tol: 0.02, hl: 'all', wrongHint: '2 / √16 = 2 / 4 = 0.5.' }
+                  ],
+                  okMsg: 'Doğru! s = 2, s_β1 = 0.5.'
+                },
+                {
+                  prompt: 'Adım 2: $t_{\\hat{\\beta}_1} = B / s_{\\hat{\\beta}_1}$ ve %95 GA alt/üst sınırlarını bul ($t = 2.228$):',
+                  fields: [
+                    { label: 't_β1', answer: 6, tol: 0.05, wrongHint: '3.0 / 0.5 = 6.00 (F = 36!).' },
+                    { label: 'GA Alt', answer: 1.89, tol: 0.05, wrongHint: '3.0 − 2.228 × 0.5 = 3.0 − 1.114 = 1.886.' },
+                    { label: 'GA Üst', answer: 4.11, tol: 0.05, wrongHint: '3.0 + 2.228 × 0.5 = 3.0 + 1.114 = 4.114.' }
+                  ],
+                  choice: { options: ['0 dışarıda → Anlamlı (RED)', '0 içeride → Anlamsız'], answer: '0 dışarıda → Anlamlı (RED)', wrongHint: '[1.89, 4.11] aralığı 0\'ı içermez → eğim anlamlıdır!' },
+                  okMsg: 'Süper!',
+                  work: 't_β1 = 3/0.5 = 6.00  |  GA = 3 ± 2.228×0.5 = [1.886, 4.114] (0 yok → RED)'
+                }
+              ],
+              verdict: 't = 6.00 > 2.228 ve %95 GA = [1.89, 4.11] (0 yok) → H₀ RED! Eğim anlamlıdır.'
+            }
+          },
+          {
+            tag: 'Soru 3/5 · Sen Çöz',
+            title: 'Sen Çöz: Sınırda Anlamlı Eğim Testi & GA',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f8,
+              zoomImg: IMG.f8,
+              question: '<mark data-hl="all">n = 10 (sd = 8), B = 1.5, Sxx = 25, SSE = 72</mark>. $s, s_{\\hat{\\beta}_1}, t_{\\hat{\\beta}_1}$ ve %95 GA bulunuz ($t_{0.025, 8} = 2.306$).',
+              tasks: [
+                {
+                  prompt: '$s, s_{\\hat{\\beta}_1}$ ve $t_{\\hat{\\beta}_1}$ değerlerini hesapla:',
+                  fields: [
+                    { label: 's', answer: 3, tol: 0.02, hl: 'all', wrongHint: 'MSE = 72/8 = 9 → s = √9 = 3.' },
+                    { label: 's_β1', answer: 0.6, tol: 0.02, hl: 'all', wrongHint: '3 / √25 = 3 / 5 = 0.6.' },
+                    { label: 't_β1', answer: 2.5, tol: 0.04, wrongHint: '1.5 / 0.6 = 2.50.' }
+                  ],
+                  okMsg: 'Doğru! t_β1 = 2.50 > 2.306.'
+                },
+                {
+                  prompt: '%95 Güven Aralığını hesapla ($1.5 \\pm 2.306 \\times 0.6$) ve yorumla:',
+                  fields: [
+                    { label: 'GA Alt', answer: 0.12, tol: 0.04, wrongHint: '1.5 − 1.3836 = 0.1164.' },
+                    { label: 'GA Üst', answer: 2.88, tol: 0.04, wrongHint: '1.5 + 1.3836 = 2.8836.' }
+                  ],
+                  choice: { options: ['0 dışarıda → Anlamlı (RED)', '0 içeride → Anlamsız'], answer: '0 dışarıda → Anlamlı (RED)', wrongHint: '[0.12, 2.88] iki ucu da pozitif — 0 dışarıda!' },
+                  okMsg: 'Tam puan!',
+                  work: 's = 3, s_β1 = 0.6, t = 2.50  |  GA = [0.116, 2.884] → 0 dışarıda (RED)'
+                }
+              ],
+              verdict: 't = 2.50 > 2.306 ve %95 GA = [0.12, 2.88] (0 yok) → H₀ RED! Eğim anlamlıdır.'
+            }
+          },
+          {
+            tag: 'Soru 4/5 · Sen Çöz',
+            title: 'Sen Çöz: Güven Aralığı 0\'ı İçerirse Ne Olur?',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f8,
+              zoomImg: IMG.f8,
+              question: '<mark data-hl="all">n = 7 (sd = 5), B = 0.8, Sxx = 16, SSE = 80</mark>. $s, s_{\\hat{\\beta}_1}, t_{\\hat{\\beta}_1}$ ve %95 GA hesaplayıp 0 içerip içermediğini yorumlayınız ($t_{0.025, 5} = 2.571$).',
+              tasks: [
+                {
+                  prompt: '$s, s_{\\hat{\\beta}_1}$ ve $t_{\\hat{\\beta}_1}$ hesapla:',
+                  fields: [
+                    { label: 's', answer: 4, tol: 0.02, hl: 'all', wrongHint: 'MSE = 80/5 = 16 → s = 4.' },
+                    { label: 's_β1', answer: 1, tol: 0.02, hl: 'all', wrongHint: '4 / √16 = 4 / 4 = 1.' },
+                    { label: 't_β1', answer: 0.8, tol: 0.03, wrongHint: '0.8 / 1 = 0.80.' }
+                  ],
+                  okMsg: 'Doğru! t = 0.80 < 2.571.'
+                },
+                {
+                  prompt: '%95 Güven Aralığını ($0.8 \\pm 2.571 \\times 1$) hesapla ve karar ver:',
+                  fields: [
+                    { label: 'GA Alt', answer: -1.77, tol: 0.04, wrongHint: '0.8 − 2.571 = −1.771.' },
+                    { label: 'GA Üst', answer: 3.37, tol: 0.04, wrongHint: '0.8 + 2.571 = 3.371.' }
+                  ],
+                  choice: { options: ['0 dışarıda → Anlamlı (RED)', '0 içeride → Anlamsız (REDDEDİLEMEZ)'], answer: '0 içeride → Anlamsız (REDDEDİLEMEZ)', wrongHint: 'Alt sınır eksi (−1.77), üst sınır artı (+3.37) → 0 aralığın içinde!' },
+                  okMsg: 'Doğru! Bir uç eksi bir uç artıysa 0 kesinlikle içeridedir → H₀ reddedilemez.',
+                  work: 't = 0.80 < 2.571  |  GA = [-1.771, 3.371] → 0 içeride → H₀ REDDEDİLEMEZ'
+                }
+              ],
+              verdict: 't = 0.80 < 2.571 ve %95 GA = [−1.77, 3.37] (0 içeride) → H₀ REDDEDİLEMEZ.'
+            }
+          },
+          {
+            tag: 'Soru 5/5 · Sen Çöz',
+            title: 'Sen Çöz: Negatif Eğimde %95 GA (İki Uç da Eksi!)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f8,
+              zoomImg: IMG.f8,
+              question: '<mark data-hl="all">n = 6 (sd = 4), B = −4.0, Sxx = 9, SSE = 36</mark>. $s, s_{\\hat{\\beta}_1}, t_{\\hat{\\beta}_1}$ ve %95 GA hesaplayıp yorumlayınız ($t_{0.025, 4} = 2.776$).',
+              tasks: [
+                {
+                  prompt: '$s, s_{\\hat{\\beta}_1}$ ve $t_{\\hat{\\beta}_1}$ değerlerini bul:',
+                  fields: [
+                    { label: 's', answer: 3, tol: 0.02, hl: 'all', wrongHint: 'MSE = 36/4 = 9 → s = 3.' },
+                    { label: 's_β1', answer: 1, tol: 0.02, hl: 'all', wrongHint: '3 / √9 = 3 / 3 = 1.' },
+                    { label: 't_β1', answer: -4, tol: 0.04, traps: [{ val: 4, msg: 'B = −4 olduğu için t_β1 = −4.00 (eksi!).' }], wrongHint: '−4.0 / 1 = −4.00.' }
+                  ],
+                  okMsg: 'Doğru! t = −4.00 (|−4| > 2.776, F = 16!).'
+                },
+                {
+                  prompt: '%95 Güven Aralığını ($-4.0 \\pm 2.776 \\times 1$) bul ve 0 içeriyor mu söyle:',
+                  fields: [
+                    { label: 'GA Alt', answer: -6.78, tol: 0.04, wrongHint: '−4.0 − 2.776 = −6.776.' },
+                    { label: 'GA Üst', answer: -1.22, tol: 0.04, wrongHint: '−4.0 + 2.776 = −1.224.' }
+                  ],
+                  choice: { options: ['0 dışarıda → Anlamlı (RED)', '0 içeride → Anlamsız'], answer: '0 dışarıda → Anlamlı (RED)', wrongHint: '[−6.78, −1.22] iki ucu da eksi — 0 aralığın DIŞINDA, yani negatif eğim anlamlı!' },
+                  okMsg: 'Tebrikler! 8/8 tüm formüller tamam — artık Final Provasına hazırsın!',
+                  work: 't = -4.00 (|t| > 2.776)  |  GA = [-6.776, -1.224] → 0 dışarıda (RED)'
+                }
+              ],
+              verdict: '|t| = 4.00 > 2.776 ve %95 GA = [−6.78, −1.22] (0 dışarıda) → H₀ RED! Negatif eğim anlamlıdır.'
+            }
+          }
+        ]
+      }
+    ]
+  };
+})();

@@ -406,6 +406,7 @@ window.StudyStory = (() => {
 
     const card = $('storyStageCard');
     if (card) {
+      card.classList.toggle('story-minimal', Boolean(activeStory && activeStory.minimalMode));
       card.classList.remove('story-enter');
       void card.offsetWidth;
       card.classList.add('story-enter');
@@ -550,7 +551,10 @@ window.StudyStory = (() => {
       return;
     }
 
-    if (hooks && hooks.markLessonCompleted) {
+    const hasMoreSameLesson = activeStory.chapters
+      .slice(chapterIdx + 1)
+      .some((c) => c.lessonId === ch.lessonId);
+    if (!hasMoreSameLesson && hooks && hooks.markLessonCompleted) {
       hooks.markLessonCompleted(ch.lessonId);
     }
     renderChapterRail();
@@ -2351,7 +2355,7 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 31. MAT105 INTERACTIVE MATCHING / TRUE-FALSE ---------------- */
+      /* ---------------- 31. MAT105 MINIMALIST MATCHING / TRUE-FALSE ---------------- */
       case 'mat-match': {
         const mq = (scene && scene.matchQuiz) || { mode: 'match', options: [], items: [] };
         const items = mq.items || [];
@@ -2371,10 +2375,10 @@ window.StudyStory = (() => {
 
           const optsHtml = options
             .map((opt) => {
-              let cls = 'mm-opt-btn';
+              let cls = 'ms-choice-btn';
               if (isAnswered) {
-                if (opt === item.answer) cls += ' correct';
-                else if (opt === userPick) cls += ' wrong';
+                if (opt === item.answer) cls += ' is-correct';
+                else if (opt === userPick) cls += ' is-wrong';
               }
               return `<button type="button" class="${cls}" data-opt="${esc(opt)}">${esc(opt)}</button>`;
             })
@@ -2382,40 +2386,37 @@ window.StudyStory = (() => {
 
           let fbHtml = '';
           if (isAnswered) {
-            const fbCls = userPick === undefined ? 'info' : (isCorrect ? 'correct' : 'wrong');
-            const fbTitle = userPick === undefined
-              ? `Doğru Cevap: ${esc(item.answer)}`
-              : (isCorrect ? `✓ Doğru! (${esc(item.answer)})` : `✗ Doğrusu: ${esc(item.answer)}`);
+            const fbCls = userPick === undefined ? 'is-info' : (isCorrect ? 'is-ok' : 'is-err');
+            const fbHead = userPick === undefined
+              ? `Doğru cevap: ${esc(item.answer)}`
+              : (isCorrect ? `Doğru — ${esc(item.answer)}` : `Yanlış — doğrusu ${esc(item.answer)}`);
             const nextBtnHtml = idx < items.length - 1
-              ? `<button type="button" class="wb-tool story-sim-next mm-next-btn">Sonraki Soru ▶</button>`
-              : '';
+              ? `<button type="button" class="ms-text-btn ms-next-q">Sonraki →</button>`
+              : `<button type="button" class="ms-text-btn ms-next-scene">Sonraki Bölüme Geç →</button>`;
             fbHtml = `
-              <div class="mm-feedback ${fbCls}">
-                <div class="mm-fb-main">
-                  <strong>${fbTitle}</strong>
-                  <span>${item.hint || ''}</span>
-                </div>
+              <div class="ms-feedback ${fbCls}">
+                <div><strong>${fbHead}.</strong> ${item.hint || ''}</div>
                 ${nextBtnHtml}
               </div>
             `;
           }
 
           stage.innerHTML = `
-            <div class="mm-wrap">
-              <div class="mm-head">
-                <span class="mm-q-badge">Alıştırma ${idx + 1} / ${items.length}</span>
-                <div class="mm-head-right">
-                  <span class="mm-score">Doğru: <strong>${countCorrect()} / ${countAnswered()}</strong></span>
-                  ${!isAnswered ? '<button type="button" class="wb-tool mm-reveal-btn">Cevabı Göster</button>' : ''}
+            <div class="ms-flow">
+              <div class="ms-meta-bar">
+                <span>Soru ${idx + 1} / ${items.length}</span>
+                <div class="ms-meta-actions">
+                  <span class="ms-muted">Skor: ${countCorrect()} / ${countAnswered()}</span>
+                  ${!isAnswered ? '<button type="button" class="ms-link-btn ms-reveal-btn">Cevabı göster</button>' : ''}
                 </div>
               </div>
-              <div class="mm-prompt">${item.prompt}</div>
-              <div class="mm-options ${mq.mode === 'tf' ? 'mm-tf' : ''}">${optsHtml}</div>
+              <div class="ms-question">${item.prompt}</div>
+              <div class="ms-choices ${mq.mode === 'tf' ? 'is-tf' : ''}">${optsHtml}</div>
               ${fbHtml}
             </div>
           `;
 
-          stage.querySelectorAll('.mm-opt-btn').forEach((btn) => {
+          stage.querySelectorAll('.ms-choice-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (picked[idx] !== undefined) return;
               picked[idx] = btn.getAttribute('data-opt');
@@ -2423,108 +2424,568 @@ window.StudyStory = (() => {
               renderMath(stage);
             });
           });
-          stage.querySelector('.mm-reveal-btn')?.addEventListener('click', () => {
+          stage.querySelector('.ms-reveal-btn')?.addEventListener('click', () => {
             revealed[idx] = true;
             renderMatchStep(item, idx);
             renderMath(stage);
           });
-          stage.querySelector('.mm-next-btn')?.addEventListener('click', () => {
+          stage.querySelector('.ms-next-q')?.addEventListener('click', () => {
             stopSimAuto();
             goSimStep(idx + 1);
           });
+          stage.querySelector('.ms-next-scene')?.addEventListener('click', () => nextStep());
         };
 
-        setupSim(
-          items.map((it, i) => ({
-            ...it,
-            cap: `Soru ${i + 1} / ${items.length}: Yukarıdan cevabına tıkla — anında doğru/yanlış ve hafıza kancası gelsin.`
-          })),
-          renderMatchStep
-        );
+        setupSim(items.map((it) => ({ ...it, cap: '' })), renderMatchStep);
         break;
       }
 
-      /* ---------------- 32. MAT105 STEP-BY-STEP FORMULA & EXAM DRILL ---------------- */
-      case 'mat-drill': {
-        const drill = (scene && scene.drill) || { question: '', steps: [] };
-        const steps = drill.steps || [];
-        const hasSheet = Boolean(drill.sheetBox && drill.zoomImg);
-        let manualSheetOverride = null; // null = follow step.showSheet, true/false = user toggled
-
+      /* ---------------- 32. MAT105 FORMULA INTRO REVEAL ---------------- */
+      case 'mat-intro': {
+        const intro = (scene && scene.intro) || {};
+        const sb = intro.sheetBox;
         const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-        const renderDrillStep = (step, idx) => {
-          const showSheetNow = hasSheet && (manualSheetOverride !== null ? manualSheetOverride : Boolean(step.showSheet));
-          const sb = drill.sheetBox || {};
+        const sheetHtml = (sb && intro.zoomImg)
+          ? `
+            <div class="ms-sheet-pair">
+              <div class="ms-sheet-col">
+                <div class="ms-sub-lbl">Formül (yakın görünüm)</div>
+                <div class="ms-zoom-frame"><img src="${esc(intro.zoomImg)}" alt="${esc(intro.name || 'Formül')}" /></div>
+              </div>
+              <div class="ms-sheet-col ms-sheet-mini">
+                <div class="ms-sub-lbl">Kağıttaki yeri · ${esc(sb.label || '')}</div>
+                <div class="ms-locator-frame">
+                  <img src="assets/mat105/sheet.png" alt="MAT105 Formül Kağıdı" />
+                  <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
+                </div>
+              </div>
+            </div>
+          `
+          : '';
 
-          const sheetHtml = showSheetNow
-            ? `
-              <div class="md-sheet-row">
-                <div class="md-mini-locator">
-                  <div class="md-sheet-lbl">Kağıttaki Yeri · ${esc(sb.label || 'Formül Kağıdı')}</div>
-                  <div class="fvp-sheet-wrap md-sheet-img-wrap">
-                    <img src="assets/mat105/sheet.png" alt="MAT105 Formül Kağıdı" loading="lazy" />
-                    <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
+        const pointsHtml = (intro.points || []).length
+          ? `<ul class="ms-plain-list">${intro.points.map((p) => `<li>${p}</li>`).join('')}</ul>`
+          : '';
+
+        stage.innerHTML = `
+          <div class="ms-flow">
+            <p class="ms-lead">${intro.lead || ''}</p>
+            ${sheetHtml}
+            ${pointsHtml}
+            <div class="ms-cta-row">
+              <button type="button" class="btn btn-primary btn-sm ms-start-btn">${esc(intro.cta || '1. Örnek Soruya Geç →')}</button>
+            </div>
+          </div>
+        `;
+        stage.querySelector('.ms-start-btn')?.addEventListener('click', () => nextStep());
+        setupSim([{ cap: '' }], () => {});
+        break;
+      }
+
+      /* ---------------- 33. MAT105 GUIDED HIGHLIGHT DEMO (SORU 1) ---------------- */
+      case 'mat-demo': {
+        const demo = (scene && scene.demo) || { question: '', steps: [] };
+        const steps = demo.steps || [];
+        const sb = demo.sheetBox;
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        const renderDemoStep = (_step, idx) => {
+          const activeHls = new Set((steps[idx] && steps[idx].highlights) || []);
+          const seenHls = new Set();
+          for (let i = 0; i < idx; i++) {
+            ((steps[i] && steps[i].highlights) || []).forEach((h) => seenHls.add(h));
+          }
+
+          let streamHtml = '';
+          for (let i = 0; i <= idx; i++) {
+            const st = steps[i];
+            const isCur = i === idx;
+            const sheetBlock = (st.showSheet && sb && demo.zoomImg)
+              ? `
+                <div class="ms-sheet-pair ms-sheet-inline">
+                  <div class="ms-sheet-col">
+                    <div class="ms-sub-lbl">Kullanılacak formül</div>
+                    <div class="ms-zoom-frame"><img src="${esc(demo.zoomImg)}" alt="Formül" /></div>
+                  </div>
+                  <div class="ms-sheet-col ms-sheet-mini">
+                    <div class="ms-sub-lbl">Kağıttaki yeri · ${esc(sb.label || '')}</div>
+                    <div class="ms-locator-frame">
+                      <img src="assets/mat105/sheet.png" alt="Formül Kağıdı" />
+                      <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
+                    </div>
                   </div>
                 </div>
-                <div class="md-zoom-wrap">
-                  <div class="md-sheet-lbl">Yakınlaştırılmış Formül (Zoom-In)</div>
-                  <div class="md-zoom-img-box">
-                    <img src="${esc(drill.zoomImg)}" alt="${esc(sb.label || 'Formül')}" loading="lazy" />
+              `
+              : '';
+
+            const calcLine = st.calc ? `<pre class="ms-calc">${esc(st.calc)}</pre>` : '';
+            const tableLine = st.table ? `<div class="ms-table-line">Tablo: ${st.table}</div>` : '';
+            const verdictLine = st.verdict ? `<div class="ms-verdict-line">${st.verdict}</div>` : '';
+
+            streamHtml += `
+              <div class="ms-step-row ${isCur ? 'is-current' : 'is-past'}">
+                <div class="ms-step-num">${i + 1}</div>
+                <div class="ms-step-content">
+                  <div class="ms-step-text">${st.text || ''}</div>
+                  ${sheetBlock}
+                  ${calcLine}
+                  ${tableLine}
+                  ${verdictLine}
+                </div>
+              </div>
+            `;
+          }
+
+          const endCta = idx === steps.length - 1
+            ? `<div class="ms-cta-row"><button type="button" class="btn btn-primary btn-sm ms-next-scene">Şimdi Sıra Sende (Soru 2) →</button></div>`
+            : '';
+
+          stage.innerHTML = `
+            <div class="ms-flow">
+              <div class="ms-meta-bar">
+                <span>Örnek Çözüm · Adım ${idx + 1} / ${steps.length}</span>
+                <span class="ms-muted">İleri ▶ veya Space ile ilerle</span>
+              </div>
+              <div class="ms-question" id="msDemoQ">${demo.question || ''}</div>
+              <div class="ms-stream">${streamHtml}</div>
+              ${endCta}
+            </div>
+          `;
+
+          // Apply live highlights to <mark data-hl="..."> inside question text
+          stage.querySelectorAll('#msDemoQ mark[data-hl]').forEach((m) => {
+            const id = m.getAttribute('data-hl');
+            if (activeHls.has(id)) m.classList.add('hl-active');
+            else if (seenHls.has(id)) m.classList.add('hl-seen');
+          });
+
+          stage.querySelector('.ms-next-scene')?.addEventListener('click', () => nextStep());
+        };
+
+        setupSim(steps.map((s) => ({ ...s, cap: '' })), renderDemoStep);
+        break;
+      }
+
+      /* ---------------- 34. MAT105 INTERACTIVE FILL-IN + ASSIST (SORU 2-5) ---------------- */
+      case 'mat-practice': {
+        const pr = (scene && scene.practice) || { question: '', tasks: [] };
+        const tasks = pr.tasks || [];
+        const sb = pr.sheetBox;
+        const hasSheet = Boolean(sb && pr.zoomImg);
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        const stateP = {
+          unlocked: 0, // highest unlocked task index
+          solved: {},  // taskIdx -> true
+          values: {},  // `${taskIdx}-${fieldIdx}` -> raw string
+          choicePicked: {}, // taskIdx -> chosen string
+          assist: {},  // taskIdx -> { kind: 'err'|'ok', msg: string }
+          badFields: {}, // `${taskIdx}-${fieldIdx}` -> true
+          showSheet: false,
+          hintHls: new Set(),
+          showAllHints: false
+        };
+
+        const parseNum = (raw) => {
+          if (raw === undefined || raw === null) return NaN;
+          const cleaned = String(raw).trim().replace(/,/g, '.').replace(/%/g, '').replace(/\s+/g, '');
+          if (!cleaned) return NaN;
+          // Support simple fractions like 1/2
+          if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(cleaned)) {
+            const [a, b] = cleaned.split('/').map(Number);
+            return b !== 0 ? a / b : NaN;
+          }
+          return Number(cleaned);
+        };
+
+        const renderPractice = (focusSelector = null) => {
+          const sheetBlock = (hasSheet && stateP.showSheet)
+            ? `
+              <div class="ms-sheet-pair ms-sheet-inline">
+                <div class="ms-sheet-col">
+                  <div class="ms-sub-lbl">Formül</div>
+                  <div class="ms-zoom-frame"><img src="${esc(pr.zoomImg)}" alt="Formül" /></div>
+                </div>
+                <div class="ms-sheet-col ms-sheet-mini">
+                  <div class="ms-sub-lbl">Kağıttaki yeri · ${esc(sb.label || '')}</div>
+                  <div class="ms-locator-frame">
+                    <img src="assets/mat105/sheet.png" alt="Formül Kağıdı" />
+                    <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
                   </div>
                 </div>
               </div>
             `
             : '';
 
-          const toggleBtnHtml = hasSheet
-            ? `<button type="button" class="wb-tool md-sheet-toggle">${showSheetNow ? 'Formül Kağıdını Gizle' : '📄 Kağıttaki Yerini Göster'}</button>`
-            : '';
+          let tasksHtml = '';
+          for (let ti = 0; ti <= Math.min(stateP.unlocked, tasks.length - 1); ti++) {
+            const t = tasks[ti];
+            const isSolved = Boolean(stateP.solved[ti]);
+            const a = stateP.assist[ti];
 
-          const calcHtml = step.calc
-            ? `<pre class="pseudo-code md-calc">${esc(step.calc)}</pre>`
-            : '';
-          const tableHtml = step.table
-            ? `<div class="md-table-pill">📊 ${step.table}</div>`
-            : '';
-          const verdictHtml = step.verdict
-            ? `<div class="md-verdict">${step.verdict}</div>`
+            const formulaHtml = t.formula ? `<div class="ms-inline-formula">${t.formula}</div>` : '';
+
+            let inputsHtml = '';
+            if (Array.isArray(t.fields) && t.fields.length) {
+              const fieldsRow = t.fields.map((f, fi) => {
+                const key = `${ti}-${fi}`;
+                const val = stateP.values[key] ?? '';
+                const cls = `ms-num-input${stateP.badFields[key] ? ' is-bad' : ''}${isSolved ? ' is-good' : ''}`;
+                return `
+                  <label class="ms-field">
+                    <span class="ms-field-lbl">${f.label} =</span>
+                    <input type="text" inputmode="decimal" class="${cls}" data-ti="${ti}" data-fi="${fi}" value="${esc(val)}" placeholder="${esc(f.placeholder || '?')}" ${isSolved ? 'disabled' : ''} />
+                  </label>
+                `;
+              }).join('');
+              inputsHtml += `<div class="ms-fields-row">${fieldsRow}</div>`;
+            }
+
+            if (t.choice && Array.isArray(t.choice.options)) {
+              const chosen = stateP.choicePicked[ti];
+              const btns = t.choice.options.map((opt) => {
+                let cls = 'ms-choice-btn ms-choice-sm';
+                if (isSolved && opt === t.choice.answer) cls += ' is-correct';
+                else if (chosen === opt && opt !== t.choice.answer) cls += ' is-wrong';
+                else if (chosen === opt) cls += ' is-selected';
+                return `<button type="button" class="${cls}" data-ti="${ti}" data-opt="${esc(opt)}" ${isSolved ? 'disabled' : ''}>${esc(opt)}</button>`;
+              }).join('');
+              inputsHtml += `<div class="ms-choices ms-choices-inline">${btns}</div>`;
+            }
+
+            const actionsHtml = (!isSolved && Array.isArray(t.fields) && t.fields.length)
+              ? `
+                <div class="ms-task-actions">
+                  <button type="button" class="btn btn-primary btn-sm ms-check-btn" data-ti="${ti}">Kontrol Et</button>
+                  <button type="button" class="ms-link-btn ms-fill-btn" data-ti="${ti}">Doğrusunu doldur</button>
+                </div>
+              `
+              : (!isSolved && t.choice ? `<div class="ms-task-actions"><button type="button" class="ms-link-btn ms-fill-btn" data-ti="${ti}">Cevabı göster</button></div>` : '');
+
+            const assistHtml = a
+              ? `<div class="ms-assist ${a.kind === 'ok' ? 'is-ok' : 'is-err'}">${a.msg}</div>`
+              : '';
+
+            const workHtml = (isSolved && t.work)
+              ? `<pre class="ms-calc">${esc(t.work)}</pre>`
+              : '';
+
+            tasksHtml += `
+              <div class="ms-step-row ${isSolved ? 'is-past' : 'is-current'}">
+                <div class="ms-step-num">${isSolved ? '✓' : (ti + 1)}</div>
+                <div class="ms-step-content">
+                  <div class="ms-step-text">${t.prompt || ''}</div>
+                  ${formulaHtml}
+                  ${inputsHtml}
+                  ${actionsHtml}
+                  ${assistHtml}
+                  ${workHtml}
+                </div>
+              </div>
+            `;
+          }
+
+          const allDone = tasks.length > 0 && Boolean(stateP.solved[tasks.length - 1]);
+          const doneHtml = allDone
+            ? `
+              <div class="ms-done-block">
+                ${pr.verdict ? `<div class="ms-verdict-line">${pr.verdict}</div>` : ''}
+                <div class="ms-cta-row">
+                  <button type="button" class="btn btn-primary btn-sm ms-next-scene">Sonraki Soruya Geç →</button>
+                </div>
+              </div>
+            `
             : '';
 
           stage.innerHTML = `
-            <div class="md-wrap">
-              <div class="md-question-box">
-                <div class="md-question-head">
-                  <span class="md-q-tag">Sınav Sorusu</span>
-                  ${toggleBtnHtml}
+            <div class="ms-flow">
+              <div class="ms-meta-bar">
+                <span>Sen Çöz · ${Math.min(stateP.unlocked + 1, tasks.length)} / ${tasks.length} adım</span>
+                <div class="ms-meta-actions">
+                  ${hasSheet ? `<button type="button" class="ms-link-btn ms-toggle-sheet">${stateP.showSheet ? 'Kağıdı gizle' : 'Kağıtta yerini gör'}</button>` : ''}
+                  <button type="button" class="ms-link-btn ms-toggle-hint">${stateP.showAllHints ? 'İpucunu gizle' : 'İpucu (verileri işaretle)'}</button>
                 </div>
-                <div class="md-question-text">${drill.question || ''}</div>
               </div>
-              ${sheetHtml}
-              <div class="md-step-card">
-                <div class="md-step-head">
-                  <span class="md-step-badge">${step.badge || `Adım ${idx + 1}`}</span>
-                  <span class="md-step-frac">${idx + 1} / ${steps.length}</span>
-                </div>
-                <div class="md-step-body">${step.body || ''}</div>
-                ${calcHtml}
-                ${tableHtml}
-                ${verdictHtml}
-              </div>
+              <div class="ms-question" id="msPracQ">${pr.question || ''}</div>
+              ${sheetBlock}
+              <div class="ms-stream">${tasksHtml}</div>
+              ${doneHtml}
             </div>
           `;
 
-          stage.querySelector('.md-sheet-toggle')?.addEventListener('click', () => {
-            manualSheetOverride = !showSheetNow;
-            renderDrillStep(step, idx);
-            renderMath(stage);
+          // Apply highlights on demand or on mistake
+          stage.querySelectorAll('#msPracQ mark[data-hl]').forEach((m) => {
+            const id = m.getAttribute('data-hl');
+            if (stateP.showAllHints || stateP.hintHls.has(id)) {
+              m.classList.add('hl-active');
+            }
           });
+
+          // Bind listeners
+          stage.querySelector('.ms-toggle-sheet')?.addEventListener('click', () => {
+            stateP.showSheet = !stateP.showSheet;
+            renderPractice();
+          });
+          stage.querySelector('.ms-toggle-hint')?.addEventListener('click', () => {
+            stateP.showAllHints = !stateP.showAllHints;
+            renderPractice();
+          });
+
+          const checkTask = (ti) => {
+            const t = tasks[ti];
+            if (!t || stateP.solved[ti]) return;
+            let allOk = true;
+            const errMsgs = [];
+
+            if (Array.isArray(t.fields)) {
+              t.fields.forEach((f, fi) => {
+                const key = `${ti}-${fi}`;
+                const raw = stateP.values[key] ?? '';
+                const num = parseNum(raw);
+                const tol = f.tol !== undefined ? f.tol : Math.max(0.03, Math.abs(f.answer) * 0.015);
+                if (!Number.isNaN(num) && Math.abs(num - f.answer) <= tol) {
+                  delete stateP.badFields[key];
+                } else {
+                  allOk = false;
+                  stateP.badFields[key] = true;
+                  if (f.hl) stateP.hintHls.add(f.hl);
+
+                  // Check explicit exam-trap hints first
+                  let matchedTrap = null;
+                  if (!Number.isNaN(num) && Array.isArray(f.traps)) {
+                    matchedTrap = f.traps.find((tr) => Math.abs(num - tr.val) <= (tr.tol ?? 0.03));
+                  }
+                  if (matchedTrap) {
+                    errMsgs.push(matchedTrap.msg);
+                  } else if (Number.isNaN(num)) {
+                    errMsgs.push(`<strong>${f.label}</strong> alanını sayı olarak doldur.`);
+                  } else {
+                    errMsgs.push(f.wrongHint || `<strong>${f.label}</strong> değeri uyuşmadı — sorudaki işaretli yere tekrar bak.`);
+                  }
+                }
+              });
+            }
+
+            if (t.choice && !t.fields) {
+              const ch = stateP.choicePicked[ti];
+              if (ch !== t.choice.answer) {
+                allOk = false;
+                errMsgs.push(t.choice.wrongHint || `Tekrar düşün — doğru seçenek bu değil.`);
+              }
+            } else if (t.choice && t.fields) {
+              const ch = stateP.choicePicked[ti];
+              if (ch !== t.choice.answer) {
+                allOk = false;
+                errMsgs.push(t.choice.wrongHint || `Seçimini de işaretle / kontrol et.`);
+              }
+            }
+
+            if (allOk) {
+              stateP.solved[ti] = true;
+              stateP.assist[ti] = { kind: 'ok', msg: t.okMsg || 'Doğru!' };
+              if (ti + 1 < tasks.length && stateP.unlocked < ti + 1) {
+                stateP.unlocked = ti + 1;
+              }
+              const nextFocus = (ti + 1 < tasks.length) ? `input[data-ti="${ti + 1}"][data-fi="0"]` : null;
+              renderPractice(nextFocus);
+            } else {
+              stateP.assist[ti] = { kind: 'err', msg: errMsgs.join(' ') };
+              renderPractice(`input[data-ti="${ti}"].is-bad`);
+            }
+          };
+
+          stage.querySelectorAll('.ms-num-input').forEach((inp) => {
+            inp.addEventListener('input', () => {
+              const key = `${inp.dataset.ti}-${inp.dataset.fi}`;
+              stateP.values[key] = inp.value;
+            });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                checkTask(Number(inp.dataset.ti));
+              }
+            });
+          });
+
+          stage.querySelectorAll('.ms-choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const ti = Number(btn.dataset.ti);
+              const opt = btn.dataset.opt;
+              const t = tasks[ti];
+              stateP.choicePicked[ti] = opt;
+              if (!t.fields || !t.fields.length) {
+                checkTask(ti);
+              } else {
+                renderPractice();
+              }
+            });
+          });
+
+          stage.querySelectorAll('.ms-check-btn').forEach((btn) => {
+            btn.addEventListener('click', () => checkTask(Number(btn.dataset.ti)));
+          });
+
+          stage.querySelectorAll('.ms-fill-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const ti = Number(btn.dataset.ti);
+              const t = tasks[ti];
+              if (!t) return;
+              if (Array.isArray(t.fields)) {
+                t.fields.forEach((f, fi) => {
+                  const key = `${ti}-${fi}`;
+                  stateP.values[key] = String(f.answer);
+                  delete stateP.badFields[key];
+                });
+              }
+              if (t.choice) {
+                stateP.choicePicked[ti] = t.choice.answer;
+              }
+              stateP.solved[ti] = true;
+              stateP.assist[ti] = { kind: 'ok', msg: t.okMsg || 'Doğru değerler dolduruldu — mantığını inceleyip devam et.' };
+              if (ti + 1 < tasks.length && stateP.unlocked < ti + 1) {
+                stateP.unlocked = ti + 1;
+              }
+              renderPractice();
+            });
+          });
+
+          stage.querySelector('.ms-next-scene')?.addEventListener('click', () => nextStep());
+          renderMath(stage);
+
+          if (focusSelector) {
+            const el = stage.querySelector(focusSelector);
+            if (el) el.focus();
+          }
         };
 
-        setupSim(steps, (step, idx) => {
-          manualSheetOverride = null;
-          renderDrillStep(step, idx);
-        });
+        setupSim([{ cap: '' }], () => {});
+        renderPractice();
+        break;
+      }
+
+      /* ---------------- 35. MAT105 INTERACTIVE GRAPH DRAWING GUIDE ---------------- */
+      case 'mat-graph': {
+        const g = (scene && scene.graph) || { kind: 'histogram', steps: [] };
+        const steps = g.steps || [];
+
+        const drawGraphSvg = (kind, stepIdx) => {
+          if (kind === 'histogram') {
+            const bars = [
+              { x: 70, w: 64, h: 48, lbl: '0-10', mid: 102, f: 4 },
+              { x: 134, w: 64, h: 96, lbl: '10-20', mid: 166, f: 8 },
+              { x: 198, w: 64, h: 144, lbl: '20-30', mid: 230, f: 12 },
+              { x: 262, w: 64, h: 72, lbl: '30-40', mid: 294, f: 6 },
+              { x: 326, w: 64, h: 24, lbl: '40-50', mid: 358, f: 2 }
+            ];
+            const base = 192;
+            const showBars = stepIdx >= 1;
+            const showPoly = stepIdx >= 2;
+            const barsSvg = showBars
+              ? bars.map((b) => `
+                  <rect x="${b.x}" y="${base - b.h}" width="${b.w}" height="${b.h}" fill="rgba(0,86,210,0.16)" stroke="#0056d2" stroke-width="1.8" />
+                  <text x="${b.mid}" y="${base + 16}" text-anchor="middle" font-size="11" fill="currentColor">${b.lbl}</text>
+                  <text x="${b.mid}" y="${base - b.h - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0056d2">${b.f}</text>
+                `).join('')
+              : '';
+            const polyPts = `38,${base} ` + bars.map((b) => `${b.mid},${base - b.h}`).join(' ') + ` 422,${base}`;
+            const polySvg = showPoly
+              ? `
+                <polyline points="${polyPts}" fill="none" stroke="#ef4444" stroke-width="2.4" />
+                ${bars.map((b) => `<circle cx="${b.mid}" cy="${base - b.h}" r="4" fill="#ef4444" />`).join('')}
+              `
+              : '';
+            return `
+              <svg class="ms-graph-svg" viewBox="0 0 460 228" role="img">
+                <line x1="52" y1="22" x2="52" y2="${base}" stroke="currentColor" stroke-width="1.6" />
+                <line x1="52" y1="${base}" x2="432" y2="${base}" stroke="currentColor" stroke-width="1.6" />
+                <text x="16" y="34" font-size="11" font-weight="700" fill="currentColor">f</text>
+                <text x="415" y="${base + 18}" font-size="11" font-weight="700" fill="currentColor">Sınıf</text>
+                ${barsSvg}
+                ${polySvg}
+              </svg>
+            `;
+          }
+
+          if (kind === 'boxplot') {
+            // Scale: 0 -> x=50, 45 -> x=425  (scale = 375/45 = 8.333 px per unit)
+            const sx = (v) => (50 + (v / 45) * 375).toFixed(1);
+            const ticks = [0, 10, 13, 18, 23, 30, 38, 42];
+            const showBox = stepIdx >= 1;
+            const showWhiskers = stepIdx >= 2;
+            const showOutlier = stepIdx >= 3;
+            return `
+              <svg class="ms-graph-svg" viewBox="0 0 460 190" role="img">
+                <line x1="45" y1="145" x2="435" y2="145" stroke="currentColor" stroke-width="1.5" />
+                ${ticks.map((t) => `
+                  <line x1="${sx(t)}" y1="140" x2="${sx(t)}" y2="150" stroke="currentColor" stroke-width="1.2" />
+                  <text x="${sx(t)}" y="166" text-anchor="middle" font-size="10.5" fill="currentColor">${t}</text>
+                `).join('')}
+                ${showBox ? `
+                  <rect x="${sx(13)}" y="58" width="${(Number(sx(23)) - Number(sx(13))).toFixed(1)}" height="54" fill="rgba(0,86,210,0.16)" stroke="#0056d2" stroke-width="2" rx="3" />
+                  <line x1="${sx(18)}" y1="58" x2="${sx(18)}" y2="112" stroke="#ef4444" stroke-width="2.6" />
+                  <text x="${sx(13)}" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0056d2">Q1=13</text>
+                  <text x="${sx(18)}" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">Q2=18</text>
+                  <text x="${sx(23)}" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0056d2">Q3=23</text>
+                ` : ''}
+                ${showWhiskers ? `
+                  <line x1="${sx(10)}" y1="85" x2="${sx(13)}" y2="85" stroke="currentColor" stroke-width="2" />
+                  <line x1="${sx(10)}" y1="70" x2="${sx(10)}" y2="100" stroke="currentColor" stroke-width="2" />
+                  <line x1="${sx(23)}" y1="85" x2="${sx(24)}" y2="85" stroke="currentColor" stroke-width="2" />
+                  <line x1="${sx(24)}" y1="70" x2="${sx(24)}" y2="100" stroke="currentColor" stroke-width="2" />
+                  <line x1="${sx(38)}" y1="42" x2="${sx(38)}" y2="132" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 4" />
+                  <text x="${sx(38)}" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">Üst sınır = 38</text>
+                ` : ''}
+                ${showOutlier ? `
+                  <circle cx="${sx(42)}" cy="85" r="5.5" fill="#ef4444" />
+                  <text x="${sx(42)}" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">42 (Aykırı!)</text>
+                ` : ''}
+              </svg>
+            `;
+          }
+
+          // scatter plot: 3 mini panels showing r > 0, r < 0, r ≈ 0
+          const posPts = [[24,84],[42,72],[58,62],[76,46],[94,36],[112,24]];
+          const negPts = [[24,24],[42,38],[58,50],[76,60],[94,74],[112,86]];
+          const zeroPts = [[24,42],[38,76],[56,28],[74,80],[92,36],[108,64]];
+          const panel = (ox, title, pts, line, active) => `
+            <g transform="translate(${ox}, 16)" opacity="${active ? 1 : 0.25}">
+              <text x="68" y="8" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${title}</text>
+              <line x1="16" y1="20" x2="16" y2="96" stroke="currentColor" stroke-width="1.3" />
+              <line x1="16" y1="96" x2="124" y2="96" stroke="currentColor" stroke-width="1.3" />
+              ${line ? `<line x1="${line[0]}" y1="${line[1]}" x2="${line[2]}" y2="${line[3]}" stroke="#0056d2" stroke-width="1.8" stroke-dasharray="4 3" />` : ''}
+              ${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#0056d2" />`).join('')}
+            </g>
+          `;
+          return `
+            <svg class="ms-graph-svg" viewBox="0 0 460 132" role="img">
+              ${panel(10, 'Pozitif (r → +1)', posPts, [20, 88, 118, 20], stepIdx >= 0)}
+              ${panel(160, 'Negatif (r → −1)', negPts, [20, 22, 118, 88], stepIdx >= 1)}
+              ${panel(310, 'İlişki Yok (r ≈ 0)', zeroPts, null, stepIdx >= 2)}
+            </svg>
+          `;
+        };
+
+        const renderGraphStep = (st, idx) => {
+          let streamHtml = '';
+          for (let i = 0; i <= idx; i++) {
+            streamHtml += `
+              <div class="ms-step-row ${i === idx ? 'is-current' : 'is-past'}">
+                <div class="ms-step-num">${i + 1}</div>
+                <div class="ms-step-content"><div class="ms-step-text">${steps[i].text}</div></div>
+              </div>
+            `;
+          }
+          stage.innerHTML = `
+            <div class="ms-flow">
+              ${g.prompt ? `<div class="ms-question">${g.prompt}</div>` : ''}
+              <div class="ms-graph-box">${drawGraphSvg(g.kind, idx)}</div>
+              <div class="ms-stream">${streamHtml}</div>
+            </div>
+          `;
+        };
+
+        setupSim(steps.map((s) => ({ ...s, cap: '' })), renderGraphStep);
         break;
       }
 
