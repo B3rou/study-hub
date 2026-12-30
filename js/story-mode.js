@@ -2392,12 +2392,30 @@ window.StudyStory = (() => {
               : (isCorrect ? `Doğru — ${esc(item.answer)}` : `Yanlış — doğrusu ${esc(item.answer)}`);
             const nextBtnHtml = idx < items.length - 1
               ? `<button type="button" class="ms-text-btn ms-next-q">Sonraki →</button>`
-              : `<button type="button" class="ms-text-btn ms-next-scene">Sonraki Bölüme Geç →</button>`;
+              : `<button type="button" class="ms-text-btn ms-next-scene">Devam Et →</button>`;
+            const sheetReveal = (item.sheetBox && item.zoomImg)
+              ? `
+                <div class="ms-sheet-pair ms-sheet-inline">
+                  <div class="ms-sheet-col">
+                    <div class="ms-sub-lbl">Kullanılacak formül</div>
+                    <div class="ms-zoom-frame"><img src="${esc(item.zoomImg)}" alt="Formül" /></div>
+                  </div>
+                  <div class="ms-sheet-col ms-sheet-mini">
+                    <div class="ms-sub-lbl">Kağıttaki yeri · ${esc(item.sheetBox.label || '')}</div>
+                    <div class="ms-locator-frame">
+                      <img src="assets/mat105/sheet.png" alt="Formül Kağıdı" />
+                      <div class="fvp-highlight" style="left:${item.sheetBox.left}; top:${item.sheetBox.top}; width:${item.sheetBox.width}; height:${item.sheetBox.height};"></div>
+                    </div>
+                  </div>
+                </div>
+              `
+              : '';
             fbHtml = `
               <div class="ms-feedback ${fbCls}">
                 <div><strong>${fbHead}.</strong> ${item.hint || ''}</div>
                 ${nextBtnHtml}
               </div>
+              ${sheetReveal}
             `;
           }
 

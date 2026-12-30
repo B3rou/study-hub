@@ -51,8 +51,8 @@ window.MAT105_STORY = (() => {
               roadmap: [
                 '<strong>1. Vize & Sözel Ezberler (Şu an buradayız):</strong> Sınavdaki Eşleştirme ve Doğru/Yanlış bloğu için 6 kesikli dağılım, 3 sürekli dağılım, 4 örnekleme türü, ayrık/bağımsız, çarpıklık ve Tip I–II hata tuzakları.',
                 '<strong>2. Çizilecek Grafikler:</strong> Histogram/Poligon, Box-Plot (hesap + çizim), Serpilme Diyagramı ve Red Bölgesi Çan Eğrisi.',
-                '<strong>3. Formül 1/8 → 8/8 (40 Soru):</strong> Her formülde önce kâğıttaki yerini görüp 1 örnek izleyecek, ardından 4 soruyu asistan eşliğinde sen dolduracaksın.',
-                '<strong>4. Final Provası:</strong> Tüm kalıpları tek seferde karışık çözeceksin.'
+                '<strong>3. Formül 1/8 → 8/8 (40 Soru + Karma Kontroller):</strong> Her formülde 1 örnek + 4 asistanlı soru çözecek, her yeni formülün sonunda <strong>o ana kadar öğrendiğin tüm formüllerden karma test</strong> ile hangisini seçeceğini pekiştireceksin.',
+                '<strong>4. Hesap Makinesi Parselleme & Final Provası:</strong> En sonda gerçek hesap makineni alıp zor formülleri parça parça tuşlayarak test edecek, ardından Final Provasına geçeceksin.'
               ],
               points: [
                 '<strong>Vize için bu kadarı yeterli mi?</strong> Evet — finalde vizeden doğrudan uzun olasılık hesabı yerine sözel eşleştirme/D-Y ve temel kavramlar (ayrık ≠ bağımsız, dağılım tanımları, çarpıklık, $n$ etkisi) çıkar. Vizeden gereken tek sayısal beceri olan <strong>ham ortalama/varyans ($s^2$)</strong> hesabını da ileride formül sorularının içinde bizzat çözeceksin.'
@@ -260,7 +260,8 @@ window.MAT105_STORY = (() => {
               points: [
                 '<strong>1. Formülü Tanı:</strong> Adını, ne zaman kullanılacağını ve kâğıttaki tam yerini göreceğiz.',
                 '<strong>2. Örnek Soru (Soru 1/5):</strong> Soruda hangi kelimeleri ve verileri görünce bu formüle gideceğini sarıyla işaretleyerek adım adım çözeceğiz.',
-                '<strong>3. Sen Çöz (Soru 2/5 – 5/5):</strong> Sonraki 4 soruda verileri ve hesabı sen gireceksin; tuzaklara düşersen sistem anında uyaracak.'
+                '<strong>3. Sen Çöz (Soru 2/5 – 5/5):</strong> Sonraki 4 soruda verileri ve hesabı sen gireceksin; tuzaklara düşersen sistem anında uyaracak.',
+                '<strong>4. Kümülatif Karma Kontrol:</strong> Formül 2/8\'den itibaren her bloğun sonunda o ana kadar gördüğün tüm formüllerden <strong>karışık sorular</strong> gelecek — izole değil, gerçek sınav gibi hangi formüle gideceğini seçeceksin!'
               ],
               cta: 'Formül 1/8 ile Başlayalım →'
             }
@@ -637,6 +638,21 @@ window.MAT105_STORY = (() => {
               ],
               verdict: '|Z_H| = 2.00 > 1.96 → H₀ RED! Destek oranı %50\'den anlamlı biçimde farklıdır.'
             }
+          },
+          {
+            tag: 'Karma (1–2/8)',
+            title: 'Karma Kontrol: 1/8 ve 2/8 Arasından Hangisi?',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['1/8 · Standart Hata / Sp²', '2/8 · Tek Örneklem Z / t / Oran'],
+              items: [
+                { prompt: 'n₁ = 10, s₁² = 18 ve n₂ = 12, s₂² = 14 için birleştirilmiş varyans Sp² kaçtır?', answer: '1/8 · Standart Hata / Sp²', hint: 'Sadece Sp² isteniyor → Formül 1/8.', sheetBox: BOX.f1, zoomImg: IMG.f1 },
+                { prompt: 'n = 16 örneklemin ortalaması x̄ = 42, s = 6. Ortalamanın 40\'tan büyük olduğunu α = 0.05 ile test ediniz.', answer: '2/8 · Tek Örneklem Z / t / Oran', hint: 'Tek grup + hipotez testi (σ bilinmiyor) → Formül 2/8 (t_H).', sheetBox: BOX.f2, zoomImg: IMG.f2 },
+                { prompt: 'Kitle σ = 20, n = 25 için örneklem ortalamasının standart hatasını bulunuz.', answer: '1/8 · Standart Hata / Sp²', hint: 'Sadece standart hata σ/√n soruluyor → Formül 1/8.', sheetBox: BOX.f1, zoomImg: IMG.f1 },
+                { prompt: '100 seçmenden 58\'i evet dedi. Destek oranının %50\'den farklı olup olmadığını test ediniz.', answer: '2/8 · Tek Örneklem Z / t / Oran', hint: 'Tek örneklem oran testi (paydada P₀) → Formül 2/8.', sheetBox: BOX.f2, zoomImg: IMG.f2 }
+              ]
+            }
           }
         ]
       },
@@ -820,6 +836,21 @@ window.MAT105_STORY = (() => {
               ],
               verdict: 't_H = 3.00 > 2.353 → H₀ RED! İlaç anlamlı bir pozitif değişim sağlamıştır.'
             }
+          },
+          {
+            tag: 'Karma (1–3/8)',
+            title: 'Karma Kontrol: 1/8 – 3/8 Arasından Hangisi?',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['1/8 · Standart Hata / Sp²', '2/8 · Tek Örneklem', '3/8 · İki Örneklem (Z / t / D̄)'],
+              items: [
+                { prompt: 'Aynı 12 hastanın diyet öncesi ve sonrası kilo farkları ölçüldü. Diyetin kilo verdirdiğini test ediniz.', answer: '3/8 · İki Örneklem (Z / t / D̄)', hint: '"Aynı kişiler öncesi/sonrası" → Bağımlı D̄ testi (Formül 3/8).', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: 'Kitle σ = 8 bilinirken n = 64 ürünün ortalama ağırlığı 502 g. Ortalamanın 500 g\'den farklı olduğunu test ediniz.', answer: '2/8 · Tek Örneklem', hint: 'Tek grup + kitle σ biliniyor → Tek Örneklem Z_H (Formül 2/8).', sheetBox: BOX.f2, zoomImg: IMG.f2 },
+                { prompt: 'İki farklı fabrikadan alınan n₁=40 ve n₂=50 ürünün ortalama ömürleri arasında fark var mıdır? (σ₁, σ₂ biliniyor)', answer: '3/8 · İki Örneklem (Z / t / D̄)', hint: 'İki bağımsız grup ortalaması karşılaştırması → Formül 3/8.', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: 's² = 49 ve n = 7 iken örneklem ortalamasının standart hatasını (S_x̄) bulunuz.', answer: '1/8 · Standart Hata / Sp²', hint: 'Sadece S/√n = 7/√7 isteniyor → Formül 1/8.', sheetBox: BOX.f1, zoomImg: IMG.f1 }
+              ]
+            }
           }
         ]
       },
@@ -1001,6 +1032,21 @@ window.MAT105_STORY = (() => {
                 }
               ],
               verdict: '|Z_H| = 2.50 > 1.96 → H₀ RED! İki şubenin memnuniyet oranları anlamlı düzeyde farklıdır.'
+            }
+          },
+          {
+            tag: 'Karma (1–4/8)',
+            title: 'Karma Kontrol: Tüm Hipotez Testleri (1/8 – 4/8)',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['1/8 · Standart Hata / Sp²', '2/8 · Tek Örneklem', '3/8 · İki Örneklem Ort.', '4/8 · İki Oran (p̂)'],
+              items: [
+                { prompt: 'A şehrinde 120 kişiden 72\'si, B şehrinde 80 kişiden 36\'sı destekliyor. Oranlar farklı mı?', answer: '4/8 · İki Oran (p̂)', hint: 'İki ayrı grupta başarı oranı/yüzdesi karşılaştırması → Formül 4/8 (önce p̂ bul!).', sheetBox: BOX.f4, zoomImg: IMG.f4 },
+                { prompt: 'İki bağımsız sınıfta n₁=10, x̄₁=75, s₁²=16 ve n₂=12, x̄₂=70, s₂²=14. Sınıf ortalamaları farklı mı?', answer: '3/8 · İki Örneklem Ort.', hint: 'İki bağımsız küçük grup ortalaması → Formül 1/8\'den Sp² + Formül 3/8\'den t_H!', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: 'Bir şirkette çalışanların %40\'ının uzaktan çalıştığı iddia ediliyor; 200 kişiden 96\'sı uzaktan çalışıyor. Test ediniz.', answer: '2/8 · Tek Örneklem', hint: 'TEK grup + oran/yüzde → Formül 2/8 (Tek oran Z_H, paydada P₀!).', sheetBox: BOX.f2, zoomImg: IMG.f2 },
+                { prompt: 'İki bağımsız grubun varyanslarını tek havuzda birleştiren Sp² değeri nedir?', answer: '1/8 · Standart Hata / Sp²', hint: 'Birleştirilmiş varyans Sp² → Formül 1/8.', sheetBox: BOX.f1, zoomImg: IMG.f1 }
+              ]
             }
           }
         ]
@@ -1187,6 +1233,21 @@ window.MAT105_STORY = (() => {
               ],
               verdict: 't_r = 2.25 < 2.262 → H₀ REDDEDİLEMEZ. Korelasyon %95 güvenle istatistiksel olarak anlamlı değildir.'
             }
+          },
+          {
+            tag: 'Karma (1–5/8)',
+            title: 'Karma Kontrol: 1/8 – 5/8 Arasından Seç',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['2/8 · Tek Örneklem', '3/8 · İki Örneklem Ort.', '4/8 · İki Oran', '5/8 · Sxx/Sxy & Korelasyon'],
+              items: [
+                { prompt: 'n = 10 için ∑X, ∑Y, ∑X², ∑Y², ∑XY verilmiş; X ile Y arasındaki doğrusal ilişkinin yönü ve gücü ile anlamlılığını test ediniz.', answer: '5/8 · Sxx/Sxy & Korelasyon', hint: '5 toplam + ilişki gücü/anlamlılığı → Formül 5/8 (Sxx, Syy, Sxy, r, t_r).', sheetBox: BOX.f5, zoomImg: IMG.f5 },
+                { prompt: 'İki makinede 150 parçadan 18\'i ve 150 parçadan 9\'u kusurlu. Kusur oranları farklı mı?', answer: '4/8 · İki Oran', hint: 'İki grupta kusur oranı → Formül 4/8.', sheetBox: BOX.f4, zoomImg: IMG.f4 },
+                { prompt: 'Aynı 8 sporcunun antrenman öncesi ve sonrası koşu süreleri verilmiş. Süre kısaldı mı?', answer: '3/8 · İki Örneklem Ort.', hint: 'Aynı kişilerin öncesi/sonrası → Bağımlı D̄ testi (Formül 3/8).', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: '5 ölçüm {12, 14, 15, 17, 17} verilmiş. Kitle ortalaması 13\'ten büyük müdür?', answer: '2/8 · Tek Örneklem', hint: 'Tek grup ham veri → x̄, s hesapla + Tek örneklem t_H (Formül 2/8).', sheetBox: BOX.f2, zoomImg: IMG.f2 }
+              ]
+            }
           }
         ]
       },
@@ -1367,6 +1428,21 @@ window.MAT105_STORY = (() => {
               ],
               verdict: 'Ŷ = 2.8 + 1.4X ve Ŷ(5) = 9.8.'
             }
+          },
+          {
+            tag: 'Karma (1–6/8)',
+            title: 'Karma Kontrol: 1/8 – 6/8 Arasından Seç',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['3/8 · İki Örneklem', '4/8 · İki Oran', '5/8 · Korelasyon (r, t_r)', '6/8 · Regresyon (B, A, Ŷ)'],
+              items: [
+                { prompt: 'Reklam harcaması (X) ile satış (Y) için en küçük kareler doğrusunu kurup X = 12 için satış tahmini yapınız.', answer: '6/8 · Regresyon (B, A, Ŷ)', hint: 'Doğru kurma ve X için tahmin → Formül 6/8 (B = Sxy/Sxx, A = ȳ − Bx̄).', sheetBox: BOX.f6, zoomImg: IMG.f6 },
+                { prompt: 'X ile Y arasındaki korelasyon katsayısı r = 0.72 (n = 12). İlişki istatistiksel olarak anlamlı mı?', answer: '5/8 · Korelasyon (r, t_r)', hint: 'Korelasyon anlamlılık testi t_r → Formül 5/8.', sheetBox: BOX.f5, zoomImg: IMG.f5 },
+                { prompt: 'Grup A (n=30, x̄=82, σ=6) ile Grup B (n=35, x̄=78, σ=7) ortalamaları arasında fark var mı?', answer: '3/8 · İki Örneklem', hint: 'İki bağımsız grup ortalaması + σ biliniyor → Formül 3/8 (Z_H).', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: 'İki ilaçta iyileşme yüzdeleri %65 (n=100) ve %50 (n=100). İyileşme oranları farklı mı?', answer: '4/8 · İki Oran', hint: 'İki grup yüzdesi → Formül 4/8 (İki Oran Z_H).', sheetBox: BOX.f4, zoomImg: IMG.f4 }
+              ]
+            }
           }
         ]
       },
@@ -1535,6 +1611,21 @@ window.MAT105_STORY = (() => {
                 }
               ],
               verdict: 'SSE = 48, SST = 108, F = 15.0 > 4.75 → H₀ RED! Model anlamlıdır.'
+            }
+          },
+          {
+            tag: 'Karma (1–7/8)',
+            title: 'Karma Kontrol: 1/8 – 7/8 Arasından Seç',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['2/8 · Tek Örneklem', '5/8 · Korelasyon', '6/8 · Regresyon (B, A)', '7/8 · ANOVA & F Testi'],
+              items: [
+                { prompt: 'n = 10, SST = 120, SSR = 90 verilmiş. Regresyon modelinin bir bütün olarak anlamlılığını test ediniz.', answer: '7/8 · ANOVA & F Testi', hint: '"Modelin bütün olarak anlamlılığı / SST, SSR" → Formül 7/8 (ANOVA & F tablosu).', sheetBox: BOX.f7, zoomImg: IMG.f7 },
+                { prompt: 'Sxx = 15, Sxy = 45, x̄ = 4, ȳ = 20 ise X bir birim arttığında Y ortalama kaç birim artar?', answer: '6/8 · Regresyon (B, A)', hint: 'X bir birim artınca Y değişimi = eğim B = Sxy/Sxx → Formül 6/8.', sheetBox: BOX.f6, zoomImg: IMG.f6 },
+                { prompt: 'Y\'deki toplam değişimin yüzde kaçının X tarafından açıklandığını (R²) bulunuz.', answer: '5/8 · Korelasyon', hint: 'Belirlilik katsayısı R² = r² (veya SSR/SST) → Formül 5/8.', sheetBox: BOX.f5, zoomImg: IMG.f5 },
+                { prompt: 'n = 16, x̄ = 5.4, s² = 0.36. Kitle ortalaması 5.0\'ten büyük mü?', answer: '2/8 · Tek Örneklem', hint: 'Tek örneklem + s² verilmiş → s = 0.6 alıp Formül 2/8 (t_H).', sheetBox: BOX.f2, zoomImg: IMG.f2 }
+              ]
             }
           }
         ]
@@ -1724,6 +1815,172 @@ window.MAT105_STORY = (() => {
                 }
               ],
               verdict: '|t| = 4.00 > 2.776 ve %95 GA = [−6.78, −1.22] (0 dışarıda) → H₀ RED! Negatif eğim anlamlıdır.'
+            }
+          },
+          {
+            tag: 'Büyük Karma (1–8/8)',
+            title: 'Büyük Karma Kontrol: Tüm 8 Formülden Hangisi?',
+            visual: 'mat-match',
+            matchQuiz: {
+              mode: 'match',
+              options: ['1/8 · SE / Sp²', '2/8 · Tek Örneklem', '3/8 · İki Örneklem', '4/8 · İki Oran', '5/8 · Korelasyon', '6/8 · Regresyon B/A', '7/8 · ANOVA (F)', '8/8 · Eğim t & GA'],
+              items: [
+                { prompt: 'Regresyon eğimi β₁ için %95 güven aralığını hesaplayıp 0 içerip içermediğini yorumlayınız.', answer: '8/8 · Eğim t & GA', hint: 'Eğim güven aralığı B ± t·s_β1 → Formül 8/8 (kâğıdın en altı!).', sheetBox: BOX.f8, zoomImg: IMG.f8 },
+                { prompt: 'Eksik ANOVA tablosunda MSE = 5, SSR = 75, n = 12. F değerini bulup modeli sınayınız.', answer: '7/8 · ANOVA (F)', hint: 'ANOVA tablosu & F = MSR/MSE → Formül 7/8.', sheetBox: BOX.f7, zoomImg: IMG.f7 },
+                { prompt: 'A grubunda 80 kişiden 48\'i, B grubunda 120 kişiden 54\'ü evet dedi. Oranlar farklı mı?', answer: '4/8 · İki Oran', hint: 'İki grup başarı oranı → Formül 4/8 (p̂ + Z_H).', sheetBox: BOX.f4, zoomImg: IMG.f4 },
+                { prompt: 'Aynı 10 öğrencinin vize ve final not farkları (D̄ = 6, s_D = 4). Notlar yükselmiş midir?', answer: '3/8 · İki Örneklem', hint: 'Aynı kişilerin farkı → Bağımlı D̄ testi (Formül 3/8).', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: '∑X, ∑Y, ∑X², ∑Y², ∑XY verilmiş; X = 8 için Y tahmini kaç olur?', answer: '6/8 · Regresyon B/A', hint: 'Tahmin Ŷ = A + BX → Formül 5/8\'den Sxx, Sxy + Formül 6/8\'den B, A!', sheetBox: BOX.f6, zoomImg: IMG.f6 }
+              ]
+            }
+          }
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 11 — HESAP MAKİNESİ PARSELLEME PRATİĞİ (ELİNE MAKİNEYİ AL!)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-4-2',
+        shortTitle: 'Hesap Makinesi',
+        moduleLabel: 'Hesap Makinesi Testi',
+        scenes: [
+          {
+            tag: 'Plan',
+            title: 'Son Adım: Hesap Makineni Al ve Parselleyerek Test Et!',
+            visual: 'mat-intro',
+            intro: {
+              lead: 'Sınavda tüm ağır işlemleri <strong>elindeki bilimsel hesap makinesi</strong> yapacak — ama parantez veya karekök sırası karışırsa doğru formülden yanlış sonuç çıkar! Şimdi makineni eline al, <strong>4 uzun sınav formülünü parça parça (parselleyerek)</strong> tuşlayıp sonucu tuttur.',
+              roadmap: [
+                '<strong>Parsel 1:</strong> İki örneklem kareköklü payda $\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}$ — karekök içinde parantez testi.',
+                '<strong>Parsel 2:</strong> İki oran standart hatası $\\sqrt{\\hat{p}(1-\\hat{p})(1/n_1 + 1/n_2)}$ — küçük ondalık yuvarlama testi.',
+                '<strong>Parsel 3:</strong> $S_{xx}, S_{yy}, S_{xy} \\to r \\to t_r$ zincirini makinede hatasız çıkarma.',
+                '<strong>Parsel 4:</strong> ANOVA $F$ ile Eğim $t_{\\hat{\\beta}_1}$ hesabında <strong>$t^2 = F$</strong> makine sağlaması.'
+              ],
+              points: [
+                '<strong>Altın Kural:</strong> Ara adımlarda en az <strong>4 ondalık</strong> (ör. <code>0.0718</code>) tut; asla <code>0.07</code> diye erken yuvarlama!'
+              ],
+              cta: '1. Hesap Makinesi Parseline Başla →'
+            }
+          },
+          {
+            tag: 'Parsel 1/4 · Çift Kök',
+            title: 'Hesap Makinesi Testi 1: Kareköklü Çift Payda (Z_H)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f3,
+              zoomImg: IMG.f3,
+              question: 'Makineni al ve şu ifadeyi parça parça tuşla: $$Z_H = \\dfrac{85 - 79}{\\sqrt{\\dfrac{64}{40} + \\dfrac{45}{50}}}$$',
+              tasks: [
+                {
+                  prompt: '1. Parsel: Önce <strong>payı</strong> ve <strong>karekökün içini</strong> ayrı bul (<code>64 ÷ 40 + 45 ÷ 50 =</code>):',
+                  fields: [
+                    { label: 'Pay', answer: 6, tol: 0.01, wrongHint: '85 − 79 = 6.' },
+                    { label: 'Kök içi', answer: 2.5, tol: 0.02, wrongHint: '64/40 = 1.6, 45/50 = 0.9 → 1.6 + 0.9 = 2.5.' }
+                  ],
+                  okMsg: 'Doğru! Kök içi = 2.5.'
+                },
+                {
+                  prompt: '2. Parsel: Şimdi <code>√(2.5)</code> değerini al, sonra <code>6 ÷ SE</code> tuşla:',
+                  fields: [
+                    { label: 'SE = √2.5', answer: 1.5811, tol: 0.02, wrongHint: 'Makinede √(2.5) = 1.5811.' },
+                    { label: 'Z_H', answer: 3.79, tol: 0.04, traps: [{ val: 2.4, msg: 'Karekök almadan bölmüşsün (6/2.5 = 2.4)! Paydada √2.5 = 1.5811 var!' }], wrongHint: '6 / 1.5811 = 3.7947.' }
+                  ],
+                  okMsg: 'Tam isabet! Karekök + parantez kusursuz.',
+                  work: '64/40 + 45/50 = 2.5  →  √2.5 = 1.5811  →  6 / 1.5811 = 3.7947'
+                }
+              ],
+              verdict: 'Parsel 1 geçti: Z_H = 3.79 (Kök içini önce hesaplayıp sonra √ almak hata riskini sıfırlar!).'
+            }
+          },
+          {
+            tag: 'Parsel 2/4 · İki Oran',
+            title: 'Hesap Makinesi Testi 2: İki Oran Küçük Ondalık Payda',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f4,
+              zoomImg: IMG.f4,
+              question: 'Makineni al ve parselleyerek hesapla: $$Z_H = \\dfrac{0.65 - 0.45}{\\sqrt{0.55 \\times 0.45 \\times \\left(\\dfrac{1}{80} + \\dfrac{1}{120}\\right)}}$$',
+              tasks: [
+                {
+                  prompt: '1. Parsel: <code>0.55 × 0.45</code> ve <code>1 ÷ 80 + 1 ÷ 120</code> (en az 4 ondalık tut!):',
+                  fields: [
+                    { label: '0.55×0.45', answer: 0.2475, tol: 0.002, wrongHint: '0.55 × 0.45 = 0.2475.' },
+                    { label: '1/80 + 1/120', answer: 0.0208, tol: 0.001, wrongHint: '0.0125 + 0.00833 = 0.02083.' }
+                  ],
+                  okMsg: 'Süper! İki parçayı çarpıp karekök alacağız.'
+                },
+                {
+                  prompt: '2. Parsel: <code>√(0.2475 × 0.020833)</code> → sonra <code>0.20 ÷ SE</code>:',
+                  fields: [
+                    { label: 'SE', answer: 0.0718, tol: 0.003, wrongHint: '√(0.005156) = 0.0718.' },
+                    { label: 'Z_H', answer: 2.79, tol: 0.05, wrongHint: '0.20 / 0.0718 = 2.785.' }
+                  ],
+                  okMsg: 'Harika — küçük ondalıkları hiç kaçırmadın!',
+                  work: '0.2475 × 0.020833 = 0.005156  →  SE = √0.005156 = 0.0718  →  Z_H = 0.20 / 0.0718 = 2.79'
+                }
+              ],
+              verdict: 'Parsel 2 geçti: SE = 0.0718, Z_H = 2.79.'
+            }
+          },
+          {
+            tag: 'Parsel 3/4 · r & t_r',
+            title: 'Hesap Makinesi Testi 3: Sxx, Syy, Sxy → r → t_r Zinciri',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f5,
+              zoomImg: IMG.f5,
+              question: 'Veriler: $n = 8, \\sum X = 32, \\sum Y = 48, \\sum X^2 = 160, \\sum Y^2 = 340, \\sum XY = 224$. Makinenle parselleyip $r$ ve $t_r$ değerlerini çıkar:',
+              tasks: [
+                {
+                  prompt: '1. Parsel: $S_{xx}, S_{yy}, S_{xy}$ (makinede ör. <code>160 − 32² ÷ 8 =</code>):',
+                  fields: [
+                    { label: 'Sxx', answer: 32, tol: 0.05, wrongHint: '160 − 1024/8 = 160 − 128 = 32.' },
+                    { label: 'Syy', answer: 52, tol: 0.05, wrongHint: '340 − 2304/8 = 340 − 288 = 52.' },
+                    { label: 'Sxy', answer: 32, tol: 0.05, wrongHint: '224 − (32×48)/8 = 224 − 192 = 32.' }
+                  ],
+                  okMsg: 'Üçü de net: 32, 52, 32!'
+                },
+                {
+                  prompt: '2. Parsel: $r = 32 / \\sqrt{32 \\times 52}$ ve $t_r = r \\sqrt{(8-2)/(1-r^2)}$ tuşla:',
+                  fields: [
+                    { label: 'r', answer: 0.7845, tol: 0.015, wrongHint: '32 / √1664 = 32 / 40.792 = 0.7845.' },
+                    { label: 't_r', answer: 3.10, tol: 0.06, wrongHint: '0.7845 × √(6 / (1 − 0.7845²)) = 0.7845 × √(6 / 0.3846) = 3.098.' }
+                  ],
+                  okMsg: 'Kusursuz! t_r hesabındaki iç içe parantezi makinede eksiksiz çözdün.',
+                  work: 'r = 32/√1664 = 0.7845  |  R² = 0.6154  |  t_r = 0.7845 × √(6/0.3846) = 3.10'
+                }
+              ],
+              verdict: 'Parsel 3 geçti: r = 0.7845, t_r = 3.10.'
+            }
+          },
+          {
+            tag: 'Parsel 4/4 · t² = F',
+            title: 'Hesap Makinesi Testi 4: ANOVA F ve Eğim t Sağlaması (t² = F)',
+            visual: 'mat-practice',
+            practice: {
+              sheetBox: BOX.f8,
+              zoomImg: IMG.f8,
+              question: 'Veriler: $n = 10$ ($sd = 8$), $S_{xx} = 25, S_{yy} = 200, S_{xy} = 50$. Makinenle önce ANOVA\'dan $F$, sonra katsayı testinden $t_{\\hat{\\beta}_1}$ bulup <strong>$t^2 = F$</strong> sağlamasını gör!',
+              tasks: [
+                {
+                  prompt: '1. Parsel (ANOVA): $B = 50/25$, $SSR = B \\cdot 50$, $MSE = (200 - SSR)/8$, $F = SSR/MSE$:',
+                  fields: [
+                    { label: 'MSE', answer: 12.5, tol: 0.05, wrongHint: 'B = 2, SSR = 100, SSE = 100 → MSE = 100 / 8 = 12.5.' },
+                    { label: 'F', answer: 8, tol: 0.05, wrongHint: 'F = 100 / 12.5 = 8.00.' }
+                  ],
+                  okMsg: 'Doğru! F = 8.00.'
+                },
+                {
+                  prompt: '2. Parsel (Eğim t): $s = \\sqrt{12.5}$, $s_{\\hat{\\beta}_1} = s / \\sqrt{25}$, $t_{\\hat{\\beta}_1} = 2 / s_{\\hat{\\beta}_1}$:',
+                  fields: [
+                    { label: 's_β1', answer: 0.7071, tol: 0.015, wrongHint: 's = √12.5 = 3.5355 → s_β1 = 3.5355 / 5 = 0.7071.' },
+                    { label: 't_β1', answer: 2.8284, tol: 0.04, wrongHint: '2 / 0.7071 = 2.8284. Şimdi karesini al: 2.8284² = 8.00 == F!' }
+                  ],
+                  okMsg: '2.8284² = 8.00 == F! Makinen de elin de sınava 100% hazır — artık Final Provasına geçebilirsin!',
+                  work: 's = √12.5 = 3.5355  |  s_β1 = 0.7071  |  t_β1 = 2.8284  →  2.8284² = 8.00 == F ✓'
+                }
+              ],
+              verdict: 'Tüm hesap makinesi parselleri tamam! Şimdi "Son Adımı Tamamla & Final Provasına Geç →" butonuna bas.'
             }
           }
         ]
