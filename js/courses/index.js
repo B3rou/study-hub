@@ -51,7 +51,8 @@ window.STUDYHUB_EXAMS = {
  * Built-in Animated Story Mode Registry (courseId -> story object)
  */
 window.STUDYHUB_STORIES = {
-  bil211: window.BIL211_STORY
+  bil211: window.BIL211_STORY,
+  mat105: window.MAT105_STORY
 };
 
 /**

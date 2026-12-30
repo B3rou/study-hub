@@ -58,6 +58,28 @@ window.StudyStory = (() => {
     return Boolean(getStoryForCourse(courseId));
   }
 
+  function getLaunchLabel(courseId) {
+    const story = getStoryForCourse(courseId);
+    return (story && story.launchLabel) ? story.launchLabel : 'Animasyonlu Anlatım';
+  }
+
+  function renderMath(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (_) {
+      // Ignore KaTeX edge errors
+    }
+  }
+
   function init(appHooks) {
     hooks = appHooks;
     const overlay = $('storyModeView');
@@ -147,6 +169,9 @@ window.StudyStory = (() => {
     $('lessonWrap')?.classList.add('hidden');
     $('homeMenuView')?.classList.add('hidden');
     $('storyModeView')?.classList.remove('hidden');
+
+    const modeBadge = document.querySelector('#storyModeView .story-mode-badge');
+    if (modeBadge) modeBadge.textContent = story.badge || 'Animasyonlu Anlatım';
 
     updateSpeedBtn();
     renderChapterRail();
@@ -397,9 +422,10 @@ window.StudyStory = (() => {
 
     const leadEl = $('storyLeadText');
     if (leadEl) leadEl.textContent = scene.lead || '';
+    renderMath($('storyTextBox'));
 
     // Initialize interactive step-by-step simulation at Step 1 (index 0)
-    runVisual(scene.visual);
+    runVisual(scene.visual, scene);
 
     // Optional collapsible algorithm & pseudocode block below bullets
     renderScenePseudocode(scene.pseudocode);
@@ -540,7 +566,7 @@ window.StudyStory = (() => {
     } else {
       close();
       if (hooks && hooks.selectLesson) {
-        hooks.selectLesson('bil211-6-1');
+        hooks.selectLesson(activeStory.finalExamLessonId || 'bil211-6-1');
       }
     }
   }
@@ -584,6 +610,9 @@ window.StudyStory = (() => {
     const cap = $('storyVisualCaption');
     if (cap) cap.innerHTML = step.cap || '';
 
+    renderMath(stage);
+    renderMath(cap);
+
     const badge = $('storySimStepBadge');
     if (badge) badge.textContent = `${clamped + 1} / ${total}`;
 
@@ -624,9 +653,9 @@ window.StudyStory = (() => {
   }
 
   /* =========================================================================
-   *  DECLARATIVE STEP-BY-STEP SIMULATIONS FOR ALL 30 BIL211 SCENES
+   *  DECLARATIVE STEP-BY-STEP SIMULATIONS (BIL211 + MAT105 DRILLS)
    * ========================================================================= */
-  function runVisual(key) {
+  function runVisual(key, scene) {
     stopSimAuto();
     const stage = $('storyVisualStage');
     if (!stage) return;
@@ -2322,6 +2351,183 @@ window.StudyStory = (() => {
         break;
       }
 
+      /* ---------------- 31. MAT105 INTERACTIVE MATCHING / TRUE-FALSE ---------------- */
+      case 'mat-match': {
+        const mq = (scene && scene.matchQuiz) || { mode: 'match', options: [], items: [] };
+        const items = mq.items || [];
+        const options = mq.options || [];
+        const picked = {};
+        const revealed = {};
+
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const countCorrect = () => items.reduce((acc, it, i) => acc + (picked[i] === it.answer ? 1 : 0), 0);
+        const countAnswered = () => Object.keys(picked).length;
+
+        const renderMatchStep = (item, idx) => {
+          const userPick = picked[idx];
+          const isRev = Boolean(revealed[idx]);
+          const isAnswered = userPick !== undefined || isRev;
+          const isCorrect = userPick === item.answer;
+
+          const optsHtml = options
+            .map((opt) => {
+              let cls = 'mm-opt-btn';
+              if (isAnswered) {
+                if (opt === item.answer) cls += ' correct';
+                else if (opt === userPick) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" data-opt="${esc(opt)}">${esc(opt)}</button>`;
+            })
+            .join('');
+
+          let fbHtml = '';
+          if (isAnswered) {
+            const fbCls = userPick === undefined ? 'info' : (isCorrect ? 'correct' : 'wrong');
+            const fbTitle = userPick === undefined
+              ? `Doğru Cevap: ${esc(item.answer)}`
+              : (isCorrect ? `✓ Doğru! (${esc(item.answer)})` : `✗ Doğrusu: ${esc(item.answer)}`);
+            const nextBtnHtml = idx < items.length - 1
+              ? `<button type="button" class="wb-tool story-sim-next mm-next-btn">Sonraki Soru ▶</button>`
+              : '';
+            fbHtml = `
+              <div class="mm-feedback ${fbCls}">
+                <div class="mm-fb-main">
+                  <strong>${fbTitle}</strong>
+                  <span>${item.hint || ''}</span>
+                </div>
+                ${nextBtnHtml}
+              </div>
+            `;
+          }
+
+          stage.innerHTML = `
+            <div class="mm-wrap">
+              <div class="mm-head">
+                <span class="mm-q-badge">Alıştırma ${idx + 1} / ${items.length}</span>
+                <div class="mm-head-right">
+                  <span class="mm-score">Doğru: <strong>${countCorrect()} / ${countAnswered()}</strong></span>
+                  ${!isAnswered ? '<button type="button" class="wb-tool mm-reveal-btn">Cevabı Göster</button>' : ''}
+                </div>
+              </div>
+              <div class="mm-prompt">${item.prompt}</div>
+              <div class="mm-options ${mq.mode === 'tf' ? 'mm-tf' : ''}">${optsHtml}</div>
+              ${fbHtml}
+            </div>
+          `;
+
+          stage.querySelectorAll('.mm-opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (picked[idx] !== undefined) return;
+              picked[idx] = btn.getAttribute('data-opt');
+              renderMatchStep(item, idx);
+              renderMath(stage);
+            });
+          });
+          stage.querySelector('.mm-reveal-btn')?.addEventListener('click', () => {
+            revealed[idx] = true;
+            renderMatchStep(item, idx);
+            renderMath(stage);
+          });
+          stage.querySelector('.mm-next-btn')?.addEventListener('click', () => {
+            stopSimAuto();
+            goSimStep(idx + 1);
+          });
+        };
+
+        setupSim(
+          items.map((it, i) => ({
+            ...it,
+            cap: `Soru ${i + 1} / ${items.length}: Yukarıdan cevabına tıkla — anında doğru/yanlış ve hafıza kancası gelsin.`
+          })),
+          renderMatchStep
+        );
+        break;
+      }
+
+      /* ---------------- 32. MAT105 STEP-BY-STEP FORMULA & EXAM DRILL ---------------- */
+      case 'mat-drill': {
+        const drill = (scene && scene.drill) || { question: '', steps: [] };
+        const steps = drill.steps || [];
+        const hasSheet = Boolean(drill.sheetBox && drill.zoomImg);
+        let manualSheetOverride = null; // null = follow step.showSheet, true/false = user toggled
+
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        const renderDrillStep = (step, idx) => {
+          const showSheetNow = hasSheet && (manualSheetOverride !== null ? manualSheetOverride : Boolean(step.showSheet));
+          const sb = drill.sheetBox || {};
+
+          const sheetHtml = showSheetNow
+            ? `
+              <div class="md-sheet-row">
+                <div class="md-mini-locator">
+                  <div class="md-sheet-lbl">Kağıttaki Yeri · ${esc(sb.label || 'Formül Kağıdı')}</div>
+                  <div class="fvp-sheet-wrap md-sheet-img-wrap">
+                    <img src="assets/mat105/sheet.png" alt="MAT105 Formül Kağıdı" loading="lazy" />
+                    <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
+                  </div>
+                </div>
+                <div class="md-zoom-wrap">
+                  <div class="md-sheet-lbl">Yakınlaştırılmış Formül (Zoom-In)</div>
+                  <div class="md-zoom-img-box">
+                    <img src="${esc(drill.zoomImg)}" alt="${esc(sb.label || 'Formül')}" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            `
+            : '';
+
+          const toggleBtnHtml = hasSheet
+            ? `<button type="button" class="wb-tool md-sheet-toggle">${showSheetNow ? 'Formül Kağıdını Gizle' : '📄 Kağıttaki Yerini Göster'}</button>`
+            : '';
+
+          const calcHtml = step.calc
+            ? `<pre class="pseudo-code md-calc">${esc(step.calc)}</pre>`
+            : '';
+          const tableHtml = step.table
+            ? `<div class="md-table-pill">📊 ${step.table}</div>`
+            : '';
+          const verdictHtml = step.verdict
+            ? `<div class="md-verdict">${step.verdict}</div>`
+            : '';
+
+          stage.innerHTML = `
+            <div class="md-wrap">
+              <div class="md-question-box">
+                <div class="md-question-head">
+                  <span class="md-q-tag">Sınav Sorusu</span>
+                  ${toggleBtnHtml}
+                </div>
+                <div class="md-question-text">${drill.question || ''}</div>
+              </div>
+              ${sheetHtml}
+              <div class="md-step-card">
+                <div class="md-step-head">
+                  <span class="md-step-badge">${step.badge || `Adım ${idx + 1}`}</span>
+                  <span class="md-step-frac">${idx + 1} / ${steps.length}</span>
+                </div>
+                <div class="md-step-body">${step.body || ''}</div>
+                ${calcHtml}
+                ${tableHtml}
+                ${verdictHtml}
+              </div>
+            </div>
+          `;
+
+          stage.querySelector('.md-sheet-toggle')?.addEventListener('click', () => {
+            manualSheetOverride = !showSheetNow;
+            renderDrillStep(step, idx);
+            renderMath(stage);
+          });
+        };
+
+        setupSim(steps, (step, idx) => {
+          manualSheetOverride = null;
+          renderDrillStep(step, idx);
+        });
+        break;
+      }
+
       default:
         setupSim([{ cap: '' }], () => {});
     }
@@ -2330,6 +2536,7 @@ window.StudyStory = (() => {
   return {
     init,
     hasStory,
+    getLaunchLabel,
     open,
     close,
     isOpen: () => isOpen

@@ -5,6 +5,9 @@
 window.BIL211_STORY = {
   courseId: 'bil211',
   title: 'BIL211 — Animasyonlu Konu Anlatımı',
+  badge: 'Animasyonlu Anlatım',
+  launchLabel: 'Animasyonlu Anlatım',
+  finalExamLessonId: 'bil211-6-1',
   chapters: [
     {
       lessonId: 'bil211-1-1',

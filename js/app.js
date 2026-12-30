@@ -303,8 +303,20 @@ ${JSON.stringify(AI_SCHEMA_TEMPLATE, null, 2)}`;
 
     // Story Mode availability toggle
     const storyAvail = Boolean(window.StudyStory && StudyStory.hasStory(currentCourse.id));
-    $('openStoryModeBtn')?.classList.toggle('hidden', !storyAvail);
-    $('sidebarStoryBtn')?.classList.toggle('hidden', !storyAvail);
+    const storyLabel = (window.StudyStory && StudyStory.getLaunchLabel)
+      ? StudyStory.getLaunchLabel(currentCourse.id)
+      : 'Animasyonlu Anlatım';
+    const openStoryBtn = $('openStoryModeBtn');
+    const sideStoryBtn = $('sidebarStoryBtn');
+    if (openStoryBtn) {
+      openStoryBtn.classList.toggle('hidden', !storyAvail);
+      openStoryBtn.textContent = `▶ ${storyLabel}`;
+    }
+    if (sideStoryBtn) {
+      sideStoryBtn.classList.toggle('hidden', !storyAvail);
+      const lblSpan = sideStoryBtn.querySelector('span:nth-child(2)');
+      if (lblSpan) lblSpan.textContent = storyLabel;
+    }
     if (window.StudyStory && StudyStory.isOpen()) StudyStory.close();
 
     // Pick initial lesson: last visited, or first incomplete, or first lesson

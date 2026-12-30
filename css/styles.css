@@ -3592,3 +3592,303 @@ body.wb-open .tour-help-fab {
     display: none;
   }
 }
+
+/* ============================================================================
+ *  MAT105 EXAM & FORMULA DRILL SIMULATOR (mat-drill & mat-match)
+ * ============================================================================ */
+.md-wrap,
+.mm-wrap {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.md-question-box {
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  background: var(--bg-page);
+  padding: 12px 14px;
+}
+
+.md-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.md-q-tag,
+.mm-q-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.md-question-text {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.md-sheet-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.md-mini-locator,
+.md-zoom-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.md-sheet-lbl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.md-sheet-img-wrap {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  width: 100%;
+}
+
+.md-sheet-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.md-zoom-img-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+}
+
+.md-zoom-img-box img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.md-step-card {
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-page);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.md-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.md-step-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.md-step-frac {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.md-step-body {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--text-main);
+}
+
+.md-calc {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 7px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.md-table-pill {
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.11);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.md-verdict {
+  padding: 10px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--success);
+  background: var(--success-soft);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Interactive Matching / True-False Quiz */
+.mm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mm-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mm-score {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.mm-prompt {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text-main);
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+}
+
+.mm-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.mm-options.mm-tf {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mm-opt-btn {
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+}
+
+.mm-opt-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.mm-opt-btn.correct {
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+
+.mm-opt-btn.wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+  color: #dc2626;
+}
+
+[data-theme="dark"] .mm-opt-btn.wrong {
+  color: #fca5a5;
+}
+
+.mm-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.mm-feedback.correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.mm-feedback.wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.mm-fb-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text-main);
+}
+
+@media (max-width: 720px) {
+  .md-sheet-row {
+    grid-template-columns: 1fr;
+  }
+  .mm-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
