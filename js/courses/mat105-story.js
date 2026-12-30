@@ -102,7 +102,7 @@ window.MAT105_STORY = (() => {
                   name: 'Üstel (Exponential) Dağılım',
                   zoomImg: MIMG.exp,
                   sheetBox: MBOX.exp,
-                  body: 'Kâğıtta (1/λ)·e^(−x/λ) biçiminde görünen bu formül, iki olay arasında geçen bekleme süresini veya bir cihazın arızalanmadan çalışma ömrünü modellemek için kullanılır. En ayırt edici özelliği belleksiz olmasıdır; yani geçmişte geçen süre gelecekteki olasılığı etkilemez.',
+                  body: 'Kâğıtta (1/λ)·e^(−x/λ) biçiminde görünen bu formül, iki Poisson olayı arasında geçen bekleme süresini veya bir cihazın arızalanmadan çalışma ömrünü modellemek için kullanılır. Bu kâğıttaki yazıma göre ortalama doğrudan μ = λ, varyans ise σ² = λ² olur ve en ayırt edici özelliği belleksiz olmasıdır (geçmişte geçen süre gelecekteki olasılığı etkilemez).',
                   examples: [
                     '"Bankaya ardışık gelen iki müşteri arasında geçen bekleme süresi kaç dakikadır?"',
                     '"Bir elektronik parçanın bozulmadan çalışma ömrü (belleksizlik özelliğiyle) hangi dağılıma uyar?"'
@@ -112,7 +112,7 @@ window.MAT105_STORY = (() => {
                   name: 'Bernoulli Dağılımı',
                   zoomImg: MIMG.bern,
                   sheetBox: MBOX.bern,
-                  body: 'Kâğıttaki en kısa kesikli formül olan ve yalnızca x = 0 ile x = 1 değerlerini alan bu dağılım, tek bir deneme yapıldığında ve sadece iki olası sonuç (başarı veya başarısızlık) bulunduğunda kullanılır.',
+                  body: 'Kâğıttaki en kısa kesikli formül olan ve yalnızca x = 0 ile x = 1 değerlerini alan bu dağılım, tek bir deneme yapıldığında ve sadece iki olası sonuç (başarı = 1 veya başarısızlık = 0) bulunduğunda kullanılır.',
                   examples: [
                     '"Üretim bandından seçilen tek bir ürünün sağlam (1) veya kusurlu (0) çıkması."',
                     '"Bir öğrencinin tek bir soruyu doğru ya da yanlış cevaplaması."'
@@ -122,30 +122,30 @@ window.MAT105_STORY = (() => {
                   name: 'Binom Dağılımı',
                   zoomImg: MIMG.binom,
                   sheetBox: MBOX.binom,
-                  body: 'Başında (n, x) kombinasyonu bulunan ve ortalaması np olan bu formül, birbirinden bağımsız (veya iadeli) sabit n tane denemede elde edilen toplam başarı sayısını bulmak için kullanılır. Her denemede başarı olasılığı p sabittir.',
+                  body: 'Başında (n, x) kombinasyonu bulunan ve ortalaması np olan bu formülde deneme sayısı n sabittir. Birbirinden bağımsız (veya iadeli) n deneme yapıldığında toplam x tane başarı gelme olasılığını hesaplamak için kullanılır; örneğin "50 denemede 3 başarı" sorusu Binom dağılımıdır.',
                   examples: [
-                    '"20 bağımsız atışta (her atışta isabet olasılığı p = 0.3) toplam 7 isabet gelme olasılığı."',
-                    '"Hilesiz bir madeni para 15 kez atıldığında toplam yazı gelme sayısı."'
+                    '"50 bağımsız atışta (her atışta isabet olasılığı p = 0.3) toplam 3 isabet gelme olasılığı."',
+                    '"Hilesiz bir madeni para 15 kez atıldığında toplam 7 kez yazı gelme olasılığı."'
                   ]
                 },
                 {
                   name: 'Negatif Binom Dağılımı',
                   zoomImg: MIMG.negbin,
                   sheetBox: MBOX.negbin,
-                  body: 'Kombinasyonunda (x−1, k−1) ifadesi bulunan ve ortalaması k/p olan bu formül, hedeflediğimiz k. başarıya ulaşana kadar toplam kaç deneme yapmamız gerektiğini modellemek için kullanılır.',
+                  body: 'Binomdan farkı şudur: burada deneme sayısı değil, hedef başarı sayısı k sabittir. k. başarının tam x. denemede gerçekleşme olasılığını bulmak için kullanılır (örneğin "3. başarının tam 50. denemede gelmesi"). Son deneme başarıya kilitlendiği için ilk x−1 denemede k−1 başarı aranır; bu yüzden kombinasyonda (x−1, k−1) yazar ve bu kâğıtta beklenen toplam deneme sayısı μ = k/p olarak alınır.',
                   examples: [
-                    '"Bir basketbolcunun 3. isabetli şutunu atana kadar kullandığı toplam şut sayısı."',
-                    '"Bir satış temsilcisinin 5. satışını kapatana kadar aradığı toplam müşteri sayısı."'
+                    '"Bir deneyde 3. başarının tam 50. denemede gerçekleşme olasılığı nedir?"',
+                    '"Bir basketbolcunun 3. isabetli şutunu tam 8. atışında yakalama olasılığı nedir?"'
                   ]
                 },
                 {
                   name: 'Geometrik Dağılım',
                   zoomImg: MIMG.geom,
                   sheetBox: MBOX.geom,
-                  body: 'Önünde kombinasyon olmadan sadece p(1−p)^(x−1) şeklinde yazılan bu formül, ilk başarıya ulaşana kadar yapılan toplam deneme sayısını bulmak için kullanılır. Aslında Negatif Binom dağılımının k = 1 olduğu özel halidir.',
+                  body: 'Önünde kombinasyon olmadan sadece p(1−p)^(x−1) şeklinde yazılan bu formül, Negatif Binom dağılımının k = 1 olduğu özel halidir. İlk başarının tam x. denemede gerçekleşme olasılığını (ilk x−1 denemenin başarısız, x. denemenin başarılı olmasını) bulmak için kullanılır; beklenen deneme sayısı μ = 1/p olur.',
                   examples: [
-                    '"Hilesiz bir zar atıldığında ilk kez 6 gelene kadar yapılan toplam atış sayısı."',
-                    '"İş başvurularında ilk kabul yanıtını alana kadar girilen toplam mülakat sayısı."'
+                    '"Hilesiz bir zar atıldığında ilk 6\'nın tam 4. atışta gelme olasılığı nedir?"',
+                    '"İş başvurularında ilk kabul yanıtının 5. mülakatta gelme olasılığı nedir?"'
                   ]
                 },
                 {
@@ -211,8 +211,8 @@ window.MAT105_STORY = (() => {
               items: [
                 { prompt: 'Bir kutudaki 10 sağlam, 4 bozuk ampulden iadesiz 3 tane çekildiğinde çıkan bozuk sayısı:', answer: 'Hipergeometrik', hint: 'İadesiz çekim = Hipergeometrik.', sheetBox: MBOX.hyper, zoomImg: MIMG.hyper },
                 { prompt: 'Bir çağrı merkezine 1 saatte gelen ortalama acil arama sayısı:', answer: 'Poisson', hint: 'Belirli zaman aralığında nadir olay sayısı = Poisson.', sheetBox: MBOX.pois, zoomImg: MIMG.pois },
-                { prompt: 'Hilesiz zar atıldığında ilk kez 6 gelene kadar yapılan atış sayısı:', answer: 'Geometrik', hint: 'İlk başarıya kadar deneme sayısı = Geometrik.', sheetBox: MBOX.geom, zoomImg: MIMG.geom },
-                { prompt: 'Bir basketbolcu 3. isabetli şutunu yapana kadar kullandığı toplam atış sayısı:', answer: 'Negatif Binom', hint: 'k. başarıya kadar toplam deneme = Negatif Binom.', sheetBox: MBOX.negbin, zoomImg: MIMG.negbin },
+                { prompt: 'Hilesiz zar atıldığında ilk kez 6\'nın tam 4. atışta gelmesi (ilk başarıya kadar deneme sayısı):', answer: 'Geometrik', hint: 'İlk başarının tam x. denemede gerçekleşmesi (k = 1) = Geometrik.', sheetBox: MBOX.geom, zoomImg: MIMG.geom },
+                { prompt: 'Bir basketbolcunun 3. isabetli şutunu tam 10. atışında yakalaması (k. başarıya kadar deneme sayısı):', answer: 'Negatif Binom', hint: 'Hedef başarı sayısı k sabit; 3. başarının tam 10. denemede gelmesi = Negatif Binom.', sheetBox: MBOX.negbin, zoomImg: MIMG.negbin },
                 { prompt: '20 bağımsız denemede (her birinde p = 0.3) elde edilen toplam başarı sayısı:', answer: 'Binom', hint: 'Sabit n bağımsız denemede toplam başarı = Binom.', sheetBox: MBOX.binom, zoomImg: MIMG.binom },
                 { prompt: 'Tek bir ürünün banttan sağlam (1) veya kusurlu (0) çıkması:', answer: 'Bernoulli', hint: 'Tek deneme, 2 sonuç (0/1) = Bernoulli.', sheetBox: MBOX.bern, zoomImg: MIMG.bern },
                 { prompt: '52\'lik iskambil destesinden geri koymadan (iadesiz) çekilen 5 karttaki as sayısı:', answer: 'Hipergeometrik', hint: 'Geri koymadan (iadesiz) çekim = Hipergeometrik.', sheetBox: MBOX.hyper, zoomImg: MIMG.hyper },
@@ -256,7 +256,7 @@ window.MAT105_STORY = (() => {
                 { prompt: 'A ve B boş olmayan iki ayrık (bağdaşmayan) olaysa aynı zamanda bağımsızdırlar.', answer: 'Yanlış', hint: 'Ayrık ise P(A∩B)=0 ama P(A)P(B)>0; asla bağımsız olamazlar.' },
                 { prompt: 'Gerçekte doğru olan H₀ hipotezini yanlışlıkla reddetmek Tip I Hata (α) olarak adlandırılır.', answer: 'Doğru', hint: 'Doğru H₀ reddi = Tip I Hata (α).' },
                 { prompt: 'Testin gücü (1 − β), gerçekte yanlış olan H₀ hipotezini doğru biçimde reddetme olasılığıdır.', answer: 'Doğru', hint: 'β = yanlış H₀\'ı kaçırma; 1 − β = yakalama gücü.' },
-                { prompt: 'Örneklem büyüklüğü n arttırıldığında hem Tip I (α) hem Tip II (β) hata olasılığı azalır.', answer: 'Doğru', hint: 'Büyük n = daha az hata.' },
+                { prompt: 'Hem Tip I (α) hem de Tip II (β) hata olasılıklarını aynı anda azaltmanın yolu örneklem büyüklüğünü (n) arttırmaktır.', answer: 'Doğru', hint: 'n sabitken α düşürülürse β artar; ikisini birden azaltmanın yolu örneklem büyüklüğü n\'yi büyütmektir.' },
                 { prompt: 'A ve B bağımsız olaylar ise P(A | B) = P(A) + P(B) olur.', answer: 'Yanlış', hint: 'Bağımsızsa P(A | B) = P(A) ve P(A ∩ B) = P(A)·P(B) olur.' },
                 { prompt: 'Poisson dağılımında ortalama (μ) ile varyans (σ²) birbirine eşittir.', answer: 'Doğru', hint: 'Vize kâğıdına bak: Poisson satırında μ = λ ve σ² = λ yazar!', sheetBox: MBOX.pois, zoomImg: MIMG.pois }
               ]
@@ -1012,11 +1012,11 @@ window.MAT105_STORY = (() => {
         scenes: [
           {
             tag: 'Tanıtım',
-            title: 'Formül 4/8 — İki Kitle Oranı Karşılaştırma (Z_H & p̂)',
+            title: 'Formül 4/8 — İki Kitle Oranı Karşılaştırma (Z_H & p̄)',
             visual: 'mat-intro',
             intro: {
               name: 'İki Oran Testi',
-              lead: 'Kâğıttaki bu formül, iki ayrı gruptaki başarı oranlarını veya yüzdelerini karşılaştırmak için kullanılır. Önce iki grubun başarı sayıları toplanarak birleştirilmiş oran $\\hat{p} = (X_1 + X_2)/(n_1 + n_2)$ bulunur, ardından daima Z tablosu ile test edilir.',
+              lead: 'Kâğıttaki bu formül, iki ayrı gruptaki başarı oranlarını veya yüzdelerini karşılaştırmak için kullanılır. Kâğıtta paydada yer alan birleştirilmiş oran $\\bar{p}$ değeri iki grubun başarı sayıları toplanarak $\\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ şeklinde ayrıca hesaplanır ve daima Z tablosu ile test edilir.',
               sheetBox: BOX.f4,
               zoomImg: IMG.f4,
               points: [
@@ -1041,12 +1041,12 @@ window.MAT105_STORY = (() => {
                 {
                   highlights: ['g1', 'g2'],
                   showSheet: true,
-                  text: 'Kâğıtta Formül 4/8\'i aç: önce alttaki formülden <strong>birleştirilmiş oran $\\hat{p}$</strong>, sonra üstteki $Z_H$ hesaplanır.'
+                  text: 'Kâğıtta Formül 4/8\'i aç: paydada $\\bar{p}$ (birleştirilmiş oran) yazar. Önce $\\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ değerini hesaplayıp $Z_H$ formülüne koyacağız.'
                 },
                 {
                   highlights: ['g1', 'g2'],
                   text: 'Sayıları yerine koy:',
-                  calc: 'p̂ = (60 + 40) / (100 + 100) = 100 / 200 = 0.50\nSE = √(0.50 × 0.50 × (1/100 + 1/100)) = √0.005 = 0.0707\nZ_H = (0.60 - 0.40) / 0.0707 = 2.83'
+                  calc: 'p̄ = (60 + 40) / (100 + 100) = 100 / 200 = 0.50\nSE = √(0.50 × 0.50 × (1/100 + 1/100)) = √0.005 = 0.0707\nZ_H = (0.60 - 0.40) / 0.0707 = 2.83'
                 },
                 {
                   highlights: ['ask'],
@@ -1410,7 +1410,7 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Regresyon Katsayıları (B ve A)',
-              lead: 'Kâğıttaki bu formül, X değerinden Y değerini tahmin eden basit doğrusal regresyon denklemini ($\\hat{Y} = A + BX$) kurmak için kullanılır. Önce eğim $B = S_{xy}/S_{xx}$ hesaplanır, ardından doğru ortalamalardan geçtiği için kesişim $A = \\bar{Y} - B\\bar{X}$ bulunur.',
+              lead: 'Kâğıttaki bu formül, X değerinden Y değerini tahmin eden basit doğrusal regresyon denklemini ($\\hat{Y} = A + BX$) kurmak için kullanılır. Kâğıtta eğim $B = \\hat{\\beta}_1 = S_{xy}/S_{xx}$, kesişim ise $A = \\hat{\\beta}_0 = \\bar{Y} - B\\bar{X}$ olarak gösterilir.',
               sheetBox: BOX.f6,
               zoomImg: IMG.f6,
               points: [
@@ -1603,7 +1603,7 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Regresyon ANOVA & F Testi',
-              lead: 'Kâğıttaki bu tablo ve formüller, kurulan regresyon modelinin bir bütün olarak anlamlı olup olmadığını F tablosuyla test etmek için kullanılır. $SST = S_{yy}$ toplamı regresyon ($SSR$) ve hata ($SSE$) olarak ikiye ayrılır; ardından $F = MSR / MSE$ değeri F tablosundaki $(1, n - 2)$ kritik değeriyle karşılaştırılır.',
+              lead: 'Kâğıttaki bu formüller, kurulan regresyon modelinin bir bütün olarak anlamlı olup olmadığını F tablosuyla test etmek için kullanılır. Kâğıtta Türkçe kısaltmalarla $SST = GKT = S_{yy}$, $SSR = RKT = B S_{xy}$ ve $SSE = HKT = SST - SSR$ şeklinde verilir; ardından $F = MSR / MSE$ değeri F tablosundaki $(1, n - 2)$ kritik değeriyle karşılaştırılır.',
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               points: [
