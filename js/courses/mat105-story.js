@@ -225,6 +225,47 @@ window.MAT105_STORY = (() => {
             }
           },
           {
+            tag: '4 Örnekleme Türü',
+            title: '4 Örnekleme Türünü Hatırla',
+            visual: 'mat-sheet-tour',
+            tour: {
+              items: [
+                {
+                  name: 'Basit Rastgele Örnekleme',
+                  body: 'Kitledeki her birimin örnekleme seçilme şansının tamamen eşit olduğu en temel yöntemdir. Önceden gruplama veya sıralama yapılmaz; herkes tek bir havuzda toplanır ve rastgele çekilir.',
+                  examples: [
+                    '"Bir sınıftaki tüm öğrencilerin isimlerini torbaya atıp eşit şansla 10 kişi seçmek."',
+                    '"Fabrikadaki 5000 ürünün numarasını listeye alıp rastgele sayı üreteciyle 50 ürün belirlemek."'
+                  ]
+                },
+                {
+                  name: 'Tabakalı Örnekleme',
+                  body: 'Kitle önce kendi içinde benzer özellikli gruplara (tabakalara) ayrılır ve ardından her tabakadan kendi oranına göre rastgele örnek çekilir. Ayırt edici kelimesi "her gruptan / her bölümden / her sınıftan" ayrı ayrı seçim yapılmasıdır.',
+                  examples: [
+                    '"Üniversitedeki her bölümden kendi öğrenci sayısına oranlı olarak rastgele öğrenci seçmek."',
+                    '"Bir şirketteki çalışanları yaş gruplarına bölüp her yaş grubundan %10 oranında kişi almak."'
+                  ]
+                },
+                {
+                  name: 'Küme Örneklemesi',
+                  body: 'Kitle doğal gruplara (mahalle, il, okul, sınıf gibi kümelere) ayrılır; bu kümelerden sadece birkaç tanesi rastgele seçilir ve seçilen kümelerin içindeki tüm birimler eksiksiz incelenir. Tabakalıdan farkı şudur: tabakalıda her gruptan birkaç kişi alınır, kümede ise birkaç grup seçilip içindeki herkes alınır.',
+                  examples: [
+                    '"Şehirdeki mahallelerden rastgele 5 mahalle seçip o 5 mahalledeki tüm evleri incelemek."',
+                    '"Türkiye\'deki 81 ilden 6 il seçip bu illerdeki tüm hastaneleri taramak."'
+                  ]
+                },
+                {
+                  name: 'Sistematik Örnekleme',
+                  body: 'Birimler sıraya dizildikten sonra ilk birim rastgele seçilir ve sonrasında sabit bir aralıkla her k. birim örnekleme dahil edilir. Üretim bantları ve numaralı listeler için en pratik yöntemdir.',
+                  examples: [
+                    '"Üretim bandından rastgele bir üründen başlayıp sonraki her 20. ürünü kalite kontrole almak."',
+                    '"Alfabetik öğrenci listesinde 3. sıradan başlayıp her 10. öğrenciyi ankete çağırmak."'
+                  ]
+                }
+              ]
+            }
+          },
+          {
             tag: 'Eşleştirme 3/3 · Sürekli & Örnekleme',
             title: 'Sürekli Dağılımlar & Örnekleme Türleri (10 Soru)',
             visual: 'mat-match',
@@ -242,6 +283,47 @@ window.MAT105_STORY = (() => {
                 { prompt: 'Bir sınıftaki tüm öğrencilerin isimlerini torbaya atıp eşit şansla 10 kişi çekmek:', answer: 'Basit Rastgele', hint: 'Her birimin seçilme olasılığı tamamen eşit = Basit Rastgele.' },
                 { prompt: '0 ile 1 arasında rastgele sayı üreten bilgisayar fonksiyonunun dağılımı:', answer: 'Düzgün', hint: '[0, 1] aralığında her nokta eşit olasılıklı = Düzgün.', sheetBox: MBOX.unif, zoomImg: MIMG.unif },
                 { prompt: 'Bir ülkedeki 81 ilden 6 il seçip o 6 ildeki tüm hastaneleri taramak:', answer: 'Küme', hint: 'Doğal gruplardan birkaçını seçip içindeki HERKESİ almak = Küme.' }
+              ]
+            }
+          },
+          {
+            tag: 'Sözel Kavramlar',
+            title: 'Doğru / Yanlış Öncesi 4 Temel Kavram',
+            visual: 'mat-sheet-tour',
+            tour: {
+              items: [
+                {
+                  name: 'Ayrık Olaylar ve Bağımsız Olaylar',
+                  body: 'Ayrık (bağdaşmayan) olaylar aynı anda gerçekleşemez; yani $P(A \\cap B) = 0$ olur. Bağımsız olaylar ise birbirinin olasılığını etkilemez; yani $P(A \\cap B) = P(A)P(B)$ ve $P(A \\mid B) = P(A)$ sağlanır. Sınavdaki en klasik tuzak şudur: olasılıkları sıfırdan büyük olan iki ayrık olay asla bağımsız olamaz.',
+                  examples: [
+                    '"A ve B boş olmayan iki ayrık olaysa bağımsızdırlar." → Yanlış (biri olunca diğeri sıfırlanır, yani birbirini doğrudan etkilerler).',
+                    '"A ve B bağımsızsa $P(A \\mid B) = P(A)$ olur." → Doğru.'
+                  ]
+                },
+                {
+                  name: 'Tip I Hata (α), Tip II Hata (β) ve Testin Gücü',
+                  body: 'Gerçekte doğru olan $H_0$ hipotezini yanlışlıkla reddetmeye Tip I Hata ($\\alpha$) denir. Gerçekte yanlış olan $H_0$ hipotezini reddedememeye ise Tip II Hata ($\\beta$) denir. Testin gücü ($1 - \\beta$), yanlış olan $H_0$\'ı doğru biçimde reddedebilme olasılığıdır; hem $\\alpha$ hem $\\beta$\'yı aynı anda azaltmanın yolu örneklem büyüklüğü $n$\'yi arttırmaktır.',
+                  examples: [
+                    '"Doğru $H_0$\'ı reddetmek Tip I Hata ($\\alpha$) olarak adlandırılır." → Doğru.',
+                    '"$n$ sabitken $\\alpha$ küçültülürse $\\beta$ büyür; ikisini birden küçültmek için $n$ arttırılır."'
+                  ]
+                },
+                {
+                  name: 'Örneklem Büyüklüğü (n) ve Merkezi Limit Teoremi',
+                  body: 'Örneklem büyüklüğü $n$ arttıkça paydadaki $\\sqrt{n}$ büyüdüğü için standart hata ($\\sigma/\\sqrt{n}$) küçülür ve güven aralığı daralır. Merkezi Limit Teoremi\'ne göre ana kitlenin dağılımı ne olursa olsun $n \\ge 30$ olduğunda örneklem ortalaması $\\bar{X}$ yaklaşık normal dağılır.',
+                  examples: [
+                    '"$n$ arttıkça standart hata küçülür ve güven aralığı daralır." → Doğru.',
+                    '"$n \\ge 30$ olduğunda örneklem ortalaması yaklaşık normal dağılır." → Doğru.'
+                  ]
+                },
+                {
+                  name: 'Çarpıklık ve Korelasyon (r ile R²)',
+                  body: 'Sağa çarpık (pozitif çarpık) dağılımlarda sağdaki büyük uç değerler ortalamayı sağa çeker, bu yüzden Ortalama > Medyan > Mod olur. Korelasyon katsayısı $r$\'nin işareti yalnızca yönü gösterir; örneğin $r = -0.90$ çok güçlü bir negatif ilişkidir ve belirtme katsayısı $R^2 = r^2 = 0.81$ her zaman pozitiftir.',
+                  examples: [
+                    '"$r = -0.90$ ise X ile Y arasında çok zayıf ilişki vardır." → Yanlış (mutlak değeri 0.90 olduğu için çok güçlü negatif ilişkidir).',
+                    '"Sağa çarpık dağılımda ortalama medyandan büyüktür." → Doğru.'
+                  ]
+                }
               ]
             }
           },

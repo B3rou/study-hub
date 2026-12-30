@@ -2573,23 +2573,32 @@ window.StudyStory = (() => {
             `
             : '';
 
-          stage.innerHTML = `
-            <div class="ms-flow">
-              <div class="ms-sheet-pair">
-                <div class="ms-sheet-col">
-                  <div class="ms-zoom-frame"><img src="${esc(it.zoomImg)}" alt="${esc(it.name)}" /></div>
-                  <p class="ms-prose">${it.body || `${it.spot || ''} ${it.when || ''}`}</p>
-                  ${exHtml}
-                </div>
-                <div class="ms-sheet-col ms-sheet-mini">
-                  <div class="ms-locator-frame">
-                    <img src="${esc(sheetSrc)}" alt="Formül Kâğıdı" />
-                    <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
+          if (it.zoomImg && it.sheetBox) {
+            stage.innerHTML = `
+              <div class="ms-flow">
+                <div class="ms-sheet-pair">
+                  <div class="ms-sheet-col">
+                    <div class="ms-zoom-frame"><img src="${esc(it.zoomImg)}" alt="${esc(it.name)}" /></div>
+                    <p class="ms-prose">${it.body || `${it.spot || ''} ${it.when || ''}`}</p>
+                    ${exHtml}
+                  </div>
+                  <div class="ms-sheet-col ms-sheet-mini">
+                    <div class="ms-locator-frame">
+                      <img src="${esc(sheetSrc)}" alt="Formül Kâğıdı" />
+                      <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          `;
+            `;
+          } else {
+            stage.innerHTML = `
+              <div class="ms-flow">
+                <p class="ms-prose">${it.body || ''}</p>
+                ${exHtml}
+              </div>
+            `;
+          }
         };
 
         setupSim(items.map((x) => ({ ...x, cap: '' })), renderTourStep);
