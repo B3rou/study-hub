@@ -3175,24 +3175,57 @@ window.StudyStory = (() => {
             `;
           }
 
-          // scatter plot: 3 mini panels showing r > 0, r < 0, r ≈ 0
-          const posPts = [[24,84],[42,72],[58,62],[76,46],[94,36],[112,24]];
-          const negPts = [[24,24],[42,38],[58,50],[76,60],[94,74],[112,86]];
-          const zeroPts = [[24,42],[38,76],[56,28],[74,80],[92,36],[108,64]];
-          const panel = (ox, title, pts, line, active) => `
-            <g transform="translate(${ox}, 16)" opacity="${active ? 1 : 0.25}">
-              <text x="68" y="8" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${title}</text>
-              <line x1="16" y1="20" x2="16" y2="96" stroke="currentColor" stroke-width="1.3" />
-              <line x1="16" y1="96" x2="124" y2="96" stroke="currentColor" stroke-width="1.3" />
-              ${line ? `<line x1="${line[0]}" y1="${line[1]}" x2="${line[2]}" y2="${line[3]}" stroke="#0056d2" stroke-width="1.8" stroke-dasharray="4 3" />` : ''}
-              ${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#0056d2" />`).join('')}
+          // scatter plot: real 4-step exam drawing (1,2),(2,3),(3,5),(4,6) + Ŷ = 0.5 + 1.4X + (x̄,ȳ)=(2.5,4)
+          // Coordinate mapping: X in [0..4.5] -> px 44..260, Y in [0..7] -> px 192..26
+          const pxX = (x) => (44 + (x / 4.5) * 216).toFixed(1);
+          const pxY = (y) => (192 - (y / 7) * 166).toFixed(1);
+          const dataPts = [[1, 2], [2, 3], [3, 5], [4, 6]];
+          const showPts = stepIdx >= 1;
+          const showLine = stepIdx >= 2;
+          const showDirs = stepIdx >= 3;
+
+          const miniDir = (oy, title, pts, line) => `
+            <g transform="translate(296, ${oy})">
+              <text x="72" y="10" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${title}</text>
+              <line x1="18" y1="16" x2="18" y2="54" stroke="currentColor" stroke-width="1.1" />
+              <line x1="18" y1="54" x2="128" y2="54" stroke="currentColor" stroke-width="1.1" />
+              ${line ? `<line x1="${line[0]}" y1="${line[1]}" x2="${line[2]}" y2="${line[3]}" stroke="#0056d2" stroke-width="1.4" stroke-dasharray="3 2" />` : ''}
+              ${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#0056d2" />`).join('')}
             </g>
           `;
+
           return `
-            <svg class="ms-graph-svg" viewBox="0 0 460 132" role="img">
-              ${panel(10, 'Pozitif (r → +1)', posPts, [20, 88, 118, 20], stepIdx >= 0)}
-              ${panel(160, 'Negatif (r → −1)', negPts, [20, 22, 118, 88], stepIdx >= 1)}
-              ${panel(310, 'İlişki Yok (r ≈ 0)', zeroPts, null, stepIdx >= 2)}
+            <svg class="ms-graph-svg" viewBox="0 0 460 220" role="img">
+              <line x1="44" y1="22" x2="44" y2="192" stroke="currentColor" stroke-width="1.6" />
+              <line x1="44" y1="192" x2="266" y2="192" stroke="currentColor" stroke-width="1.6" />
+              <text x="262" y="208" text-anchor="end" font-size="10.5" font-weight="700" fill="currentColor">X</text>
+              <text x="28" y="28" text-anchor="end" font-size="10.5" font-weight="700" fill="currentColor">Y</text>
+              ${[1, 2, 3, 4].map((x) => `
+                <line x1="${pxX(x)}" y1="188" x2="${pxX(x)}" y2="196" stroke="currentColor" stroke-width="1.2" />
+                <text x="${pxX(x)}" y="209" text-anchor="middle" font-size="10" fill="currentColor">${x}</text>
+              `).join('')}
+              ${[1, 2, 3, 4, 5, 6, 7].map((y) => `
+                <line x1="40" y1="${pxY(y)}" x2="48" y2="${pxY(y)}" stroke="currentColor" stroke-width="1.2" />
+                <text x="34" y="${(Number(pxY(y)) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="currentColor">${y}</text>
+              `).join('')}
+              ${showPts ? dataPts.map(([x, y]) => `
+                <circle cx="${pxX(x)}" cy="${pxY(y)}" r="4.5" fill="#0056d2" />
+                <text x="${(Number(pxX(x)) - 6).toFixed(1)}" y="${(Number(pxY(y)) - 8).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="600" fill="currentColor">(${x},${y})</text>
+              `).join('') : ''}
+              ${showLine ? `
+                <line x1="${pxX(1)}" y1="${pxY(1.9)}" x2="${pxX(4)}" y2="${pxY(6.1)}" stroke="#ef4444" stroke-width="2.2" />
+                <circle cx="${pxX(1)}" cy="${pxY(1.9)}" r="3.2" fill="#ef4444" />
+                <circle cx="${pxX(4)}" cy="${pxY(6.1)}" r="3.2" fill="#ef4444" />
+                <circle cx="${pxX(2.5)}" cy="${pxY(4)}" r="4.8" fill="#16a34a" stroke="#fff" stroke-width="1.2" />
+                <text x="${(Number(pxX(2.5)) + 8).toFixed(1)}" y="${(Number(pxY(4)) + 14).toFixed(1)}" font-size="9.5" font-weight="700" fill="#16a34a">(x̄, ȳ) = (2.5, 4)</text>
+                <text x="${pxX(2.4)}" y="34" font-size="10" font-weight="700" fill="#ef4444">Ŷ = 0.5 + 1.4X</text>
+              ` : ''}
+              ${showDirs ? `
+                <line x1="286" y1="16" x2="286" y2="206" stroke="currentColor" stroke-width="1" opacity="0.2" />
+                ${miniDir(10, 'Pozitif (r > 0)', [[30,48],[52,40],[74,32],[96,24],[116,18]], [24,50,122,18])}
+                ${miniDir(78, 'Negatif (r < 0)', [[30,20],[52,28],[74,34],[96,42],[116,48]], [24,18,122,50])}
+                ${miniDir(146, 'İlişki Yok (r ≈ 0)', [[30,28],[48,46],[68,22],[90,48],[112,30]], null)}
+              ` : ''}
             </svg>
           `;
         };

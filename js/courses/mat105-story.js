@@ -284,9 +284,9 @@ window.MAT105_STORY = (() => {
               kind: 'histogram',
               prompt: 'Sınıflanmış veri: 0–10 (f=4), 10–20 (f=8), 20–30 (f=12), 30–40 (f=6), 40–50 (f=2).',
               steps: [
-                { text: 'Yatay eksene <strong>sınıf aralıklarını</strong> (0–10, 10–20...), dikey eksene <strong>frekansları (f)</strong> yerleştir.' },
-                { text: '<strong>Histogram:</strong> Çubukları <strong>bitişik</strong> çiz (arada boşluk bırakma — boşluk bırakırsan sütun grafiği olur!). Her çubuğun yüksekliği o sınıfın frekansı kadardır.' },
-                { text: '<strong>Frekans Poligonu:</strong> Her çubuğun üst <strong>orta noktasına</strong> (5, 15, 25, 35, 45) nokta koy, çizgiyle birleştir ve iki ucu eksene (0\'a) indir.' }
+                { text: 'Yatay eksene <strong>sınıf aralıklarını</strong> (0–10, 10–20...), dikey eksene <strong>frekansları (f)</strong> eşit aralıklarla yerleştir.' },
+                { text: '<strong>Histogram:</strong> Çubukları <strong>bitişik</strong> çiz (boşluk bırakırsan sütun grafiği olur). Her çubuğun yüksekliği o sınıfın frekansı kadardır.' },
+                { text: '<strong>Frekans Poligonu:</strong> Her sınıfın orta noktasını <strong>(Alt + Üst) / 2</strong> ile bul (5, 15, 25, 35, 45), üst orta noktaları düz çizgiyle birleştir ve iki ucu eksene (0\'a) indir.' }
               ]
             }
           },
@@ -300,8 +300,8 @@ window.MAT105_STORY = (() => {
               steps: [
                 { text: 'Önce veriyi küçükten büyüğe sırala ve yatay bir <strong>sayı doğrusu</strong> çiz.' },
                 { text: '<strong>Kutuyu çiz:</strong> Ortadaki sayı $Q_2 = 18$ (medyan). Alt yarının [10,12,14,16] medyanı $Q_1 = 13$, üst yarının [20,22,24,42] medyanı $Q_3 = 23$. Kutuyu $Q_1$\'den $Q_3$\'e çizip içine $Q_2$ çizgisini at.' },
-                { text: '<strong>Bıyıklar & Sınırlar:</strong> $IQR = Q_3 - Q_1 = 23 - 13 = 10$. Alt sınır $= 13 - 1.5(10) = -2$, Üst sınır $= 23 + 1.5(10) = 38$. Bıyıkları sınırların içindeki en uç verilere (sol: 10, sağ: 24) uzat.' },
-                { text: '<strong>Aykırı Değer:</strong> $42 > 38$ olduğu için bıyığı 42\'ye uzatma — <strong>42\'yi ayrı bir nokta (*)</strong> olarak işaretle!' }
+                { text: '<strong>Bıyıklar & Sınırlar:</strong> $IQR = Q_3 - Q_1 = 10$. Alt sınır $= Q_1 - 1.5 \\cdot IQR = -2$, üst sınır $= Q_3 + 1.5 \\cdot IQR = 38$. Sol bıyık sınır içindeki en küçük veriye (10), sağ bıyık sınır içindeki en büyük veriye (<strong>24</strong>) uzatılır.' },
+                { text: '<strong>Aykırı Değer:</strong> $42 > 38$ olduğu için bıyığı asla 42\'ye uzatma — <strong>42\'yi ayrı bir nokta veya yıldız (*)</strong> olarak işaretle.' }
               ]
             }
           },
@@ -336,15 +336,16 @@ window.MAT105_STORY = (() => {
           },
           {
             tag: 'Grafik 4/5 · Serpilme',
-            title: 'Serpilme Diyagramı (Scatter Plot) & r Yorumu',
+            title: 'Serpilme Diyagramı (Scatter Plot) & Regresyon Doğrusu Çizimi',
             visual: 'mat-graph',
             graph: {
               kind: 'scatter',
-              prompt: 'Regresyon veya korelasyon sorusunda "serpilme diyagramını çizip yorumlayın" denirse:',
+              prompt: 'Örnek veri: (1, 2), (2, 3), (3, 5), (4, 6) ve regresyon doğrusu $\\hat{Y} = 0.5 + 1.4X$. Sınav kâğıdında 4 adımda çiz:',
               steps: [
-                { text: 'Yatay eksene <strong>X (bağımsız)</strong>, dikey eksene <strong>Y (bağımlı)</strong> yazıp her $(x_i, y_i)$ çiftini nokta olarak koy. Noktalar sağa yukarı çıkıyorsa <strong>pozitif doğrusal ilişki ($r > 0$)</strong>.' },
-                { text: 'Noktalar sağa aşağı iniyorsa <strong>negatif doğrusal ilişki ($r < 0$)</strong> — eğim $B$ de eksi çıkar.' },
-                { text: 'Noktalar rastgele dağınıksa doğrusal ilişki yoktur ($r \\approx 0$). Sınavda regresyon doğrusu istenirse bulduğun $\\hat{Y} = A + BX$ doğrusunu iki noktadan geçirip noktaların üstüne çiz.' }
+                { text: '<strong>Eksenleri eşit ölçekle:</strong> Yataya bağımsız ($X$), dikeye bağımlı ($Y$) yaz. Sayıları tablodaki gibi gelişigüzel değil, en küçükten en büyüğe eşit adımlarla böl (veriler 50–90 gibi büyükse sıfırın yanına küçük bir zikzak koyup atlayabilirsin).' },
+                { text: '<strong>Çiftleri nokta olarak koy (birleştirme!):</strong> Her $(x_i, y_i)$ çiftini kesişim yerine nokta (veya ×) olarak işaretle. Noktaları asla sırayla birbirine bağlama; dağınık hâlde kalacaklar.' },
+                { text: '<strong>Regresyon doğrusunu ekle (istenirse):</strong> $\\hat{Y} = 0.5 + 1.4X$ denklemine iki uç $X$ değeri ver: $X = 1 \\Rightarrow \\hat{Y} = 1.9$ ve $X = 4 \\Rightarrow \\hat{Y} = 6.1$. Bu iki noktadan tek düz çizgi çek — <strong>sağlama:</strong> doğru mutlaka ortalama noktası $(\\bar{x}, \\bar{y}) = (2.5, 4)$ üzerinden geçmelidir!' },
+                { text: '<strong>Tek cümleyle yorumla:</strong> Noktalar sağa yukarı ve çizgiye yakın gittiği için "güçlü pozitif doğrusal ilişki ($r > 0$)" yaz. Sağa aşağı inseydi negatif ($r < 0$, $B$ de eksi), dağınık kalsaydı ilişki yok ($r \\approx 0$) derdin.' }
               ]
             }
           },
@@ -354,11 +355,11 @@ window.MAT105_STORY = (() => {
             visual: 'mat-graph',
             graph: {
               kind: 'bell',
-              prompt: 'Her hipotez testi sorusunun sonuna bu basit çan eğrisini çizip tararsan hem hata yapmazsın hem tam puan alırsın:',
+              prompt: 'Her hipotez testi sorusunun sonuna çan eğrisini çiz, kritik değeri yazıp red bölgesini tara ve hesapladığın $Z_H$ (veya $t_H$) değerini okla işaretle:',
               steps: [
-                { text: '<strong>Çift Kuyruk ($H_1: \\mu \\neq \\mu_0$):</strong> $\\alpha = 0.05$ iki uca bölünür ($\\alpha/2 = 0.025$). Hem sol ($-1.96$) hem sağ ($+1.96$) ucu tara. Hesapladığın $Z_H$ taralı alana düşerse <strong>$H_0$ RED</strong>!' },
-                { text: '<strong>Sağ Kuyruk ($H_1: \\mu > \\mu_0$):</strong> "Büyük, artmış, fazla" diyorsa sadece sağ ucu ($+1.645$) tara. $Z_H > +1.645$ ise <strong>$H_0$ RED</strong>!' },
-                { text: '<strong>Sol Kuyruk ($H_1: \\mu < \\mu_0$):</strong> "Küçük, azalmış, düşük" diyorsa sadece sol ucu ($-1.645$) tara. $Z_H < -1.645$ ise <strong>$H_0$ RED</strong>!' }
+                { text: '<strong>Çift Kuyruk ($H_1: \\mu \\neq \\mu_0$):</strong> $\\alpha = 0.05$ iki uca bölünür ($\\alpha/2 = 0.025$). Hem sol ($-1.96$) hem sağ ($+1.96$) ucu tara (t testinde $t_{\\alpha/2, sd}$ yazılır). Hesapladığın değer taralı alana düşerse <strong>$H_0$ RED</strong>, ortadaki beyaz alanda kalırsa <strong>$H_0$ REDDEDİLEMEZ</strong>.' },
+                { text: '<strong>Sağ Kuyruk ($H_1: \\mu > \\mu_0$):</strong> "Büyük, artmış, fazla" diyorsa sadece sağ ucu ($+1.645$ veya $+t_{\\alpha, sd}$) tara. Test değeri bu sınırın sağındaysa <strong>$H_0$ RED</strong>.' },
+                { text: '<strong>Sol Kuyruk ($H_1: \\mu < \\mu_0$):</strong> "Küçük, azalmış, düşük" diyorsa sadece sol ucu ($-1.645$ veya $-t_{\\alpha, sd}$) tara. Test değeri bu sınırın solundaysa <strong>$H_0$ RED</strong>.' }
               ]
             }
           }
