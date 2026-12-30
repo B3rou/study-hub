@@ -2384,6 +2384,10 @@ window.StudyStory = (() => {
             })
             .join('');
 
+          const promptImgHtml = item.promptImg
+            ? `<div class="ms-prompt-img"><img src="${esc(item.promptImg)}" alt="Kâğıttaki Formül" /></div>`
+            : '';
+
           let fbHtml = '';
           if (isAnswered) {
             const fbCls = userPick === undefined ? 'is-info' : (isCorrect ? 'is-ok' : 'is-err');
@@ -2391,19 +2395,20 @@ window.StudyStory = (() => {
               ? `Doğru cevap: ${esc(item.answer)}`
               : (isCorrect ? `Doğru — ${esc(item.answer)}` : `Yanlış — doğrusu ${esc(item.answer)}`);
             const nextBtnHtml = idx < items.length - 1
-              ? `<button type="button" class="ms-text-btn ms-next-q">Sonraki →</button>`
-              : `<button type="button" class="ms-text-btn ms-next-scene">Devam Et →</button>`;
+              ? `<button type="button" class="btn btn-primary btn-sm ms-next-q">Sonraki Soru →</button>`
+              : `<button type="button" class="btn btn-primary btn-sm ms-next-scene">Devam Et →</button>`;
+            const sheetSrc = (item.sheetBox && item.sheetBox.sheetImg) || 'assets/mat105/sheet.png';
             const sheetReveal = (item.sheetBox && item.zoomImg)
               ? `
                 <div class="ms-sheet-pair ms-sheet-inline">
                   <div class="ms-sheet-col">
-                    <div class="ms-sub-lbl">Kullanılacak formül</div>
+                    <div class="ms-eyebrow">Kullanılacak Formül</div>
                     <div class="ms-zoom-frame"><img src="${esc(item.zoomImg)}" alt="Formül" /></div>
                   </div>
                   <div class="ms-sheet-col ms-sheet-mini">
-                    <div class="ms-sub-lbl">Kağıttaki yeri · ${esc(item.sheetBox.label || '')}</div>
+                    <div class="ms-eyebrow">${esc(item.sheetBox.label || 'Kağıttaki Yeri')}</div>
                     <div class="ms-locator-frame">
-                      <img src="assets/mat105/sheet.png" alt="Formül Kağıdı" />
+                      <img src="${esc(sheetSrc)}" alt="Formül Kağıdı" />
                       <div class="fvp-highlight" style="left:${item.sheetBox.left}; top:${item.sheetBox.top}; width:${item.sheetBox.width}; height:${item.sheetBox.height};"></div>
                     </div>
                   </div>
@@ -2412,23 +2417,31 @@ window.StudyStory = (() => {
               : '';
             fbHtml = `
               <div class="ms-feedback ${fbCls}">
-                <div><strong>${fbHead}.</strong> ${item.hint || ''}</div>
+                <div class="ms-fb-body">
+                  <div class="ms-fb-head">${fbHead}</div>
+                  <div class="ms-fb-hint">${item.hint || ''}</div>
+                </div>
                 ${nextBtnHtml}
               </div>
               ${sheetReveal}
             `;
           }
 
+          const eyebrowTxt = mq.mode === 'tf' ? 'Doğru mu, Yanlış mı?' : 'Soru · Doğru Seçeneğe Tıkla';
           stage.innerHTML = `
             <div class="ms-flow">
               <div class="ms-meta-bar">
-                <span>Soru ${idx + 1} / ${items.length}</span>
+                <span class="ms-meta-strong">Soru ${idx + 1} / ${items.length}</span>
                 <div class="ms-meta-actions">
-                  <span class="ms-muted">Skor: ${countCorrect()} / ${countAnswered()}</span>
+                  <span class="ms-score-pill">Doğru: <strong>${countCorrect()}</strong> / ${countAnswered()}</span>
                   ${!isAnswered ? '<button type="button" class="ms-link-btn ms-reveal-btn">Cevabı göster</button>' : ''}
                 </div>
               </div>
-              <div class="ms-question">${item.prompt}</div>
+              <div class="ms-section">
+                <div class="ms-eyebrow">${eyebrowTxt}</div>
+                <div class="ms-question">${item.prompt}</div>
+                ${promptImgHtml}
+              </div>
               <div class="ms-choices ${mq.mode === 'tf' ? 'is-tf' : ''}">${optsHtml}</div>
               ${fbHtml}
             </div>
@@ -2458,24 +2471,91 @@ window.StudyStory = (() => {
         break;
       }
 
+      /* ---------------- 31b. MAT105 INTERACTIVE SHEET TOUR (VİZE KÂĞIDI TURU) ---------------- */
+      case 'mat-sheet-tour': {
+        const tour = (scene && scene.tour) || { sheetImg: 'assets/mat105/sheet_midterm.png', items: [] };
+        const items = tour.items || [];
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        const renderTourStep = (it, idx) => {
+          const tabsHtml = items
+            .map((x, i) => `<button type="button" class="ms-tour-tab${i === idx ? ' is-active' : ''}" data-ti="${i}">${esc(x.short || x.name)}</button>`)
+            .join('');
+          const sb = it.sheetBox || {};
+          const sheetSrc = sb.sheetImg || tour.sheetImg || 'assets/mat105/sheet_midterm.png';
+          const endBtn = idx === items.length - 1
+            ? `<button type="button" class="btn btn-primary btn-sm ms-next-scene">${esc(tour.cta || 'Eşleştirmelere Başla →')}</button>`
+            : `<button type="button" class="btn btn-primary btn-sm ms-tour-next">Sonraki Dağılım (${esc(items[idx + 1].short || items[idx + 1].name)}) →</button>`;
+
+          stage.innerHTML = `
+            <div class="ms-flow">
+              ${tour.lead ? `<p class="ms-lead">${tour.lead}</p>` : ''}
+              <div class="ms-tour-tabs">${tabsHtml}</div>
+              <div class="ms-sheet-pair">
+                <div class="ms-sheet-col">
+                  <div class="ms-eyebrow">${idx + 1} / ${items.length} · ${esc(it.group || 'Vize Formülü')}</div>
+                  <div class="ms-tour-name">${esc(it.name)}</div>
+                  <div class="ms-zoom-frame"><img src="${esc(it.zoomImg)}" alt="${esc(it.name)}" /></div>
+                  <div class="ms-kv-list">
+                    <div class="ms-kv-row">
+                      <span class="ms-kv-k">Kâğıtta nasıl tanırsın?</span>
+                      <span class="ms-kv-v">${it.spot || ''}</span>
+                    </div>
+                    <div class="ms-kv-row">
+                      <span class="ms-kv-k">Sınavda ne zaman seçersin?</span>
+                      <span class="ms-kv-v">${it.when || ''}</span>
+                    </div>
+                    ${it.example ? `<div class="ms-kv-row"><span class="ms-kv-k">Klasik örnek</span><span class="ms-kv-v">${it.example}</span></div>` : ''}
+                  </div>
+                  <div class="ms-cta-row">${endBtn}</div>
+                </div>
+                <div class="ms-sheet-col ms-sheet-mini">
+                  <div class="ms-eyebrow">Vize Kâğıdındaki Yeri</div>
+                  <div class="ms-locator-frame">
+                    <img src="${esc(sheetSrc)}" alt="Vize Formül Kâğıdı" />
+                    <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          stage.querySelectorAll('.ms-tour-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              stopSimAuto();
+              goSimStep(Number(btn.dataset.ti));
+            });
+          });
+          stage.querySelector('.ms-tour-next')?.addEventListener('click', () => {
+            stopSimAuto();
+            goSimStep(idx + 1);
+          });
+          stage.querySelector('.ms-next-scene')?.addEventListener('click', () => nextStep());
+        };
+
+        setupSim(items.map((x) => ({ ...x, cap: '' })), renderTourStep);
+        break;
+      }
+
       /* ---------------- 32. MAT105 FORMULA & SECTION BRIEFING ---------------- */
       case 'mat-intro': {
         const intro = (scene && scene.intro) || {};
         const sb = intro.sheetBox;
         const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const sheetSrc = (sb && sb.sheetImg) || 'assets/mat105/sheet.png';
 
         let visualHtml = '';
         if (sb && intro.zoomImg) {
           visualHtml = `
             <div class="ms-sheet-pair">
               <div class="ms-sheet-col">
-                <div class="ms-sub-lbl">Formül (yakın görünüm)</div>
+                <div class="ms-eyebrow">Formül · Yakın Görünüm</div>
                 <div class="ms-zoom-frame"><img src="${esc(intro.zoomImg)}" alt="${esc(intro.name || 'Formül')}" /></div>
               </div>
               <div class="ms-sheet-col ms-sheet-mini">
-                <div class="ms-sub-lbl">Kağıttaki yeri · ${esc(sb.label || '')}</div>
+                <div class="ms-eyebrow">${esc(sb.label || 'Kağıttaki Yeri')}</div>
                 <div class="ms-locator-frame">
-                  <img src="assets/mat105/sheet.png" alt="MAT105 Formül Kağıdı" />
+                  <img src="${esc(sheetSrc)}" alt="MAT105 Formül Kağıdı" />
                   <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
                 </div>
               </div>
@@ -2485,15 +2565,24 @@ window.StudyStory = (() => {
           visualHtml = `
             <div class="ms-sheet-pair">
               <div class="ms-sheet-col">
-                <div class="ms-sub-lbl">Kâğıttaki 3 Bölge (8 Formül Bloğu)</div>
-                <ol class="ms-roadmap-list">
-                  <li><strong>Üst (1/8 – 4/8):</strong> Standart Hata, $S_p^2$, Tek Örneklem, İki Örneklem ve İki Oran Testleri</li>
-                  <li><strong>Orta (5/8 – 6/8):</strong> $S_{xx}, S_{yy}, S_{xy}$, Korelasyon ($r, R^2, t_r$) ve Regresyon ($B, A$)</li>
-                  <li><strong>Alt (7/8 – 8/8):</strong> ANOVA Tablosu ($F$), Eğim $t$-Testi ve %95 Güven Aralığı</li>
-                </ol>
+                <div class="ms-eyebrow">Kâğıttaki 3 Bölge (8 Formül Bloğu)</div>
+                <div class="ms-plan-list">
+                  <div class="ms-plan-item">
+                    <span class="ms-plan-idx">1–4</span>
+                    <div><div class="ms-plan-title">Üst Bölüm · Hipotez Testleri</div><div class="ms-plan-desc">Standart Hata, $S_p^2$, Tek Örneklem, İki Örneklem ve İki Oran Testleri</div></div>
+                  </div>
+                  <div class="ms-plan-item">
+                    <span class="ms-plan-idx">5–6</span>
+                    <div><div class="ms-plan-title">Orta Bölüm · Korelasyon & Regresyon</div><div class="ms-plan-desc">$S_{xx}, S_{yy}, S_{xy}$, Korelasyon ($r, R^2, t_r$) ve Doğru Denklemi ($B, A$)</div></div>
+                  </div>
+                  <div class="ms-plan-item">
+                    <span class="ms-plan-idx">7–8</span>
+                    <div><div class="ms-plan-title">Alt Bölüm · ANOVA & Güven Aralığı</div><div class="ms-plan-desc">ANOVA Tablosu ($F$), Eğim $t$-Testi ve %95 Güven Aralığı</div></div>
+                  </div>
+                </div>
               </div>
               <div class="ms-sheet-col ms-sheet-mini">
-                <div class="ms-sub-lbl">Sınav Formül Kâğıdı</div>
+                <div class="ms-eyebrow">Sınav Formül Kâğıdı</div>
                 <div class="ms-locator-frame">
                   <img src="assets/mat105/sheet.png" alt="MAT105 Formül Kağıdı Tam Görünüm" />
                 </div>
@@ -2503,18 +2592,48 @@ window.StudyStory = (() => {
         }
 
         const roadmapHtml = (intro.roadmap || []).length
-          ? `<ol class="ms-roadmap-list">${intro.roadmap.map((r) => `<li>${r}</li>`).join('')}</ol>`
+          ? `
+            <div class="ms-section">
+              <div class="ms-eyebrow">${esc(intro.roadmapTitle || 'Bölüm Planı')}</div>
+              <div class="ms-plan-list">
+                ${intro.roadmap.map((r, i) => {
+                  const split = String(r).match(/^<strong>([^<]+)<\/strong>\s*(.*)$/);
+                  if (split) {
+                    return `
+                      <div class="ms-plan-item">
+                        <span class="ms-plan-idx">${i + 1}</span>
+                        <div><div class="ms-plan-title">${split[1].replace(/:$/, '')}</div><div class="ms-plan-desc">${split[2]}</div></div>
+                      </div>
+                    `;
+                  }
+                  return `
+                    <div class="ms-plan-item">
+                      <span class="ms-plan-idx">${i + 1}</span>
+                      <div class="ms-plan-desc">${r}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `
           : '';
 
         const pointsHtml = (intro.points || []).length
-          ? `<ul class="ms-plain-list">${intro.points.map((p) => `<li>${p}</li>`).join('')}</ul>`
+          ? `
+            <div class="ms-section">
+              <div class="ms-eyebrow">${esc(intro.pointsTitle || 'Kritik Noktalar')}</div>
+              <div class="ms-rules">
+                ${intro.points.map((p) => `<div class="ms-rule-item">${p}</div>`).join('')}
+              </div>
+            </div>
+          `
           : '';
 
         stage.innerHTML = `
           <div class="ms-flow">
             <p class="ms-lead">${intro.lead || ''}</p>
-            ${roadmapHtml}
             ${visualHtml}
+            ${roadmapHtml}
             ${pointsHtml}
             <div class="ms-cta-row">
               <button type="button" class="btn btn-primary btn-sm ms-start-btn">${esc(intro.cta || 'Başla →')}</button>
@@ -2531,6 +2650,7 @@ window.StudyStory = (() => {
         const demo = (scene && scene.demo) || { question: '', steps: [] };
         const steps = demo.steps || [];
         const sb = demo.sheetBox;
+        const sheetSrc = (sb && sb.sheetImg) || 'assets/mat105/sheet.png';
         const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
         const renderDemoStep = (_step, idx) => {
@@ -2548,13 +2668,13 @@ window.StudyStory = (() => {
               ? `
                 <div class="ms-sheet-pair ms-sheet-inline">
                   <div class="ms-sheet-col">
-                    <div class="ms-sub-lbl">Kullanılacak formül</div>
+                    <div class="ms-eyebrow">Kullanılacak Formül</div>
                     <div class="ms-zoom-frame"><img src="${esc(demo.zoomImg)}" alt="Formül" /></div>
                   </div>
                   <div class="ms-sheet-col ms-sheet-mini">
-                    <div class="ms-sub-lbl">Kağıttaki yeri · ${esc(sb.label || '')}</div>
+                    <div class="ms-eyebrow">${esc(sb.label || 'Kağıttaki Yeri')}</div>
                     <div class="ms-locator-frame">
-                      <img src="assets/mat105/sheet.png" alt="Formül Kağıdı" />
+                      <img src="${esc(sheetSrc)}" alt="Formül Kağıdı" />
                       <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
                     </div>
                   </div>
@@ -2563,8 +2683,8 @@ window.StudyStory = (() => {
               : '';
 
             const calcLine = st.calc ? `<pre class="ms-calc">${esc(st.calc)}</pre>` : '';
-            const tableLine = st.table ? `<div class="ms-table-line">Tablo: ${st.table}</div>` : '';
-            const verdictLine = st.verdict ? `<div class="ms-verdict-line">${st.verdict}</div>` : '';
+            const tableLine = st.table ? `<div class="ms-table-line"><strong>Tablo:</strong> ${st.table}</div>` : '';
+            const verdictLine = st.verdict ? `<div class="ms-verdict-wrap"><div class="ms-eyebrow ms-eyebrow-ok">Sınav Kararı</div><div class="ms-verdict-line">${st.verdict}</div></div>` : '';
 
             streamHtml += `
               <div class="ms-step-row ${isCur ? 'is-current' : 'is-past'}">
@@ -2587,11 +2707,17 @@ window.StudyStory = (() => {
           stage.innerHTML = `
             <div class="ms-flow">
               <div class="ms-meta-bar">
-                <span>Örnek Çözüm · Adım ${idx + 1} / ${steps.length}</span>
-                <span class="ms-muted">İleri ▶ veya Space ile ilerle</span>
+                <span class="ms-meta-strong">Örnek Çözüm · Adım ${idx + 1} / ${steps.length}</span>
+                <span class="ms-muted">Aşağıdan İleri ▶ veya Space ile ilerle</span>
               </div>
-              <div class="ms-question" id="msDemoQ">${demo.question || ''}</div>
-              <div class="ms-stream">${streamHtml}</div>
+              <div class="ms-section">
+                <div class="ms-eyebrow">Sınav Sorusu</div>
+                <div class="ms-question" id="msDemoQ">${demo.question || ''}</div>
+              </div>
+              <div class="ms-section">
+                <div class="ms-eyebrow">Adım Adım Çözüm</div>
+                <div class="ms-stream">${streamHtml}</div>
+              </div>
               ${endCta}
             </div>
           `;
@@ -2733,7 +2859,7 @@ window.StudyStory = (() => {
           const doneHtml = allDone
             ? `
               <div class="ms-done-block">
-                ${pr.verdict ? `<div class="ms-verdict-line">${pr.verdict}</div>` : ''}
+                ${pr.verdict ? `<div class="ms-verdict-wrap"><div class="ms-eyebrow ms-eyebrow-ok">Sınav Kararı</div><div class="ms-verdict-line">${pr.verdict}</div></div>` : ''}
                 <div class="ms-cta-row">
                   <button type="button" class="btn btn-primary btn-sm ms-next-scene">Sonraki Soruya Geç →</button>
                 </div>
@@ -2744,15 +2870,21 @@ window.StudyStory = (() => {
           stage.innerHTML = `
             <div class="ms-flow">
               <div class="ms-meta-bar">
-                <span>Sen Çöz · ${Math.min(stateP.unlocked + 1, tasks.length)} / ${tasks.length} adım</span>
+                <span class="ms-meta-strong">Sen Çöz · ${Math.min(stateP.unlocked + 1, tasks.length)} / ${tasks.length} adım</span>
                 <div class="ms-meta-actions">
                   ${hasSheet ? `<button type="button" class="ms-link-btn ms-toggle-sheet">${stateP.showSheet ? 'Kağıdı gizle' : 'Kağıtta yerini gör'}</button>` : ''}
                   <button type="button" class="ms-link-btn ms-toggle-hint">${stateP.showAllHints ? 'İpucunu gizle' : 'İpucu (verileri işaretle)'}</button>
                 </div>
               </div>
-              <div class="ms-question" id="msPracQ">${pr.question || ''}</div>
+              <div class="ms-section">
+                <div class="ms-eyebrow">Sınav Sorusu</div>
+                <div class="ms-question" id="msPracQ">${pr.question || ''}</div>
+              </div>
               ${sheetBlock}
-              <div class="ms-stream">${tasksHtml}</div>
+              <div class="ms-section">
+                <div class="ms-eyebrow">Senin Çözümün</div>
+                <div class="ms-stream">${tasksHtml}</div>
+              </div>
               ${doneHtml}
             </div>
           `;
