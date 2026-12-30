@@ -2813,7 +2813,7 @@ window.StudyStory = (() => {
               <div class="ms-sheet-col">
                 <div class="ms-zoom-frame"><img src="${esc(intro.zoomImg)}" alt="${esc(intro.name || 'Formül')}" /></div>
                 <p class="ms-prose">${intro.lead || ''}</p>
-                ${(intro.points || []).length ? `<div class="ms-examples"><div class="ms-examples-title">${esc(intro.pointsTitle || 'Örnek soru kalıpları')}</div><ul>${intro.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}
+                ${(intro.points || []).length ? `<div class="ms-examples">${intro.pointsTitle === '' ? '' : `<div class="ms-examples-title">${esc(intro.pointsTitle || 'Örnek soru kalıpları')}</div>`}<ul>${intro.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}
               </div>
               <div class="ms-sheet-col ms-sheet-mini">
                 <div class="ms-locator-frame">
