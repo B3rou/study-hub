@@ -264,20 +264,19 @@ window.MAT105_STORY = (() => {
         scenes: [
           {
             tag: 'Plan',
-            title: 'Sınavda Çizilebilecek 4 Grafik',
+            title: 'Sınavda Çizilebilecek 3 Grafik',
             visual: 'mat-intro',
             intro: {
-              lead: 'Formül hesaplarına geçmeden önce sınav kâğıdında çizmeyi bilmen gereken 4 grafiği sırayla göreceğiz. Her grafikte eksenlere ne yazacağını ve çizimin püf noktasını göstereceğiz.',
+              lead: 'Formül hesaplarına geçmeden önce sınav kâğıdında çizmeyi bilmen gereken 3 temel grafiği sırayla göreceğiz. (Hipotez testinin red bölgesi çan eğrisini ise birazdan hipotez testine girerken göreceğiz.)',
               points: [
                 'Histogram ve Frekans Poligonu: Sınıflanmış veriyi bitişik çubuklarla ve orta noktaları birleştiren çizgiyle gösterme.',
                 'Kutu Grafiği (Box-Plot): Çeyrekleri ve aykırı değer sınırını bulup kutu ve bıyıkları çizme (ardından senin hesaplayacağın bir alıştırma).',
-                'Serpilme Diyagramı: X ve Y ikililerini düzleme yerleştirip ilişkinin yönünü ve regresyon doğrusunu çizme.',
-                'Red Bölgesi Çan Eğrisi: Hipotez testlerinin sonunda sol, sağ ve çift kuyruk red alanını tarama.'
+                'Serpilme Diyagramı: X ve Y ikililerini düzleme yerleştirip regresyon doğrusunu çizme ve yorumlama.'
               ]
             }
           },
           {
-            tag: 'Grafik 1/5 · Histogram',
+            tag: 'Grafik 1/4 · Histogram',
             title: 'Histogram & Frekans Poligonu Nasıl Çizilir?',
             visual: 'mat-graph',
             graph: {
@@ -291,7 +290,7 @@ window.MAT105_STORY = (() => {
             }
           },
           {
-            tag: 'Grafik 2/5 · Box-Plot',
+            tag: 'Grafik 2/4 · Box-Plot',
             title: 'Kutu Grafiği (Box-Plot) & Aykırı Değer Nasıl Çizilir?',
             visual: 'mat-graph',
             graph: {
@@ -306,7 +305,7 @@ window.MAT105_STORY = (() => {
             }
           },
           {
-            tag: 'Grafik 3/5 · Sen Çöz',
+            tag: 'Grafik 3/4 · Sen Çöz',
             title: 'Kutu Grafiği (Box-Plot) Hesabını Sen Yap',
             visual: 'mat-practice',
             practice: {
@@ -335,7 +334,7 @@ window.MAT105_STORY = (() => {
             }
           },
           {
-            tag: 'Grafik 4/5 · Serpilme',
+            tag: 'Grafik 4/4 · Serpilme',
             title: 'Serpilme Diyagramı (Scatter Plot) & Regresyon Doğrusu Çizimi',
             visual: 'mat-graph',
             graph: {
@@ -346,20 +345,6 @@ window.MAT105_STORY = (() => {
                 { text: '<strong>Çiftleri nokta olarak koy (birleştirme!):</strong> Her $(x_i, y_i)$ çiftini kesişim yerine nokta (veya ×) olarak işaretle. Noktaları asla sırayla birbirine bağlama; dağınık hâlde kalacaklar.' },
                 { text: '<strong>Regresyon doğrusunu ekle (istenirse):</strong> $\\hat{Y} = 0.5 + 1.4X$ denklemine iki uç $X$ değeri ver: $X = 1 \\Rightarrow \\hat{Y} = 1.9$ ve $X = 4 \\Rightarrow \\hat{Y} = 6.1$. Bu iki noktadan tek düz çizgi çek — <strong>sağlama:</strong> doğru mutlaka ortalama noktası $(\\bar{x}, \\bar{y}) = (2.5, 4)$ üzerinden geçmelidir!' },
                 { text: '<strong>Tek cümleyle yorumla:</strong> Noktalar sağa yukarı ve çizgiye yakın gittiği için "güçlü pozitif doğrusal ilişki ($r > 0$)" yaz. Sağa aşağı inseydi negatif ($r < 0$, $B$ de eksi), dağınık kalsaydı ilişki yok ($r \\approx 0$) derdin.' }
-              ]
-            }
-          },
-          {
-            tag: 'Grafik 5/5 · Red Bölgesi',
-            title: 'Hipotez Testi Red Bölgesi Çan Eğrisi Nasıl Çizilir?',
-            visual: 'mat-graph',
-            graph: {
-              kind: 'bell',
-              prompt: 'Her hipotez testi sorusunun sonuna çan eğrisini çiz, kritik değeri yazıp red bölgesini tara ve hesapladığın $Z_H$ (veya $t_H$) değerini okla işaretle:',
-              steps: [
-                { text: '<strong>Çift Kuyruk ($H_1: \\mu \\neq \\mu_0$):</strong> $\\alpha = 0.05$ iki uca bölünür ($\\alpha/2 = 0.025$). Hem sol ($-1.96$) hem sağ ($+1.96$) ucu tara (t testinde $t_{\\alpha/2, sd}$ yazılır). Hesapladığın değer taralı alana düşerse <strong>$H_0$ RED</strong>, ortadaki beyaz alanda kalırsa <strong>$H_0$ REDDEDİLEMEZ</strong>.' },
-                { text: '<strong>Sağ Kuyruk ($H_1: \\mu > \\mu_0$):</strong> "Büyük, artmış, fazla" diyorsa sadece sağ ucu ($+1.645$ veya $+t_{\\alpha, sd}$) tara. Test değeri bu sınırın sağındaysa <strong>$H_0$ RED</strong>.' },
-                { text: '<strong>Sol Kuyruk ($H_1: \\mu < \\mu_0$):</strong> "Küçük, azalmış, düşük" diyorsa sadece sol ucu ($-1.645$ veya $-t_{\\alpha, sd}$) tara. Test değeri bu sınırın solundaysa <strong>$H_0$ RED</strong>.' }
               ]
             }
           }
@@ -568,6 +553,35 @@ window.MAT105_STORY = (() => {
         shortTitle: 'Formül 2/8',
         moduleLabel: 'Tek Örneklem Testi',
         scenes: [
+          {
+            tag: 'Önbilgi · Hipotez',
+            title: 'Hipotez Testi Nedir? (Başlamadan Önce 5 Adım)',
+            visual: 'mat-intro',
+            intro: {
+              lead: 'Hipotez testi bir mahkeme gibidir: Elinde "değişiklik yok / iddia edilen değer doğrudur" diyen bir başlangıç iddiası ($H_0$) ve senin sınamak istediğin karşı iddia ($H_1$) vardır. Örneklemden tek bir test sayısı ($Z_H$ veya $t_H$) hesaplar, tablodaki kritik sınırla karşılaştırır ve yeterli kanıt varsa $H_0$\'ı reddedersin.',
+              points: [
+                '<strong>1. Sıfır Hipotezi ($H_0$ — "Fark yok / Eşit"):</strong> Daima eşittir ($=$) işareti taşır (ör. $H_0: \\mu = 80$ veya $H_0: \\mu_1 = \\mu_2$). Aksi kanıtlanana kadar doğru kabul edilir.',
+                '<strong>2. Alternatif Hipotez ($H_1$ — Sorunun Sorduğu Yön):</strong> Soruda "farklı mı / değişmiş mi" diyorsa $H_1: \\mu \\neq \\mu_0$ (çift kuyruk), "büyük / artmış / fazla" diyorsa $H_1: \\mu > \\mu_0$ (sağ kuyruk), "küçük / azalmış / düşük" diyorsa $H_1: \\mu < \\mu_0$ (sol kuyruk) yazılır.',
+                '<strong>3. Anlamlılık Düzeyi ($\\alpha$) ve Kritik Değer:</strong> Genelde $\\alpha = 0.05$ verilir. Z tablosunda çift kuyruk $\\pm 1.96$, tek kuyruk $\\pm 1.645$; t tablosunda ise $sd = n - 1$ (veya $n_1 + n_2 - 2$) ile sınır okunur.',
+                '<strong>4. Test İstatistiği ($Z_H$ veya $t_H$):</strong> Formül kâğıdından soruya uygun formülü seçip hesap makinesiyle tek bir sayı bulursun.',
+                '<strong>5. Karar ($H_0$ RED / REDDEDİLEMEZ):</strong> Hesapladığın sayı tablodaki sınırı aşıp red bölgesine düşerse <strong>$H_0$ RED</strong> (fark vardır); sınırın içinde kalırsa <strong>$H_0$ REDDEDİLEMEZ</strong> (fark olduğuna dair yeterli kanıt yoktur) yazıp bitirirsin.'
+              ]
+            }
+          },
+          {
+            tag: 'Önbilgi · Red Bölgesi',
+            title: 'Hipotez Testi Red Bölgesi Çan Eğrisi Nasıl Çizilir?',
+            visual: 'mat-graph',
+            graph: {
+              kind: 'bell',
+              prompt: 'Az önce gördüğün 3 kuyruk yönünü (çift / sağ / sol) her hipotez testinin sonuna çan eğrisiyle böyle çizip tara:',
+              steps: [
+                { text: '<strong>Çift Kuyruk ($H_1: \\mu \\neq \\mu_0$):</strong> $\\alpha = 0.05$ iki uca bölünür ($\\alpha/2 = 0.025$). Hem sol ($-1.96$) hem sağ ($+1.96$) ucu tara (t testinde $t_{\\alpha/2, sd}$ yazılır). Hesapladığın değer taralı alana düşerse <strong>$H_0$ RED</strong>, ortadaki beyaz alanda kalırsa <strong>$H_0$ REDDEDİLEMEZ</strong>.' },
+                { text: '<strong>Sağ Kuyruk ($H_1: \\mu > \\mu_0$):</strong> "Büyük, artmış, fazla" diyorsa sadece sağ ucu ($+1.645$ veya $+t_{\\alpha, sd}$) tara. Test değeri bu sınırın sağındaysa <strong>$H_0$ RED</strong>.' },
+                { text: '<strong>Sol Kuyruk ($H_1: \\mu < \\mu_0$):</strong> "Küçük, azalmış, düşük" diyorsa sadece sol ucu ($-1.645$ veya $-t_{\\alpha, sd}$) tara. Test değeri bu sınırın solundaysa <strong>$H_0$ RED</strong>.' }
+              ]
+            }
+          },
           {
             tag: 'Tanıtım',
             title: 'Formül 2/8 — Tek Örneklem Hipotez Testleri (Z_H, t_H ve Oran)',
