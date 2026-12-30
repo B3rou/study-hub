@@ -401,33 +401,32 @@ window.MAT105_STORY = (() => {
         scenes: [
           {
             tag: 'Başlangıç',
-            title: 'Final Kâğıdını Nasıl Eritiyoruz?',
+            title: 'Final Kâğıdını Baştan Sona Bitiriyoruz',
             visual: 'mat-intro',
             intro: {
-              lead: 'Şimdi kâğıdın en üstünden en altına kadar <strong>8 formül bloğunu</strong> tek tek, sanki yanında oturup ders anlatıyormuşum gibi geçeceğiz. Her blokta önce "bu blok ne işe yarar, soruda ne görünce buraya geliriz" diye konuşacağız, hemen arkasından <strong>1 gerçek çalışma sorusunu</strong> birlikte parselleyeceğiz, sonra kalan gerçek soruları sen kendin çözeceksin.',
+              lead: 'Önündeki final formül kâğıdı toplam <strong>8 bloktan</strong> oluşuyor. En üstten başlayıp tek tek hepsini bitireceğiz: önce o bloğu ne zaman açtığımızı konuşacağız, hemen arkasından gerçek bir çalışma sorusunu birlikte çözeceğiz, sonra kalan soruları sen kendin çözeceksin.',
               fullSheet: true,
               points: [
-                'Sağdaki formül kâğıdı hep açık — istediğin zaman bloğa tıklayıp büyütebilirsin.',
-                '<strong>1/8 – 4/8:</strong> Olasılık ve Hipotez Testleri (Çalışma Soruları 1–15).',
-                '<strong>5/8 – 8/8:</strong> Korelasyon, Regresyon, ANOVA ve Güven Aralığı (Çalışma Soruları 16–25).'
+                'Formülleri ezberlemene gerek yok — sağdaki kâğıt hep açık, bloğa tıklayıp büyütebilirsin.',
+                '<strong>İlk 4 blok (1/8 – 4/8):</strong> Olasılık ve Hipotez Testleri (Çalışma Soruları 1–15).',
+                '<strong>Son 4 blok (5/8 – 8/8):</strong> Korelasyon, Regresyon, ANOVA ve Güven Aralığı (Çalışma Soruları 16–25).'
               ]
             }
           },
           {
-            tag: 'Ders · Formül 1/8',
-            title: '1. Blokla Başlıyoruz — Standart Hata ve $S_p^2$',
+            tag: 'Formül 1/8',
+            title: '1. Blok — Standart Hata ve Birleştirilmiş Varyans',
             visual: 'mat-intro',
             intro: {
               name: '1. Blok: Standart Hata & Sp²',
-              lead: 'İlk bloğa başlıyoruz. Kâğıdın en tepesinde 3 tane kareköklü standart hata, bir de altta $S_p^2$ görüyorsun — gözünü korkutmasın, hepsinin mantığı birebir aynı. Sınavda sana hipotez testi sormayıp düz <strong>"seçilen örneklemin ortalamasının veya oranının şu aralıkta olma olasılığı nedir?"</strong> derse direkt buraya geliyorsun.',
+              lead: 'Kâğıdın en üst bloğuyla başlıyoruz. Sınavda sana hipotez testi sormayıp düz <strong>"seçilen makinelerin ortalamasının 15\'ten büyük olma olasılığı nedir?"</strong> ya da <strong>"oranın 0.2 ile 0.6 arasında çıkma olasılığı nedir?"</strong> derse hemen buraya bakıyorsun.',
               sheetBox: BOX.f1,
               zoomImg: IMG.f1,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> $\\mu$ kitle ortalaması, $\\bar{X}$ senin seçtiğin örneklemin ortalaması, $n$ kaç tane seçtiğin, $\\sigma$ kitle standart sapması (kareli gelirse $\\sigma^2$ = varyans!), $P$ kitle oranı, $\\hat{p}$ örneklem oranı. Kâğıttaki $\\sigma_{\\bar{X}}$, $\\sigma_p$ gibi alt indisli $\\sigma$\'ların hepsi <em>standart hata ($SE$)</em> demek.',
-                '<strong>İlk formül ($\\sigma_{\\bar{X}} = \\sigma/\\sqrt{n}$):</strong> Hoca sana "ortalama şu, sapma şu, $n$ tane seçtik" der. Sen sapmayı $\\sqrt{n}$\'e bölüp standart hatayı bulursun, sonra bildiğimiz $Z = (\\bar{X}-\\mu)/SE$ yapıp Z tablosuna gidersin. <em>Yalnız dikkat:</em> Hoca genelde sapma yerine "varyans = 2" der — zaten varyansın karekökünü alacaksın, direkt $\\sqrt{2/n}$ diye tek kökte yaz geç.',
-                '<strong>İkinci formül ($\\sigma_p = \\sqrt{P(1-P)/n}$):</strong> Bu da aynısının oranlısı. Soruda ortalama değil de "yüksek çıkma olasılığı $P = 0.5$, 40 ürün seçtik, oranın 0.2 ile 0.6 arasında olma olasılığı nedir?" gibi yüzde/oran görürsen bunu açıyorsun.',
-                '<strong>Üçüncü formül ($\\sigma_{\\bar{X}_1-\\bar{X}_2} = \\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}$):</strong> İki ayrı marka/makine verip "B\'nin ortalaması A\'dan büyük olma olasılığı nedir?" derse $P(\\bar{X}_B - \\bar{X}_A > 0)$ diye düşünüp bunu kullanıyorsun.',
-                '<strong>Alttaki $S_p^2$ şimdilik aklında dursun:</strong> İki küçük grubun varyanslarını tek havuzda birleştirmeye yarıyor; az sonra 3. blokta iki grup kıyaslarken çok işimize yarayacak. <strong>Böyle sözle anlatınca tam oturmadı biliyorum — gel hemen 1. çalışma sorusu üzerinden tek tek görelim.</strong>'
+                '<strong>Kâğıttaki harfler ne demek?</strong> μ kitle ortalaması, x̄ senin seçtiğin grubun ortalaması, n kaç tane seçtiğin, σ kitle standart sapması (kareli gelirse varyans!), P kitle oranı, p̂ örneklem oranı. Başı σ ile başlayanların hepsi kısaca <em>standart hata</em> demek.',
+                '<strong>Üstteki 3 formülden hangisi?</strong> Soruda <em>ortalama</em> olasılığı soruyorsa ilkine, <em>yüzde/oran</em> olasılığı soruyorsa ikincisine, <em>iki farklı markanın ortalamasını</em> kıyaslama olasılığı soruyorsa üçüncüsüne bakıyorsun. Hepsinde standart hatayı bulup Z tablosuna gidiyorsun.',
+                '<strong>Ufak ama kritik not:</strong> Hoca genelde standart sapma yerine "varyans = 2" verir; zaten karekökünü alacaksın, sakın 2\'yi olduğu gibi yazma.',
+                '<strong>En alttaki Sp² şimdilik aklında dursun:</strong> İki küçük grubun varyanslarını tek havuzda birleştirmeye yarıyor, 3. blokta işimize yarayacak. Gel şimdi 1. çalışma sorusu üzerinden tek tek görelim.'
               ]
             }
           },
@@ -442,21 +441,21 @@ window.MAT105_STORY = (() => {
               steps: [
                 {
                   highlights: ['mu', 'var', 'ask'],
-                  text: 'Bak karşına böyle bir soru geldi. Okurken gözün hemen şu kelimelere takılsın: "ortalama 13", "varyans 2", "14 makine" ve en sonda <strong>"15 tondan fazla olma olasılığı nedir?"</strong>. Hipotez testi falan demiyor, $\\alpha$ vermemiş, düz olasılık soruyor → demek ki 1. bloktayız.'
+                  text: 'Bak karşına böyle bir soru geldi. İlk dikkatini çeken şey ne? Anlamlılık düzeyi (α) yok, hipotez testi demiyor — dümdüz <strong>"15 tondan fazla olma olasılığı nedir?"</strong> diyor. Demek ki 1. bloktayız.'
                 },
                 {
                   highlights: ['var', 'n'],
                   showSheet: true,
-                  text: 'Şimdi klasik tuzağı yakalayalım: soruda standart sapma değil <strong>varyans = 2</strong> demiş ($\sigma^2 = 2$). Formülde $\\sigma/\\sqrt{n}$ yazıyor ama varyansın karekökünü alınca zaten $\\sqrt{2/14}$ geliyor; ayrı ayrı kök alıp uğraşmana gerek yok:'
+                  text: 'Hemen tuzağı yakalayalım: soruda standart sapma değil <strong>varyans 2</strong> demiş. O yüzden 2\'yi n = 14\'e bölüp karekökünü alıyoruz; standart hatamız böyle çıkıyor:'
                 },
                 {
                   highlights: ['mu', 'var', 'n'],
-                  text: 'Önce standart hatayı (SE) çıkarıyoruz, sonra sorunun istediği 15 değerini $Z$\'ye çeviriyoruz:',
+                  text: 'Standart hatayı (SE) bulduktan sonra sorunun istediği 15 ile ortalama 13\'ün farkını buna bölüp Z\'yi çıkarıyoruz:',
                   calc: 'SE = √(2 / 14) = √0.1429 = 0.3780\nZ  = (15 - 13) / 0.3780 = 2 / 0.3780 = 5.29'
                 },
                 {
                   highlights: ['ask'],
-                  text: '$Z = 5.29$ çıktı! Z tablosu zaten 3.49\'da bitiyor, 5.29 onun fersah fersah ötesinde — yani 15\'ten büyük gelme ihtimali pratikte sıfır. <strong>Gördün mü ne kadar düz? Şimdi 2. soruyu aynı kafayla sen dene.</strong>',
+                  text: 'Z = 5.29 çıktı. Z tablosu zaten 3.49\'da bitiyor, 5.29 onun çok ötesinde — yani 15\'ten büyük gelme ihtimali neredeyse sıfır. Gördün mü ne kadar düz? Şimdi 2. soruyu aynı kafayla sen dene.',
                   table: 'Z tablosu: Z = 5.29 > 3.49 → P(Z > 5.29) ≈ 0',
                   verdict: 'P(x̄ > 15) ≈ 0 (neredeyse imkânsızdır).'
                 }
@@ -558,12 +557,12 @@ window.MAT105_STORY = (() => {
             title: 'Hipotez Testi Nedir? (Önce Mantığını Kapalım)',
             visual: 'mat-intro',
             intro: {
-              lead: 'Şimdi 2., 3. ve 4. blokların tamamı <strong>hipotez testi</strong>. Hiç gözünü büyütme, olay tıpkı bir mahkeme gibi işliyor: ortada "değişiklik yok, iddia edilen sayı doğrudur" diyen bir savunma ($H_0$) var, bir de sorunun araştırmak istediği karşı iddia ($H_1$). Sen elindeki veriden tek bir sayı ($Z_H$ veya $t_H$) çıkarıp tablodaki sınırla kıyaslıyorsun, bu kadar.',
+              lead: 'Şimdi 2., 3. ve 4. blokların tamamı <strong>hipotez testi</strong>. Olay aslında bir mahkeme gibi: ortada "bir değişiklik yok, iddia edilen sayı doğrudur" diyen bir başlangıç iddiası (H₀) var, bir de sorunun sınamak istediği karşı iddia (H₁). Sen elindeki veriden tek bir sayı çıkarıp tablodaki sınırla kıyaslıyorsun, bu kadar.',
               points: [
-                '<strong>1. $H_0$ hep eşittir ($=$) taşır:</strong> Mesela "ortalama 80\'dir" ($H_0: \\mu = 80$). Aksi kanıtlanana kadar buna inanıyoruz.',
-                '<strong>2. $H_1$\'i sorunun son cümlesinden okuyorsun:</strong> "Farklı mı / değişmiş mi?" diyorsa $H_1: \\mu \\neq 80$ (iki uca bakacağız, çift kuyruk). "Fazla mı / artmış mı?" diyorsa $H_1: \\mu > 80$ (sağ kuyruk). "Az mı / düşmüş mü?" diyorsa $H_1: \\mu < 80$ (sol kuyruk).',
-                '<strong>3. Tablo sınırı ($\\alpha$):</strong> Hoca $\\alpha = 0.05$ verdiyse Z tablosunda çift kuyruk sınırı $\\pm 1.96$, tek kuyruk sınırı $\\pm 1.645$\'tir. Eğer t kullanıyorsak t tablosundan $sd = n - 1$ satırına inip sınırı okuyoruz.',
-                '<strong>4. Karar cümlesi:</strong> Hesapladığın sayı tablodaki sınırı aşıp dışarı taşıyorsa <strong>"$H_0$ RED"</strong> (yani gerçekten fark var); sınırın içinde kalıyorsa <strong>"$H_0$ REDDEDİLEMEZ"</strong> (yeterli kanıt yok) yazıp soruyu kapatıyorsun.'
+                '<strong>1. H₀ hep "eşittir" der:</strong> Mesela "ortalama 80\'dir". Aksi kanıtlanana kadar bunu doğru kabul ediyoruz.',
+                '<strong>2. H₁\'i sorunun son cümlesinden okuyorsun:</strong> "Farklı mı, değişmiş mi?" diyorsa iki uca birden bakarız (çift kuyruk). "Fazla mı, artmış mı?" diyorsa sadece sağ uca (sağ kuyruk). "Az mı, düşmüş mü?" diyorsa sadece sol uca (sol kuyruk).',
+                '<strong>3. Tablo sınırı (α):</strong> Hoca α = 0.05 verdiyse Z tablosunda çift kuyruk sınırı ±1.96, tek kuyruk sınırı ±1.645\'tir. Eğer t kullanıyorsak t tablosundan serbestlik derecesine göre sınırı okuyoruz.',
+                '<strong>4. Karar cümlesi:</strong> Hesapladığın sayı tablo sınırını aşıp dışarı taşıyorsa <strong>"H₀ RED"</strong> (yani gerçekten fark var); sınırın içinde kalıyorsa <strong>"H₀ REDDEDİLEMEZ"</strong> (yeterli kanıt yok) yazıp soruyu kapatıyorsun.'
               ]
             }
           },
@@ -575,27 +574,26 @@ window.MAT105_STORY = (() => {
               kind: 'bell',
               prompt: 'Sınavda her hipotez testinin sonuna 5 saniyede şu çan eğrisini çizip taralı bölgeyi gösterirsen hem yönü şaşırmazsın hem tam puanı garantilersin:',
               steps: [
-                { text: '<strong>Çift Kuyruk ($H_1: \\mu \\neq \\mu_0$):</strong> $\\alpha = 0.05$ iki uca bölünür ($\\alpha/2 = 0.025$). Hem sol ($-1.96$) hem sağ ($+1.96$) ucu tara. Hesapladığın sayı taralı alana düşerse <strong>$H_0$ RED</strong>, ortada kalırsa <strong>$H_0$ REDDEDİLEMEZ</strong>.' },
-                { text: '<strong>Sağ Kuyruk ($H_1: \\mu > \\mu_0$):</strong> "Büyük, artmış, fazla" diyorsa sadece sağ ucu ($+1.645$ veya $+t_{\\alpha, sd}$) tara. Test değeri bu sınırın sağındaysa <strong>$H_0$ RED</strong>.' },
-                { text: '<strong>Sol Kuyruk ($H_1: \\mu < \\mu_0$):</strong> "Küçük, azalmış, düşük" diyorsa sadece sol ucu ($-1.645$ veya $-t_{\\alpha, sd}$) tara. Test değeri bu sınırın solundaysa <strong>$H_0$ RED</strong>.' }
+                { text: '<strong>Çift Kuyruk (farklı mı?):</strong> α = 0.05 iki uca bölünür. Hem sol (−1.96) hem sağ (+1.96) ucu tara. Hesapladığın sayı taralı alana düşerse <strong>H₀ RED</strong>, ortada kalırsa <strong>H₀ REDDEDİLEMEZ</strong>.' },
+                { text: '<strong>Sağ Kuyruk (büyük / fazla mı?):</strong> Sadece sağ ucu (+1.645 veya t tablo değeri) tara. Test değeri bu sınırın sağındaysa <strong>H₀ RED</strong>.' },
+                { text: '<strong>Sol Kuyruk (küçük / az mı?):</strong> Sadece sol ucu (−1.645 veya −t tablo değeri) tara. Test değeri bu sınırın solundaysa <strong>H₀ RED</strong>.' }
               ]
             }
           },
           {
-            tag: 'Ders · Formül 2/8',
-            title: '2. Bloğa Geçiyoruz — Tek Örneklem Hipotez Testleri',
+            tag: 'Formül 2/8',
+            title: '2. Blok — Tek Örneklem Hipotez Testleri',
             visual: 'mat-intro',
             intro: {
               name: '2. Blok: Tek Örneklem Testi',
-              lead: 'Şimdi 2. bloktayız. Soruda <strong>tek bir grup</strong> var ve hoca "bu grubun ortalaması 80\'den farklı mı?", "13\'ten fazla mı?", "üretim denetim altında mı?" diye soruyor. Kâğıtta yan yana 3 formül görüyorsun — hangisini seçeceğin 2 saniyelik bir iş:',
+              lead: 'Şimdi 2. bloktayız. Soruda <strong>tek bir grup</strong> var ve hoca "bu grubun ortalaması 80\'den farklı mı?", "13\'ten fazla mı?" ya da "üretim denetim altında mı?" diye soruyor. Kâğıtta yan yana 3 formül göreceksin — hangisini seçeceğin çok basit:',
               sheetBox: BOX.f2,
               zoomImg: IMG.f2,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> $\\bar{X}$ senin elindeki grubun ortalaması, $\\mu_0$ sorunun iddia ettiği sayı (mesela "ortalama 80"), $n$ grup büyüklüğü, $\\sigma$ kitle sapması, $s$ örneklem sapması ($s^2$ verilirse karekökünü al!). Oran sorusunda $\\hat{p}$ gözlenen oran, $P_0$ iddia edilen oran; $sd = n - 1$ de t tablosunda ineceğin satır numarası.',
-                '<strong>Soldaki ($Z_H$):</strong> Hoca "geçmiş yıllardan bilinen standart sapma $\\sigma = 7$" gibi kitle sapmasını verdiyse <strong>veya</strong> örneklem kalabalıksa ($n \\ge 30$) direkt Z kullanıyorsun. Sınırı Z tablosundan alıyorsun.',
-                '<strong>Ortadaki ($t_H$):</strong> Kitle $\\sigma$ yok, sadece elindeki küçük grubun ($n < 30$) sapması $s$ (ya da ham 5-10 tane sayı) verildiyse mecburen $t$\'ye geçiyorsun. Formül birebir aynı, tek fark sınırı t tablosundan <strong>$sd = n - 1$</strong> satırından okuman.',
-                '<strong>Sağdaki (Tek Oran $Z_H$):</strong> Ortalama yerine tek bir grubun başarı yüzdesi test ediliyorsa bunu açıyorsun.',
-                '<strong>Buradaki 2 klasik hoca tuzağı:</strong> Birincisi, sapma yerine "varyans $s^2 = 0.64$" verir; karekökünü alıp $0.80$ yazacaksın. İkincisi, direkt 5 tane sayı verir; önce $\\bar{x}$ ve $s$\'yi kendin bulup formüle sokacaksın. <strong>Gel 5. çalışma sorusu üzerinden hemen görelim.</strong>'
+                '<strong>Kâğıttaki harfler ne demek?</strong> x̄ senin elindeki grubun ortalaması, μ₀ sorunun iddia ettiği sayı (mesela 80), n kişi veya parça sayısı. σ kitle sapması, s örneklem sapması (kareli verilirse karekökünü al!). Oran sorusunda p̂ gözlenen oran, P₀ iddia edilen oran.',
+                '<strong>Z mi, t mi?</strong> Hoca geçmişten bilinen kitle sapmasını (σ) verdiyse <strong>veya</strong> elinde 30 ve üstü veri varsa en soldaki Z\'ye gidiyorsun. Kitle sapması yok, sadece küçük grubun sapması (s) ya da ham birkaç sayı varsa ortadaki t\'ye geçiyorsun — t tablosunda satır numaran n − 1.',
+                '<strong>En sağdaki ne zaman?</strong> Ortalama yerine tek bir grubun başarı yüzdesi/oranı test ediliyorsa ona bakıyorsun.',
+                '<strong>Gel 5. çalışma sorusu üzerinden hemen birlikte bakalım.</strong>'
               ]
             }
           },
@@ -610,21 +608,21 @@ window.MAT105_STORY = (() => {
               steps: [
                 {
                   highlights: ['sig', 'h1'],
-                  text: 'Bak soruyu okur okumaz iki şeyi yakaladık: (1) "geçmiş yıllara dayanarak standart sapma 7" diyor — yani kitle $\\sigma = 7$ biliniyor! $n = 25$ küçük olsa bile $\\sigma$ bilindiği için <strong>Z testi</strong> yapacağız. (2) "Büyük mü, küçük mü?" demiyor, sadece "değiştirmek için neden var mı?" diyor → demek ki <strong>çift kuyruk ($\\mu \\neq 80$)</strong>.'
+                  text: 'Soruyu okur okumaz iki şeyi yakaladık: birincisi, "geçmiş yıllara dayanarak standart sapma 7" diyor — yani kitle sapması (σ) biliniyor! 25 kişi küçük olsa bile σ bilindiği için <strong>Z testi</strong> yapacağız. İkincisi, "artmış mı azalmış mı" demiyor, "değiştirmek için neden var mı?" diyor → demek ki <strong>çift kuyruk</strong>.'
                 },
                 {
                   highlights: ['mu0', 'n', 'xbar'],
                   showSheet: true,
-                  text: 'Hemen 2. bloğun en solundaki $Z_H$ formülünü açıyoruz. Elimizdekiler belli: $\\bar{X} = 83$, iddia edilen $\\mu_0 = 80$, $\\sigma = 7$, $n = 25$.'
+                  text: 'Kâğıtta 2. bloğun en solundaki Z formülüne bakıyoruz. Elimizdeki sayılar belli: grubun ortalaması 83, iddia 80, sapma 7, kişi sayısı 25.'
                 },
                 {
                   highlights: ['mu0', 'sig', 'n', 'xbar'],
-                  text: 'Önce paydayı (standart hatayı) bul, sonra farkı böl:',
+                  text: 'Önce paydayı (standart hatayı) çıkarıp sonra iki ortalamanın farkını bölüyoruz:',
                   calc: 'SE  = 7 / √25 = 7 / 5 = 1.40\nZ_H = (83 - 80) / 1.40 = 3 / 1.40 = 2.14'
                 },
                 {
                   highlights: ['h1'],
-                  text: '$Z_H = 2.14$ geldi. $\\alpha = 0.05$ çift kuyrukta Z sınırımız $\\pm 1.96$. $2.14 > 1.96$ olduğu için kırmızı red bölgesine düştü → <strong>$H_0$ RED!</strong> Yani ortalama 80\'den anlamlı biçimde farklı. <strong>Şimdi derste çözülen 9. soruyla sıra sende!</strong>',
+                  text: '2.14 çıktı. α = 0.05 çift kuyrukta Z sınırımız ±1.96. Bizim 2.14 sınırı aşıp dışarı taştı → <strong>H₀ RED!</strong> Yani ortalama 80\'den anlamlı biçimde farklı. Şimdi derste çözülen 9. soruyla sıra sende.',
                   table: 'Z tablosu (α = 0.05 çift kuyruk) → ±1.96',
                   verdict: '|2.14| > 1.96 → H₀ RED! Ortalama 80\'den anlamlı biçimde farklıdır; sonuçları değiştirmek için istatistiksel neden vardır.'
                 }
@@ -747,8 +745,8 @@ window.MAT105_STORY = (() => {
               mode: 'match',
               options: ['1/8 · Standart Hata / Örnekleme Dağılımı', '2/8 · Tek Örneklem Hipotez Testi'],
               items: [
-                { prompt: 'μ = 13, σ² = 2, n = 14 iken örneklem ortalamasının 15\'ten büyük olma olasılığı nedir?', answer: '1/8 · Standart Hata / Örnekleme Dağılımı', hint: 'Hatırlarsan 1. blokta şöyle demiştik: hipotez testi sormadan düz "ortalama 15\'ten büyük olma olasılığı nedir?" diyorsa (α yoksa) direkt 1/8 Standart Hata bloğuna gidiyoruz.', sheetBox: BOX.f1, zoomImg: IMG.f1 },
-                { prompt: 'n = 14, x̄ = 13.3, s² = 0.64 iken μ > 13 iddiasını α = 0.25 ile sınayınız.', answer: '2/8 · Tek Örneklem Hipotez Testi', hint: 'Hatırlarsan 2. blokta konuşmuştuk: tek grup + α anlamlılık düzeyi + kitle σ bilinmiyor (s² verilmiş) → 2/8 Tek Örneklem t_H testi (ve s = √0.64 alıyoruz!).', sheetBox: BOX.f2, zoomImg: IMG.f2 }
+                { prompt: 'μ = 13, σ² = 2, n = 14 iken örneklem ortalamasının 15\'ten büyük olma olasılığı nedir?', answer: '1/8 · Standart Hata / Örnekleme Dağılımı', hint: 'Hatırlarsan 1. blokta şöyle demiştik: hipotez testi sormadan düz "ortalama 15\'ten büyük olma olasılığı nedir?" diyorsa (α yoksa) direkt 1. bloğa gidiyoruz.', sheetBox: BOX.f1, zoomImg: IMG.f1 },
+                { prompt: 'n = 14, x̄ = 13.3, s² = 0.64 iken μ > 13 iddiasını α = 0.25 ile sınayınız.', answer: '2/8 · Tek Örneklem Hipotez Testi', hint: 'Hatırlarsan 2. blokta konuşmuştuk: tek grup + α var + kitle sapması yok (varyans s² verilmiş, karekökünü alıyoruz!) → 2. blok t testi.', sheetBox: BOX.f2, zoomImg: IMG.f2 }
               ]
             }
           }
@@ -764,20 +762,19 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'İki Örneklem Testi',
         scenes: [
           {
-            tag: 'Ders · Formül 3/8',
-            title: '3. Bloğa Geçiyoruz — İki Grubu Kıyaslama',
+            tag: 'Formül 3/8',
+            title: '3. Blok — İki Grubu Kıyaslama',
             visual: 'mat-intro',
             intro: {
               name: '3. Blok: İki Örneklem Testi',
-              lead: 'Şimdi soruda tek grup değil <strong>iki grup</strong> (A makinesi vs B makinesi, diyet öncesi vs sonrası gibi) var. Kâğıtta yine 3 formül var; hangisini seçeceğini bulmak için kendine sadece <strong>iki soru</strong> soruyorsun:',
+              lead: 'Şimdi soruda tek grup değil <strong>iki grup</strong> (A makinesi vs B makinesi, diyet öncesi vs sonrası gibi) var. Kâğıtta yine 3 formül göreceksin — hangisini seçeceğini bulmak için kendine sadece <strong>iki soru</strong> soruyorsun:',
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> Alt indis $1$ ve $2$ birinci ve ikinci grubu gösterir ($\\bar{X}_1, \\bar{X}_2$ ortalamalar; $n_1, n_2$ kişi sayıları; $s_1, s_2$ örneklem sapmaları). $S_p^2$ iki grubun ortak havuzlanmış varyansıdır. Sağdaki formülde $D$ her kişinin <em>Önce − Sonra</em> farkı, $\\bar{D}$ bu farkların ortalaması, $s_D$ de bu farkların standart sapmasıdır.',
-                '<strong>İlk soru: "Bunlar aynı kişilerin öncesi–sonrası mı?"</strong> Evetse (mesela aynı 8 kişi diyetten önce ve sonra tartıldıysa) iki ayrı ortalama almıyorsun! Her kişi için <em>Önce − Sonra</em> farkını alıyorsun; elinde tek bir $D$ listesi kalıyor ve en sağdaki <strong>$\\bar{D}$ formülünü</strong> ($sd = n - 1$) kullanıyorsun.',
-                '<strong>İkinci soru (farklı gruplarsa): "Kitle $\\sigma$ biliniyor mu, ya da $n \\ge 30$ mu?"</strong> Evetse işin çok rahat — sol üstteki <strong>$Z_H$ formülüne</strong> girip Z tablosundan bitiriyorsun.',
-                '<strong>Değilse (iki küçük bağımsız grup + $s_1, s_2$):</strong> İşte 1. blokta "aklında dursun" dediğimiz <strong>$S_p^2$</strong> şimdi devreye giriyor! Önce 1. bloktan $S_p^2$\'yi çıkarıyorsun, sonra buradaki sağ üst $t_H$ formülüne koyup <strong>$sd = n_1 + n_2 - 2$</strong> ile t tablosundan bakıyorsun.',
-                '<strong>Hemen 10. çalışma sorusu üzerinden görelim, sonra 12, 11, ★ 13 ve 14\'ü tek tek eriteceğiz.</strong>'
+                '<strong>Kâğıttaki harfler ne demek?</strong> 1 ve 2 numaralı harfler birinci ve ikinci grubu gösterir (ortalamalar, kişi sayıları, sapmalar). Sp² iki grubun havuzlanmış ortak varyansıdır. En sağdaki D ise aynı kişilerin <em>Önce − Sonra</em> farkı; D̄ bu farkların ortalaması, s_D de sapması.',
+                '<strong>İlk soru: "Aynı kişilerin öncesi–sonrası mı?"</strong> Evetse iki ayrı ortalama almıyorsun! Her kişi için farkı çıkarıp tek liste yapıyorsun ve en sağdaki D̄ formülüne (satır n − 1) gidiyorsun.',
+                '<strong>Farklı gruplarsa ikinci soru: "Kitle sapması (σ) biliniyor mu, ya da gruplar kalabalık mı?"</strong> Evetse sol üstteki Z formülünden bitiriyorsun. Değilse (iki küçük grup) 1. bloktan Sp² bulup buradaki sağ üst t formülüne koyuyorsun; tablo satırın bu kez n₁ + n₂ − 2.',
+                '<strong>Gel 10. çalışma sorusu üzerinden hemen birlikte bakalım.</strong>'
               ]
             }
           },
@@ -792,16 +789,16 @@ window.MAT105_STORY = (() => {
               steps: [
                 {
                   highlights: ['g1', 'g2', 'sig', 'ask'],
-                  text: 'Bak soruyu okuduk, iki sorumuzu hemen soruyoruz: (1) Aynı parçalar mı? Hayır, 1. makine ayrı, 2. makine ayrı → <strong>bağımsız</strong>. (2) Kitle $\\sigma$ biliniyor mu? Evet, "kitle standart sapması 4.5" demiş (zaten $n=40$ ve $50$ de büyük) → direkt sol üst <strong>İki Bağımsız Z Testi</strong>! Ve "fark var mı" dediği için çift kuyruk.'
+                  text: 'İki sorumuzu hemen soralım: aynı parçalar mı? Hayır, 1. makine ayrı 2. makine ayrı → <strong>bağımsız</strong>. Kitle sapması biliniyor mu? Evet, 4.5 verilmiş (üstelik 40 ve 50 parça zaten kalabalık) → direkt sol üst <strong>Z testi</strong>! "Fark var mı" dediği için de çift kuyruk.'
                 },
                 {
                   highlights: ['sig'],
                   showSheet: true,
-                  text: 'Formülde $\\sigma_1^2$ ve $\\sigma_2^2$ yazıyor. İki makinenin de sapması 4.5 olduğuna göre karesi $4.5^2 = 20.25$ koyuyoruz:'
+                  text: 'Kâğıtta paydada kitle varyansları isteniyor; iki makinenin de sapması 4.5 olduğuna göre karesi 20.25 koyuyoruz:'
                 },
                 {
                   highlights: ['g1', 'g2', 'sig'],
-                  text: 'Paydayı (SE) çıkarıp iki ortalamanın farkını bölüyoruz — 3.46 geldi, $\\pm 1.96$\'yı çok rahat geçti → <strong>$H_0$ RED!</strong> Şimdi $S_p^2$ + t ve bağımlı $\\bar{D}$ sorularında sıra sende.',
+                  text: 'Paydayı çıkarıp iki ortalamanın farkını böldük: 3.46 geldi, ±1.96 sınırını rahatça geçti → <strong>H₀ RED!</strong> Yani iki makine arasında anlamlı fark var. Şimdi 12, 11, ★ 13 ve 14. sorular sende.',
                   calc: 'SE  = √(20.25/40 + 20.25/50) = √(0.50625 + 0.405) = √0.91125 = 0.9546\nZ_H = (82.4 - 79.1) / 0.9546 = 3.3 / 0.9546 = 3.46',
                   table: 'Z tablosu (α = 0.05 çift kuyruk) → ±1.96',
                   verdict: '|3.46| > 1.96 → H₀ RED! İki makinenin ortalama uzunlukları arasında anlamlı fark vardır.'
@@ -931,9 +928,9 @@ window.MAT105_STORY = (() => {
               mode: 'match',
               options: ['1/8 · Standart Hata / Sp²', '2/8 · Tek Örneklem', '3/8 · İki Örneklem (Z / t / D̄)'],
               items: [
-                { prompt: 'Aynı 8 kişinin diyet öncesi ve sonrası ağırlıkları ölçüldü. Diyet ağırlığı azalttı mı?', answer: '3/8 · İki Örneklem (Z / t / D̄)', hint: 'Hatırlarsan 3. blokta ilk sorduğumuz soru şuydu: "Aynı kişilerin öncesi–sonrası mı?" Evetse iki ayrı ortalama almıyoruz, fark dizisinden Bağımlı D̄ testi (3/8) yapıyoruz.', sheetBox: BOX.f3, zoomImg: IMG.f3 },
-                { prompt: 'Kitle σ = 0.16 iken 25 bisküvi paketinin ortalaması 8.091. Üretim denetim altında mı?', answer: '2/8 · Tek Örneklem', hint: 'Hatırlarsan 2. blokta şöyle demiştik: tek grup var ve kitle σ biliniyorsa n < 30 olsa bile direkt Tek Örneklem Z_H (2/8) kullanıyoruz.', sheetBox: BOX.f2, zoomImg: IMG.f2 },
-                { prompt: 'İki makineden n₁=40 ve n₂=50 parça seçildi, σ=4.5 biliniyor. Ortalamalar farklı mı?', answer: '3/8 · İki Örneklem (Z / t / D̄)', hint: 'Hatırlarsan 3. blokta konuşmuştuk: iki farklı (bağımsız) grup var ve kitle σ biliniyorsa (üstelik n ≥ 30) direkt sol üst İki Bağımsız Z_H (3/8) kullanıyoruz.', sheetBox: BOX.f3, zoomImg: IMG.f3 }
+                { prompt: 'Aynı 8 kişinin diyet öncesi ve sonrası ağırlıkları ölçüldü. Diyet ağırlığı azalttı mı?', answer: '3/8 · İki Örneklem (Z / t / D̄)', hint: 'Hatırlarsan 3. blokta ilk sorduğumuz soru "aynı kişilerin öncesi–sonrası mı?" idi. Evetse fark listesi yapıp sağdaki D̄ testine (3. blok) gidiyoruz.', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: 'Kitle σ = 0.16 iken 25 bisküvi paketinin ortalaması 8.091. Üretim denetim altında mı?', answer: '2/8 · Tek Örneklem', hint: 'Hatırlarsan 2. blokta şöyle demiştik: tek grup var ve kitle sapması (σ) biliniyorsa kişi sayısı 30\'dan küçük olsa bile direkt Z testi (2. blok) yapıyoruz.', sheetBox: BOX.f2, zoomImg: IMG.f2 },
+                { prompt: 'İki makineden n₁=40 ve n₂=50 parça seçildi, σ=4.5 biliniyor. Ortalamalar farklı mı?', answer: '3/8 · İki Örneklem (Z / t / D̄)', hint: 'Hatırlarsan 3. blokta konuşmuştuk: iki farklı grup var ve kitle sapması biliniyorsa (üstelik gruplar kalabalık) direkt sol üst Z testi (3. blok).', sheetBox: BOX.f3, zoomImg: IMG.f3 }
               ]
             }
           }
@@ -949,7 +946,7 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'İki Oran Testi',
         scenes: [
           {
-            tag: 'Ders · Formül 4/8',
+            tag: 'Formül 4/8',
             title: '4. Blok — İki Grubun Oranını Kıyaslamak',
             visual: 'mat-intro',
             intro: {
@@ -958,10 +955,9 @@ window.MAT105_STORY = (() => {
               sheetBox: BOX.f4,
               zoomImg: IMG.f4,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> $X_1, X_2$ gruplarda başarılı (iyi gelen) kişi sayısı, $n_1, n_2$ o gruplardaki toplam kişi sayısıdır. $p_1 = X_1/n_1$ ve $p_2 = X_2/n_2$ her grubun kendi oranı; $\\bar{p}$ (üst çizgili p) iki grubu tek havuzda toplayınca çıkan ortak oran, $1 - \\bar{p}$ de onun tamamlayanıdır.',
-                '<strong>Yapacağın şey 3 satır:</strong> Önce iki grubun kendi oranını çıkar ($p_1 = X_1/n_1$, $p_2 = X_2/n_2$). <em>Dikkat:</em> Tabloda "44 iyi geldi, 10 iyi gelmedi" diye verirse satırı toplayıp $n_1 = 54$ bulmayı unutma.',
-                '<strong>Sonra tek bir ortak oran ($\\bar{p}$) bul:</strong> "İki grubun oranı eşit olsaydı toplam başarı ne olurdu?" diyorsun → $\\bar{p} = (X_1 + X_2) / (n_1 + n_2)$. Sakın $(p_1 + p_2)/2$ diye düz ortalama alma, kişi sayıları farklıysa patlar.',
-                '<strong>Son adım $Z_H$:</strong> $\\bar{p}$\'yi paydadaki kareköke koyup $(p_1 - p_2)$\'yi bölüyorsun, Z tablosuyla bitiriyorsun. <strong>Gel 15. çalışma sorusu üzerinden tek tek görelim.</strong>'
+                '<strong>Kâğıttaki harfler ne demek?</strong> X₁ ve X₂ gruplarda başarılı (iyi gelen) kişi sayısı, n₁ ve n₂ o gruplardaki toplam kişi sayısı. p₁ ve p₂ iki grubun kendi oranı; üst çizgili p̄ ise iki grubu tek havuzda toplayınca çıkan ortak oran.',
+                '<strong>Nasıl çözüyoruz?</strong> Önce iki grubun kendi oranını çıkarıyorsun. Tabloda "44 iyi geldi, 10 iyi gelmedi" diye ayrı verildiyse satırı toplayıp toplam kişi sayısını (54) bulmayı unutma.',
+                '<strong>Tek tuzak:</strong> Ortak oranı (p̄) bulurken iki oranın düz ortalamasını alma — toplam başarılı kişiyi toplam kişi sayısına bölüyorsun. Sonra Z\'yi bulup Z tablosundan bitiriyorsun. Gel 15. çalışma sorusunda birlikte görelim.'
               ]
             }
           },
@@ -976,22 +972,22 @@ window.MAT105_STORY = (() => {
               steps: [
                 {
                   highlights: ['g1', 'g2'],
-                  text: 'Bak soruda ortalamadan hiç bahsetmiyor, "kaç kişiye iyi geldi, kaçına gelmedi" diyor → direkt 4. blok (İki Oran Testi). İlk hamlemiz satırları toplayıp $n_1$ ve $n_2$\'yi çıkarmak:',
+                  text: 'Soruda ortalamadan hiç bahsetmiyor, "kaç kişiye iyi geldi, kaçına gelmedi" diyor → direkt 4. bloktayız. İlk iş satırları toplayıp toplam kişi sayılarını ve iki grubun kendi oranını çıkarıyoruz:',
                   calc: 'Uyku hapı:    X₁ = 44, n₁ = 44 + 10 = 54   → p₁ = 44 / 54  = 0.8148\nŞekerli hap:  X₂ = 81, n₂ = 81 + 35 = 116  → p₂ = 81 / 116 = 0.6983'
                 },
                 {
                   highlights: ['ask'],
                   showSheet: true,
-                  text: 'Şimdi kâğıttaki 4. bloğa bak: iki grubu birleştirip ortak $\\bar{p}$ bulacağız, sonra onu paydaya yazıp $Z_H$ çıkaracağız:'
+                  text: 'Şimdi kâğıttaki 4. bloğa bak: toplam iyi gelenleri toplam kişi sayısına bölüp ortak oranı (p̄) çıkaracağız, sonra onu paydaya yazıp Z bulacağız:'
                 },
                 {
                   highlights: ['g1', 'g2'],
-                  text: 'Toplam 125 iyi gelen, toplam 170 kişi var → $\\bar{p} = 125/170 = 0.7353$. Paydaya yerleştirip bölelim:',
+                  text: 'Toplam 125 iyi gelen, toplam 170 kişi var → ortak oran 0.7353. Paydaya koyup iki oranın farkını bölelim:',
                   calc: 'p̄  = (44 + 81) / (54 + 116) = 125 / 170 = 0.7353\nSE = √(0.7353 × 0.2647 × (1/54 + 1/116)) = √(0.1946 × 0.02714) = 0.0727\nZ_H = (0.8148 - 0.6983) / 0.0727 = 0.1165 / 0.0727 = 1.60'
                 },
                 {
                   highlights: ['ask'],
-                  text: '$1.60$ çıktı! $\\alpha = 0.05$ çift kuyrukta sınır $\\pm 1.96$; $1.60$ içeride kaldı → <strong>$H_0$ REDDEDİLEMEZ!</strong> Yani aradaki fark istatistiksel olarak anlamlı değil. <strong>Şimdi 2 hızlı alıştırmayla elini ısıt.</strong>',
+                  text: '1.60 çıktı. Çift kuyruk sınırımız ±1.96; 1.60 içeride kaldı → <strong>H₀ REDDEDİLEMEZ!</strong> Yani aradaki fark istatistiksel olarak anlamlı değil. Şimdi 2 hızlı alıştırma sende.',
                   table: 'Z tablosu (α = 0.05 çift kuyruk) → ±1.96',
                   verdict: '|1.60| < 1.96 → H₀ REDDEDİLEMEZ! Uyku hapı ile şekerli hap arasında α = 0.05 düzeyinde anlamlı fark yoktur.'
                 }
@@ -1052,9 +1048,9 @@ window.MAT105_STORY = (() => {
               mode: 'match',
               options: ['1/8 · SE / Örnekleme Dağ.', '2/8 · Tek Örneklem', '3/8 · İki Örneklem Ort.', '4/8 · İki Oran (p̄)'],
               items: [
-                { prompt: 'Uyku hapı (44/54) ile şekerli hap (81/116) iyileşme oranları arasında fark var mı?', answer: '4/8 · İki Oran (p̄)', hint: 'Hatırlarsan 4. blokta şöyle demiştik: ortalama değil de iki grubun başarı oranı kıyaslanıyorsa ortak p̄ çıkarıp Z tablosuna gidiyoruz (4/8).', sheetBox: BOX.f4, zoomImg: IMG.f4 },
-                { prompt: 'A pil (n₁=12, x̄₁=46.5, s₁=3.8) ile B pil (n₂=15, x̄₂=43.2, s₂=4.4) ömürleri farklı mı?', answer: '3/8 · İki Örneklem Ort.', hint: 'Hatırlarsan 3. blokta konuşmuştuk: iki küçük bağımsız grup + kitle σ yok → önce 1. bloktan Sp², sonra 3/8 sağ üst t_H (sd = n₁+n₂−2).', sheetBox: BOX.f3, zoomImg: IMG.f3 },
-                { prompt: '5 sigaradaki katran ölçümlerinin ortalaması 14.0\'ten farklı mı?', answer: '2/8 · Tek Örneklem', hint: 'Hatırlarsan 2. blokta şöyle demiştik: tek grup + ham veri listesi + kitle σ yok → önce x̄ ve s bulup 2/8 t_H (sd = n−1) yapıyoruz.', sheetBox: BOX.f2, zoomImg: IMG.f2 }
+                { prompt: 'Uyku hapı (44/54) ile şekerli hap (81/116) iyileşme oranları arasında fark var mı?', answer: '4/8 · İki Oran (p̄)', hint: 'Hatırlarsan 4. blokta şöyle demiştik: ortalama değil de iki grubun başarı oranı kıyaslanıyorsa ortak p̄ çıkarıp Z tablosuna gidiyoruz (4. blok).', sheetBox: BOX.f4, zoomImg: IMG.f4 },
+                { prompt: 'A pil (n₁=12, x̄₁=46.5, s₁=3.8) ile B pil (n₂=15, x̄₂=43.2, s₂=4.4) ömürleri farklı mı?', answer: '3/8 · İki Örneklem Ort.', hint: 'Hatırlarsan 3. blokta konuşmuştuk: iki küçük bağımsız grup + kitle sapması yok → önce 1. bloktan Sp², sonra 3. blok sağ üst t testi.', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: '5 sigaradaki katran ölçümlerinin ortalaması 14.0\'ten farklı mı?', answer: '2/8 · Tek Örneklem', hint: 'Hatırlarsan 2. blokta demiştik: tek grup + ham veri listesi + kitle sapması yok → önce x̄ ve s bulup 2. blok t testi yapıyoruz.', sheetBox: BOX.f2, zoomImg: IMG.f2 }
               ]
             }
           }
@@ -1070,20 +1066,18 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'Korelasyon',
         scenes: [
           {
-            tag: 'Ders · Formül 5/8',
-            title: '5. Blok — Kâğıdın İkinci Yarısı Başlıyor (Korelasyon)',
+            tag: 'Formül 5/8',
+            title: '5. Blok — Kâğıdın İkinci Yarısı (Korelasyon)',
             visual: 'mat-intro',
             intro: {
               name: '5. Blok: Sxx, Syy, Sxy & Korelasyon',
-              lead: 'Hipotez testlerini bitirdik! Şimdi kâğıdın <strong>ikinci yarısına (5, 6, 7 ve 8. bloklar)</strong> geçiyoruz ve iyi haber şu: bu 4 bloğun tamamı tek bir zincir gibi birbirine bağlı. İlk yapacağın iş 5 tane toplamdan ($\\sum X, \\sum Y, \\sum X^2, \\sum Y^2, \\sum XY$) şu 3 temel sayıyı çıkarmak: <strong>$S_{xx}, S_{yy}, S_{xy}$</strong>.',
+              lead: 'Hipotez testleri bitti! Şimdi kâğıdın <strong>ikinci yarısına (5, 6, 7 ve 8. bloklar)</strong> geçiyoruz ve güzel haber şu: bu 4 blok tek bir zincir. İlk bulduğun 3 temel sayı (Sxx, Syy, Sxy) bundan sonraki bütün blokları taşıyacak.',
               sheetBox: BOX.f5,
               zoomImg: IMG.f5,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> $n$ elindeki $(X, Y)$ çifti sayısı; $\\sum$ işareti "hepsini topla" demek ($\\sum X$ tüm X\'lerin toplamı, $\\sum X^2$ karelerinin toplamı, $\\sum XY$ her satırı çarpıp toplaman). $S_{xx}$ ve $S_{yy}$ değişkenlerin kendi yayılımı, $S_{xy}$ ikisinin birlikte hareketi; $r$ korelasyon gücü, $R^2$ açıklama yüzdesi, $t_r$ de "$r$ tesadüf mü?" testidir.',
-                '<strong>1. Önce $S_{xx}, S_{yy}, S_{xy}$ çıkarıyorsun:</strong> Bu üçünü doğru bulduğun an sınavın yarısı cepte, çünkü 6., 7. ve 8. bloklar hep bunları kullanacak. <em>Kendini şöyle kontrol et:</em> $S_{xx}$ ve $S_{yy}$ asla eksi çıkamaz; sadece $S_{xy}$ eksi çıkabilir.',
-                '<strong>2. Sonra korelasyon $r$ ve $R^2$:</strong> $r = S_{xy}/\\sqrt{S_{xx}S_{yy}}$ daima $-1$ ile $+1$ arasında çıkar (büyük çıkarsa işlem hatası yapmışsındır!). $+1$\'e yakınsa "güçlü pozitif", $-1$\'e yakınsa "güçlü negatif" diyorsun. Karesi ($R^2$) de "$Y$\'nin yüzde kaçı $X$ ile açıklanıyor" demek.',
-                '<strong>3. "Anlamlı mı?" diye sorarsa $t_r$:</strong> Bulduğun $r$\'yi formüle koyup $t_r$ çıkarıyorsun ve t tablosunda <strong>$sd = n - 2$</strong> (dikkat: $n-1$ değil!) ile kıyaslıyorsun.',
-                '<strong>Gel derste çözülen ★ 16. çalışma sorusunu birlikte parselleyelim, hepsi tıkır tıkır oturacak.</strong>'
+                '<strong>Kâğıttaki harfler ne demek?</strong> n elindeki ikili veri sayısı. ∑ işareti "hepsini topla" demek (X\'lerin toplamı, karelerinin toplamı, çarpımlarının toplamı). Sxx ve Syy değişkenlerin kendi yayılımı, Sxy ikisinin birlikte hareketi. r korelasyon gücü, R² açıklama yüzdesi, t_r de "bu ilişki tesadüf mü?" testi.',
+                '<strong>Kendini nasıl kontrol edersin?</strong> Sxx ve Syy asla eksi çıkmaz; sadece Sxy eksi çıkabilir. Korelasyon r de her zaman −1 ile +1 arasında kalır (+1\'e yakınsa güçlü pozitif, −1\'e yakınsa güçlü negatif).',
+                '<strong>Anlamlılık testinde tek detay:</strong> Korelasyonun t testinde serbestlik derecesi n − 1 değil, <strong>n − 2</strong>\'dir. Gel derste çözülen ★ 16. soruda hepsini birlikte görelim.'
               ]
             }
           },
@@ -1099,17 +1093,17 @@ window.MAT105_STORY = (() => {
                 {
                   highlights: ['n', 'sums'],
                   showSheet: true,
-                  text: 'Bak 10 tane $(X, Y)$ çifti ve 5 temel toplam elimizde. Hiç düşünmeden 5. bloğun en üstünden $S_{xx}, S_{yy}, S_{xy}$ çıkararak başlıyoruz — sayılar tertemiz tam sayı geliyor:',
+                  text: '10 tane (X, Y) çifti ve 5 toplam elimizde. Hiç düşünmeden 5. bloğun en üstünden Sxx, Syy ve Sxy çıkararak başlıyoruz — sayılar tertemiz tam sayı geliyor:',
                   calc: 'Sxx = 514 - 70²/10     = 514 - 490 = 24\nSyy = 852 - 90²/10     = 852 - 810 = 42\nSxy = 660 - (70×90)/10 = 660 - 630 = 30'
                 },
                 {
                   highlights: ['ask'],
-                  text: 'Şimdi bu 3 sayıyı $r$ formülüne atıyoruz. $0.9449$ çıktı — neredeyse $+1$, yani sertlik arttıkça dayanıklılık çok güçlü biçimde artıyor:',
+                  text: 'Bu 3 sayıyı kâğıttaki r formülüne atıyoruz. 0.9449 çıktı — neredeyse +1, yani sertlik arttıkça dayanıklılık çok güçlü biçimde artıyor:',
                   calc: 'r  = 30 / √(24 × 42) = 30 / √1008 = 30 / 31.749 = 0.9449\nR² = 0.9449² = 0.8929 (%89.3)'
                 },
                 {
                   highlights: ['n', 'ask'],
-                  text: 'b şıkkı "anlamlı mı?" diyor. $n = 10$ olduğu için $sd = n - 2 = 8$. Formüle koyuyoruz: $8.165$ geldi, $2.306$\'yı çok rahat geçti → <strong>$H_0$ RED!</strong> (Bu $8.165$ sayısı aklında kalsın, 8. blokta karşımıza bir daha çıkacak!) <strong>Şimdi 24, 22 ve 19. sorularda sıra sende.</strong>',
+                  text: 'b şıkkı "anlamlı mı?" diyor. n = 10 olduğu için satırımız n − 2 = 8. Çıkan sayı 8.165, sınır 2.306\'yı çok rahat geçti → <strong>H₀ RED!</strong> (Bu 8.165 sayısı aklında kalsın, 8. blokta karşımıza bir daha çıkacak.) Şimdi 24, 22 ve 19. sorular sende.',
                   calc: 't_r = 0.9449 × √(8 / (1 - 0.8929)) = 0.9449 × √74.667 = 8.165',
                   table: 't tablosu (α/2 = 0.025, sd = 8) → 2.306',
                   verdict: 't_r = 8.165 > 2.306 → H₀ RED! Sertlik ile dayanıklılık arasında %95 güvenle çok güçlü pozitif anlamlı ilişki vardır.'
@@ -1215,19 +1209,18 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'Regresyon Denklemi',
         scenes: [
           {
-            tag: 'Ders · Formül 6/8',
-            title: '6. Blok — Doğruyu Kur ve Tahmin Et ($\\hat{Y} = A + BX$)',
+            tag: 'Formül 6/8',
+            title: '6. Blok — Doğruyu Kur ve Tahmin Et',
             visual: 'mat-intro',
             intro: {
               name: '6. Blok: Regresyon Denklemi',
-              lead: 'Bu blok kâğıdın en kolay bloğu! Az önce 5. blokta $S_{xx}$ ve $S_{xy}$\'yi zaten buldun. Şimdi hoca "regresyon denklemini kur ve $X = 10$ için $Y$\'yi tahmin et" diyor — toplam 2 satır işlem:',
+              lead: 'Bu blok kâğıdın en rahat bloğu! Az önce 5. blokta Sxx ve Sxy\'yi zaten buldun. Şimdi hoca "regresyon denklemini kur ve X = 10 için Y\'yi tahmin et" diyor — toplam iki satır işlem:',
               sheetBox: BOX.f6,
               zoomImg: IMG.f6,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> $X$ bildiğimiz (bağımsız) değişken, $Y$ tahmin etmeye çalıştığımız (bağımlı) değişken, şapkalı $\\hat{Y}$ de doğrumuzun ürettiği tahmin değeridir. Kâğıtta <strong>$B$ ($\\hat{\\beta}_1$)</strong> doğrunun eğimi, <strong>$A$ ($\\hat{\\beta}_0$)</strong> y-eksenini kestiği sabit sayı, $\\bar{X}$ ve $\\bar{Y}$ de X ve Y\'nin ortalamalarıdır.',
-                '<strong>1. Önce eğimi ($B = \\hat{\\beta}_1$) bul:</strong> $B = S_{xy} / S_{xx}$. Payda hep $S_{xx}$! Yorumu da sınavda puan getirir: "$X$ 1 birim arttığında $Y$ ortalama $B$ birim artar (eksiyse azalır)."',
-                '<strong>2. Sonra kesişimi ($A = \\hat{\\beta}_0$) bul:</strong> $A = \\bar{Y} - B\\bar{X}$. Yani $Y$\'nin ortalamasından $B \\times \\bar{X}$ çıkarıyorsun. ($B$ eksiyse işaret çarpmasına dikkat et.)',
-                '<strong>3. Tahmin yap:</strong> Artık elinde $\\hat{Y} = A + BX$ var. Hoca hangi $X$\'i verdiyse yerine koyup sonucu yazıyorsun. <em>Ücretsiz sağlama:</em> $X$ yerine $\\bar{X}$ koyduğunda tam $\\bar{Y}$ çıkıyorsa işlemin %100 doğrudur. <strong>Hemen 17-a üzerinde görelim.</strong>'
+                '<strong>Kâğıttaki harfler ne demek?</strong> X bildiğimiz değişken, Y tahmin edeceğimiz değişken, şapkalı Ŷ de doğrumuzun ürettiği tahmin. Kâğıtta B (veya β̂₁) doğrunun eğimi, A (veya β̂₀) y-eksenini kestiği sabit sayı, x̄ ve ȳ de ortalamalar.',
+                '<strong>Sıra hep aynı:</strong> Önce Sxy\'yi Sxx\'e bölüp eğimi (B) buluyorsun. Sonra ȳ\'den B çarpı x̄ çıkarıp kesişimi (A) buluyorsun. Yorumu da sınavda puan getirir: "X bir birim arttığında Y ortalama B birim artar (eksiyse azalır)."',
+                '<strong>Ücretsiz sağlama:</strong> Kurduğun denkleme X yerine ortalamayı (x̄) koyduğunda sonuç tam ȳ çıkıyorsa işlemin kesin doğrudur. Gel 17-a üzerinde hemen görelim.'
               ]
             }
           },
@@ -1243,16 +1236,16 @@ window.MAT105_STORY = (() => {
                 {
                   highlights: ['ss', 'means'],
                   showSheet: true,
-                  text: 'Bak 16. sorudan gelen $S_{xx}=24, S_{xy}=30$ ve ortalamalar ($\\bar{x}=7, \\bar{y}=9$) zaten elimizde. Hiç yeni tablo yapmadan direkt 6. bloğa giriyoruz:'
+                  text: '16. sorudan gelen sayılar zaten elimizde. Yeni tablo yapmadan direkt 6. bloğa giriyoruz:'
                 },
                 {
                   highlights: ['ss', 'means'],
-                  text: 'Önce $B = 30/24 = 1.25$, sonra $A = 9 - 1.25 \\times 7 = 0.25$. Denklem 10 saniyede çıktı:',
+                  text: 'Önce eğim (30 / 24 = 1.25), sonra kesişim (9 − 1.25 × 7 = 0.25). Denklem 10 saniyede çıktı:',
                   calc: 'B = 30 / 24 = 1.25\nA = 9 - 1.25 × 7 = 9 - 8.75 = 0.25\nDenklem: Ŷ = 0.25 + 1.25X'
                 },
                 {
                   highlights: ['ask'],
-                  text: 'Şimdi $x = 10$ ve $x = 5$\'i yerine koyuyoruz, bir de tek cümle yorum ekliyoruz: "Sertlik 1 birim arttığında dayanıklılık ortalama 1.25 birim artar." <strong>Bu kadar! Şimdi 18/24, 22 ve 23 sende.</strong>',
+                  text: 'Şimdi x = 10 ve x = 5\'i yerine koyuyoruz, bir de "Sertlik 1 birim arttığında dayanıklılık ortalama 1.25 birim artar" diye yorumu ekliyoruz. Bu kadar! Şimdi 18/24, 22 ve 23 sende.',
                   calc: 'Ŷ(10) = 0.25 + 1.25 × 10 = 12.75\nŶ(5)  = 0.25 + 1.25 × 5  = 6.50',
                   verdict: 'Ŷ = 0.25 + 1.25X · Ŷ(10) = 12.75 · Ŷ(5) = 6.50.'
                 }
@@ -1346,20 +1339,18 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'ANOVA & F Testi',
         scenes: [
           {
-            tag: 'Ders · Formül 7/8',
-            title: '7. Blok — ANOVA Tablosu (Aslında Bir Bulmaca!)',
+            tag: 'Formül 7/8',
+            title: '7. Blok — ANOVA Tablosu ve F Testi',
             visual: 'mat-intro',
             intro: {
               name: '7. Blok: ANOVA & F Testi',
-              lead: 'Şimdi 7. bloktayız. Hoca sana "kurduğun bu regresyon modeli gerçekten işe yarıyor mu, ANOVA tablosuyla test et" der — ya da 25. sorudaki gibi birkaç hücresi boş bir tablo verip doldurmanı ister. Tablo kocaman görünür ama aslında <strong>toplama–bölme bulmacası</strong>:',
+              lead: 'Şimdi 7. bloktayız. Hoca "kurduğun bu regresyon modeli gerçekten işe yarıyor mu, ANOVA tablosuyla test et" der — ya da 25. sorudaki gibi boş hücreli bir tablo verip doldurmanı ister. Tablo kocaman görünür ama aslında <strong>basit bir toplama–bölme bulmacası</strong>:',
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> $SS$ (Türkçesi $KT$) kareler toplamı demek: $SST/GKT$ toplam değişkenlik, $SSR/RKT$ modelin açıkladığı kısım, $SSE/HKT$ açıklayamadığı hata. $df/sd$ serbestlik derecesi, $MS/KO$ ($MSR, MSE$) ise $SS$\'yi $df$\'ye bölünce çıkan kareler ortalamasıdır. $F$ de modelin açıkladığının hataya oranıdır — ne kadar büyükse model o kadar güçlü.',
-                '<strong>1. Sol sütun (Kareler Toplamı = SS):</strong> Toplam değişkenlik ($SST$) zaten 5. bloktaki <strong>$S_{yy}$</strong>\'dir! Onun bir kısmını modelimiz açıklar ($SSR = B \\cdot S_{xy}$ veya $S_{xy}^2/S_{xx}$), geriye kalanı da hatadır ($SSE = SST - SSR$). Bu kadar!',
-                '<strong>2. Orta sütun (Serbestlik Derecesi = df):</strong> Basit regresyonda Regresyon satırı hep <strong>1</strong>, Hata satırı hep <strong>$n - 2$</strong>, Toplam satırı da <strong>$n - 1$</strong> olur.',
-                '<strong>3. Sağ sütun (Kareler Ortalaması = MS) ve $F$:</strong> Soldakini ortadakine bölüyorsun! Yani $MSR = SSR/1$, $MSE = SSE/(n-2)$. Sonra üsttekini alttakine bölünce <strong>$F = MSR / MSE$</strong> çıkıyor. F tablosundan $(1, n-2)$ hücresine bakıyorsun; büyükse <strong>$H_0$ RED (Model anlamlı!)</strong>.',
-                '<strong>Bir de $R^2 = SSR / SST$:</strong> Hoca 3 model verip hangisi en iyi derse en yüksek $R^2$ olanı seçip geçiyorsun. <strong>Gel 17-b/c üzerinde tabloyu birlikte dolduralım.</strong>'
+                '<strong>Kâğıttaki kısaltmalar ne demek?</strong> SS (Türkçesi KT) kareler toplamı demek: SST toplam değişkenlik, SSR modelin açıkladığı kısım, SSE açıklayamadığı hata. df serbestlik derecesi, MS (veya KO) kareler ortalaması. F de modelin açıkladığının hataya oranı — ne kadar büyükse model o kadar güçlü.',
+                '<strong>Tablo nasıl doluyor?</strong> En alttaki toplam (SST) zaten 5. bloktaki Syy! Modelin açıkladığı kısım (SSR) = B çarpı Sxy. İkisinin farkı da hata (SSE). Orta sütunda serbestlik dereceleri hep sabit: Regresyon 1, Hata n − 2, Toplam n − 1.',
+                '<strong>Sağ sütun ve karar:</strong> Soldakini ortadakine bölüyorsun (MSR ve MSE çıkıyor), sonra üsttekini alttakine bölünce F geliyor. F tablosundaki (1, n − 2) değerinden büyükse <strong>H₀ RED (Model anlamlı!)</strong>. Birden fazla model verilirse en yüksek R² olanı seçiyorsun. Gel 17-b/c üzerinde tabloyu birlikte dolduralım.'
               ]
             }
           },
@@ -1375,17 +1366,17 @@ window.MAT105_STORY = (() => {
                 {
                   highlights: ['n', 'ss'],
                   showSheet: true,
-                  text: 'Bak yeni hiçbir şey hesaplamıyoruz: $SST$ zaten $S_{yy} = 42$. $SSR = B \\times S_{xy} = 1.25 \\times 30 = 37.5$. Geriye kalan $42 - 37.5 = 4.5$ de hatamız ($SSE$):',
+                  text: 'Yeni hiçbir şey hesaplamıyoruz: toplam değişkenlik zaten Syy = 42. Modelin açıkladığı kısım 1.25 çarpı 30 = 37.5. Geriye kalan 4.5 de hatamız:',
                   calc: 'SST = GKT = Syy = 42.0\nSSR = RKT = B × Sxy = 1.25 × 30 = 37.5\nSSE = HKT = SST - SSR = 42.0 - 37.5 = 4.5'
                 },
                 {
                   highlights: ['n', 'ss'],
-                  text: 'Şimdi her satırı kendi serbestlik derecesine ($1$ ve $n-2=8$) bölüyoruz, sonra üstü alta bölüp $F$\'yi çıkarıyoruz:',
+                  text: 'Şimdi her satırı kendi serbestlik derecesine (1 ve n − 2 = 8) bölüyoruz, sonra üstü alta bölüp F\'yi çıkarıyoruz:',
                   calc: 'MSR = 37.5 / 1 = 37.5\nMSE = 4.5 / 8  = 0.5625\nF   = 37.5 / 0.5625 = 66.67'
                 },
                 {
                   highlights: ['ask'],
-                  text: 'F tablosunda $(1, 8)$ hücresi $5.32$. Bizim $66.67$ kat kat üstünde → <strong>$H_0$ RED (Model anlamlı!)</strong>. Bir de $R^2 = 37.5 / 42 = %89.3$ yazıp bitiriyoruz. (Dikkat: 16. soruda bulduğumuz $t_r = 8.165$\'in karesi tam $66.67$!) <strong>Şimdi ★ 25, 20 ve 21 sende.</strong>',
+                  text: 'F tablosunda (1, 8) hücresi 5.32. Bizim 66.67 kat kat üstünde → <strong>H₀ RED (Model anlamlı!)</strong>. Bir de R² = 37.5 / 42 = %89.3 yazıp bitiriyoruz. (Bak 16. soruda bulduğumuz 8.165\'in karesi tam 66.67!) Şimdi ★ 25, 20 ve 21 sende.',
                   calc: 'R² = SSR / SST = 37.5 / 42.0 = 0.8929 (%89.3)',
                   table: 'F tablosu (α = 0.05; sd₁ = 1, sd₂ = 8) → F_tablo = 5.32',
                   verdict: 'F = 66.67 > 5.32 → H₀ RED! Model anlamlıdır; dayanıklılıktaki değişimin %89.3\'ü sertlik ile açıklanır.'
@@ -1485,20 +1476,18 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'Katsayı Testi & GA',
         scenes: [
           {
-            tag: 'Ders · Formül 8/8',
-            title: '8. ve Son Blok — Katsayı Testi & %95 Güven Aralığı',
+            tag: 'Formül 8/8',
+            title: '8. ve Son Blok — Katsayı Testi ve %95 Güven Aralığı',
             visual: 'mat-intro',
             intro: {
               name: '8. Blok: Katsayı Testi & GA',
-              lead: 'Geldik kâğıdın en son bloğuna! Az önce 7. blokta $MSE$\'yi buldun ya — işte burası onun devamı. Hoca sana "katsayılar ($B$ eğim, gerekirse $A$ kesişim) tek tek anlamlı mı, %95 güven aralığını yaz" dediğinde şu 3 küçük adımı art arda yapıyorsun:',
+              lead: 'Geldik kâğıdın en son bloğuna! Az önce 7. blokta MSE\'yi buldun ya — burası onun devamı. Hoca "eğim ve kesişim katsayıları tek tek anlamlı mı, %95 güven aralığını yaz" dediğinde bu bloğu açıyorsun:',
               sheetBox: BOX.f8,
               zoomImg: IMG.f8,
               points: [
-                '<strong>Önce harfleri tanıyalım:</strong> $s = \\sqrt{MSE}$ modelin hata standart sapmasıdır. $s_{\\hat{\\beta}_1}$ eğimin ($B$\'nin), $s_{\\hat{\\beta}_0}$ kesişimin ($A$\'nın) standart hatasıdır — yani katsayının ne kadar oynak olduğunu ölçer. $t_{\\hat{\\beta}_1}$ eğimin test değeri, $t_{\\alpha/2,\\; n-2}$ t tablosundan okuduğun sınır, $GA$ da güven aralığıdır.',
-                '<strong>1. Önce $MSE$\'nin karekökünü al:</strong> $s = \\sqrt{MSE}$. Sonra eğimin standart hatası $s_{\\hat{\\beta}_1} = s / \\sqrt{S_{xx}}$.',
-                '<strong>2. $t$-testini yap ve kendini kontrol et:</strong> $t_{\\hat{\\beta}_1} = B / s_{\\hat{\\beta}_1}$ ($sd = n - 2$). <em>Sınavda hayat kurtaran sağlama:</em> Bu bulduğun $t$ sayısı, 5. bloktaki $t_r$ ile <strong>aynı</strong> ve karesi ($t^2$) 7. bloktaki <strong>$F$</strong> ile birebir eşit çıkmak zorunda! Tutmuyorsa bir yerde işlem hatası vardır.',
-                '<strong>3. Güven Aralığı (GA) ve "0 kuralı":</strong> $B \\pm t_{\\alpha/2,\\; n-2} \\cdot s_{\\hat{\\beta}_1}$ yapıp alt–üst sınır çıkarıyorsun. Aralık <strong>0\'ı içermiyorsa</strong> (ikisi de artı veya ikisi de eksi) eğim anlamlıdır; <strong>0 içeride kalıyorsa</strong> anlamsızdır.',
-                '<strong>Kesişim ($A$) de istenirse:</strong> Formül kâğıdındaki $\\hat{\\beta}_0$ satırından birebir aynı mantıkla $s_{\\hat{\\beta}_0}$ bulup $A / s_{\\hat{\\beta}_0}$ ve $A \\pm t \\cdot s_{\\hat{\\beta}_0}$ yazıyorsun. <strong>Gel 17-d/e üzerinde bitirici vuruşu birlikte görelim.</strong>'
+                '<strong>Kâğıttaki harfler ne demek?</strong> s, az önce bulduğun MSE\'nin karekökü (hata standart sapması). Altında β₁ yazan s eğimin standart hatası, altında β₀ yazan da kesişimin standart hatası — yani o katsayının ne kadar oynak olduğunu ölçer. GA da güven aralığı.',
+                '<strong>Sınavda hayat kurtaran sağlama:</strong> Eğimi kendi standart hatasına bölüp bulduğun t değeri, 5. bloktaki korelasyon t\'siyle <strong>birebir aynı</strong> ve karesi de 7. bloktaki <strong>F\'ye eşit</strong> çıkmak zorunda! Tutmuyorsa bir yerde işlem hatası vardır.',
+                '<strong>Güven aralığında "0 kuralı":</strong> Eğim artı–eksi tablo değeri çarpı standart hata deyip bir aralık çıkarıyorsun. Aralık <strong>0\'ı içermiyorsa</strong> (ikisi de artı ya da ikisi de eksi) katsayı anlamlıdır; <strong>0 içerideyse</strong> anlamsızdır. Gel 17-d/e üzerinde bitirici vuruşu birlikte görelim.'
               ]
             }
           },
@@ -1514,18 +1503,18 @@ window.MAT105_STORY = (() => {
                 {
                   highlights: ['all'],
                   showSheet: true,
-                  text: 'Bak 7. bloktan $MSE = 0.5625$ gelmişti. Karekökünü alıyoruz: $s = 0.75$. Onu $\\sqrt{24}$\'e bölüp $B = 1.25$\'i bölüyoruz — çıkan sayıya bak: <strong>8.165!</strong> Hem 16. sorudaki $t_r$ ile aynı, hem de $8.165^2 = 66.67 = F$!',
+                  text: '7. bloktan MSE = 0.5625 gelmişti. Karekökünü alıyoruz: 0.75. Onu √24\'e bölüp eğimin standart hatasını çıkarıyoruz, sonra eğimi buna bölüyoruz — çıkan sayıya bak: <strong>8.165!</strong> Hem 16. sorudaki t ile aynı, hem de karesi tam F = 66.67!',
                   calc: 's    = √MSE = √0.5625 = 0.75\ns_β1 = 0.75 / √24 = 0.75 / 4.899 = 0.1531\nt_β1 = 1.25 / 0.1531 = 8.165   (Sağlama: 8.165² = 66.67 = F ✓)'
                 },
                 {
                   highlights: ['ask'],
-                  text: 'Şimdi e şıkkı (%95 Güven Aralığı): $1.25 \\pm 2.306 \\times 0.1531$ → $[0.90, 1.60]$. İki uç da pozitif, yani <strong>0 dışarıda</strong> → eğim kesinlikle anlamlı:',
+                  text: 'Şimdi %95 güven aralığı: eğim artı–eksi tablo değeri (2.306) çarpı standart hata → [0.90, 1.60]. İki uç da pozitif, yani <strong>0 dışarıda</strong> → eğim kesinlikle anlamlı:',
                   calc: 'GA(β₁) = 1.25 ± 2.306 × 0.1531 = 1.25 ± 0.353 = [0.90, 1.60]',
                   table: 't tablosu (α/2 = 0.025, sd = 8) → 2.306'
                 },
                 {
                   highlights: ['all', 'ask'],
-                  text: 'Bir de kesişim ($A = 0.25$) için bakalım: $t = 0.228 < 2.306$ ve aralık $[-2.28, 2.78]$ geldi — <strong>0 içeride!</strong> Yani $\\beta_1$ anlamlı, $\\beta_0$ anlamsız. <strong>Harika! Şimdi son 3 çalışma sorusuyla (18, 19-b, 22) bu işi tamamen kapat.</strong>',
+                  text: 'Bir de kesişim (0.25) için bakalım: t = 0.228 sınırın çok altında kaldı, aralık da [−2.28, 2.78] — <strong>0 içeride!</strong> Yani eğim anlamlı, kesişim anlamsız. Şimdi son 3 çalışma sorusuyla (18, 19-b, 22) bu işi tamamen kapat.',
                   calc: 's_β0   = 0.75 × √(514 / (10×24)) = 0.75 × 1.4634 = 1.0976\nt_β0   = 0.25 / 1.0976 = 0.228 (< 2.306 → β₀ anlamsız!)\nGA(β₀) = 0.25 ± 2.306 × 1.0976 = [-2.28, 2.78] (0 içeride!)',
                   verdict: 'β₁ anlamlıdır (t = 8.165 > 2.306 ve GA = [0.90, 1.60] 0\'ı içermez). β₀ anlamsızdır (GA = [−2.28, 2.78] 0\'ı içerir).'
                 }
@@ -1622,11 +1611,11 @@ window.MAT105_STORY = (() => {
               mode: 'match',
               options: ['1/8 · SE / Örnekleme Dağ.', '2/8 · Tek Örneklem', '3/8 · İki Örneklem', '4/8 · İki Oran', '5/8 · Korelasyon', '6/8 · Regresyon B/A', '7/8 · ANOVA (F)', '8/8 · Eğim t & GA'],
               items: [
-                { prompt: 'Sertlik–Dayanıklılık eğimi β₁ için %95 güven aralığını kurup 0 içeriyor mu yorumlayınız.', answer: '8/8 · Eğim t & GA', hint: 'Hatırlarsan 8. blokta şöyle demiştik: s = √MSE ve s_β1 çıkarıp B ± t·s_β1 kuruyoruz; aralık 0\'ı içermiyorsa eğim anlamlıdır (8/8).', sheetBox: BOX.f8, zoomImg: IMG.f8 },
-                { prompt: '3 modelden en yüksek R² olanı seçip eksik ANOVA tablosundaki F değerini bulunuz.', answer: '7/8 · ANOVA (F)', hint: 'Hatırlarsan 7. blokta konuşmuştuk: en yüksek R² seçilir, ANOVA da SS/df = MS ve F = MSR/MSE bulmacasıdır (7/8).', sheetBox: BOX.f7, zoomImg: IMG.f7 },
-                { prompt: 'Uyku hapı (44/54) ile şekerli hap (81/116) iyileşme oranları farklı mı?', answer: '4/8 · İki Oran', hint: 'Hatırlarsan 4. blokta demiştik: iki grup başarı oranı → ortak p̄ ve her zaman Z tablosu (4/8).', sheetBox: BOX.f4, zoomImg: IMG.f4 },
-                { prompt: 'Aynı 8 kişinin diyet öncesi ve sonrası kiloları ölçüldü. Diyet ağırlığı azalttı mı?', answer: '3/8 · İki Örneklem', hint: 'Hatırlarsan 3. blokta ilk sorumuz "aynı kişilerin öncesi–sonrası mı?" idi → fark dizisi D̄ testi (3/8).', sheetBox: BOX.f3, zoomImg: IMG.f3 },
-                { prompt: 'n = 14 makine, x̄ = 13.3, s² = 0.64. Ortalamanın 13\'ten büyük olduğunu α = 0.25 ile test ediniz.', answer: '2/8 · Tek Örneklem', hint: 'Hatırlarsan 2. blokta konuşmuştuk: tek grup + s² (varyans → s = √0.64!) → 2/8 Tek Örneklem t_H.', sheetBox: BOX.f2, zoomImg: IMG.f2 }
+                { prompt: 'Sertlik–Dayanıklılık eğimi β₁ için %95 güven aralığını kurup 0 içeriyor mu yorumlayınız.', answer: '8/8 · Eğim t & GA', hint: 'Hatırlarsan 8. blokta şöyle demiştik: MSE\'nin kökünden standart hatayı bulup güven aralığı kuruyoruz; 0 dışarıdaysa eğim anlamlıdır (8. blok).', sheetBox: BOX.f8, zoomImg: IMG.f8 },
+                { prompt: '3 modelden en yüksek R² olanı seçip eksik ANOVA tablosundaki F değerini bulunuz.', answer: '7/8 · ANOVA (F)', hint: 'Hatırlarsan 7. blokta konuşmuştuk: en yüksek R² seçilir, ANOVA da soldakini ortadakine bölüp F bulma bulmacasıdır (7. blok).', sheetBox: BOX.f7, zoomImg: IMG.f7 },
+                { prompt: 'Uyku hapı (44/54) ile şekerli hap (81/116) iyileşme oranları farklı mı?', answer: '4/8 · İki Oran', hint: 'Hatırlarsan 4. blokta demiştik: iki grubun başarı oranı kıyaslanıyorsa ortak p̄ ve her zaman Z tablosu (4. blok).', sheetBox: BOX.f4, zoomImg: IMG.f4 },
+                { prompt: 'Aynı 8 kişinin diyet öncesi ve sonrası kiloları ölçüldü. Diyet ağırlığı azalttı mı?', answer: '3/8 · İki Örneklem', hint: 'Hatırlarsan 3. blokta ilk sorumuz "aynı kişilerin öncesi–sonrası mı?" idi → fark dizisi D̄ testi (3. blok).', sheetBox: BOX.f3, zoomImg: IMG.f3 },
+                { prompt: 'n = 14 makine, x̄ = 13.3, s² = 0.64. Ortalamanın 13\'ten büyük olduğunu α = 0.25 ile test ediniz.', answer: '2/8 · Tek Örneklem', hint: 'Hatırlarsan 2. blokta konuşmuştuk: tek grup + varyans verilmiş (karekökünü alıyoruz!) → 2. blok t testi.', sheetBox: BOX.f2, zoomImg: IMG.f2 }
               ]
             }
           }
@@ -1649,7 +1638,7 @@ window.MAT105_STORY = (() => {
               lead: 'Bütün blokları bitirdin! Şimdi sınavda en çok parantez ve yuvarlama hatası yapılan <strong>4 gerçek çalışma sorusunu (Q12, ★ Q15, ★ Q16–17, Q24)</strong> elindeki fiziksel hesap makinesiyle baştan sona tuşlayıp elini alıştıracaksın.',
               points: [
                 'Ara adımlarda en az 4 ondalık tut; erken yuvarlama yapma.',
-                '★ Q16–17 zincirinde bulduğun $t$ değerinin karesi ($t^2$) tam olarak $F$ çıkmalı!'
+                '★ Q16–17 zincirinde bulduğun t değerinin karesi tam olarak F çıkmalı.'
               ]
             }
           },
