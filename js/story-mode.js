@@ -417,9 +417,19 @@ window.StudyStory = (() => {
     const isLastChapter = chapterIdx === activeStory.chapters.length - 1;
 
     if (kbdHint) {
-      kbdHint.textContent = simState.steps.length > 1
+      const counterTxt = simState.steps.length > 1
         ? `${simState.idx + 1} / ${simState.steps.length}`
         : `${sceneIdx + 1} / ${ch ? ch.scenes.length : 1}`;
+      if (hasMoreSim) {
+        kbdHint.innerHTML = `<span>${counterTxt}</span> · <button type="button" class="ms-link-btn" id="storySkipSceneBtn">Bu kısmı geç →</button>`;
+        $('storySkipSceneBtn')?.addEventListener('click', () => {
+          stopSimAuto();
+          simState.idx = Math.max(0, simState.steps.length - 1);
+          nextStep();
+        });
+      } else {
+        kbdHint.textContent = counterTxt;
+      }
     }
 
     if (nextBtn) {
@@ -2523,9 +2533,10 @@ window.StudyStory = (() => {
             `;
           }
 
+          const impTag = item.important ? '<span class="ms-imp-tag">★ Önemli</span> ' : '';
           stage.innerHTML = `
             <div class="ms-flow">
-              <div class="ms-question">${item.prompt}</div>
+              <div class="ms-question">${impTag}${item.prompt}</div>
               ${promptImgHtml}
               ${diagramSvgHtml}
               <div class="ms-choices ${mq.mode === 'tf' ? 'is-tf' : ''}">${optsHtml}</div>
@@ -2561,7 +2572,11 @@ window.StudyStory = (() => {
 
         const renderTourStep = (it) => {
           const titleEl = $('storySceneTitle');
-          if (titleEl) titleEl.textContent = it.name || scene.title;
+          if (titleEl) {
+            titleEl.innerHTML = it.important
+              ? `${esc(it.name || scene.title)} <span class="ms-imp-tag">★ Önemli</span>`
+              : esc(it.name || scene.title);
+          }
 
           const sb = it.sheetBox || {};
           const sheetSrc = sb.sheetImg || tour.sheetImg || 'assets/mat105/sheet_midterm.png';

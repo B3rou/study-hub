@@ -1,7 +1,8 @@
 /**
  * MAT105 — Adım Adım Sınav & Formül Simülatörü
- * Ultra-sade akış: Vize Quick-Recap · Grafikler · Formül 1/8 → 8/8 (her biri: Tanıtım + 1 Highlightlı Örnek + 4 İnteraktif Asistanlı Soru = 5 Soru).
- * Tüm 40 sayısal soru Python ile tek tek doğrulanmıştır.
+ * 1) Vize (Dağılımlar) · 2) Bilinmesi Gerekenler (sade + ★ Önemli etiketli) ·
+ * 3) Grafikler · 4–11) Formül 1/8 → 8/8 (her biri 5 soru = 40 soru + 7 Karma Kontrol) ·
+ * 12) Hesap Makinesi (4 parsel) → Final Provası.
  */
 window.MAT105_STORY = (() => {
   const BOX = {
@@ -29,15 +30,15 @@ window.MAT105_STORY = (() => {
   const MSHEET = 'assets/mat105/sheet_midterm.png';
   const MBOX = {
     desc:   { sheetImg: MSHEET, left: '3.0%', top: '8.0%',  width: '94.1%', height: '17.5%', label: 'Vize · Ortalama, Varyans (s²) & E(X)' },
-    unif:   { sheetImg: MSHEET, left: '3.6%', top: '25.7%', width: '72.3%', height: '8.0%',  label: 'Vize · 1) Sürekli Düzgün' },
-    exp:    { sheetImg: MSHEET, left: '3.6%', top: '33.7%', width: '65.7%', height: '7.7%',  label: 'Vize · 2) Üstel Dağılım' },
-    bern:   { sheetImg: MSHEET, left: '3.6%', top: '41.6%', width: '67.3%', height: '5.1%',  label: 'Vize · 3) Bernoulli' },
-    binom:  { sheetImg: MSHEET, left: '3.6%', top: '46.5%', width: '81.4%', height: '7.3%',  label: 'Vize · 4) Binom Dağılımı' },
-    negbin: { sheetImg: MSHEET, left: '3.6%', top: '53.6%', width: '81.4%', height: '9.1%',  label: 'Vize · 5) Negatif Binom' },
-    geom:   { sheetImg: MSHEET, left: '3.6%', top: '63.6%', width: '75.6%', height: '5.6%',  label: 'Vize · 6) Geometrik Dağılım' },
-    hyper:  { sheetImg: MSHEET, left: '3.6%', top: '69.0%', width: '89.6%', height: '11.9%', label: 'Vize · 7) Hipergeometrik' },
-    pois:   { sheetImg: MSHEET, left: '3.6%', top: '80.9%', width: '61.6%', height: '7.3%',  label: 'Vize · 8) Poisson Dağılımı' },
-    z:      { sheetImg: MSHEET, left: '3.6%', top: '88.7%', width: '22.8%', height: '7.5%',  label: 'Vize · 9) Normal (Z)' }
+    unif:   { sheetImg: MSHEET, left: '3.6%', top: '25.7%', width: '72.3%', height: '8.0%',  label: 'Vize · Düzgün' },
+    exp:    { sheetImg: MSHEET, left: '3.6%', top: '33.7%', width: '65.7%', height: '7.7%',  label: 'Vize · Üstel' },
+    bern:   { sheetImg: MSHEET, left: '3.6%', top: '41.6%', width: '67.3%', height: '5.1%',  label: 'Vize · Bernoulli' },
+    binom:  { sheetImg: MSHEET, left: '3.6%', top: '46.5%', width: '81.4%', height: '7.3%',  label: 'Vize · Binom' },
+    negbin: { sheetImg: MSHEET, left: '3.6%', top: '53.6%', width: '81.4%', height: '9.1%',  label: 'Vize · Negatif Binom' },
+    geom:   { sheetImg: MSHEET, left: '3.6%', top: '63.6%', width: '75.6%', height: '5.6%',  label: 'Vize · Geometrik' },
+    hyper:  { sheetImg: MSHEET, left: '3.6%', top: '69.0%', width: '89.6%', height: '11.9%', label: 'Vize · Hipergeometrik' },
+    pois:   { sheetImg: MSHEET, left: '3.6%', top: '80.9%', width: '61.6%', height: '7.3%',  label: 'Vize · Poisson' },
+    z:      { sheetImg: MSHEET, left: '3.6%', top: '88.7%', width: '22.8%', height: '7.5%',  label: 'Vize · Normal (Z)' }
   };
 
   const MIMG = {
@@ -62,302 +63,191 @@ window.MAT105_STORY = (() => {
     minimalMode: true,
     chapters: [
       /* =====================================================================
-       * BÖLÜM 1 — VİZE QUICK RECAP & SÖZEL EZBERLER
+       * BÖLÜM 1 — VİZE (SADECE 9 DAĞILIM · KISA, NET, ★ ÖNEMLİ ETİKETLİ)
        * ===================================================================== */
       {
         lessonId: 'mat105-1-1',
-        shortTitle: 'Vize & Ezber',
-        moduleLabel: 'Sözel Ezberler',
+        shortTitle: 'Vize (Dağılımlar)',
+        moduleLabel: 'Vize Hatırlatma',
         scenes: [
           {
             tag: 'Başlangıç',
-            title: 'Bu Çalışmada Ne Yapacağız?',
+            title: 'Önce Kısa Vize Hatırlatması (Dağılımlar)',
             visual: 'mat-intro',
             intro: {
-              lead: 'Sınavda elinde Z, t, F tabloları, vize ve final formül kâğıtları ile hesap makinen olacak. Önce vize kâğıdındaki isimsiz 9 dağılımı tek tek hatırlayıp eşleştireceğiz; sonra çizilecek 4 grafiği görecek, ardından final kâğıdındaki 8 formülü sırayla örnek ve uygulamalarla bitireceğiz. En sonda hesap makinenle parça parça tuşlama pratiği yapıp Final Provasına geçeceksin.',
+              lead: 'Sözel kısımda boğulmamak için vize dağılımlarını ve güncel sözel bilgileri iki kısa bölüme ayırdık. Önce vize kâğıdındaki 9 isimsiz dağılımı tek tek hızlıca hatırlayıp 6 soruda pekiştireceğiz, sonra hemen güncel bilgilere ve bol soru çözmeli final formüllerine geçeceğiz.',
               points: [
-                'Vize konuları için bu tekrar yeterlidir; çünkü finalde vizeden uzun olasılık hesabı yerine dağılım tanımları, örnekleme türleri, ayrık ve bağımsız olay ayrımı ile hata türleri sorulur.',
-                'Her ekranda yalnızca sıradaki konuya odaklanacağız. Hazır olduğunda alttaki Devam Et butonuna basarak vize kâğıdındaki ilk dağılımla başlayabilirsin.'
+                'Sınavda özellikle vurgulanan başlıkların yanında ★ Önemli etiketi göreceksin.',
+                'Bildiğin bir turu veya eşleştirmeyi istersen alttaki "Bu kısmı geç" linkiyle tek tıkla atlayabilirsin.'
               ]
             }
           },
           {
-            tag: 'Vize Kâğıdı Turu',
-            title: 'Vize Formül Kâğıdı',
+            tag: 'Vize Kâğıdı',
+            title: 'Vize Kâğıdındaki 9 Dağılım',
             visual: 'mat-sheet-tour',
             tour: {
               sheetImg: MSHEET,
               items: [
                 {
-                  name: 'Sürekli Düzgün (Uniform) Dağılım',
+                  name: '1. Sürekli Düzgün (Uniform)',
                   zoomImg: MIMG.unif,
                   sheetBox: MBOX.unif,
-                  body: 'Vize kâğıdında 1/(b−a) şeklinde yer alan bu formül, bir olayın belirli bir [a, b] aralığındaki her noktada tamamen eşit olasılıkla gerçekleştiği durumlarda kullanılır. Ortalaması (a+b)/2, varyansı ise (b−a)²/12 olarak verilir.',
-                  examples: [
-                    '"Bir otobüs durağa 0 ile 15 dakika arasında her an eşit olasılıkla gelmektedir."',
-                    '"Bir bilgisayar programı 0 ile 1 arasında tamamen rastgele bir gerçel sayı üretmektedir."'
-                  ]
+                  body: 'Bir olay belirli bir [a, b] aralığındaki her noktada tamamen eşit olasılıkla gerçekleşiyorsa Düzgün dağılım kullanılır.',
+                  examples: ['"Otobüs durağa 0 ile 15 dakika arasında her an eşit olasılıkla gelmektedir."']
                 },
                 {
-                  name: 'Üstel (Exponential) Dağılım',
+                  name: '2. Üstel (Exponential)',
                   zoomImg: MIMG.exp,
                   sheetBox: MBOX.exp,
-                  body: 'Kâğıtta (1/λ)·e^(−x/λ) biçiminde görünen bu formül, iki Poisson olayı arasında geçen bekleme süresini veya bir cihazın arızalanmadan çalışma ömrünü modellemek için kullanılır. Bu kâğıttaki yazıma göre ortalama doğrudan μ = λ, varyans ise σ² = λ² olur ve en ayırt edici özelliği belleksiz olmasıdır (geçmişte geçen süre gelecekteki olasılığı etkilemez).',
-                  examples: [
-                    '"Bankaya ardışık gelen iki müşteri arasında geçen bekleme süresi kaç dakikadır?"',
-                    '"Bir elektronik parçanın bozulmadan çalışma ömrü (belleksizlik özelliğiyle) hangi dağılıma uyar?"'
-                  ]
+                  body: 'İki Poisson olayı arasındaki bekleme süresini veya cihaz ömrünü (belleksizlik özelliğiyle) modeller. Bu kâğıtta ortalama doğrudan μ = λ olarak alınır.',
+                  examples: ['"Bankaya ardışık gelen iki müşteri arasında geçen bekleme süresi."']
                 },
                 {
-                  name: 'Bernoulli Dağılımı',
+                  name: '3. Bernoulli',
+                  important: true,
                   zoomImg: MIMG.bern,
                   sheetBox: MBOX.bern,
-                  body: 'Kâğıttaki en kısa kesikli formül olan ve yalnızca x = 0 ile x = 1 değerlerini alan bu dağılım, tek bir deneme yapıldığında ve sadece iki olası sonuç (başarı = 1 veya başarısızlık = 0) bulunduğunda kullanılır.',
-                  examples: [
-                    '"Üretim bandından seçilen tek bir ürünün sağlam (1) veya kusurlu (0) çıkması."',
-                    '"Bir öğrencinin tek bir soruyu doğru ya da yanlış cevaplaması."'
-                  ]
+                  body: 'Tek bir deneme yapılır ve yalnızca iki olası sonuç (başarı = 1, başarısızlık = 0) vardır.',
+                  examples: ['"Seçilen tek bir ürünün sağlam veya kusurlu çıkması."']
                 },
                 {
-                  name: 'Binom Dağılımı',
+                  name: '4. Binom',
+                  important: true,
                   zoomImg: MIMG.binom,
                   sheetBox: MBOX.binom,
-                  body: 'Başında (n, x) kombinasyonu bulunan ve ortalaması np olan bu formülde deneme sayısı n sabittir. Birbirinden bağımsız (veya iadeli) n deneme yapıldığında toplam x tane başarı gelme olasılığını hesaplamak için kullanılır; örneğin "50 denemede 3 başarı" sorusu Binom dağılımıdır.',
-                  examples: [
-                    '"50 bağımsız atışta (her atışta isabet olasılığı p = 0.3) toplam 3 isabet gelme olasılığı."',
-                    '"Hilesiz bir madeni para 15 kez atıldığında toplam 7 kez yazı gelme olasılığı."'
-                  ]
+                  body: 'Deneme sayısı n sabittir; birbirinden bağımsız (iadeli) n denemede toplam x başarı gelme olasılığını verir.',
+                  examples: ['"50 bağımsız atışta toplam 3 isabet gelme olasılığı."']
                 },
                 {
-                  name: 'Negatif Binom Dağılımı',
+                  name: '5. Negatif Binom',
+                  important: true,
                   zoomImg: MIMG.negbin,
                   sheetBox: MBOX.negbin,
-                  body: 'Binomdan farkı şudur: burada deneme sayısı değil, hedef başarı sayısı k sabittir. k. başarının tam x. denemede gerçekleşme olasılığını bulmak için kullanılır (örneğin "3. başarının tam 50. denemede gelmesi"). Son deneme başarıya kilitlendiği için ilk x−1 denemede k−1 başarı aranır; bu yüzden kombinasyonda (x−1, k−1) yazar ve bu kâğıtta beklenen toplam deneme sayısı μ = k/p olarak alınır.',
-                  examples: [
-                    '"Bir deneyde 3. başarının tam 50. denemede gerçekleşme olasılığı nedir?"',
-                    '"Bir basketbolcunun 3. isabetli şutunu tam 8. atışında yakalama olasılığı nedir?"'
-                  ]
+                  body: 'Binomdan farkı hedef başarı sayısı k\'nın sabit olmasıdır; k. başarının tam x. denemede gerçekleşme olasılığını verir (son deneme başarıya kilitlendiği için kombinasyonda (x−1, k−1) yazar).',
+                  examples: ['"3. başarının tam 50. denemede gerçekleşme olasılığı."']
                 },
                 {
-                  name: 'Geometrik Dağılım',
+                  name: '6. Geometrik',
+                  important: true,
                   zoomImg: MIMG.geom,
                   sheetBox: MBOX.geom,
-                  body: 'Önünde kombinasyon olmadan sadece p(1−p)^(x−1) şeklinde yazılan bu formül, Negatif Binom dağılımının k = 1 olduğu özel halidir. İlk başarının tam x. denemede gerçekleşme olasılığını (ilk x−1 denemenin başarısız, x. denemenin başarılı olmasını) bulmak için kullanılır; beklenen deneme sayısı μ = 1/p olur.',
-                  examples: [
-                    '"Hilesiz bir zar atıldığında ilk 6\'nın tam 4. atışta gelme olasılığı nedir?"',
-                    '"İş başvurularında ilk kabul yanıtının 5. mülakatta gelme olasılığı nedir?"'
-                  ]
+                  body: 'Negatif Binom\'un k = 1 özel halidir; ilk başarının tam x. denemede gerçekleşme olasılığını verir.',
+                  examples: ['"Zar atıldığında ilk 6\'nın tam 4. atışta gelme olasılığı."']
                 },
                 {
-                  name: 'Hipergeometrik Dağılım',
+                  name: '7. Hipergeometrik',
+                  important: true,
                   zoomImg: MIMG.hyper,
                   sheetBox: MBOX.hyper,
-                  body: 'Kâğıtta üç kombinasyonlu büyük kesir olarak duran bu formül, sonlu bir topluluktan geri koymadan (iadesiz) çekim yapıldığında elde edilen başarı sayısını bulmak için kullanılır. İadesiz çekim yapıldığı için olasılık her çekimde değişir.',
-                  examples: [
-                    '"10 sağlam ve 4 bozuk ampul bulunan bir kutudan iadesiz 3 ampul çekildiğinde bozuk sayısı."',
-                    '"52 kartlık desteden geri koymadan çekilen 5 kartın içindeki as sayısı."'
-                  ]
+                  body: 'Sonlu bir topluluktan geri koymadan (iadesiz) çekim yapıldığında elde edilen başarı sayısını verir.',
+                  examples: ['"10 sağlam, 4 bozuk ampulden iadesiz 3 tane çekildiğinde bozuk sayısı."']
                 },
                 {
-                  name: 'Poisson Dağılımı',
+                  name: '8. Poisson',
+                  important: true,
                   zoomImg: MIMG.pois,
                   sheetBox: MBOX.pois,
-                  body: 'İçinde e^(−λ)·λ^x / x! ifadesi yer alan bu formül, belirli bir zaman aralığında, alanda veya hacimde gerçekleşen nadir olayların sayısını modellemek için kullanılır. Sınavda sık sorulan özelliği, ortalama ile varyansının birbirine (λ) eşit olmasıdır.',
-                  examples: [
-                    '"Bir çağrı merkezine 1 saat içinde gelen ortalama acil arama sayısı."',
-                    '"Bir kitabın her 10 sayfasında karşılaşılan baskı hatası sayısı."'
-                  ]
+                  body: 'Belirli bir zaman, alan veya hacimde gerçekleşen nadir olay sayısını modeller; ortalama ve varyansı birbirine (λ) eşittir.',
+                  examples: ['"Bir çağrı merkezine 1 saatte gelen ortalama acil arama sayısı."']
                 },
                 {
-                  name: 'Normal Dağılım ve Z Standardizasyonu',
+                  name: '9. Normal (Z)',
                   zoomImg: MIMG.z,
                   sheetBox: MBOX.z,
-                  body: 'Vize kâğıdının en altındaki Z = (x − μ) / σ formülü, simetrik çan eğrisine uyan sürekli verileri standart normal dağılıma çevirip Z tablosundan olasılık okumak için kullanılır. Bu dağılımda ortalama, medyan ve mod birbirine eşittir.',
-                  examples: [
-                    '"Ortalaması 70, standart sapması 10 olan sınav notları çan eğrisine göre dağılmaktadır."',
-                    '"Bir kitlede ortalama = medyan = mod olan simetrik sürekli dağılım hangisidir?"'
-                  ]
+                  body: 'Ortalama = medyan = mod olan simetrik çan eğrisidir; Z = (x − μ)/σ ile standartlaştırılır.',
+                  examples: ['"Boy, ağırlık ve sınav notları gibi çan eğrisine uyan sürekli ölçümler."']
                 }
               ]
             }
           },
           {
-            tag: 'Eşleştirme 1/3 · Formül Tanı',
-            title: 'Kâğıttaki İsimsiz Formülü Gör, Adını Seç! (9 Soru)',
+            tag: 'Hızlı Kontrol',
+            title: 'Vize Dağılımları — 6 Hızlı Eşleştirme',
             visual: 'mat-match',
             matchQuiz: {
               mode: 'match',
-              options: ['Düzgün', 'Üstel', 'Bernoulli', 'Binom', 'Negatif Binom', 'Geometrik', 'Hipergeometrik', 'Poisson', 'Normal (Z)'],
+              options: ['Binom', 'Negatif Binom', 'Geometrik', 'Hipergeometrik', 'Poisson', 'Üstel'],
               items: [
-                { prompt: 'Vize kâğıdındaki bu formül hangi dağılıma aittir?', promptImg: MIMG.pois, answer: 'Poisson', hint: 'e^(−λ)·λ^x / x! ve μ = σ² = λ → Poisson.', sheetBox: MBOX.pois, zoomImg: MIMG.pois },
-                { prompt: 'Vize kâğıdındaki bu 3 kombinasyonlu formül hangisidir?', promptImg: MIMG.hyper, answer: 'Hipergeometrik', hint: 'C(m,x)C(N−m, n−x) / C(N,n) → İadesiz çekim = Hipergeometrik.', sheetBox: MBOX.hyper, zoomImg: MIMG.hyper },
-                { prompt: 'Vize kâğıdındaki bu formül hangi dağılımdır?', promptImg: MIMG.geom, answer: 'Geometrik', hint: 'p(1−p)^(x−1) ve μ = 1/p → İlk başarıya kadar = Geometrik.', sheetBox: MBOX.geom, zoomImg: MIMG.geom },
-                { prompt: 'Vize kâğıdındaki bu formül hangi dağılıma aittir?', promptImg: MIMG.binom, answer: 'Binom', hint: 'C(n,x)p^x(1−p)^(n−x) ve μ = np → Sabit n deneme = Binom.', sheetBox: MBOX.binom, zoomImg: MIMG.binom },
-                { prompt: 'Vize kâğıdındaki bu sürekli dağılım hangisidir?', promptImg: MIMG.exp, answer: 'Üstel', hint: '(1/λ)e^(−x/λ) ve μ = λ, σ² = λ² → Bekleme süresi = Üstel.', sheetBox: MBOX.exp, zoomImg: MIMG.exp },
-                { prompt: 'Vize kâğıdındaki bu formül hangi dağılımdır?', promptImg: MIMG.negbin, answer: 'Negatif Binom', hint: 'C(x−1, k−1) ve μ = k/p → k. başarıya kadar = Negatif Binom.', sheetBox: MBOX.negbin, zoomImg: MIMG.negbin },
-                { prompt: 'Vize kâğıdındaki bu formül hangisidir?', promptImg: MIMG.unif, answer: 'Düzgün', hint: '1/(b−a) ve E(X) = (a+b)/2 → [a,b] aralığında eşit olasılık = Düzgün.', sheetBox: MBOX.unif, zoomImg: MIMG.unif },
-                { prompt: 'Vize kâğıdındaki bu tek denemelik formül hangisidir?', promptImg: MIMG.bern, answer: 'Bernoulli', hint: 'x = 0, 1 ve μ = p → Tek deneme = Bernoulli.', sheetBox: MBOX.bern, zoomImg: MIMG.bern },
-                { prompt: 'Kâğıdın en altındaki bu standardizasyon formülü hangisidir?', promptImg: MIMG.z, answer: 'Normal (Z)', hint: 'Z = (x − μ)/σ → Normal dağılım standardizasyonu.', sheetBox: MBOX.z, zoomImg: MIMG.z }
+                { important: true, prompt: '10 sağlam, 4 bozuk ampulden iadesiz 3 tane çekildiğinde bozuk sayısı:', answer: 'Hipergeometrik', hint: 'İadesiz çekim = Hipergeometrik.', sheetBox: MBOX.hyper, zoomImg: MIMG.hyper },
+                { important: true, prompt: '3. başarının tam 50. denemede gerçekleşme olasılığı:', answer: 'Negatif Binom', hint: 'Hedef başarı k sabit; 3. başarının tam 50. denemede gelmesi = Negatif Binom.', sheetBox: MBOX.negbin, zoomImg: MIMG.negbin },
+                { important: true, prompt: '50 bağımsız denemede toplam 3 başarı gelme olasılığı:', answer: 'Binom', hint: 'Deneme sayısı n sabit = Binom.', sheetBox: MBOX.binom, zoomImg: MIMG.binom },
+                { important: true, prompt: 'Zar atıldığında ilk 6\'nın tam 4. atışta gelmesi:', answer: 'Geometrik', hint: 'İlk başarının tam x. denemede gelmesi = Geometrik.', sheetBox: MBOX.geom, zoomImg: MIMG.geom },
+                { important: true, prompt: 'Bir çağrı merkezine 1 saatte gelen ortalama acil arama sayısı:', answer: 'Poisson', hint: 'Belirli zaman aralığında nadir olay sayısı = Poisson.', sheetBox: MBOX.pois, zoomImg: MIMG.pois },
+                { prompt: 'Bankaya ardışık gelen iki müşteri arasındaki bekleme süresi (belleksiz):', answer: 'Üstel', hint: 'İki olay arası bekleme süresi = Üstel.', sheetBox: MBOX.exp, zoomImg: MIMG.exp }
+              ]
+            }
+          }
+        ]
+      },
+
+      /* =====================================================================
+       * BÖLÜM 2 — BİLİNMESİ GEREKENLER (GÜNCEL SÖZEL KURALLAR · 2 KART + KISA TEST)
+       * ===================================================================== */
+      {
+        lessonId: 'mat105-1-1',
+        shortTitle: 'Bilinmesi Gerekenler',
+        moduleLabel: 'Güncel Sözel Bilgiler',
+        scenes: [
+          {
+            tag: 'Örnekleme',
+            title: '4 Örnekleme Türü (Tek Bakışta Farkları)',
+            visual: 'mat-intro',
+            intro: {
+              lead: 'Sınavda eşleştirme olarak özellikle vurgulanan 4 örnekleme türünü tek ekranda karşılaştır: Tabakalıda her gruptan birkaç kişi seçersin, Kümede ise birkaç grubu seçip içindeki herkesi alırsın.',
+              pointsTitle: '★ Sınavda Önemli · 4 Örnekleme Türü',
+              points: [
+                'Basit Rastgele: Gruplama yoktur; kitledeki herkesin seçilme şansı eşittir (torbadan kura çekmek gibi).',
+                'Tabakalı: Önce benzer gruplara (bölüm, yaş vb.) ayrılır, ardından HER gruptan oranlı olarak birkaç kişi çekilir.',
+                'Küme: Doğal gruplardan (mahalle, il, okul) birkaç tanesi seçilir ve o seçilen grupların TAMAMI incelenir.',
+                'Sistematik: Rastgele başlanıp sabit aralıkla her k. birim seçilir (üretim bandında her 20. ürün gibi).'
               ]
             }
           },
           {
-            tag: 'Eşleştirme 2/3 · Kesikli',
-            title: 'Sözel Senaryodan Kesikli Dağılımı Bul (12 Soru)',
+            tag: 'Sınav Kuralları',
+            title: 'Doğru / Yanlış İçin 4 Altın Kural',
+            visual: 'mat-intro',
+            intro: {
+              lead: 'Finalin Doğru/Yanlış bloğunda özellikle sorulan 4 sözel kural bunlardır:',
+              pointsTitle: '★ Sınavda Önemli · 4 Altın Kural',
+              points: [
+                'Ayrık ≠ Bağımsız ve Koşullu Olasılık: Boş olmayan iki ayrık olay aynı anda olamayacağı için asla bağımsız olamaz. Bağımsızsa P(A | B) = P(A) ve P(A ∩ B) = P(A)·P(B) olur.',
+                'Tip I (α) ve Tip II (β) Hata: Doğru H₀\'ı reddetmek Tip I (α), yanlış H₀\'ı reddedememek Tip II (β) hatasıdır. İkisini birden azaltmanın yolu örneklem büyüklüğü n\'yi arttırmaktır.',
+                'Örneklem Genişliği (n) ve CLT: n arttıkça standart hata (σ/√n) küçülür, güven aralığı daralır ve n ≥ 30 olduğunda örneklem ortalaması yaklaşık normal dağılır.',
+                'Çarpıklık ve Korelasyon: Sağa çarpık dağılımda Ortalama > Medyan olur. r = −0.90 çok güçlü negatif ilişkidir; R² = r² her zaman pozitiftir.'
+              ]
+            }
+          },
+          {
+            tag: 'Örnekleme Testi',
+            title: '4 Örnekleme Türü — Hızlı Eşleştirme',
             visual: 'mat-match',
             matchQuiz: {
               mode: 'match',
-              options: ['Bernoulli', 'Binom', 'Geometrik', 'Negatif Binom', 'Hipergeometrik', 'Poisson'],
+              options: ['Basit Rastgele', 'Tabakalı', 'Küme', 'Sistematik'],
               items: [
-                { prompt: 'Bir kutudaki 10 sağlam, 4 bozuk ampulden iadesiz 3 tane çekildiğinde çıkan bozuk sayısı:', answer: 'Hipergeometrik', hint: 'İadesiz çekim = Hipergeometrik.', sheetBox: MBOX.hyper, zoomImg: MIMG.hyper },
-                { prompt: 'Bir çağrı merkezine 1 saatte gelen ortalama acil arama sayısı:', answer: 'Poisson', hint: 'Belirli zaman aralığında nadir olay sayısı = Poisson.', sheetBox: MBOX.pois, zoomImg: MIMG.pois },
-                { prompt: 'Hilesiz zar atıldığında ilk kez 6\'nın tam 4. atışta gelmesi (ilk başarıya kadar deneme sayısı):', answer: 'Geometrik', hint: 'İlk başarının tam x. denemede gerçekleşmesi (k = 1) = Geometrik.', sheetBox: MBOX.geom, zoomImg: MIMG.geom },
-                { prompt: 'Bir basketbolcunun 3. isabetli şutunu tam 10. atışında yakalaması (k. başarıya kadar deneme sayısı):', answer: 'Negatif Binom', hint: 'Hedef başarı sayısı k sabit; 3. başarının tam 10. denemede gelmesi = Negatif Binom.', sheetBox: MBOX.negbin, zoomImg: MIMG.negbin },
-                { prompt: '20 bağımsız denemede (her birinde p = 0.3) elde edilen toplam başarı sayısı:', answer: 'Binom', hint: 'Sabit n bağımsız denemede toplam başarı = Binom.', sheetBox: MBOX.binom, zoomImg: MIMG.binom },
-                { prompt: 'Tek bir ürünün banttan sağlam (1) veya kusurlu (0) çıkması:', answer: 'Bernoulli', hint: 'Tek deneme, 2 sonuç (0/1) = Bernoulli.', sheetBox: MBOX.bern, zoomImg: MIMG.bern },
-                { prompt: '52\'lik iskambil destesinden geri koymadan (iadesiz) çekilen 5 karttaki as sayısı:', answer: 'Hipergeometrik', hint: 'Geri koymadan (iadesiz) çekim = Hipergeometrik.', sheetBox: MBOX.hyper, zoomImg: MIMG.hyper },
-                { prompt: 'Bir kitabın her 10 sayfasında ortalama 2 baskı hatası görülmesi:', answer: 'Poisson', hint: 'Belirli alan/sayfa biriminde olay sayısı = Poisson (μ = σ² = λ).', sheetBox: MBOX.pois, zoomImg: MIMG.pois },
-                { prompt: 'İş başvurusunda ilk kabul alana kadar girilen toplam mülakat sayısı:', answer: 'Geometrik', hint: 'İlk başarıya kadar bekleme (deneme) sayısı = Geometrik.', sheetBox: MBOX.geom, zoomImg: MIMG.geom },
-                { prompt: 'Bir satışçı 5. satışını kapatana kadar aradığı toplam müşteri sayısı:', answer: 'Negatif Binom', hint: '5. başarıya (k=5) kadar toplam deneme = Negatif Binom.', sheetBox: MBOX.negbin, zoomImg: MIMG.negbin },
-                { prompt: 'Hilesiz madeni paranın 15 kez atılmasında toplam yazı gelme sayısı:', answer: 'Binom', hint: 'Sabit n=15 bağımsız atışta toplam başarı = Binom.', sheetBox: MBOX.binom, zoomImg: MIMG.binom },
-                { prompt: 'Bir öğrencinin tek bir çoktan seçmeli soruyu doğru (1) veya yanlış (0) işaretlemesi:', answer: 'Bernoulli', hint: 'Sadece 1 deneme (0 veya 1) = Bernoulli.', sheetBox: MBOX.bern, zoomImg: MIMG.bern }
+                { important: true, prompt: 'Üniversitedeki her bölümden kendi öğrenci oranına göre rastgele seçim yapmak:', answer: 'Tabakalı', hint: 'Her gruptan oranlı çekim = Tabakalı.' },
+                { important: true, prompt: 'Şehirdeki mahallelerden 5 mahalle seçip o mahallelerdeki TÜM evleri incelemek:', answer: 'Küme', hint: 'Seçilen grupların tamamını inceleme = Küme.' },
+                { important: true, prompt: 'Üretim bandından rastgele başlayıp her 20. ürünü kontrole almak:', answer: 'Sistematik', hint: 'Sabit aralıkla her k. birim = Sistematik.' },
+                { important: true, prompt: 'Sınıftaki tüm öğrencilerin isimlerini torbaya atıp eşit şansla 10 kişi çekmek:', answer: 'Basit Rastgele', hint: 'Gruplama yok, herkes eşit şanslı = Basit Rastgele.' }
               ]
             }
           },
           {
-            tag: '4 Örnekleme Türü',
-            title: '4 Örnekleme Türünü Hatırla',
-            visual: 'mat-sheet-tour',
-            tour: {
-              items: [
-                {
-                  name: 'Basit Rastgele Örnekleme',
-                  body: 'Kitledeki her birimin örnekleme seçilme şansının tamamen eşit olduğu en temel yöntemdir. Önceden gruplama veya sıralama yapılmaz; herkes tek bir havuzda toplanır ve rastgele çekilir.',
-                  examples: [
-                    '"Bir sınıftaki tüm öğrencilerin isimlerini torbaya atıp eşit şansla 10 kişi seçmek."',
-                    '"Fabrikadaki 5000 ürünün numarasını listeye alıp rastgele sayı üreteciyle 50 ürün belirlemek."'
-                  ]
-                },
-                {
-                  name: 'Tabakalı Örnekleme',
-                  body: 'Kitle önce kendi içinde benzer özellikli gruplara (tabakalara) ayrılır ve ardından her tabakadan kendi oranına göre rastgele örnek çekilir. Ayırt edici kelimesi "her gruptan / her bölümden / her sınıftan" ayrı ayrı seçim yapılmasıdır.',
-                  examples: [
-                    '"Üniversitedeki her bölümden kendi öğrenci sayısına oranlı olarak rastgele öğrenci seçmek."',
-                    '"Bir şirketteki çalışanları yaş gruplarına bölüp her yaş grubundan %10 oranında kişi almak."'
-                  ]
-                },
-                {
-                  name: 'Küme Örneklemesi',
-                  body: 'Kitle doğal gruplara (mahalle, il, okul, sınıf gibi kümelere) ayrılır; bu kümelerden sadece birkaç tanesi rastgele seçilir ve seçilen kümelerin içindeki tüm birimler eksiksiz incelenir. Tabakalıdan farkı şudur: tabakalıda her gruptan birkaç kişi alınır, kümede ise birkaç grup seçilip içindeki herkes alınır.',
-                  examples: [
-                    '"Şehirdeki mahallelerden rastgele 5 mahalle seçip o 5 mahalledeki tüm evleri incelemek."',
-                    '"Türkiye\'deki 81 ilden 6 il seçip bu illerdeki tüm hastaneleri taramak."'
-                  ]
-                },
-                {
-                  name: 'Sistematik Örnekleme',
-                  body: 'Birimler sıraya dizildikten sonra ilk birim rastgele seçilir ve sonrasında sabit bir aralıkla her k. birim örnekleme dahil edilir. Üretim bantları ve numaralı listeler için en pratik yöntemdir.',
-                  examples: [
-                    '"Üretim bandından rastgele bir üründen başlayıp sonraki her 20. ürünü kalite kontrole almak."',
-                    '"Alfabetik öğrenci listesinde 3. sıradan başlayıp her 10. öğrenciyi ankete çağırmak."'
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            tag: 'Eşleştirme 3/3 · Sürekli & Örnekleme',
-            title: 'Sürekli Dağılımlar & Örnekleme Türleri (10 Soru)',
-            visual: 'mat-match',
-            matchQuiz: {
-              mode: 'match',
-              options: ['Düzgün', 'Üstel', 'Normal', 'Basit Rastgele', 'Tabakalı', 'Küme', 'Sistematik'],
-              items: [
-                { prompt: 'Bankaya ardışık gelen iki müşteri arasında geçen bekleme süresi (belleksizlik):', answer: 'Üstel', hint: 'İki Poisson olayı arası süre = Üstel dağılım.', sheetBox: MBOX.exp, zoomImg: MIMG.exp },
-                { prompt: 'Otobüsün 0 ile 15 dk arasında her an eşit olasılıkla gelmesi:', answer: 'Düzgün', hint: '[a, b] aralığında eşit olasılık = Sürekli Düzgün.', sheetBox: MBOX.unif, zoomImg: MIMG.unif },
-                { prompt: 'Üniversitedeki her bölümden kendi öğrenci oranına göre rastgele seçim yapmak:', answer: 'Tabakalı', hint: 'Homojen tabakaların HER BİRİNDEN oranlı çekim = Tabakalı.' },
-                { prompt: 'Şehirdeki mahallelerden 5 mahalle seçip o mahallelerdeki TÜM evleri incelemek:', answer: 'Küme', hint: 'Seçilen kümelerin TAMAMINI inceleme = Küme.' },
-                { prompt: 'Üretim bandından rastgele başlayıp her 20. ürünü kontrole almak:', answer: 'Sistematik', hint: 'Sabit aralıkla her k. birim = Sistematik.' },
-                { prompt: 'Simetrik çan eğrisi: ortalama = medyan = mod olan sürekli dağılım:', answer: 'Normal', hint: 'Simetrik çan eğrisi = Normal dağılım (Z standardizasyonu).', sheetBox: MBOX.z, zoomImg: MIMG.z },
-                { prompt: 'Bir elektronik bileşenin bozulmadan çalışma ömrü (geçmiş çalışma süresi geleceği etkilemiyor):', answer: 'Üstel', hint: 'Belleksizlik + ömür/süre = Üstel dağılım.', sheetBox: MBOX.exp, zoomImg: MIMG.exp },
-                { prompt: 'Bir sınıftaki tüm öğrencilerin isimlerini torbaya atıp eşit şansla 10 kişi çekmek:', answer: 'Basit Rastgele', hint: 'Her birimin seçilme olasılığı tamamen eşit = Basit Rastgele.' },
-                { prompt: '0 ile 1 arasında rastgele sayı üreten bilgisayar fonksiyonunun dağılımı:', answer: 'Düzgün', hint: '[0, 1] aralığında her nokta eşit olasılıklı = Düzgün.', sheetBox: MBOX.unif, zoomImg: MIMG.unif },
-                { prompt: 'Bir ülkedeki 81 ilden 6 il seçip o 6 ildeki tüm hastaneleri taramak:', answer: 'Küme', hint: 'Doğal gruplardan birkaçını seçip içindeki HERKESİ almak = Küme.' }
-              ]
-            }
-          },
-          {
-            tag: 'Sözel Kavramlar',
-            title: 'Doğru / Yanlış Öncesi 4 Temel Kavram',
-            visual: 'mat-sheet-tour',
-            tour: {
-              items: [
-                {
-                  name: 'Ayrık Olaylar ve Bağımsız Olaylar',
-                  body: 'Ayrık (bağdaşmayan) olaylar aynı anda gerçekleşemez; yani $P(A \\cap B) = 0$ olur. Bağımsız olaylar ise birbirinin olasılığını etkilemez; yani $P(A \\cap B) = P(A)P(B)$ ve $P(A \\mid B) = P(A)$ sağlanır. Sınavdaki en klasik tuzak şudur: olasılıkları sıfırdan büyük olan iki ayrık olay asla bağımsız olamaz.',
-                  examples: [
-                    '"A ve B boş olmayan iki ayrık olaysa bağımsızdırlar." → Yanlış (biri olunca diğeri sıfırlanır, yani birbirini doğrudan etkilerler).',
-                    '"A ve B bağımsızsa $P(A \\mid B) = P(A)$ olur." → Doğru.'
-                  ]
-                },
-                {
-                  name: 'Tip I Hata (α), Tip II Hata (β) ve Testin Gücü',
-                  body: 'Gerçekte doğru olan $H_0$ hipotezini yanlışlıkla reddetmeye Tip I Hata ($\\alpha$) denir. Gerçekte yanlış olan $H_0$ hipotezini reddedememeye ise Tip II Hata ($\\beta$) denir. Testin gücü ($1 - \\beta$), yanlış olan $H_0$\'ı doğru biçimde reddedebilme olasılığıdır; hem $\\alpha$ hem $\\beta$\'yı aynı anda azaltmanın yolu örneklem büyüklüğü $n$\'yi arttırmaktır.',
-                  examples: [
-                    '"Doğru $H_0$\'ı reddetmek Tip I Hata ($\\alpha$) olarak adlandırılır." → Doğru.',
-                    '"$n$ sabitken $\\alpha$ küçültülürse $\\beta$ büyür; ikisini birden küçültmek için $n$ arttırılır."'
-                  ]
-                },
-                {
-                  name: 'Örneklem Büyüklüğü (n) ve Merkezi Limit Teoremi',
-                  body: 'Örneklem büyüklüğü $n$ arttıkça paydadaki $\\sqrt{n}$ büyüdüğü için standart hata ($\\sigma/\\sqrt{n}$) küçülür ve güven aralığı daralır. Merkezi Limit Teoremi\'ne göre ana kitlenin dağılımı ne olursa olsun $n \\ge 30$ olduğunda örneklem ortalaması $\\bar{X}$ yaklaşık normal dağılır.',
-                  examples: [
-                    '"$n$ arttıkça standart hata küçülür ve güven aralığı daralır." → Doğru.',
-                    '"$n \\ge 30$ olduğunda örneklem ortalaması yaklaşık normal dağılır." → Doğru.'
-                  ]
-                },
-                {
-                  name: 'Çarpıklık ve Korelasyon (r ile R²)',
-                  body: 'Sağa çarpık (pozitif çarpık) dağılımlarda sağdaki büyük uç değerler ortalamayı sağa çeker, bu yüzden Ortalama > Medyan > Mod olur. Korelasyon katsayısı $r$\'nin işareti yalnızca yönü gösterir; örneğin $r = -0.90$ çok güçlü bir negatif ilişkidir ve belirtme katsayısı $R^2 = r^2 = 0.81$ her zaman pozitiftir.',
-                  examples: [
-                    '"$r = -0.90$ ise X ile Y arasında çok zayıf ilişki vardır." → Yanlış (mutlak değeri 0.90 olduğu için çok güçlü negatif ilişkidir).',
-                    '"Sağa çarpık dağılımda ortalama medyandan büyüktür." → Doğru.'
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            tag: 'Doğru / Yanlış 1/2',
-            title: 'Olasılık & Tip I / Tip II Hata Tuzakları (6 Soru)',
+            tag: 'Doğru / Yanlış',
+            title: 'Sınav Tuzakları — 6 Hızlı D/Y',
             visual: 'mat-match',
             matchQuiz: {
               mode: 'tf',
               options: ['Doğru', 'Yanlış'],
               items: [
-                { prompt: 'A ve B boş olmayan iki ayrık (bağdaşmayan) olaysa aynı zamanda bağımsızdırlar.', answer: 'Yanlış', hint: 'Ayrık ise P(A∩B)=0 ama P(A)P(B)>0; asla bağımsız olamazlar.' },
-                { prompt: 'Gerçekte doğru olan H₀ hipotezini yanlışlıkla reddetmek Tip I Hata (α) olarak adlandırılır.', answer: 'Doğru', hint: 'Doğru H₀ reddi = Tip I Hata (α).' },
-                { prompt: 'Testin gücü (1 − β), gerçekte yanlış olan H₀ hipotezini doğru biçimde reddetme olasılığıdır.', answer: 'Doğru', hint: 'β = yanlış H₀\'ı kaçırma; 1 − β = yakalama gücü.' },
-                { prompt: 'Hem Tip I (α) hem de Tip II (β) hata olasılıklarını aynı anda azaltmanın yolu örneklem büyüklüğünü (n) arttırmaktır.', answer: 'Doğru', hint: 'n sabitken α düşürülürse β artar; ikisini birden azaltmanın yolu örneklem büyüklüğü n\'yi büyütmektir.' },
-                { prompt: 'A ve B bağımsız olaylar ise P(A | B) = P(A) + P(B) olur.', answer: 'Yanlış', hint: 'Bağımsızsa P(A | B) = P(A) ve P(A ∩ B) = P(A)·P(B) olur.' },
-                { prompt: 'Poisson dağılımında ortalama (μ) ile varyans (σ²) birbirine eşittir.', answer: 'Doğru', hint: 'Vize kâğıdına bak: Poisson satırında μ = λ ve σ² = λ yazar!', sheetBox: MBOX.pois, zoomImg: MIMG.pois }
-              ]
-            }
-          },
-          {
-            tag: 'Doğru / Yanlış 2/2',
-            title: 'Örneklem Genişliği (n), Çarpıklık, CLT & Korelasyon (6 Soru)',
-            visual: 'mat-match',
-            matchQuiz: {
-              mode: 'tf',
-              options: ['Doğru', 'Yanlış'],
-              items: [
-                { prompt: 'Örneklem büyüklüğü n arttıkça örneklem ortalamasının standart hatası büyür.', answer: 'Yanlış', hint: 'SE = σ/√n — payda büyüdükçe standart hata KÜÇÜLÜR.' },
-                { prompt: 'Güven düzeyi sabitken örneklem büyüklüğü n artarsa güven aralığı daralır.', answer: 'Doğru', hint: 'Standart hata küçülür, aralık daralır.' },
-                { prompt: 'Korelasyon katsayısı r = −0.90 ise X ile Y arasında çok zayıf bir ilişki vardır.', answer: 'Yanlış', hint: 'Eksi yönü gösterir; |−0.90| = 0.90 çok güçlü negatif ilişkidir.' },
-                { prompt: 'Basit doğrusal regresyonda r = −0.80 ise R² = 0.64 (yani %64) olur.', answer: 'Doğru', hint: 'R² = (−0.80)² = 0.64; daima pozitiftir.' },
-                { prompt: 'Sağa çarpık (pozitif çarpık) bir dağılımda Ortalama, Medyandan daha büyüktür.', answer: 'Doğru', hint: 'Sağdaki büyük uç değerler ortalamayı sağa çeker: Mod < Medyan < Ortalama.' },
-                { prompt: 'Merkezi Limit Teoremi\'ne göre n ≥ 30 olduğunda örneklem ortalaması yaklaşık normal dağılır.', answer: 'Doğru', hint: 'Kitle şekli ne olursa olsun n ≥ 30 için X̄ ~ Normal.' }
+                { important: true, prompt: 'A ve B boş olmayan iki ayrık olaysa aynı zamanda bağımsızdırlar.', answer: 'Yanlış', hint: 'Boş olmayan iki ayrık olay asla bağımsız olamaz.' },
+                { important: true, prompt: 'A ve B bağımsız olaylar ise P(A | B) = P(A) olur.', answer: 'Doğru', hint: 'Bağımsızlıkta B\'nin gerçekleşmesi A\'nın olasılığını değiştirmez.' },
+                { important: true, prompt: 'Gerçekte doğru olan H₀ hipotezini yanlışlıkla reddetmek Tip I Hata (α) olarak adlandırılır.', answer: 'Doğru', hint: 'Doğru H₀ reddi = Tip I Hata (α).' },
+                { important: true, prompt: 'Hem Tip I (α) hem Tip II (β) hata olasılıklarını aynı anda azaltmanın yolu örneklem büyüklüğünü (n) arttırmaktır.', answer: 'Doğru', hint: 'Büyük n ile hem α hem β aynı anda küçültülebilir.' },
+                { important: true, prompt: 'Örneklem büyüklüğü n arttıkça standart hata büyür ve güven aralığı genişler.', answer: 'Yanlış', hint: 'SE = σ/√n — n büyüdükçe standart hata KÜÇÜLÜR, güven aralığı DARALIR.' },
+                { prompt: 'Sağa çarpık bir dağılımda Ortalama, Medyandan daha büyüktür.', answer: 'Doğru', hint: 'Sağdaki büyük uç değerler ortalamayı sağa çeker: Ortalama > Medyan.' }
               ]
             }
           }

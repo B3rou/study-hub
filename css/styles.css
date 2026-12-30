@@ -3784,6 +3784,24 @@ body.wb-open .tour-help-fab {
   margin: 0 auto;
 }
 
+.ms-imp-tag {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  margin-right: 6px;
+}
+
+[data-theme="dark"] .ms-imp-tag {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
 .ms-fb-body {
   display: flex;
   flex-direction: column;
