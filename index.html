@@ -110,6 +110,7 @@
           </div>
           <div class="story-topbar-right">
             <select id="storyChapterSelect" class="story-ch-select hidden" aria-label="Bölüm Seç"></select>
+            <button type="button" id="storySheetToggleBtn" class="btn btn-outline btn-sm hidden" title="Formül kâğıdını aç / gizle">Formül Kâğıdı</button>
           </div>
         </div>
         <div class="story-min-progress hidden" id="storyMinProgress">
@@ -122,6 +123,7 @@
 
         <div class="story-scene-stepper" id="storySceneStepper" aria-label="Sahne Adımları"></div>
 
+        <div class="story-workspace" id="storyWorkspace">
         <div class="story-stage-card" id="storyStageCard">
           <div class="story-stage-meta">
             <span class="story-scene-tag" id="storySceneTag">Sahne</span>
@@ -159,6 +161,17 @@
             <span class="story-kbd-hint">Kısayol: ← / → veya Space · Esc = Çıkış</span>
             <button type="button" id="storyNextBtn" class="btn btn-primary">İlerle →</button>
           </div>
+        </div>
+
+        <aside class="story-sheet-dock hidden" id="storySheetDock" aria-label="İnteraktif Formül Kâğıdı">
+          <div class="sd-head">
+            <div class="sd-tabs" id="storySheetTabs"></div>
+            <button type="button" id="storySheetCloseBtn" class="icon-btn sd-close-btn" title="Formül kâğıdını gizle" aria-label="Gizle">✕</button>
+          </div>
+          <div class="sd-zoom-panel hidden" id="storySheetZoom"></div>
+          <div class="sd-canvas" id="storySheetCanvas"></div>
+          <div class="sd-hint">Bloğun üstüne gel, yakınlaştırmak için tıkla.</div>
+        </aside>
         </div>
       </section>
 

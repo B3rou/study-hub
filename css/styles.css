@@ -3802,6 +3802,239 @@ body.wb-open .tour-help-fab {
   color: #fcd34d;
 }
 
+/* ============================================================================
+ *  INTERACTIVE COLLAPSIBLE FORMULA SHEET DOCK (.story-sheet-dock)
+ * ============================================================================ */
+.story-workspace {
+  display: block;
+}
+
+.story-mode-view.is-minimal.sheet-dock-open {
+  max-width: 1280px;
+}
+
+.story-mode-view.is-minimal.sheet-dock-open .story-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 20px;
+  align-items: start;
+}
+
+.story-sheet-dock {
+  position: sticky;
+  top: 70px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-page);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+
+.sd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sd-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sd-tab-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+
+.sd-tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.sd-tab-btn.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.sd-close-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 0.85rem;
+}
+
+.sd-canvas {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sd-sheet-layer {
+  position: relative;
+  width: 100%;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+
+.sd-canvas.is-zoomed .sd-sheet-layer {
+  filter: blur(4px);
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.sd-sheet-layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.sd-zoom-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+
+.sd-zoom-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--primary);
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+}
+
+.sd-zoom-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sd-back-btn {
+  background: var(--primary-soft);
+  border: none;
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sd-back-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.sd-zoom-img-wrap {
+  background: #ffffff;
+  padding: 4px 0;
+}
+
+.sd-zoom-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sd-zone {
+  position: absolute;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sd-zone:hover,
+.sd-zone:focus-visible {
+  border-color: var(--primary);
+  background: rgba(0, 86, 210, 0.14);
+  box-shadow: 0 0 0 2px rgba(0, 86, 210, 0.16);
+  outline: none;
+  z-index: 2;
+}
+
+.sd-zone.is-active {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.16);
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
+  z-index: 3;
+}
+
+.sd-zone-tip {
+  position: absolute;
+  left: 4px;
+  top: -22px;
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.69rem;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.sd-zone:hover .sd-zone-tip,
+.sd-zone:focus-visible .sd-zone-tip,
+.sd-zone.is-active .sd-zone-tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sd-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .story-mode-view.is-minimal.sheet-dock-open .story-workspace {
+    grid-template-columns: 1fr;
+  }
+  .story-sheet-dock {
+    position: static;
+    max-height: none;
+  }
+}
+
 .ms-fb-body {
   display: flex;
   flex-direction: column;

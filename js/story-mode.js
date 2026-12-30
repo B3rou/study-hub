@@ -24,6 +24,15 @@ window.StudyStory = (() => {
     autoTimer: null
   };
 
+  // Interactive Collapsible Formula Sheet Dock State
+  let dockState = {
+    open: true,
+    userToggled: false,
+    sheetId: null,
+    activeZoneId: null,
+    lastChapterIdx: -1
+  };
+
   const $ = (id) => document.getElementById(id);
 
   function stopSimAuto() {
@@ -88,6 +97,16 @@ window.StudyStory = (() => {
     $('storyExitBtn')?.addEventListener('click', close);
     $('storyPrevBtn')?.addEventListener('click', prevStep);
     $('storyNextBtn')?.addEventListener('click', nextStep);
+    $('storySheetToggleBtn')?.addEventListener('click', () => {
+      dockState.userToggled = true;
+      dockState.open = !dockState.open;
+      renderSheetDock();
+    });
+    $('storySheetCloseBtn')?.addEventListener('click', () => {
+      dockState.userToggled = true;
+      dockState.open = false;
+      renderSheetDock();
+    });
     $('storyChapterSelect')?.addEventListener('change', (e) => {
       if (!activeStory) return;
       const idx = Number(e.target.value);
@@ -188,6 +207,21 @@ window.StudyStory = (() => {
     const modeBadge = document.querySelector('#storyModeView .story-mode-badge');
     if (modeBadge) modeBadge.textContent = story.badge || 'Animasyonlu Anlatım';
 
+    // Initialize collapsible interactive formula sheet dock if course provides one
+    if (story.formulaDock && Array.isArray(story.formulaDock.sheets) && story.formulaDock.sheets.length > 0) {
+      if (!dockState.userToggled) {
+        dockState.open = window.innerWidth > 980;
+      }
+      dockState.activeZoneId = null;
+      dockState.lastChapterIdx = -1;
+      syncDockSheetForChapter();
+    } else {
+      dockState.open = false;
+      dockState.sheetId = null;
+      dockState.activeZoneId = null;
+    }
+    renderSheetDock();
+
     updateSpeedBtn();
     renderChapterRail();
     if (story.minimalMode) {
@@ -211,7 +245,142 @@ window.StudyStory = (() => {
     isOpen = false;
     document.body.classList.remove('story-mode-open');
     $('storyModeView')?.classList.add('hidden');
+    $('storyModeView')?.classList.remove('sheet-dock-open');
+    $('storySheetDock')?.classList.add('hidden');
+    $('storySheetToggleBtn')?.classList.add('hidden');
     $('lessonWrap')?.classList.remove('hidden');
+  }
+
+  function syncDockSheetForChapter() {
+    if (!activeStory || !activeStory.formulaDock) return;
+    const sheets = activeStory.formulaDock.sheets || [];
+    if (!sheets.length) return;
+    if (dockState.lastChapterIdx === chapterIdx && dockState.sheetId) return;
+    dockState.lastChapterIdx = chapterIdx;
+    const ch = getCurrentChapter();
+    const preferred = (ch && ch.defaultSheetId) || activeStory.formulaDock.defaultSheetId || sheets[0].id;
+    if (preferred !== dockState.sheetId) {
+      dockState.sheetId = preferred;
+      dockState.activeZoneId = null;
+    }
+  }
+
+  function renderSheetDock() {
+    const viewEl = $('storyModeView');
+    const dockEl = $('storySheetDock');
+    const toggleBtn = $('storySheetToggleBtn');
+    const tabsEl = $('storySheetTabs');
+    const zoomEl = $('storySheetZoom');
+    const canvasEl = $('storySheetCanvas');
+    if (!viewEl || !dockEl || !toggleBtn) return;
+
+    const dockCfg = activeStory && activeStory.formulaDock;
+    const sheets = (dockCfg && Array.isArray(dockCfg.sheets)) ? dockCfg.sheets : [];
+    const available = sheets.length > 0;
+
+    toggleBtn.classList.toggle('hidden', !available);
+    if (!available) {
+      viewEl.classList.remove('sheet-dock-open');
+      dockEl.classList.add('hidden');
+      return;
+    }
+
+    const isOpenNow = Boolean(dockState.open);
+    viewEl.classList.toggle('sheet-dock-open', isOpenNow);
+    dockEl.classList.toggle('hidden', !isOpenNow);
+    toggleBtn.textContent = isOpenNow ? 'Formül Kâğıdını Gizle' : 'Formül Kâğıdı';
+    toggleBtn.classList.toggle('btn-primary', isOpenNow);
+    toggleBtn.classList.toggle('btn-outline', !isOpenNow);
+
+    if (!isOpenNow) return;
+
+    const activeSheet = sheets.find((s) => s.id === dockState.sheetId) || sheets[0];
+    dockState.sheetId = activeSheet.id;
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // Sheet switcher tabs (Final / Vize)
+    if (tabsEl) {
+      tabsEl.innerHTML = sheets
+        .map((s) => `<button type="button" class="sd-tab-btn${s.id === activeSheet.id ? ' is-active' : ''}" data-sid="${esc(s.id)}">${esc(s.label)}</button>`)
+        .join('');
+      tabsEl.querySelectorAll('.sd-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dockState.sheetId = btn.dataset.sid;
+          dockState.activeZoneId = null;
+          renderSheetDock();
+        });
+      });
+    }
+
+    // Full sheet with hoverable + clickable highlight zones + in-place blurred-backdrop zoom overlay
+    const zones = activeSheet.zones || [];
+    const activeZone = zones.find((z) => z.id === dockState.activeZoneId) || null;
+    if (zoomEl) {
+      zoomEl.classList.add('hidden');
+      zoomEl.innerHTML = '';
+    }
+
+    if (canvasEl) {
+      canvasEl.classList.toggle('is-zoomed', Boolean(activeZone && activeZone.zoomImg));
+      const zonesHtml = zones
+        .map((z) => {
+          const isAct = z.id === dockState.activeZoneId;
+          return `
+            <button
+              type="button"
+              class="sd-zone${isAct ? ' is-active' : ''}"
+              data-zid="${esc(z.id)}"
+              style="left:${z.left}; top:${z.top}; width:${z.width}; height:${z.height};"
+              aria-label="${esc(z.label)}"
+              title="${esc(z.label)}"
+            >
+              <span class="sd-zone-tip">${esc(z.label)}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const overlayHtml = (activeZone && activeZone.zoomImg)
+        ? `
+          <div class="sd-zoom-overlay" id="sdZoomOverlay">
+            <div class="sd-zoom-card">
+              <div class="sd-zoom-head">
+                <span>${esc(activeZone.label)}</span>
+                <button type="button" class="sd-back-btn" id="sdZoomBackBtn">← Kâğıda Dön</button>
+              </div>
+              <div class="sd-zoom-img-wrap">
+                <img src="${esc(activeZone.zoomImg)}" alt="${esc(activeZone.label)}" />
+              </div>
+            </div>
+          </div>
+        `
+        : '';
+
+      canvasEl.innerHTML = `
+        <div class="sd-sheet-layer">
+          <img src="${esc(activeSheet.img)}" alt="${esc(activeSheet.label)}" />
+          ${zonesHtml}
+        </div>
+        ${overlayHtml}
+      `;
+
+      canvasEl.querySelectorAll('.sd-zone').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const zid = btn.dataset.zid;
+          dockState.activeZoneId = dockState.activeZoneId === zid ? null : zid;
+          renderSheetDock();
+        });
+      });
+
+      const closeZoom = () => {
+        dockState.activeZoneId = null;
+        renderSheetDock();
+      };
+      canvasEl.querySelector('#sdZoomBackBtn')?.addEventListener('click', closeZoom);
+      canvasEl.querySelector('#sdZoomOverlay')?.addEventListener('click', (e) => {
+        if (e.target.id === 'sdZoomOverlay') closeZoom();
+      });
+    }
   }
 
   function highlightPseudo(code) {
@@ -522,6 +691,8 @@ window.StudyStory = (() => {
     renderChapterVideos(ch, sceneIdx === ch.scenes.length - 1);
 
     if (activeStory && activeStory.minimalMode) {
+      syncDockSheetForChapter();
+      renderSheetDock();
       updateMinimalProgress();
       return;
     }

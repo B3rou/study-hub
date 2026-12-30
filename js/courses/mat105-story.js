@@ -61,6 +61,43 @@ window.MAT105_STORY = (() => {
     launchLabel: 'Adım Adım Soru Simülatörü',
     finalExamLessonId: 'mat105-5-1',
     minimalMode: true,
+    formulaDock: {
+      defaultSheetId: 'final',
+      sheets: [
+        {
+          id: 'final',
+          label: 'Final Kâğıdı',
+          img: 'assets/mat105/sheet.png',
+          zones: [
+            { id: 'f1', ...BOX.f1, zoomImg: IMG.f1 },
+            { id: 'f2', ...BOX.f2, zoomImg: IMG.f2 },
+            { id: 'f3', ...BOX.f3, zoomImg: IMG.f3 },
+            { id: 'f4', ...BOX.f4, zoomImg: IMG.f4 },
+            { id: 'f5', ...BOX.f5, zoomImg: IMG.f5 },
+            { id: 'f6', ...BOX.f6, zoomImg: IMG.f6 },
+            { id: 'f7', ...BOX.f7, zoomImg: IMG.f7 },
+            { id: 'f8', ...BOX.f8, zoomImg: IMG.f8 }
+          ]
+        },
+        {
+          id: 'midterm',
+          label: 'Vize Kâğıdı',
+          img: MSHEET,
+          zones: [
+            { id: 'm-desc',   ...MBOX.desc,   zoomImg: MIMG.desc },
+            { id: 'm-unif',   ...MBOX.unif,   zoomImg: MIMG.unif },
+            { id: 'm-exp',    ...MBOX.exp,    zoomImg: MIMG.exp },
+            { id: 'm-bern',   ...MBOX.bern,   zoomImg: MIMG.bern },
+            { id: 'm-binom',  ...MBOX.binom,  zoomImg: MIMG.binom },
+            { id: 'm-negbin', ...MBOX.negbin, zoomImg: MIMG.negbin },
+            { id: 'm-geom',   ...MBOX.geom,   zoomImg: MIMG.geom },
+            { id: 'm-hyper',  ...MBOX.hyper,  zoomImg: MIMG.hyper },
+            { id: 'm-pois',   ...MBOX.pois,   zoomImg: MIMG.pois },
+            { id: 'm-z',      ...MBOX.z,      zoomImg: MIMG.z }
+          ]
+        }
+      ]
+    },
     chapters: [
       /* =====================================================================
        * BÖLÜM 1 — VİZE (SADECE 9 DAĞILIM · KISA, NET, ★ ÖNEMLİ ETİKETLİ)
@@ -69,6 +106,7 @@ window.MAT105_STORY = (() => {
         lessonId: 'mat105-1-1',
         shortTitle: 'Vize (Dağılımlar)',
         moduleLabel: 'Vize Hatırlatma',
+        defaultSheetId: 'midterm',
         scenes: [
           {
             tag: 'Başlangıç',
