@@ -35,6 +35,41 @@ window.StudyStory = (() => {
 
   const $ = (id) => document.getElementById(id);
 
+  function saveStoryPosition(courseId, ch, sc) {
+    if (!courseId) return;
+    try {
+      localStorage.setItem(`studyhub_story_pos_${courseId}`, JSON.stringify({ ch, sc }));
+    } catch (_) {}
+  }
+
+  function loadStoryPosition(courseId) {
+    if (!courseId) return null;
+    try {
+      const raw = localStorage.getItem(`studyhub_story_pos_${courseId}`);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && Number.isInteger(parsed.ch) && Number.isInteger(parsed.sc)) {
+        return parsed;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function setStoryOpenFlag(courseIdOrNull) {
+    try {
+      if (courseIdOrNull) localStorage.setItem('studyhub_story_open', courseIdOrNull);
+      else localStorage.removeItem('studyhub_story_open');
+    } catch (_) {}
+  }
+
+  function getSavedOpenCourseId() {
+    try {
+      return localStorage.getItem('studyhub_story_open') || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   function stopSimAuto() {
     if (simState.autoTimer) {
       clearInterval(simState.autoTimer);
@@ -187,13 +222,24 @@ window.StudyStory = (() => {
     if (!story) return;
     activeStory = story;
     isOpen = true;
+    setStoryOpenFlag(courseId);
 
-    let idx = story.chapters.findIndex((c) => c.lessonId === lessonId);
-    if (idx < 0 && hooks) {
-      idx = story.chapters.findIndex((c) => !hooks.isLessonCompleted(c.lessonId));
+    const saved = loadStoryPosition(courseId);
+    if (saved && saved.ch >= 0 && saved.ch < story.chapters.length) {
+      chapterIdx = saved.ch;
+      const maxSc = Math.max(0, (story.chapters[chapterIdx].scenes || []).length - 1);
+      sceneIdx = Math.max(0, Math.min(saved.sc, maxSc));
+    } else {
+      let idx = story.chapters.findIndex((c) => c.lessonId === lessonId);
+      if (idx < 0 && hooks) {
+        idx = story.chapters.findIndex((c) => !hooks.isLessonCompleted(c.lessonId));
+      }
+      chapterIdx = idx >= 0 ? idx : 0;
+      sceneIdx = 0;
     }
-    chapterIdx = idx >= 0 ? idx : 0;
-    sceneIdx = 0;
+    if (hooks && hooks.syncLessonQuietly && story.chapters[chapterIdx]) {
+      hooks.syncLessonQuietly(story.chapters[chapterIdx].lessonId);
+    }
 
     document.body.classList.add('story-mode-open');
     $('lessonWrap')?.classList.add('hidden');
@@ -237,6 +283,7 @@ window.StudyStory = (() => {
   function close() {
     if (!isOpen) return;
     clearAllTimers();
+    setStoryOpenFlag(null);
     const shelf = $('storyVideoShelf');
     if (shelf) {
       shelf.innerHTML = '';
@@ -657,6 +704,9 @@ window.StudyStory = (() => {
     const ch = getCurrentChapter();
     const scene = getCurrentScene();
     if (!ch || !scene) return;
+    if (activeStory && activeStory.courseId) {
+      saveStoryPosition(activeStory.courseId, chapterIdx, sceneIdx);
+    }
 
     renderSceneStepper(animateArrow);
 
@@ -3498,6 +3548,7 @@ window.StudyStory = (() => {
     init,
     hasStory,
     getLaunchLabel,
+    getSavedOpenCourseId,
     open,
     close,
     isOpen: () => isOpen

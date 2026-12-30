@@ -142,9 +142,20 @@
       if (hashState.tab) cs.lastTab = hashState.tab;
     }
     loadCourse(initialCourseId);
+    if (
+      window.StudyStory &&
+      StudyStory.getSavedOpenCourseId &&
+      StudyStory.getSavedOpenCourseId() === initialCourseId &&
+      StudyStory.hasStory(initialCourseId)
+    ) {
+      StudyStory.open(initialCourseId, activeLessonId);
+    }
     if (window.StudyTour) StudyTour.init();
     // Re-render math once deferred KaTeX scripts finish loading
-    window.addEventListener('load', () => renderMathIn($('panelOverview')));
+    window.addEventListener('load', () => {
+      renderMathIn($('panelOverview'));
+      renderMathIn($('storyStageCard'));
+    });
   }
 
   function applyTheme(theme) {
