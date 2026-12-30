@@ -415,6 +415,21 @@ window.MAT105_STORY = (() => {
             }
           },
           {
+            tag: 'Tablo Okuma · Z, t, F',
+            title: 'Başlamadan Önce: Z, t ve F Tablosu Nasıl Okunur?',
+            visual: 'mat-intro',
+            intro: {
+              name: 'Z, t ve F Tablo Rehberi',
+              lead: 'Sınavda elindeki 3 tabloyu (Z, t, F) okumak aslında 10 saniyelik bir parmak hareketi. Her örnekte tekrar göstereceğim ama genel kuralı şimdiden cebine koy:',
+              points: [
+                '<strong>1. Z Tablosu (Olasılık bulurken):</strong> Bulduğun Z sayısını ikiye böl — mesela <strong>1.41</strong> için soldaki sütundan <strong>1.4</strong> satırına in, üstten <strong>.01</strong> sütununa git, kesişimdeki sayı (0.9207) senin cevabındır. <em>Unutma:</em> Z tablosu hep <strong>sol tarafı (&lt;)</strong> verir; soru "büyük (&gt;)" isterse <strong>1 − tablo</strong> yaparsın. Eksi sayıda P(Z &gt; −a) = P(Z &lt; +a) simetrisini kullan.',
+                '<strong>2. Z Tablosu (Hipotez testinde kritik sınır):</strong> İçerideki olasılıktan kenardaki Z\'yi okursun. Ama zaten sınavda 3 sayı döner durur: α = 0.05 çift kuyruk <strong>±1.96</strong>, tek kuyruk <strong>±1.645</strong>; α = 0.01 çift kuyruk <strong>±2.576</strong>.',
+                '<strong>3. t Tablosu:</strong> Soldaki sütundan <strong>serbestlik derecesi (sd)</strong> satırına in (tek örneklem ve bağımlı D̄ için n − 1, iki bağımsız grup için n₁ + n₂ − 2, korelasyon/regresyon için n − 2). Üstten tek kuyruksa <strong>α</strong> sütununu, çift kuyruksa <strong>α / 2</strong> sütununu seç; kesişim senin sınırındır.',
+                '<strong>4. F Tablosu (Sadece ANOVA):</strong> Doğru α sayfasını (genelde α = 0.05) aç. Üstteki satırdan <strong>sd₁ = 1</strong> sütununu tut, soldan <strong>sd₂ = n − 2</strong> satırına in; kesişimdeki sayı senin F sınırındır.'
+              ]
+            }
+          },
+          {
             tag: 'Formül 1/8',
             title: '1. Blok — Örnekleme Dağılımları ve Birleştirilmiş Varyans',
             visual: 'mat-intro',
@@ -453,7 +468,7 @@ window.MAT105_STORY = (() => {
                   highlights: ['mu', 'var', 'n', 'ask'],
                   text: 'Sonra sorunun istediği 502 ile ortalama 500\'ün farkını σ_x̄\'ye bölüp Z buluyoruz ve Z tablosundan sağ tarafı okuyoruz:',
                   calc: 'σ_x̄ = √(16 / 25) = 4 / 5 = 0.80\nZ   = (502 - 500) / 0.80 = 2 / 0.80 = 2.50',
-                  table: 'Z tablosu: P(Z < 2.50) = 0.9938 → P(Z > 2.50) = 1 − 0.9938 = 0.0062',
+                  table: 'Z tablosu okuma: Soldan 2.5 satırına in, üstten .00 sütununu bul → 0.9938 (sol taraf). Soru "fazla (>)" istediği için: 1 − 0.9938 = 0.0062',
                   verdict: 'P(x̄ > 502) = 0.0062 (%0.62). İlk formül bu kadar!'
                 }
               ]
@@ -481,7 +496,7 @@ window.MAT105_STORY = (() => {
                   highlights: ['ask'],
                   text: 'İki sınır (0.72 ve 0.84) olduğu için ikisini de ayrı ayrı Z\'ye çevirip tablo değerlerini çıkarıyoruz:',
                   calc: 'σ_p = √(0.80 × 0.20 / 100) = √0.0016 = 0.04\nZ₁  = (0.72 - 0.80) / 0.04 = -2.00\nZ₂  = (0.84 - 0.80) / 0.04 = +1.00',
-                  table: 'Z tablosu: P(Z < 1.00) − P(Z < −2.00) = 0.8413 − 0.0228 = 0.8185',
+                  table: 'Z tablosu okuma: 1.00 için (1.0 satırı, .00 sütunu) = 0.8413 · −2.00 için (eksi tabloda −2.0 satırı, .00 sütunu — veya 1 − 0.9772) = 0.0228 · Arası: 0.8413 − 0.0228 = 0.8185',
                   verdict: 'P(0.72 < p̂ < 0.84) = 0.8185 (%81.9). İkinci formül de tamam!'
                 }
               ]
@@ -509,7 +524,7 @@ window.MAT105_STORY = (() => {
                   highlights: ['a', 'b', 'ask'],
                   text: 'Şimdi Z bulurken paya "0 eksi gerçek ortalamalar farkı (102 − 100)" yazıyoruz ve tablodan sağ tarafı okuyoruz:',
                   calc: 'σ_(x̄_B−x̄_A) = √(25/25 + 36/36) = √(1 + 1) = √2 = 1.4142\nZ           = (0 - (102 - 100)) / 1.4142 = -2 / 1.4142 = -1.41',
-                  table: 'Z tablosu: P(Z > −1.41) = P(Z < +1.41) = 0.9207',
+                  table: 'Z tablosu okuma: Simetriden P(Z > −1.41) = P(Z < +1.41). Soldan 1.4 satırına in, üstten .01 sütununa git → kesişim 0.9207',
                   verdict: 'P(x̄_B > x̄_A) = 0.9207 (%92.1). Üçüncü formül de oturdu!'
                 }
               ]
@@ -719,7 +734,7 @@ window.MAT105_STORY = (() => {
                   showSheet: true,
                   text: 'Önce paydadaki σ / √n değerini bulup farkı bölüyoruz:',
                   calc: 'σ / √n = 10 / √25 = 10 / 5 = 2.00\nZ_H    = (75 - 70) / 2.00 = 2.50',
-                  table: 'Z tablosu (α = 0.05 çift kuyruk) → ±1.96',
+                  table: 'Z tablosu okuma (çift kuyruk α = 0.05): İki uca böl → α/2 = 0.025. Tablo içinde 1 − 0.025 = 0.9750\'yi bul → solda 1.9, üstte .06 → sınır ±1.96',
                   verdict: '|2.50| > 1.96 → H₀ RED! Ortalama anlamlı biçimde değişmiştir.'
                 }
               ]
@@ -743,7 +758,7 @@ window.MAT105_STORY = (() => {
                   showSheet: true,
                   text: 'Soruda varyans s² = 9 verilmiş, o yüzden önce s = √9 = 3 alıyoruz; sonra s / √n ve t_H hesaplıyoruz:',
                   calc: 's      = √9 = 3.00\ns / √n = 3 / √16 = 3 / 4 = 0.75\nt_H    = (21.5 - 20) / 0.75 = 2.00',
-                  table: 't tablosu (sağ kuyruk, α = 0.05, sd = 15) → 1.753',
+                  table: 't tablosu okuma: Soldan sd = n − 1 = 15 satırına in, sağ kuyruk (tek kuyruk) olduğu için üstten α = 0.05 sütununa git → kesişim 1.753',
                   verdict: '2.00 > 1.753 → H₀ RED! Pil ortalama 20 saatten fazla dayanmaktadır.'
                 }
               ]
@@ -763,7 +778,7 @@ window.MAT105_STORY = (() => {
                   showSheet: true,
                   text: 'Ortalama değil, tek bir grubun kusur oranı test ediliyor → 2. bloğun en sağındaki Tek Oran Z_H formülü. Paydada hep iddia edilen P₀ = 0.10 kullanılır:',
                   calc: 'Payda = √(0.10 × 0.90 / 100) = √0.0009 = 0.03\nZ_H   = (0.16 - 0.10) / 0.03 = 2.00',
-                  table: 'Z tablosu (α = 0.05 çift kuyruk) → ±1.96',
+                  table: 'Z tablosu okuma (çift kuyruk α = 0.05): İki uca böl → α/2 = 0.025. Tablo içinde 1 − 0.025 = 0.9750\'yi bul → solda 1.9, üstte .06 → sınır ±1.96',
                   verdict: '|2.00| > 1.96 → H₀ RED! Şimdi 2. bloktaki gerçek Çalışma Soruları sende.'
                 }
               ]
@@ -960,7 +975,7 @@ window.MAT105_STORY = (() => {
                   showSheet: true,
                   text: 'Paydada σ² = 36 koyup iki grubu toplayarak karekökünü alıyoruz, sonra iki ortalamanın farkını bölüyoruz:',
                   calc: 'Payda = √(36/36 + 36/36) = √2 = 1.4142\nZ_H   = (52 - 50) / 1.4142 = 1.41',
-                  table: 'Z tablosu (α = 0.05 çift kuyruk) → ±1.96',
+                  table: 'Z tablosu okuma (çift kuyruk α = 0.05): İki uca böl → α/2 = 0.025. Tablo içinde 1 − 0.025 = 0.9750\'yi bul → solda 1.9, üstte .06 → sınır ±1.96',
                   verdict: '|1.41| < 1.96 → H₀ REDDEDİLEMEZ. İki bant arasında anlamlı fark yok.'
                 }
               ]
@@ -984,7 +999,7 @@ window.MAT105_STORY = (() => {
                   showSheet: true,
                   text: 'Şimdi Sp²\'yi paydadaki kareköke koyup t_H çıkarıyoruz (serbestlik derecesi sd = 6 + 8 − 2 = 12):',
                   calc: 'Sp²   = (5×16 + 7×9) / 12 = 11.92\nPayda = √(11.92 × (1/6 + 1/8)) = √3.476 = 1.864\nt_H   = (20 - 15) / 1.864 = 2.68',
-                  table: 't tablosu (çift kuyruk, α/2 = 0.025, sd = 12) → 2.179',
+                  table: 't tablosu okuma: Soldan sd = n₁ + n₂ − 2 = 12 satırına in; çift kuyruk olduğu için üstten α/2 = 0.025 sütununa git → kesişim 2.179',
                   verdict: '|2.68| > 2.179 → H₀ RED! İki grubun ortalamaları anlamlı biçimde farklıdır.'
                 }
               ]
@@ -1008,7 +1023,7 @@ window.MAT105_STORY = (() => {
                   showSheet: true,
                   text: 'Sonra D̄\'yi (s_D / √n)\'ye bölüp t tablosunda sd = 4 − 1 = 3 satırına bakıyoruz:',
                   calc: 'D̄       = (6 + 4 + 8 + 2) / 4 = 5.0\ns_D     = √((1 + 1 + 9 + 9) / 3) = √6.667 = 2.582\ns_D/√n  = 2.582 / √4 = 1.291\nt_H     = 5.0 / 1.291 = 3.87',
-                  table: 't tablosu (sağ kuyruk, α = 0.05, sd = 3) → 2.353',
+                  table: 't tablosu okuma: Soldan sd = n − 1 = 3 satırına in; tek kuyruk olduğu için üstten α = 0.05 sütununa git → kesişim 2.353',
                   verdict: '3.87 > 2.353 → H₀ RED! Kurs puanı artırmıştır. Şimdi 3. bloktaki gerçek Çalışma Soruları sende!'
                 }
               ]
@@ -1210,7 +1225,7 @@ window.MAT105_STORY = (() => {
                   showSheet: true,
                   text: 'Şimdi toplam iyileşeni (60) toplam kişiye (100) bölüp ortak p̄ = 0.60 buluyoruz, kâğıttaki paydaya koyup Z_H çıkarıyoruz:',
                   calc: 'p̄     = (36 + 24) / (50 + 50) = 60 / 100 = 0.60\nPayda = √(0.60 × 0.40 × (1/50 + 1/50)) = √0.0096 = 0.0980\nZ_H   = (0.72 - 0.48) / 0.0980 = 2.45',
-                  table: 'Z tablosu (α = 0.05 çift kuyruk) → ±1.96',
+                  table: 'Z tablosu okuma (çift kuyruk α = 0.05): İki uca böl → α/2 = 0.025. Tablo içinde 1 − 0.025 = 0.9750\'yi bul → solda 1.9, üstte .06 → sınır ±1.96',
                   verdict: '|2.45| > 1.96 → H₀ RED! Şimdi gerçek Çalışma Sorusu 15 ★ sende.'
                 }
               ]
@@ -1329,7 +1344,7 @@ window.MAT105_STORY = (() => {
                   highlights: ['ask'],
                   text: 'Sonra bu 3 sayıyı r formülüne koyup karesini (R²) alıyoruz, ardından sd = 5 − 2 = 3 ile t_r buluyoruz:',
                   calc: 'r   = 13 / √(10 × 20) = 13 / 14.142 = 0.9192\nR²  = 0.9192² = 0.8450 (%84.5)\nt_r = 0.9192 × √(3 / (1 - 0.8450)) = 4.044',
-                  table: 't tablosu (α/2 = 0.025, sd = 3) → 3.182',
+                  table: 't tablosu okuma: Korelasyonda soldan sd = n − 2 = 3 satırına in, çift kuyruk için üstten α/2 = 0.025 sütununa git → kesişim 3.182',
                   verdict: '4.044 > 3.182 → H₀ RED! (Bu 4.044 aklında kalsın, 7 ve 8. blokta karşımıza çıkacak.) Şimdi ★ 16. çalışma sorusu sende!'
                 }
               ]
@@ -1647,7 +1662,7 @@ window.MAT105_STORY = (() => {
                   highlights: ['n', 'ask'],
                   text: 'Satırları kendi serbestlik derecelerine (1 ve n − 2 = 3) bölüp F çıkarıyoruz — bak 5A\'da bulduğumuz 4.044\'ün karesi tam 16.35:',
                   calc: 'MSR = 16.9 / 1 = 16.9\nMSE = 3.10 / 3 = 1.0333\nF   = 16.9 / 1.0333 = 16.35',
-                  table: 'F tablosu (α = 0.05; sd₁ = 1, sd₂ = 3) → 10.13',
+                  table: 'F tablosu okuma (α = 0.05 sayfası): Üstten sd₁ = 1 (Regresyon) sütununu tut, soldan sd₂ = n − 2 = 3 (Hata) satırına in → kesişim 10.13',
                   verdict: '16.35 > 10.13 → H₀ RED! Model anlamlıdır. Şimdi ★ 17-b/c ve ★ 25 sende!'
                 }
               ]
@@ -1804,7 +1819,7 @@ window.MAT105_STORY = (() => {
                   highlights: ['ask'],
                   text: 'Şimdi %95 güven aralığı: [0.28, 2.32] — 0 dışarıda, eğim anlamlı! Kesişimde ise [−2.29, 4.49] — 0 içeride, anlamsız. Şimdi ★ 17-d/e, 18, 19-b ve 22 sende!',
                   calc: 'GA(β₁) = 1.30 ± 3.182 × 0.3215 = [0.28, 2.32]  (0 dışarıda → Anlamlı)\ns_β0   = 1.0165 × √(55/(5×10)) = 1.0661 → GA(β₀) = [-2.29, 4.49] (0 içeride)',
-                  table: 't tablosu (α/2 = 0.025, sd = 3) → 3.182',
+                  table: 't tablosu okuma: Korelasyonda soldan sd = n − 2 = 3 satırına in, çift kuyruk için üstten α/2 = 0.025 sütununa git → kesişim 3.182',
                   verdict: 'β₁ anlamlı, β₀ anlamsız. Şimdi gerçek Çalışma Sorusu 17-d/e ★ sende!'
                 }
               ]
