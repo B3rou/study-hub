@@ -43,6 +43,24 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'Sözel Ezberler',
         scenes: [
           {
+            tag: 'Başlangıç',
+            title: 'Bu Simülatörde Ne Yapacağız? (1. Bölüm: Vize & Ezber)',
+            visual: 'mat-intro',
+            intro: {
+              lead: 'Sınavda elinde <strong>Z, t, F tabloları + vize/final formül kâğıtları + hesap makinesi</strong> olacak. Konu anlatımı okumak yerine 4 aşamada doğrudan <strong>soruyu görünce ne yapacağını</strong> pratik edeceğiz:',
+              roadmap: [
+                '<strong>1. Vize & Sözel Ezberler (Şu an buradayız):</strong> Sınavdaki Eşleştirme ve Doğru/Yanlış bloğu için 6 kesikli dağılım, 3 sürekli dağılım, 4 örnekleme türü, ayrık/bağımsız, çarpıklık ve Tip I–II hata tuzakları.',
+                '<strong>2. Çizilecek Grafikler:</strong> Histogram/Poligon, Box-Plot (hesap + çizim), Serpilme Diyagramı ve Red Bölgesi Çan Eğrisi.',
+                '<strong>3. Formül 1/8 → 8/8 (40 Soru):</strong> Her formülde önce kâğıttaki yerini görüp 1 örnek izleyecek, ardından 4 soruyu asistan eşliğinde sen dolduracaksın.',
+                '<strong>4. Final Provası:</strong> Tüm kalıpları tek seferde karışık çözeceksin.'
+              ],
+              points: [
+                '<strong>Vize için bu kadarı yeterli mi?</strong> Evet — finalde vizeden doğrudan uzun olasılık hesabı yerine sözel eşleştirme/D-Y ve temel kavramlar (ayrık ≠ bağımsız, dağılım tanımları, çarpıklık, $n$ etkisi) çıkar. Vizeden gereken tek sayısal beceri olan <strong>ham ortalama/varyans ($s^2$)</strong> hesabını da ileride formül sorularının içinde bizzat çözeceksin.'
+              ],
+              cta: 'Vize Hatırlatmalarına Başla →'
+            }
+          },
+          {
             tag: 'Eşleştirme 1/2',
             title: 'Vize Hızlı Hatırlatma: 6 Kesikli Dağılım',
             visual: 'mat-match',
@@ -104,6 +122,7 @@ window.MAT105_STORY = (() => {
                 { prompt: 'Güven düzeyi sabitken örneklem büyüklüğü n artarsa güven aralığı daralır.', answer: 'Doğru', hint: 'Standart hata küçülür, aralık daralır.' },
                 { prompt: 'Korelasyon katsayısı r = −0.90 ise X ile Y arasında çok zayıf bir ilişki vardır.', answer: 'Yanlış', hint: 'Eksi yönü gösterir; |−0.90| = 0.90 çok güçlü negatif ilişkidir.' },
                 { prompt: 'Basit doğrusal regresyonda r = −0.80 ise R² = 0.64 (yani %64) olur.', answer: 'Doğru', hint: 'R² = (−0.80)² = 0.64; daima pozitiftir.' },
+                { prompt: 'Sağa çarpık (pozitif çarpık) bir dağılımda Ortalama, Medyandan daha büyüktür.', answer: 'Doğru', hint: 'Sağdaki büyük uç değerler ortalamayı sağa çeker: Mod < Medyan < Ortalama.' },
                 { prompt: 'Merkezi Limit Teoremi\'ne göre n ≥ 30 olduğunda örneklem ortalaması yaklaşık normal dağılır.', answer: 'Doğru', hint: 'Kitle şekli ne olursa olsun n ≥ 30 için X̄ ~ Normal.' }
               ]
             }
@@ -112,7 +131,7 @@ window.MAT105_STORY = (() => {
       },
 
       /* =====================================================================
-       * BÖLÜM 2 — ÇİZİLECEK GRAFİKLER (HİSTOGRAM · BOX-PLOT · SCATTER)
+       * BÖLÜM 2 — ÇİZİLECEK GRAFİKLER (HİSTOGRAM · BOX-PLOT · SCATTER · ÇAN)
        * ===================================================================== */
       {
         lessonId: 'mat105-2-1',
@@ -120,7 +139,22 @@ window.MAT105_STORY = (() => {
         moduleLabel: 'Grafik Çizimi',
         scenes: [
           {
-            tag: 'Grafik 1/4 · Histogram',
+            tag: 'Plan',
+            title: '2. Bölüm: Sınavda Çizilebilecek 4 Grafik',
+            visual: 'mat-intro',
+            intro: {
+              lead: 'Formüllere geçmeden önce sınav kâğıdında çizmeyi bilmen gereken <strong>4 grafiği</strong> hızlıca adım adım göreceğiz:',
+              roadmap: [
+                '<strong>Histogram & Frekans Poligonu:</strong> Bitişik çubuklar ve orta noktaları birleştiren çizgi.',
+                '<strong>Kutu Grafiği (Box-Plot):</strong> $Q_1, Q_2, Q_3, IQR$ ve aykırı değer sınırı (+ hemen arkasından senin hesaplayacağın 1 alıştırma).',
+                '<strong>Serpilme Diyagramı (Scatter Plot):</strong> X–Y noktaları ve regresyon doğrusunun yönü.',
+                '<strong>Red Bölgesi Çan Eğrisi:</strong> Sol, sağ ve çift kuyruk hipotez testlerinde kritik değer çizimi.'
+              ],
+              cta: '1. Grafikle Başla (Histogram) →'
+            }
+          },
+          {
+            tag: 'Grafik 1/5 · Histogram',
             title: 'Histogram & Frekans Poligonu Nasıl Çizilir?',
             visual: 'mat-graph',
             graph: {
@@ -134,7 +168,7 @@ window.MAT105_STORY = (() => {
             }
           },
           {
-            tag: 'Grafik 2/4 · Box-Plot',
+            tag: 'Grafik 2/5 · Box-Plot',
             title: 'Kutu Grafiği (Box-Plot) & Aykırı Değer Nasıl Çizilir?',
             visual: 'mat-graph',
             graph: {
@@ -149,7 +183,7 @@ window.MAT105_STORY = (() => {
             }
           },
           {
-            tag: 'Grafik 3/4 · Sen Çöz',
+            tag: 'Grafik 3/5 · Sen Çöz',
             title: 'Kutu Grafiği (Box-Plot) Hesabını Sen Yap',
             visual: 'mat-practice',
             practice: {
@@ -178,7 +212,7 @@ window.MAT105_STORY = (() => {
             }
           },
           {
-            tag: 'Grafik 4/4 · Serpilme',
+            tag: 'Grafik 4/5 · Serpilme',
             title: 'Serpilme Diyagramı (Scatter Plot) & r Yorumu',
             visual: 'mat-graph',
             graph: {
@@ -188,6 +222,20 @@ window.MAT105_STORY = (() => {
                 { text: 'Yatay eksene <strong>X (bağımsız)</strong>, dikey eksene <strong>Y (bağımlı)</strong> yazıp her $(x_i, y_i)$ çiftini nokta olarak koy. Noktalar sağa yukarı çıkıyorsa <strong>pozitif doğrusal ilişki ($r > 0$)</strong>.' },
                 { text: 'Noktalar sağa aşağı iniyorsa <strong>negatif doğrusal ilişki ($r < 0$)</strong> — eğim $B$ de eksi çıkar.' },
                 { text: 'Noktalar rastgele dağınıksa doğrusal ilişki yoktur ($r \\approx 0$). Sınavda regresyon doğrusu istenirse bulduğun $\\hat{Y} = A + BX$ doğrusunu iki noktadan geçirip noktaların üstüne çiz.' }
+              ]
+            }
+          },
+          {
+            tag: 'Grafik 5/5 · Red Bölgesi',
+            title: 'Hipotez Testi Red Bölgesi Çan Eğrisi Nasıl Çizilir?',
+            visual: 'mat-graph',
+            graph: {
+              kind: 'bell',
+              prompt: 'Her hipotez testi sorusunun sonuna bu basit çan eğrisini çizip tararsan hem hata yapmazsın hem tam puan alırsın:',
+              steps: [
+                { text: '<strong>Çift Kuyruk ($H_1: \\mu \\neq \\mu_0$):</strong> $\\alpha = 0.05$ iki uca bölünür ($\\alpha/2 = 0.025$). Hem sol ($-1.96$) hem sağ ($+1.96$) ucu tara. Hesapladığın $Z_H$ taralı alana düşerse <strong>$H_0$ RED</strong>!' },
+                { text: '<strong>Sağ Kuyruk ($H_1: \\mu > \\mu_0$):</strong> "Büyük, artmış, fazla" diyorsa sadece sağ ucu ($+1.645$) tara. $Z_H > +1.645$ ise <strong>$H_0$ RED</strong>!' },
+                { text: '<strong>Sol Kuyruk ($H_1: \\mu < \\mu_0$):</strong> "Küçük, azalmış, düşük" diyorsa sadece sol ucu ($-1.645$) tara. $Z_H < -1.645$ ise <strong>$H_0$ RED</strong>!' }
               ]
             }
           }
@@ -202,6 +250,21 @@ window.MAT105_STORY = (() => {
         shortTitle: 'Formül 1/8',
         moduleLabel: 'Standart Hata & Sp²',
         scenes: [
+          {
+            tag: 'Formül Planı',
+            title: '3. Bölüm: 8 Formül Bloğunu Nasıl Öğreneceğiz?',
+            visual: 'mat-intro',
+            intro: {
+              lead: 'Şimdi asıl puan getiren kısma, <strong>sınav formül kâğıdına</strong> geçiyoruz! Kâğıtta yukarıdan aşağıya <strong>8 formül bloğu (1/8 → 8/8)</strong> var. Hepsini aynı 3 adımda işleyeceğiz:',
+              fullSheet: true,
+              points: [
+                '<strong>1. Formülü Tanı:</strong> Adını, ne zaman kullanılacağını ve kâğıttaki tam yerini göreceğiz.',
+                '<strong>2. Örnek Soru (Soru 1/5):</strong> Soruda hangi kelimeleri ve verileri görünce bu formüle gideceğini sarıyla işaretleyerek adım adım çözeceğiz.',
+                '<strong>3. Sen Çöz (Soru 2/5 – 5/5):</strong> Sonraki 4 soruda verileri ve hesabı sen gireceksin; tuzaklara düşersen sistem anında uyaracak.'
+              ],
+              cta: 'Formül 1/8 ile Başlayalım →'
+            }
+          },
           {
             tag: 'Tanıtım',
             title: 'Formül 1/8 — Standart Hata ve Birleştirilmiş Varyans (Sp²)',

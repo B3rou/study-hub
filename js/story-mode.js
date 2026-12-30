@@ -2440,14 +2440,15 @@ window.StudyStory = (() => {
         break;
       }
 
-      /* ---------------- 32. MAT105 FORMULA INTRO REVEAL ---------------- */
+      /* ---------------- 32. MAT105 FORMULA & SECTION BRIEFING ---------------- */
       case 'mat-intro': {
         const intro = (scene && scene.intro) || {};
         const sb = intro.sheetBox;
         const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-        const sheetHtml = (sb && intro.zoomImg)
-          ? `
+        let visualHtml = '';
+        if (sb && intro.zoomImg) {
+          visualHtml = `
             <div class="ms-sheet-pair">
               <div class="ms-sheet-col">
                 <div class="ms-sub-lbl">Formül (yakın görünüm)</div>
@@ -2461,7 +2462,30 @@ window.StudyStory = (() => {
                 </div>
               </div>
             </div>
-          `
+          `;
+        } else if (intro.fullSheet) {
+          visualHtml = `
+            <div class="ms-sheet-pair">
+              <div class="ms-sheet-col">
+                <div class="ms-sub-lbl">Kâğıttaki 3 Bölge (8 Formül Bloğu)</div>
+                <ol class="ms-roadmap-list">
+                  <li><strong>Üst (1/8 – 4/8):</strong> Standart Hata, $S_p^2$, Tek Örneklem, İki Örneklem ve İki Oran Testleri</li>
+                  <li><strong>Orta (5/8 – 6/8):</strong> $S_{xx}, S_{yy}, S_{xy}$, Korelasyon ($r, R^2, t_r$) ve Regresyon ($B, A$)</li>
+                  <li><strong>Alt (7/8 – 8/8):</strong> ANOVA Tablosu ($F$), Eğim $t$-Testi ve %95 Güven Aralığı</li>
+                </ol>
+              </div>
+              <div class="ms-sheet-col ms-sheet-mini">
+                <div class="ms-sub-lbl">Sınav Formül Kâğıdı</div>
+                <div class="ms-locator-frame">
+                  <img src="assets/mat105/sheet.png" alt="MAT105 Formül Kağıdı Tam Görünüm" />
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const roadmapHtml = (intro.roadmap || []).length
+          ? `<ol class="ms-roadmap-list">${intro.roadmap.map((r) => `<li>${r}</li>`).join('')}</ol>`
           : '';
 
         const pointsHtml = (intro.points || []).length
@@ -2471,10 +2495,11 @@ window.StudyStory = (() => {
         stage.innerHTML = `
           <div class="ms-flow">
             <p class="ms-lead">${intro.lead || ''}</p>
-            ${sheetHtml}
+            ${roadmapHtml}
+            ${visualHtml}
             ${pointsHtml}
             <div class="ms-cta-row">
-              <button type="button" class="btn btn-primary btn-sm ms-start-btn">${esc(intro.cta || '1. Örnek Soruya Geç →')}</button>
+              <button type="button" class="btn btn-primary btn-sm ms-start-btn">${esc(intro.cta || 'Başla →')}</button>
             </div>
           </div>
         `;
@@ -2940,6 +2965,36 @@ window.StudyStory = (() => {
                   <circle cx="${sx(42)}" cy="85" r="5.5" fill="#ef4444" />
                   <text x="${sx(42)}" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">42 (Aykırı!)</text>
                 ` : ''}
+              </svg>
+            `;
+          }
+
+          if (kind === 'bell') {
+            // 3 tail modes: step 0 = Çift kuyruk, step 1 = Sağ kuyruk, step 2 = Sol kuyruk
+            const mode = stepIdx === 0 ? 'two' : (stepIdx === 1 ? 'right' : 'left');
+            const leftShade = (mode === 'two' || mode === 'left')
+              ? `<path d="M 55 150 C 78 148, 100 135, 118 112 L 118 150 Z" fill="rgba(239,68,68,0.28)" />
+                 <line x1="118" y1="108" x2="118" y2="154" stroke="#ef4444" stroke-width="2" />
+                 <text x="118" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">${mode === 'two' ? '−1.96' : '−1.645'}</text>
+                 <text x="86" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ef4444">RED</text>`
+              : '';
+            const rightShade = (mode === 'two' || mode === 'right')
+              ? `<path d="M 342 112 C 360 135, 382 148, 405 150 L 342 150 Z" fill="rgba(239,68,68,0.28)" />
+                 <line x1="342" y1="108" x2="342" y2="154" stroke="#ef4444" stroke-width="2" />
+                 <text x="342" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">${mode === 'two' ? '+1.96' : '+1.645'}</text>
+                 <text x="374" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ef4444">RED</text>`
+              : '';
+            const lbl = mode === 'two' ? 'Çift Kuyruk (H₁: μ ≠ μ₀ · α/2 = 0.025)' : (mode === 'right' ? 'Sağ Kuyruk (H₁: μ > μ₀ · α = 0.05)' : 'Sol Kuyruk (H₁: μ < μ₀ · α = 0.05)');
+            return `
+              <svg class="ms-graph-svg" viewBox="0 0 460 185" role="img">
+                <text x="230" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0056d2">${lbl}</text>
+                <line x1="40" y1="150" x2="420" y2="150" stroke="currentColor" stroke-width="1.5" />
+                ${leftShade}
+                ${rightShade}
+                <path d="M 55 150 C 125 148, 175 40, 230 40 C 285 40, 335 148, 405 150" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <line x1="230" y1="40" x2="230" y2="150" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.55" />
+                <text x="230" y="168" text-anchor="middle" font-size="10.5" fill="currentColor">0</text>
+                <text x="230" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity="0.75">H₀ Kabul Bölgesi</text>
               </svg>
             `;
           }

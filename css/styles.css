@@ -3780,9 +3780,10 @@ body.wb-open .tour-help-fab {
   height: auto;
 }
 
-.ms-plain-list {
+.ms-plain-list,
+.ms-roadmap-list {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -3791,7 +3792,8 @@ body.wb-open .tour-help-fab {
   color: var(--text-secondary);
 }
 
-.ms-plain-list strong {
+.ms-plain-list strong,
+.ms-roadmap-list strong {
   color: var(--text-main);
 }
 
