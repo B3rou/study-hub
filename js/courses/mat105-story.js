@@ -71,123 +71,112 @@ window.MAT105_STORY = (() => {
         scenes: [
           {
             tag: 'Başlangıç',
-            title: 'Bu Simülatörde Ne Yapacağız? (1. Bölüm: Vize & Ezber)',
+            title: 'Bu Çalışmada Ne Yapacağız?',
             visual: 'mat-intro',
             intro: {
-              lead: 'Sınavda elinde <strong>Z, t, F tabloları + vize & final formül kâğıtları + hesap makinesi</strong> olacak. Konu anlatımı okumak yerine 4 aşamada doğrudan soruyu görünce ne yapacağını pratik edeceğiz.',
-              roadmapTitle: '4 Aşamalı Çalışma Planı',
-              roadmap: [
-                '<strong>1. Vize Kâğıdı & Sözel Ezberler (Şu an buradayız):</strong> Önce vize formül kâğıdındaki 9 isimsiz dağılımı tek tek kâğıt üstünde hatırlayacak, sonra 31 eşleştirme + 12 D/Y sorusuyla tamamen oturtacağız.',
-                '<strong>2. Çizilecek 4 Grafik:</strong> Histogram/Poligon, Box-Plot (hesap + çizim), Serpilme Diyagramı ve Red Bölgesi Çan Eğrisi.',
-                '<strong>3. Final Formül 1/8 → 8/8 (40 Soru + Karma Kontroller):</strong> Her formülde 1 highlightlı örnek + 4 senin dolduracağın asistanlı soru + her yeni formülün sonunda kümülatif karma kontrol.',
-                '<strong>4. Hesap Makinesi Parselleme & Final Provası:</strong> En sonda makineni eline alıp 4 zor formülü parselleyerek test edecek, ardından Final Provasına geçeceksin.'
-              ],
-              pointsTitle: 'Vize Konuları İçin Bu Kadarı Yeterli mi?',
+              lead: 'Sınavda elinde Z, t, F tabloları, vize ve final formül kâğıtları ile hesap makinen olacak. Önce vize kâğıdındaki isimsiz 9 dağılımı tek tek hatırlayıp eşleştireceğiz; sonra çizilecek 4 grafiği görecek, ardından final kâğıdındaki 8 formülü sırayla örnek ve uygulamalarla bitireceğiz. En sonda hesap makinenle parça parça tuşlama pratiği yapıp Final Provasına geçeceksin.',
               points: [
-                '<strong>Evet:</strong> Finalde vizeden doğrudan uzun olasılık hesabı yerine sözel eşleştirme/D-Y (dağılım tanımları, ayrık ≠ bağımsız, çarpıklık, örnekleme ve hata türleri) çıkar.',
-                '<strong>Önemli detay:</strong> Sınavdaki vize kâğıdında formüllerin yanında <strong>isimleri yazmıyor!</strong> O yüzden hemen şimdi kâğıdı açıp hangisinin hangi dağılım olduğunu tek tek hatırlayarak başlıyoruz.'
-              ],
-              cta: 'Vize Formül Kâğıdı Turuna Başla →'
+                'Vize konuları için bu tekrar yeterlidir; çünkü finalde vizeden uzun olasılık hesabı yerine dağılım tanımları, örnekleme türleri, ayrık ve bağımsız olay ayrımı ile hata türleri sorulur.',
+                'Her ekranda yalnızca sıradaki konuya odaklanacağız. Hazır olduğunda alttaki Devam Et butonuna basarak vize kâğıdındaki ilk dağılımla başlayabilirsin.'
+              ]
             }
           },
           {
             tag: 'Vize Kâğıdı Turu',
-            title: 'Vize Formül Kâğıdı: İsimsiz 9 Dağılımı Hatırla',
+            title: 'Vize Formül Kâğıdı',
             visual: 'mat-sheet-tour',
             tour: {
               sheetImg: MSHEET,
-              lead: 'Sınavda elindeki <strong>Arasınav Formül Kâğıdında</strong> dağılımların adı yazmıyor. Yukarıdan aşağıya 9 formülün yerini ve nasıl tanıyacağını tek tek gör:',
-              cta: 'Hazırım · Formül Tanıma Testine Geç →',
               items: [
                 {
-                  short: '1. Düzgün',
-                  group: 'Sürekli Dağılım',
                   name: 'Sürekli Düzgün (Uniform) Dağılım',
                   zoomImg: MIMG.unif,
                   sheetBox: MBOX.unif,
-                  spot: 'Kesirde sadece <code>1 / (b − a)</code> var; ortalama <code>(a + b)/2</code>, varyans <code>(b − a)² / 12</code>.',
-                  when: 'Bir olay <strong>[a, b] aralığında her an eşit olasılıkla</strong> gerçekleşiyorsa.',
-                  example: 'Otobüsün 0 ile 15 dakika arasında herhangi bir anda eşit olasılıkla gelmesi.'
+                  body: 'Vize kâğıdında 1/(b−a) şeklinde yer alan bu formül, bir olayın belirli bir [a, b] aralığındaki her noktada tamamen eşit olasılıkla gerçekleştiği durumlarda kullanılır. Ortalaması (a+b)/2, varyansı ise (b−a)²/12 olarak verilir.',
+                  examples: [
+                    '"Bir otobüs durağa 0 ile 15 dakika arasında her an eşit olasılıkla gelmektedir."',
+                    '"Bir bilgisayar programı 0 ile 1 arasında tamamen rastgele bir gerçel sayı üretmektedir."'
+                  ]
                 },
                 {
-                  short: '2. Üstel',
-                  group: 'Sürekli Dağılım',
                   name: 'Üstel (Exponential) Dağılım',
                   zoomImg: MIMG.exp,
                   sheetBox: MBOX.exp,
-                  spot: 'İçinde <code>(1/λ) · e^(−x/λ)</code> var; <code>x > 0</code>, ortalama <code>μ = λ</code>, varyans <code>σ² = λ²</code>.',
-                  when: 'İki Poisson olayı arasındaki <strong>bekleme süresi</strong> veya cihaz ömrü (<strong>belleksizlik</strong> özelliği!).',
-                  example: 'Bankaya ardışık gelen iki müşteri arasında geçen süre; bir ampulün yanma ömrü.'
+                  body: 'Kâğıtta (1/λ)·e^(−x/λ) biçiminde görünen bu formül, iki olay arasında geçen bekleme süresini veya bir cihazın arızalanmadan çalışma ömrünü modellemek için kullanılır. En ayırt edici özelliği belleksiz olmasıdır; yani geçmişte geçen süre gelecekteki olasılığı etkilemez.',
+                  examples: [
+                    '"Bankaya ardışık gelen iki müşteri arasında geçen bekleme süresi kaç dakikadır?"',
+                    '"Bir elektronik parçanın bozulmadan çalışma ömrü (belleksizlik özelliğiyle) hangi dağılıma uyar?"'
+                  ]
                 },
                 {
-                  short: '3. Bernoulli',
-                  group: 'Kesikli Dağılım',
                   name: 'Bernoulli Dağılımı',
                   zoomImg: MIMG.bern,
                   sheetBox: MBOX.bern,
-                  spot: 'En kısa kesikli formül: <code>x = 0, 1</code> (sadece tek deneme!), <code>μ = p</code>, <code>σ² = p(1−p)</code>.',
-                  when: '<strong>Tek bir denemede</strong> yalnızca 2 sonuç (başarı = 1 / başarısızlık = 0) varsa.',
-                  example: 'Tek bir madeni paranın yazı gelmesi veya tek bir ürünün sağlam/kusurlu çıkması.'
+                  body: 'Kâğıttaki en kısa kesikli formül olan ve yalnızca x = 0 ile x = 1 değerlerini alan bu dağılım, tek bir deneme yapıldığında ve sadece iki olası sonuç (başarı veya başarısızlık) bulunduğunda kullanılır.',
+                  examples: [
+                    '"Üretim bandından seçilen tek bir ürünün sağlam (1) veya kusurlu (0) çıkması."',
+                    '"Bir öğrencinin tek bir soruyu doğru ya da yanlış cevaplaması."'
+                  ]
                 },
                 {
-                  short: '4. Binom',
-                  group: 'Kesikli Dağılım',
                   name: 'Binom Dağılımı',
                   zoomImg: MIMG.binom,
                   sheetBox: MBOX.binom,
-                  spot: 'Başında <code>C(n, x)</code> kombinasyonu, <code>x = 0, 1, ..., n</code>; <code>μ = np</code>, <code>σ² = np(1−p)</code>.',
-                  when: '<strong>Sabit n bağımsız (iadeli)</strong> denemede toplam başarı sayısı soruluyorsa.',
-                  example: '20 atışta 7 isabet gelmesi; iadeli seçilen 10 üründen 3\'ünün kusurlu olması.'
+                  body: 'Başında (n, x) kombinasyonu bulunan ve ortalaması np olan bu formül, birbirinden bağımsız (veya iadeli) sabit n tane denemede elde edilen toplam başarı sayısını bulmak için kullanılır. Her denemede başarı olasılığı p sabittir.',
+                  examples: [
+                    '"20 bağımsız atışta (her atışta isabet olasılığı p = 0.3) toplam 7 isabet gelme olasılığı."',
+                    '"Hilesiz bir madeni para 15 kez atıldığında toplam yazı gelme sayısı."'
+                  ]
                 },
                 {
-                  short: '5. Negatif Binom',
-                  group: 'Kesikli Dağılım',
                   name: 'Negatif Binom Dağılımı',
                   zoomImg: MIMG.negbin,
                   sheetBox: MBOX.negbin,
-                  spot: 'Kombinasyonda <code>(x−1, k−1)</code> ve <code>x = k, k+1, ...</code> var; <code>μ = k/p</code>.',
-                  when: '<strong>k. başarıya ulaşana kadar</strong> yapılan toplam deneme sayısı soruluyorsa.',
-                  example: 'Bir basketbolcunun 3. isabetli şutunu yapana kadar toplam kaç şut attığı.'
+                  body: 'Kombinasyonunda (x−1, k−1) ifadesi bulunan ve ortalaması k/p olan bu formül, hedeflediğimiz k. başarıya ulaşana kadar toplam kaç deneme yapmamız gerektiğini modellemek için kullanılır.',
+                  examples: [
+                    '"Bir basketbolcunun 3. isabetli şutunu atana kadar kullandığı toplam şut sayısı."',
+                    '"Bir satış temsilcisinin 5. satışını kapatana kadar aradığı toplam müşteri sayısı."'
+                  ]
                 },
                 {
-                  short: '6. Geometrik',
-                  group: 'Kesikli Dağılım',
                   name: 'Geometrik Dağılım',
                   zoomImg: MIMG.geom,
                   sheetBox: MBOX.geom,
-                  spot: 'Kombinasyon YOK: sadece <code>p(1−p)^(x−1)</code>, <code>x = 1, 2, ...</code>; <code>μ = 1/p</code>.',
-                  when: '<strong>İLK başarıya ulaşana kadar</strong> yapılan deneme sayısı (Negatif Binom\'un <code>k = 1</code> hali!).',
-                  example: 'Zar atıldığında ilk kez 6 gelene kadar yapılan atış sayısı.'
+                  body: 'Önünde kombinasyon olmadan sadece p(1−p)^(x−1) şeklinde yazılan bu formül, ilk başarıya ulaşana kadar yapılan toplam deneme sayısını bulmak için kullanılır. Aslında Negatif Binom dağılımının k = 1 olduğu özel halidir.',
+                  examples: [
+                    '"Hilesiz bir zar atıldığında ilk kez 6 gelene kadar yapılan toplam atış sayısı."',
+                    '"İş başvurularında ilk kabul yanıtını alana kadar girilen toplam mülakat sayısı."'
+                  ]
                 },
                 {
-                  short: '7. Hipergeometrik',
-                  group: 'Kesikli Dağılım',
                   name: 'Hipergeometrik Dağılım',
                   zoomImg: MIMG.hyper,
                   sheetBox: MBOX.hyper,
-                  spot: '3 kombinasyonlu dev kesir: <code>C(m,x)·C(N−m, n−x) / C(N, n)</code>.',
-                  when: 'Sonlu bir kitleden (kutudan) <strong>İADESİZ çekim</strong> yapılıyorsa (olasılık her çekimde değişir!).',
-                  example: '10 sağlam 4 bozuk ampulden iadesiz 3 tane çekildiğinde bozuk sayısı.'
+                  body: 'Kâğıtta üç kombinasyonlu büyük kesir olarak duran bu formül, sonlu bir topluluktan geri koymadan (iadesiz) çekim yapıldığında elde edilen başarı sayısını bulmak için kullanılır. İadesiz çekim yapıldığı için olasılık her çekimde değişir.',
+                  examples: [
+                    '"10 sağlam ve 4 bozuk ampul bulunan bir kutudan iadesiz 3 ampul çekildiğinde bozuk sayısı."',
+                    '"52 kartlık desteden geri koymadan çekilen 5 kartın içindeki as sayısı."'
+                  ]
                 },
                 {
-                  short: '8. Poisson',
-                  group: 'Kesikli Dağılım',
                   name: 'Poisson Dağılımı',
                   zoomImg: MIMG.pois,
                   sheetBox: MBOX.pois,
-                  spot: 'İçinde <code>e^(−λ) · λ^x / x!</code> var; <strong>hem ortalama hem varyans <code>λ</code>\'ya eşittir!</strong>',
-                  when: 'Belirli bir <strong>zaman, alan veya hacimde</strong> gerçekleşen nadir olay sayısı soruluyorsa.',
-                  example: '1 saatte çağrı merkezine gelen arama sayısı; 1 sayfada çıkan yazım hatası sayısı.'
+                  body: 'İçinde e^(−λ)·λ^x / x! ifadesi yer alan bu formül, belirli bir zaman aralığında, alanda veya hacimde gerçekleşen nadir olayların sayısını modellemek için kullanılır. Sınavda sık sorulan özelliği, ortalama ile varyansının birbirine (λ) eşit olmasıdır.',
+                  examples: [
+                    '"Bir çağrı merkezine 1 saat içinde gelen ortalama acil arama sayısı."',
+                    '"Bir kitabın her 10 sayfasında karşılaşılan baskı hatası sayısı."'
+                  ]
                 },
                 {
-                  short: '9. Normal (Z)',
-                  group: 'Sürekli Dağılım',
-                  name: 'Normal Dağılım & Z Standardizasyonu',
+                  name: 'Normal Dağılım ve Z Standardizasyonu',
                   zoomImg: MIMG.z,
                   sheetBox: MBOX.z,
-                  spot: 'Kâğıdın en altındaki tek satır: <code>Z = (x − μ) / σ</code>.',
-                  when: 'Simetrik çan eğrisi (ortalama = medyan = mod); Z tablosuna geçmek için veriyi standartlaştırırken.',
-                  example: 'Boy, ağırlık, sınav notları gibi sürekli simetrik ölçümler.'
+                  body: 'Vize kâğıdının en altındaki Z = (x − μ) / σ formülü, simetrik çan eğrisine uyan sürekli verileri standart normal dağılıma çevirip Z tablosundan olasılık okumak için kullanılır. Bu dağılımda ortalama, medyan ve mod birbirine eşittir.',
+                  examples: [
+                    '"Ortalaması 70, standart sapması 10 olan sınav notları çan eğrisine göre dağılmaktadır."',
+                    '"Bir kitlede ortalama = medyan = mod olan simetrik sürekli dağılım hangisidir?"'
+                  ]
                 }
               ]
             }
@@ -303,17 +292,16 @@ window.MAT105_STORY = (() => {
         scenes: [
           {
             tag: 'Plan',
-            title: '2. Bölüm: Sınavda Çizilebilecek 4 Grafik',
+            title: 'Sınavda Çizilebilecek 4 Grafik',
             visual: 'mat-intro',
             intro: {
-              lead: 'Formüllere geçmeden önce sınav kâğıdında çizmeyi bilmen gereken <strong>4 grafiği</strong> hızlıca adım adım göreceğiz:',
-              roadmap: [
-                '<strong>Histogram & Frekans Poligonu:</strong> Bitişik çubuklar ve orta noktaları birleştiren çizgi.',
-                '<strong>Kutu Grafiği (Box-Plot):</strong> $Q_1, Q_2, Q_3, IQR$ ve aykırı değer sınırı (+ hemen arkasından senin hesaplayacağın 1 alıştırma).',
-                '<strong>Serpilme Diyagramı (Scatter Plot):</strong> X–Y noktaları ve regresyon doğrusunun yönü.',
-                '<strong>Red Bölgesi Çan Eğrisi:</strong> Sol, sağ ve çift kuyruk hipotez testlerinde kritik değer çizimi.'
-              ],
-              cta: '1. Grafikle Başla (Histogram) →'
+              lead: 'Formül hesaplarına geçmeden önce sınav kâğıdında çizmeyi bilmen gereken 4 grafiği sırayla göreceğiz. Her grafikte eksenlere ne yazacağını ve çizimin püf noktasını göstereceğiz.',
+              points: [
+                'Histogram ve Frekans Poligonu: Sınıflanmış veriyi bitişik çubuklarla ve orta noktaları birleştiren çizgiyle gösterme.',
+                'Kutu Grafiği (Box-Plot): Çeyrekleri ve aykırı değer sınırını bulup kutu ve bıyıkları çizme (ardından senin hesaplayacağın bir alıştırma).',
+                'Serpilme Diyagramı: X ve Y ikililerini düzleme yerleştirip ilişkinin yönünü ve regresyon doğrusunu çizme.',
+                'Red Bölgesi Çan Eğrisi: Hipotez testlerinin sonunda sol, sağ ve çift kuyruk red alanını tarama.'
+              ]
             }
           },
           {
@@ -415,18 +403,17 @@ window.MAT105_STORY = (() => {
         scenes: [
           {
             tag: 'Formül Planı',
-            title: '3. Bölüm: 8 Formül Bloğunu Nasıl Öğreneceğiz?',
+            title: 'Final Formül Kâğıdını Nasıl İşleyeceğiz?',
             visual: 'mat-intro',
             intro: {
-              lead: 'Şimdi asıl puan getiren kısma, <strong>sınav formül kâğıdına</strong> geçiyoruz! Kâğıtta yukarıdan aşağıya <strong>8 formül bloğu (1/8 → 8/8)</strong> var. Hepsini aynı 3 adımda işleyeceğiz:',
+              lead: 'Şimdi sınavda elinde olacak final formül kâğıdına geçiyoruz. Kâğıtta yukarıdan aşağıya 8 formül bloğu yer alır. Her bloğu aynı düzenli sırayla işleyeceğiz; bir konuyu bitirmeden diğerine geçmeyeceğiz.',
               fullSheet: true,
               points: [
-                '<strong>1. Formülü Tanı:</strong> Adını, ne zaman kullanılacağını ve kâğıttaki tam yerini göreceğiz.',
-                '<strong>2. Örnek Soru (Soru 1/5):</strong> Soruda hangi kelimeleri ve verileri görünce bu formüle gideceğini sarıyla işaretleyerek adım adım çözeceğiz.',
-                '<strong>3. Sen Çöz (Soru 2/5 – 5/5):</strong> Sonraki 4 soruda verileri ve hesabı sen gireceksin; tuzaklara düşersen sistem anında uyaracak.',
-                '<strong>4. Kümülatif Karma Kontrol:</strong> Formül 2/8\'den itibaren her bloğun sonunda o ana kadar gördüğün tüm formüllerden <strong>karışık sorular</strong> gelecek — izole değil, gerçek sınav gibi hangi formüle gideceğini seçeceksin!'
-              ],
-              cta: 'Formül 1/8 ile Başlayalım →'
+                'Önce formülün kâğıttaki yerini ve hangi durumlarda kullanıldığını tam cümlelerle göreceğiz.',
+                'İlk soruda sorudaki ipuçlarını işaretleyerek çözüm adımlarını birlikte izleyeceğiz.',
+                'Sonraki 4 soruda verileri ve hesabı sen dolduracaksın; hata yaparsan sistem seni adım adım yönlendirecek.',
+                'Yeni bir formülü bitirdiğinde o ana kadar öğrendiğin formüllerle kısa bir karma seçim yapıp bir sonraki bloğa geçeceğiz.'
+              ]
             }
           },
           {
@@ -435,15 +422,14 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Standart Hata & Sp²',
-              lead: 'Bunun adı <strong>Standart Hata ve Birleştirilmiş Varyans</strong> — şimdi bunu öğreneceğiz. Kâğıdın en üstündeki ilk bloktur; hipotez testlerinin paydasındaki sayıyı buradan alırsın.',
+              lead: 'Kâğıdın en üstündeki bu blok, örneklem ortalamasının standart hatasını ve iki küçük grubun birleştirilmiş varyansını ($S_p^2$) hesaplamak için kullanılır. Soruda kitle standart sapması $\\sigma$ veriliyorsa $\\sigma/\\sqrt{n}$ formülüyle Z tablosuna, örneklem standart sapması $S$ veriliyorsa $S/\\sqrt{n}$ formülüyle t tablosuna gidilir.',
               sheetBox: BOX.f1,
               zoomImg: IMG.f1,
               points: [
-                'Soruda <strong>"kitle standart sapması σ"</strong> diyorsa → $\\sigma_{\\bar{X}} = \\sigma / \\sqrt{n}$ ($Z$ tablosu).',
-                'Soruda <strong>"örneklem standart sapması S"</strong> (veya varyansı $S^2$) diyorsa → $S_{\\bar{X}} = S / \\sqrt{n}$ ($t$ tablosu).',
-                '<strong>İki bağımsız küçük grupta</strong> $\\sigma_1, \\sigma_2$ bilinmiyorsa önce $S_p^2$ (birleştirilmiş varyans) hesaplanır.'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"Kitle standart sapması σ = 12 olan popülasyondan n = 36 örnek çekildiğinde standart hata kaçtır?"',
+                '"Örneklem varyansı s² = 36 ve n = 9 iken örneklem ortalamasının standart hatasını bulunuz."',
+                '"İki bağımsız küçük grubun varyansları verilmiş; birleştirilmiş varyans Sp² değerini hesaplayınız."'
+              ]
             }
           },
           {
@@ -615,15 +601,14 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Tek Örneklem Hipotez Testi',
-              lead: 'Bunun adı <strong>Tek Örneklem Hipotez Testi</strong> — şimdi bunu öğreneceğiz. Soruda <strong>tek bir grup</strong> verilir ve bu grubun ortalamasının (veya oranının) iddia edilen bir değere ($\\mu_0$ veya $P_0$) eşit olup olmadığı test edilir.',
+              lead: 'Kâğıttaki bu satır, elimizde tek bir grup varken bu grubun ortalamasının veya oranının iddia edilen bir değere ($\\mu_0$ ya da $P_0$) eşit olup olmadığını sınamak için kullanılır. Kitle $\\sigma$ biliniyorsa soldaki $Z_H$, bilinmiyorsa ortadaki $t_H$ ($sd = n - 1$), soru yüzde ya da oran soruyorsa sağdaki oran $Z_H$ formülü uygulanır.',
               sheetBox: BOX.f2,
               zoomImg: IMG.f2,
               points: [
-                '<strong>Kitle $\\sigma$ biliniyorsa</strong> → Soldaki $Z_H$ formülü (Z tablosu).',
-                '<strong>Kitle $\\sigma$ bilinmiyorsa</strong> (örneklem $s$ veya ham veri verilmişse) → Ortadaki $t_H$ formülü (t tablosu, $sd = n - 1$).',
-                '<strong>Oran / yüzde (%)</strong> soruluyorsa → Sağdaki $Z_H$ oran formülü (paydada daima <strong>$P_0$</strong> kullanılır!).'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"Kitle standart sapması σ = 15 iken 36 öğrencinin ortalaması 85 çıktı; kitle ortalaması 80\'den farklı mıdır?"',
+                '"16 örneklemin ortalaması 3.2 ve varyansı s² = 0.64 bulundu; ortalama 3.0\'ten farklı mıdır?"',
+                '"100 seçmenden 60\'ı evet dedi; destek oranının %50\'den farklı olup olmadığını test ediniz."'
+              ]
             }
           },
           {
@@ -834,15 +819,14 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'İki Örneklem Testleri',
-              lead: 'Bunun adı <strong>İki Örneklem Ortalama Testleri</strong> — şimdi bunu öğreneceğiz. Soruda <strong>iki grup</strong> (A vs B) veya <strong>aynı kişilerin öncesi/sonrası</strong> karşılaştırılır.',
+              lead: 'Kâğıttaki bu blok, iki farklı grubun ortalamalarını karşılaştırırken veya aynı kişilerin öncesi ve sonrası ölçümlerini sınarken kullanılır. İki bağımsız grupta kitle $\\sigma$ biliniyorsa $Z_H$, bilinmiyorsa $S_p^2$ ile $t_H$ ($sd = n_1 + n_2 - 2$), aynı kişilerin farkı verilmişse alttaki bağımlı $\\bar{D}$ testi ($sd = n - 1$) seçilir.',
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               points: [
-                '<strong>İki bağımsız grup, $\\sigma_1, \\sigma_2$ biliniyorsa</strong> (veya büyük $n \\ge 30$) → Üst soldaki $Z_H$.',
-                '<strong>İki bağımsız küçük grup, $\\sigma$ bilinmiyorsa</strong> → Önce Formül 1/8\'den $S_p^2$ bul, sonra üst sağdaki $t_H$ ($sd = n_1 + n_2 - 2$).',
-                '<strong>Aynı kişilerin öncesi/sonrası (eşleştirilmiş)</strong> → Farkları al ($d_i$), alttaki $\\bar{D}$ formülü ($sd = n - 1$).'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"A ve B fabrikalarından çekilen iki bağımsız örneklemin ortalamaları arasında anlamlı fark var mıdır?"',
+                '"Kitle varyansları bilinmeyen 10\'ar kişilik iki grubun ortalamaları farklı mıdır?"',
+                '"Aynı 9 öğrencinin kurs öncesi ve sonrası puan farklarına göre kurs etkili olmuş mudur?"'
+              ]
             }
           },
           {
@@ -1032,15 +1016,13 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'İki Oran Testi',
-              lead: 'Bunun adı <strong>İki Oran Testi</strong> — şimdi bunu öğreneceğiz. İki farklı gruptaki başarı oranlarını ($p_1$ ve $p_2$) karşılaştırırken önce iki grubu tek havuzda toplayıp <strong>birleştirilmiş oran $\\hat{p}$</strong> bulunur.',
+              lead: 'Kâğıttaki bu formül, iki ayrı gruptaki başarı oranlarını veya yüzdelerini karşılaştırmak için kullanılır. Önce iki grubun başarı sayıları toplanarak birleştirilmiş oran $\\hat{p} = (X_1 + X_2)/(n_1 + n_2)$ bulunur, ardından daima Z tablosu ile test edilir.',
               sheetBox: BOX.f4,
               zoomImg: IMG.f4,
               points: [
-                'Adım 1: İki grubun başarılarını topla → $\\hat{p} = \\dfrac{X_1 + X_2}{n_1 + n_2}$.',
-                'Adım 2: Paydada daima <strong>$\\hat{p}(1 - \\hat{p})$</strong> kullanılır (ayrı $p_1, p_2$ değil!).',
-                'İki oran testi <strong>daima Z tablosu</strong> ile yapılır.'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"A ilacında 100 hastadan 60\'ı, B ilacında 100 hastadan 40\'ı iyileşti; iyileşme oranları farklı mıdır?"',
+                '"Gündüz vardiyasında %50, gece vardiyasında %40 olan kalite oranları arasında fark var mıdır?"'
+              ]
             }
           },
           {
@@ -1229,15 +1211,14 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Kareler Toplamı & Korelasyon',
-              lead: 'Bunun adı <strong>Kareler Toplamı ve Korelasyon</strong> — sınavın en çok puan getiren motorudur. Çünkü burada bulduğun $S_{xx}, S_{yy}, S_{xy}$ sayıları sonraki <strong>Regresyon, ANOVA ve Güven Aralığı</strong> formüllerinin hepsini besler!',
+              lead: 'Kâğıdın ortasındaki bu geniş blok, iki değişken (X ve Y) arasındaki doğrusal ilişkinin yönünü, gücünü ve anlamlılığını ölçmek için kullanılır. Burada hesaplanan $S_{xx}, S_{yy}$ ve $S_{xy}$ değerleri sonraki Regresyon, ANOVA ve Güven Aralığı formüllerinin de temelini oluşturur.',
               sheetBox: BOX.f5,
               zoomImg: IMG.f5,
               points: [
-                'Önce 5 toplam çıkarılır: $\\sum X, \\sum Y, \\sum X^2, \\sum Y^2, \\sum XY$.',
-                '$S_{xx}$ ve $S_{yy}$ <strong>daima pozitif</strong>, $S_{xy}$ negatif olabilir (ilişkinin yönünü verir!).',
-                '$r = \\dfrac{S_{xy}}{\\sqrt{S_{xx} S_{yy}}}$ (−1 ile +1 arasında), $R^2 = r^2$, anlamlılık testi $t_r = r\\sqrt{\\dfrac{n-2}{1-r^2}}$ ($sd = n - 2$).'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"Verilen 5 toplamı kullanarak Sxx, Syy, Sxy değerlerini ve korelasyon katsayısı r\'yi bulunuz."',
+                '"Y\'deki değişimin yüzde kaçının X tarafından açıklandığını (R²) hesaplayıp yorumlayınız."',
+                '"Bulduğunuz korelasyon katsayısının α = 0.05 düzeyinde anlamlı olup olmadığını t_r testiyle sınayınız."'
+              ]
             }
           },
           {
@@ -1429,15 +1410,13 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Regresyon Katsayıları (B ve A)',
-              lead: 'Bunun adı <strong>Basit Doğrusal Regresyon Denklemi</strong> — şimdi bunu öğreneceğiz. Az önce bulduğun $S_{xy}$ ve $S_{xx}$ ile önce eğimi ($B$), sonra kesişimi ($A$) bulup tahmin yapacaksın.',
+              lead: 'Kâğıttaki bu formül, X değerinden Y değerini tahmin eden basit doğrusal regresyon denklemini ($\\hat{Y} = A + BX$) kurmak için kullanılır. Önce eğim $B = S_{xy}/S_{xx}$ hesaplanır, ardından doğru ortalamalardan geçtiği için kesişim $A = \\bar{Y} - B\\bar{X}$ bulunur.',
               sheetBox: BOX.f6,
               zoomImg: IMG.f6,
               points: [
-                'Önce <strong>eğim</strong>: $B = \\dfrac{S_{xy}}{S_{xx}}$ (sakın ters bölme, paydada hep $S_{xx}$!).',
-                'Sonra <strong>kesişim</strong>: $A = \\bar{Y} - B\\bar{X}$ (doğru daima $(\\bar{X}, \\bar{Y})$ noktasından geçer).',
-                'Yorum cümlesi: <em>"X bir birim arttığında Y ortalama B birim artar/azalır."</em>'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"Çalışma saati (X) ile sınav notu (Y) arasındaki regresyon denklemini elde ediniz."',
+                '"Kurduğunuz denklemi kullanarak X = 6 için Y tahminini yapınız ve eğim katsayısını yorumlayınız."'
+              ]
             }
           },
           {
@@ -1624,15 +1603,13 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Regresyon ANOVA & F Testi',
-              lead: 'Bunun adı <strong>Regresyon ANOVA Tablosu</strong> — modelin bütün olarak anlamlı olup olmadığını <strong>F tablosuyla</strong> test eder. Kâğıtta en kolay formül bloğudur: hepsi toplama/çıkarma/bölmedir!',
+              lead: 'Kâğıttaki bu tablo ve formüller, kurulan regresyon modelinin bir bütün olarak anlamlı olup olmadığını F tablosuyla test etmek için kullanılır. $SST = S_{yy}$ toplamı regresyon ($SSR$) ve hata ($SSE$) olarak ikiye ayrılır; ardından $F = MSR / MSE$ değeri F tablosundaki $(1, n - 2)$ kritik değeriyle karşılaştırılır.',
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               points: [
-                '$SST = S_{yy}$ · $SSR = B \\cdot S_{xy}$ (veya $S_{xy}^2 / S_{xx}$) · $SSE = SST - SSR$.',
-                'Serbestlik dereceleri: Regresyon $= 1$, Hata $= n - 2$, Toplam $= n - 1$.',
-                '$MSR = SSR / 1$, $MSE = SSE / (n - 2)$, $F = MSR / MSE$ → <strong>F tablosunda (1, n−2)</strong> hücresine bakılır!'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"Regresyon ANOVA tablosunu oluşturarak modelin bütün olarak anlamlılığını α = 0.05 düzeyinde test ediniz."',
+                '"Eksik hücreleri bulunan ANOVA tablosunu tamamlayıp F değerini hesaplayınız."'
+              ]
             }
           },
           {
@@ -1808,15 +1785,13 @@ window.MAT105_STORY = (() => {
             visual: 'mat-intro',
             intro: {
               name: 'Regresyon Katsayı Testi & Güven Aralığı',
-              lead: 'Bunun adı <strong>Regresyon Eğim Testi ve Güven Aralığı</strong> — kâğıdın en alt bloğudur! 3 zincir adımdan oluşur: önce $s$, sonra $s_{\\hat{\\beta}_1}$, sonra $t$ testi ve %95 GA.',
+              lead: 'Kâğıdın en altındaki bu blok, regresyon eğimi $\\beta_1$\'in istatistiksel olarak sıfırdan farklı olup olmadığını t testiyle sınamak ve %95 güven aralığını kurmak için kullanılır. Sırasıyla $s = \\sqrt{MSE}$, $s_{\\hat{\\beta}_1} = s/\\sqrt{S_{xx}}$ ve $t_{\\hat{\\beta}_1} = B/s_{\\hat{\\beta}_1}$ hesaplanır; sağlaması olarak daima $t_{\\hat{\\beta}_1}^2 = F$ çıkar.',
               sheetBox: BOX.f8,
               zoomImg: IMG.f8,
               points: [
-                '1) $s = \\sqrt{MSE} = \\sqrt{SSE/(n-2)}$ · 2) $s_{\\hat{\\beta}_1} = \\dfrac{s}{\\sqrt{S_{xx}}}$ · 3) $t_{\\hat{\\beta}_1} = \\dfrac{B}{s_{\\hat{\\beta}_1}}$.',
-                '<strong>Sınav Sağlaması:</strong> Hesabın doğruysa daima <strong>$t_{\\hat{\\beta}_1}^2 = F$</strong> çıkar!',
-                '<strong>%95 Güven Aralığı:</strong> $B \\pm t_{\\alpha/2, n-2} \\cdot s_{\\hat{\\beta}_1}$. Aralık <strong>0\'ı içermiyorsa</strong> eğim anlamlıdır ($H_0$ RED).'
-              ],
-              cta: '1. Örnek Soruya Geç →'
+                '"Eğim katsayısı β₁ için t testini uygulayınız ve sonucun ANOVA F testiyle tutarlı olduğunu gösteriniz."',
+                '"β₁ için %95 güven aralığını hesaplayıp aralığın 0 değerini içerip içermediğini yorumlayınız."'
+              ]
             }
           },
           {
@@ -2012,17 +1987,11 @@ window.MAT105_STORY = (() => {
             title: 'Son Adım: Hesap Makineni Al ve Parselleyerek Test Et!',
             visual: 'mat-intro',
             intro: {
-              lead: 'Sınavda tüm ağır işlemleri <strong>elindeki bilimsel hesap makinesi</strong> yapacak — ama parantez veya karekök sırası karışırsa doğru formülden yanlış sonuç çıkar! Şimdi makineni eline al, <strong>4 uzun sınav formülünü parça parça (parselleyerek)</strong> tuşlayıp sonucu tuttur.',
-              roadmap: [
-                '<strong>Parsel 1:</strong> İki örneklem kareköklü payda $\\sqrt{\\sigma_1^2/n_1 + \\sigma_2^2/n_2}$ — karekök içinde parantez testi.',
-                '<strong>Parsel 2:</strong> İki oran standart hatası $\\sqrt{\\hat{p}(1-\\hat{p})(1/n_1 + 1/n_2)}$ — küçük ondalık yuvarlama testi.',
-                '<strong>Parsel 3:</strong> $S_{xx}, S_{yy}, S_{xy} \\to r \\to t_r$ zincirini makinede hatasız çıkarma.',
-                '<strong>Parsel 4:</strong> ANOVA $F$ ile Eğim $t_{\\hat{\\beta}_1}$ hesabında <strong>$t^2 = F$</strong> makine sağlaması.'
-              ],
+              lead: 'Sınavda tüm uzun işlemleri elindeki bilimsel hesap makinesi yapacak; ancak karekök veya parantez sırası karışırsa doğru formülden yanlış sonuç çıkabilir. Şimdi hesap makineni eline al ve 4 temel sınav ifadesini parça parça tuşlayarak kendi makine kullanımını test et.',
               points: [
-                '<strong>Altın Kural:</strong> Ara adımlarda en az <strong>4 ondalık</strong> (ör. <code>0.0718</code>) tut; asla <code>0.07</code> diye erken yuvarlama!'
-              ],
-              cta: '1. Hesap Makinesi Parseline Başla →'
+                'Ara adımlarda en az 4 ondalık basamak koru; erken yuvarlama yapma.',
+                'Son soruda bulacağın t değerinin karesini aldığında tam olarak F değerini elde ederek makinenle kendi sağlamasını yapacaksın.'
+              ]
             }
           },
           {

@@ -88,6 +88,17 @@ window.StudyStory = (() => {
     $('storyExitBtn')?.addEventListener('click', close);
     $('storyPrevBtn')?.addEventListener('click', prevStep);
     $('storyNextBtn')?.addEventListener('click', nextStep);
+    $('storyChapterSelect')?.addEventListener('change', (e) => {
+      if (!activeStory) return;
+      const idx = Number(e.target.value);
+      if (Number.isNaN(idx) || idx < 0 || idx >= activeStory.chapters.length) return;
+      chapterIdx = idx;
+      sceneIdx = 0;
+      const ch = activeStory.chapters[chapterIdx];
+      if (hooks && hooks.syncLessonQuietly) hooks.syncLessonQuietly(ch.lessonId);
+      renderChapterRail();
+      renderScene(false);
+    });
 
     // Interactive simulation controls
     $('storySimPrevBtn')?.addEventListener('click', () => {
@@ -168,16 +179,24 @@ window.StudyStory = (() => {
     document.body.classList.add('story-mode-open');
     $('lessonWrap')?.classList.add('hidden');
     $('homeMenuView')?.classList.add('hidden');
-    $('storyModeView')?.classList.remove('hidden');
+    const viewEl = $('storyModeView');
+    viewEl?.classList.remove('hidden');
+    viewEl?.classList.toggle('is-minimal', Boolean(story.minimalMode));
+    $('storyChapterSelect')?.classList.toggle('hidden', !story.minimalMode);
+    $('storyMinProgress')?.classList.toggle('hidden', !story.minimalMode);
 
     const modeBadge = document.querySelector('#storyModeView .story-mode-badge');
     if (modeBadge) modeBadge.textContent = story.badge || 'Animasyonlu Anlatım';
 
     updateSpeedBtn();
     renderChapterRail();
-    showChapterBridge(story.chapters[chapterIdx].moduleLabel, story.chapters[chapterIdx].shortTitle, () => {
-      renderScene(true);
-    });
+    if (story.minimalMode) {
+      renderScene(false);
+    } else {
+      showChapterBridge(story.chapters[chapterIdx].moduleLabel, story.chapters[chapterIdx].shortTitle, () => {
+        renderScene(true);
+      });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -361,6 +380,64 @@ window.StudyStory = (() => {
         rail.appendChild(sep);
       }
     });
+
+    const sel = $('storyChapterSelect');
+    if (sel && activeStory) {
+      sel.innerHTML = activeStory.chapters
+        .map((ch, idx) => `<option value="${idx}"${idx === chapterIdx ? ' selected' : ''}>${idx + 1}. ${ch.shortTitle}</option>`)
+        .join('');
+    }
+  }
+
+  function updateMinimalProgress() {
+    if (!activeStory || !activeStory.minimalMode) return;
+    let total = 0;
+    let passed = 0;
+    activeStory.chapters.forEach((c, ci) => {
+      total += c.scenes.length;
+      if (ci < chapterIdx) passed += c.scenes.length;
+      else if (ci === chapterIdx) passed += sceneIdx + 1;
+    });
+    const pct = total ? Math.round((passed / total) * 100) : 0;
+    const fill = $('storyMinProgressFill');
+    if (fill) fill.style.width = `${pct}%`;
+
+    const sel = $('storyChapterSelect');
+    if (sel) sel.value = String(chapterIdx);
+
+    const prevBtn = $('storyPrevBtn');
+    const nextBtn = $('storyNextBtn');
+    const kbdHint = document.querySelector('#storyModeView .story-kbd-hint');
+    const ch = getCurrentChapter();
+    const isFirstAll = chapterIdx === 0 && sceneIdx === 0 && simState.idx === 0;
+    if (prevBtn) prevBtn.disabled = isFirstAll;
+
+    const hasMoreSim = simState.steps.length > 1 && simState.idx < simState.steps.length - 1;
+    const isLastSceneOfChapter = ch && sceneIdx === ch.scenes.length - 1;
+    const isLastChapter = chapterIdx === activeStory.chapters.length - 1;
+
+    if (kbdHint) {
+      kbdHint.textContent = simState.steps.length > 1
+        ? `${simState.idx + 1} / ${simState.steps.length}`
+        : `${sceneIdx + 1} / ${ch ? ch.scenes.length : 1}`;
+    }
+
+    if (nextBtn) {
+      if (hasMoreSim) {
+        nextBtn.className = 'btn btn-primary';
+        nextBtn.textContent = 'Devam Et →';
+      } else if (isLastSceneOfChapter && isLastChapter) {
+        nextBtn.className = 'btn btn-success';
+        nextBtn.textContent = 'Final Provasına Geç →';
+      } else if (isLastSceneOfChapter) {
+        const nextCh = activeStory.chapters[chapterIdx + 1];
+        nextBtn.className = 'btn btn-primary';
+        nextBtn.textContent = `${nextCh.shortTitle} →`;
+      } else {
+        nextBtn.className = 'btn btn-primary';
+        nextBtn.textContent = 'Devam Et →';
+      }
+    }
   }
 
   function renderSceneStepper(animateArrow) {
@@ -433,6 +510,11 @@ window.StudyStory = (() => {
 
     // Optional short recap videos at end of chapter
     renderChapterVideos(ch, sceneIdx === ch.scenes.length - 1);
+
+    if (activeStory && activeStory.minimalMode) {
+      updateMinimalProgress();
+      return;
+    }
 
     const prevBtn = $('storyPrevBtn');
     const nextBtn = $('storyNextBtn');
@@ -526,6 +608,11 @@ window.StudyStory = (() => {
 
   function prevStep() {
     if (!activeStory) return;
+    if (activeStory.minimalMode && simState.steps.length > 1 && simState.idx > 0) {
+      stopSimAuto();
+      goSimStep(simState.idx - 1);
+      return;
+    }
     if (sceneIdx > 0) {
       sceneIdx -= 1;
       renderScene(false);
@@ -536,18 +623,27 @@ window.StudyStory = (() => {
       sceneIdx = ch.scenes.length - 1;
       if (hooks && hooks.syncLessonQuietly) hooks.syncLessonQuietly(ch.lessonId);
       renderChapterRail();
-      showChapterBridge(fromTitle, ch.shortTitle, () => renderScene(false));
+      if (activeStory.minimalMode) {
+        renderScene(false);
+      } else {
+        showChapterBridge(fromTitle, ch.shortTitle, () => renderScene(false));
+      }
     }
   }
 
   function nextStep() {
     if (!activeStory) return;
+    if (activeStory.minimalMode && simState.steps.length > 1 && simState.idx < simState.steps.length - 1) {
+      stopSimAuto();
+      goSimStep(simState.idx + 1);
+      return;
+    }
     const ch = getCurrentChapter();
     if (!ch) return;
 
     if (sceneIdx < ch.scenes.length - 1) {
       sceneIdx += 1;
-      renderScene(true);
+      renderScene(!activeStory.minimalMode);
       return;
     }
 
@@ -566,7 +662,11 @@ window.StudyStory = (() => {
       const nextCh = activeStory.chapters[chapterIdx];
       if (hooks && hooks.syncLessonQuietly) hooks.syncLessonQuietly(nextCh.lessonId);
       renderChapterRail();
-      showChapterBridge(prevTitle, nextCh.shortTitle, () => renderScene(true));
+      if (activeStory.minimalMode) {
+        renderScene(false);
+      } else {
+        showChapterBridge(prevTitle, nextCh.shortTitle, () => renderScene(true));
+      }
     } else {
       close();
       if (hooks && hooks.selectLesson) {
@@ -632,6 +732,7 @@ window.StudyStory = (() => {
       nextB.textContent = clamped === total - 1 ? '✓ Bitti' : 'İleri ▶';
     }
     if (autoB && clamped === total - 1) stopSimAuto();
+    if (activeStory && activeStory.minimalMode) updateMinimalProgress();
   }
 
   function toggleSimAuto() {
@@ -2364,8 +2465,6 @@ window.StudyStory = (() => {
         const revealed = {};
 
         const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const countCorrect = () => items.reduce((acc, it, i) => acc + (picked[i] === it.answer ? 1 : 0), 0);
-        const countAnswered = () => Object.keys(picked).length;
 
         const renderMatchStep = (item, idx) => {
           const userPick = picked[idx];
@@ -2392,21 +2491,16 @@ window.StudyStory = (() => {
           if (isAnswered) {
             const fbCls = userPick === undefined ? 'is-info' : (isCorrect ? 'is-ok' : 'is-err');
             const fbHead = userPick === undefined
-              ? `Doğru cevap: ${esc(item.answer)}`
-              : (isCorrect ? `Doğru — ${esc(item.answer)}` : `Yanlış — doğrusu ${esc(item.answer)}`);
-            const nextBtnHtml = idx < items.length - 1
-              ? `<button type="button" class="btn btn-primary btn-sm ms-next-q">Sonraki Soru →</button>`
-              : `<button type="button" class="btn btn-primary btn-sm ms-next-scene">Devam Et →</button>`;
+              ? `Doğru cevap: ${esc(item.answer)}.`
+              : (isCorrect ? `Doğru — ${esc(item.answer)}.` : `Doğrusu ${esc(item.answer)}.`);
             const sheetSrc = (item.sheetBox && item.sheetBox.sheetImg) || 'assets/mat105/sheet.png';
             const sheetReveal = (item.sheetBox && item.zoomImg)
               ? `
                 <div class="ms-sheet-pair ms-sheet-inline">
                   <div class="ms-sheet-col">
-                    <div class="ms-eyebrow">Kullanılacak Formül</div>
                     <div class="ms-zoom-frame"><img src="${esc(item.zoomImg)}" alt="Formül" /></div>
                   </div>
                   <div class="ms-sheet-col ms-sheet-mini">
-                    <div class="ms-eyebrow">${esc(item.sheetBox.label || 'Kağıttaki Yeri')}</div>
                     <div class="ms-locator-frame">
                       <img src="${esc(sheetSrc)}" alt="Formül Kağıdı" />
                       <div class="fvp-highlight" style="left:${item.sheetBox.left}; top:${item.sheetBox.top}; width:${item.sheetBox.width}; height:${item.sheetBox.height};"></div>
@@ -2421,28 +2515,17 @@ window.StudyStory = (() => {
                   <div class="ms-fb-head">${fbHead}</div>
                   <div class="ms-fb-hint">${item.hint || ''}</div>
                 </div>
-                ${nextBtnHtml}
               </div>
               ${sheetReveal}
             `;
           }
 
-          const eyebrowTxt = mq.mode === 'tf' ? 'Doğru mu, Yanlış mı?' : 'Soru · Doğru Seçeneğe Tıkla';
           stage.innerHTML = `
             <div class="ms-flow">
-              <div class="ms-meta-bar">
-                <span class="ms-meta-strong">Soru ${idx + 1} / ${items.length}</span>
-                <div class="ms-meta-actions">
-                  <span class="ms-score-pill">Doğru: <strong>${countCorrect()}</strong> / ${countAnswered()}</span>
-                  ${!isAnswered ? '<button type="button" class="ms-link-btn ms-reveal-btn">Cevabı göster</button>' : ''}
-                </div>
-              </div>
-              <div class="ms-section">
-                <div class="ms-eyebrow">${eyebrowTxt}</div>
-                <div class="ms-question">${item.prompt}</div>
-                ${promptImgHtml}
-              </div>
+              <div class="ms-question">${item.prompt}</div>
+              ${promptImgHtml}
               <div class="ms-choices ${mq.mode === 'tf' ? 'is-tf' : ''}">${optsHtml}</div>
+              ${!isAnswered ? '<div class="ms-quiet-row"><button type="button" class="ms-link-btn ms-reveal-btn">Cevabı göster</button></div>' : ''}
               ${fbHtml}
             </div>
           `;
@@ -2460,84 +2543,60 @@ window.StudyStory = (() => {
             renderMatchStep(item, idx);
             renderMath(stage);
           });
-          stage.querySelector('.ms-next-q')?.addEventListener('click', () => {
-            stopSimAuto();
-            goSimStep(idx + 1);
-          });
-          stage.querySelector('.ms-next-scene')?.addEventListener('click', () => nextStep());
         };
 
         setupSim(items.map((it) => ({ ...it, cap: '' })), renderMatchStep);
         break;
       }
 
-      /* ---------------- 31b. MAT105 INTERACTIVE SHEET TOUR (VİZE KÂĞIDI TURU) ---------------- */
+      /* ---------------- 31b. MAT105 CALM SHEET TOUR (ONE FORMULA AT A TIME) ---------------- */
       case 'mat-sheet-tour': {
         const tour = (scene && scene.tour) || { sheetImg: 'assets/mat105/sheet_midterm.png', items: [] };
         const items = tour.items || [];
         const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-        const renderTourStep = (it, idx) => {
-          const tabsHtml = items
-            .map((x, i) => `<button type="button" class="ms-tour-tab${i === idx ? ' is-active' : ''}" data-ti="${i}">${esc(x.short || x.name)}</button>`)
-            .join('');
+        const renderTourStep = (it) => {
+          const titleEl = $('storySceneTitle');
+          if (titleEl) titleEl.textContent = it.name || scene.title;
+
           const sb = it.sheetBox || {};
           const sheetSrc = sb.sheetImg || tour.sheetImg || 'assets/mat105/sheet_midterm.png';
-          const endBtn = idx === items.length - 1
-            ? `<button type="button" class="btn btn-primary btn-sm ms-next-scene">${esc(tour.cta || 'Eşleştirmelere Başla →')}</button>`
-            : `<button type="button" class="btn btn-primary btn-sm ms-tour-next">Sonraki Dağılım (${esc(items[idx + 1].short || items[idx + 1].name)}) →</button>`;
+          const exList = Array.isArray(it.examples) && it.examples.length
+            ? it.examples
+            : (it.example ? [it.example] : []);
+          const exHtml = exList.length
+            ? `
+              <div class="ms-examples">
+                <div class="ms-examples-title">Örnek soru kalıpları</div>
+                <ul>${exList.map((e) => `<li>${e}</li>`).join('')}</ul>
+              </div>
+            `
+            : '';
 
           stage.innerHTML = `
             <div class="ms-flow">
-              ${tour.lead ? `<p class="ms-lead">${tour.lead}</p>` : ''}
-              <div class="ms-tour-tabs">${tabsHtml}</div>
               <div class="ms-sheet-pair">
                 <div class="ms-sheet-col">
-                  <div class="ms-eyebrow">${idx + 1} / ${items.length} · ${esc(it.group || 'Vize Formülü')}</div>
-                  <div class="ms-tour-name">${esc(it.name)}</div>
                   <div class="ms-zoom-frame"><img src="${esc(it.zoomImg)}" alt="${esc(it.name)}" /></div>
-                  <div class="ms-kv-list">
-                    <div class="ms-kv-row">
-                      <span class="ms-kv-k">Kâğıtta nasıl tanırsın?</span>
-                      <span class="ms-kv-v">${it.spot || ''}</span>
-                    </div>
-                    <div class="ms-kv-row">
-                      <span class="ms-kv-k">Sınavda ne zaman seçersin?</span>
-                      <span class="ms-kv-v">${it.when || ''}</span>
-                    </div>
-                    ${it.example ? `<div class="ms-kv-row"><span class="ms-kv-k">Klasik örnek</span><span class="ms-kv-v">${it.example}</span></div>` : ''}
-                  </div>
-                  <div class="ms-cta-row">${endBtn}</div>
+                  <p class="ms-prose">${it.body || `${it.spot || ''} ${it.when || ''}`}</p>
+                  ${exHtml}
                 </div>
                 <div class="ms-sheet-col ms-sheet-mini">
-                  <div class="ms-eyebrow">Vize Kâğıdındaki Yeri</div>
                   <div class="ms-locator-frame">
-                    <img src="${esc(sheetSrc)}" alt="Vize Formül Kâğıdı" />
+                    <img src="${esc(sheetSrc)}" alt="Formül Kâğıdı" />
                     <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
                   </div>
                 </div>
               </div>
             </div>
           `;
-
-          stage.querySelectorAll('.ms-tour-tab').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              stopSimAuto();
-              goSimStep(Number(btn.dataset.ti));
-            });
-          });
-          stage.querySelector('.ms-tour-next')?.addEventListener('click', () => {
-            stopSimAuto();
-            goSimStep(idx + 1);
-          });
-          stage.querySelector('.ms-next-scene')?.addEventListener('click', () => nextStep());
         };
 
         setupSim(items.map((x) => ({ ...x, cap: '' })), renderTourStep);
         break;
       }
 
-      /* ---------------- 32. MAT105 FORMULA & SECTION BRIEFING ---------------- */
+      /* ---------------- 32. MAT105 CALM FORMULA / SECTION INTRO ---------------- */
       case 'mat-intro': {
         const intro = (scene && scene.intro) || {};
         const sb = intro.sheetBox;
@@ -2549,13 +2608,13 @@ window.StudyStory = (() => {
           visualHtml = `
             <div class="ms-sheet-pair">
               <div class="ms-sheet-col">
-                <div class="ms-eyebrow">Formül · Yakın Görünüm</div>
                 <div class="ms-zoom-frame"><img src="${esc(intro.zoomImg)}" alt="${esc(intro.name || 'Formül')}" /></div>
+                <p class="ms-prose">${intro.lead || ''}</p>
+                ${(intro.points || []).length ? `<div class="ms-examples"><div class="ms-examples-title">${esc(intro.pointsTitle || 'Örnek soru kalıpları')}</div><ul>${intro.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}
               </div>
               <div class="ms-sheet-col ms-sheet-mini">
-                <div class="ms-eyebrow">${esc(sb.label || 'Kağıttaki Yeri')}</div>
                 <div class="ms-locator-frame">
-                  <img src="${esc(sheetSrc)}" alt="MAT105 Formül Kağıdı" />
+                  <img src="${esc(sheetSrc)}" alt="Formül Kâğıdı" />
                   <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
                 </div>
               </div>
@@ -2565,82 +2624,25 @@ window.StudyStory = (() => {
           visualHtml = `
             <div class="ms-sheet-pair">
               <div class="ms-sheet-col">
-                <div class="ms-eyebrow">Kâğıttaki 3 Bölge (8 Formül Bloğu)</div>
-                <div class="ms-plan-list">
-                  <div class="ms-plan-item">
-                    <span class="ms-plan-idx">1–4</span>
-                    <div><div class="ms-plan-title">Üst Bölüm · Hipotez Testleri</div><div class="ms-plan-desc">Standart Hata, $S_p^2$, Tek Örneklem, İki Örneklem ve İki Oran Testleri</div></div>
-                  </div>
-                  <div class="ms-plan-item">
-                    <span class="ms-plan-idx">5–6</span>
-                    <div><div class="ms-plan-title">Orta Bölüm · Korelasyon & Regresyon</div><div class="ms-plan-desc">$S_{xx}, S_{yy}, S_{xy}$, Korelasyon ($r, R^2, t_r$) ve Doğru Denklemi ($B, A$)</div></div>
-                  </div>
-                  <div class="ms-plan-item">
-                    <span class="ms-plan-idx">7–8</span>
-                    <div><div class="ms-plan-title">Alt Bölüm · ANOVA & Güven Aralığı</div><div class="ms-plan-desc">ANOVA Tablosu ($F$), Eğim $t$-Testi ve %95 Güven Aralığı</div></div>
-                  </div>
-                </div>
+                <p class="ms-prose">${intro.lead || ''}</p>
+                ${(intro.points || []).length ? `<div class="ms-examples"><ul>${intro.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}
               </div>
               <div class="ms-sheet-col ms-sheet-mini">
-                <div class="ms-eyebrow">Sınav Formül Kâğıdı</div>
                 <div class="ms-locator-frame">
-                  <img src="assets/mat105/sheet.png" alt="MAT105 Formül Kağıdı Tam Görünüm" />
+                  <img src="assets/mat105/sheet.png" alt="Formül Kâğıdı" />
                 </div>
               </div>
             </div>
           `;
+        } else {
+          const listItems = (intro.roadmap || []).concat(intro.points || []);
+          visualHtml = `
+            <p class="ms-prose">${intro.lead || ''}</p>
+            ${listItems.length ? `<div class="ms-examples"><ul>${listItems.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}
+          `;
         }
 
-        const roadmapHtml = (intro.roadmap || []).length
-          ? `
-            <div class="ms-section">
-              <div class="ms-eyebrow">${esc(intro.roadmapTitle || 'Bölüm Planı')}</div>
-              <div class="ms-plan-list">
-                ${intro.roadmap.map((r, i) => {
-                  const split = String(r).match(/^<strong>([^<]+)<\/strong>\s*(.*)$/);
-                  if (split) {
-                    return `
-                      <div class="ms-plan-item">
-                        <span class="ms-plan-idx">${i + 1}</span>
-                        <div><div class="ms-plan-title">${split[1].replace(/:$/, '')}</div><div class="ms-plan-desc">${split[2]}</div></div>
-                      </div>
-                    `;
-                  }
-                  return `
-                    <div class="ms-plan-item">
-                      <span class="ms-plan-idx">${i + 1}</span>
-                      <div class="ms-plan-desc">${r}</div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `
-          : '';
-
-        const pointsHtml = (intro.points || []).length
-          ? `
-            <div class="ms-section">
-              <div class="ms-eyebrow">${esc(intro.pointsTitle || 'Kritik Noktalar')}</div>
-              <div class="ms-rules">
-                ${intro.points.map((p) => `<div class="ms-rule-item">${p}</div>`).join('')}
-              </div>
-            </div>
-          `
-          : '';
-
-        stage.innerHTML = `
-          <div class="ms-flow">
-            <p class="ms-lead">${intro.lead || ''}</p>
-            ${visualHtml}
-            ${roadmapHtml}
-            ${pointsHtml}
-            <div class="ms-cta-row">
-              <button type="button" class="btn btn-primary btn-sm ms-start-btn">${esc(intro.cta || 'Başla →')}</button>
-            </div>
-          </div>
-        `;
-        stage.querySelector('.ms-start-btn')?.addEventListener('click', () => nextStep());
+        stage.innerHTML = `<div class="ms-flow">${visualHtml}</div>`;
         setupSim([{ cap: '' }], () => {});
         break;
       }
@@ -2668,11 +2670,9 @@ window.StudyStory = (() => {
               ? `
                 <div class="ms-sheet-pair ms-sheet-inline">
                   <div class="ms-sheet-col">
-                    <div class="ms-eyebrow">Kullanılacak Formül</div>
                     <div class="ms-zoom-frame"><img src="${esc(demo.zoomImg)}" alt="Formül" /></div>
                   </div>
                   <div class="ms-sheet-col ms-sheet-mini">
-                    <div class="ms-eyebrow">${esc(sb.label || 'Kağıttaki Yeri')}</div>
                     <div class="ms-locator-frame">
                       <img src="${esc(sheetSrc)}" alt="Formül Kağıdı" />
                       <div class="fvp-highlight" style="left:${sb.left}; top:${sb.top}; width:${sb.width}; height:${sb.height};"></div>
@@ -2683,8 +2683,8 @@ window.StudyStory = (() => {
               : '';
 
             const calcLine = st.calc ? `<pre class="ms-calc">${esc(st.calc)}</pre>` : '';
-            const tableLine = st.table ? `<div class="ms-table-line"><strong>Tablo:</strong> ${st.table}</div>` : '';
-            const verdictLine = st.verdict ? `<div class="ms-verdict-wrap"><div class="ms-eyebrow ms-eyebrow-ok">Sınav Kararı</div><div class="ms-verdict-line">${st.verdict}</div></div>` : '';
+            const tableLine = st.table ? `<div class="ms-table-line">${st.table}</div>` : '';
+            const verdictLine = st.verdict ? `<div class="ms-verdict-line">${st.verdict}</div>` : '';
 
             streamHtml += `
               <div class="ms-step-row ${isCur ? 'is-current' : 'is-past'}">
@@ -2700,36 +2700,18 @@ window.StudyStory = (() => {
             `;
           }
 
-          const endCta = idx === steps.length - 1
-            ? `<div class="ms-cta-row"><button type="button" class="btn btn-primary btn-sm ms-next-scene">Şimdi Sıra Sende (Soru 2) →</button></div>`
-            : '';
-
           stage.innerHTML = `
             <div class="ms-flow">
-              <div class="ms-meta-bar">
-                <span class="ms-meta-strong">Örnek Çözüm · Adım ${idx + 1} / ${steps.length}</span>
-                <span class="ms-muted">Aşağıdan İleri ▶ veya Space ile ilerle</span>
-              </div>
-              <div class="ms-section">
-                <div class="ms-eyebrow">Sınav Sorusu</div>
-                <div class="ms-question" id="msDemoQ">${demo.question || ''}</div>
-              </div>
-              <div class="ms-section">
-                <div class="ms-eyebrow">Adım Adım Çözüm</div>
-                <div class="ms-stream">${streamHtml}</div>
-              </div>
-              ${endCta}
+              <div class="ms-question" id="msDemoQ">${demo.question || ''}</div>
+              <div class="ms-stream">${streamHtml}</div>
             </div>
           `;
 
-          // Apply live highlights to <mark data-hl="..."> inside question text
           stage.querySelectorAll('#msDemoQ mark[data-hl]').forEach((m) => {
             const id = m.getAttribute('data-hl');
             if (activeHls.has(id)) m.classList.add('hl-active');
             else if (seenHls.has(id)) m.classList.add('hl-seen');
           });
-
-          stage.querySelector('.ms-next-scene')?.addEventListener('click', () => nextStep());
         };
 
         setupSim(steps.map((s) => ({ ...s, cap: '' })), renderDemoStep);
@@ -2856,35 +2838,19 @@ window.StudyStory = (() => {
           }
 
           const allDone = tasks.length > 0 && Boolean(stateP.solved[tasks.length - 1]);
-          const doneHtml = allDone
-            ? `
-              <div class="ms-done-block">
-                ${pr.verdict ? `<div class="ms-verdict-wrap"><div class="ms-eyebrow ms-eyebrow-ok">Sınav Kararı</div><div class="ms-verdict-line">${pr.verdict}</div></div>` : ''}
-                <div class="ms-cta-row">
-                  <button type="button" class="btn btn-primary btn-sm ms-next-scene">Sonraki Soruya Geç →</button>
-                </div>
-              </div>
-            `
+          const doneHtml = (allDone && pr.verdict)
+            ? `<div class="ms-verdict-line">${pr.verdict}</div>`
             : '';
 
           stage.innerHTML = `
             <div class="ms-flow">
-              <div class="ms-meta-bar">
-                <span class="ms-meta-strong">Sen Çöz · ${Math.min(stateP.unlocked + 1, tasks.length)} / ${tasks.length} adım</span>
-                <div class="ms-meta-actions">
-                  ${hasSheet ? `<button type="button" class="ms-link-btn ms-toggle-sheet">${stateP.showSheet ? 'Kağıdı gizle' : 'Kağıtta yerini gör'}</button>` : ''}
-                  <button type="button" class="ms-link-btn ms-toggle-hint">${stateP.showAllHints ? 'İpucunu gizle' : 'İpucu (verileri işaretle)'}</button>
-                </div>
-              </div>
-              <div class="ms-section">
-                <div class="ms-eyebrow">Sınav Sorusu</div>
-                <div class="ms-question" id="msPracQ">${pr.question || ''}</div>
+              <div class="ms-question" id="msPracQ">${pr.question || ''}</div>
+              <div class="ms-quiet-row">
+                ${hasSheet ? `<button type="button" class="ms-link-btn ms-toggle-sheet">${stateP.showSheet ? 'Kâğıdı gizle' : 'Kâğıtta yerini gör'}</button>` : ''}
+                <button type="button" class="ms-link-btn ms-toggle-hint">${stateP.showAllHints ? 'İpucunu gizle' : 'Verileri işaretle'}</button>
               </div>
               ${sheetBlock}
-              <div class="ms-section">
-                <div class="ms-eyebrow">Senin Çözümün</div>
-                <div class="ms-stream">${tasksHtml}</div>
-              </div>
+              <div class="ms-stream">${tasksHtml}</div>
               ${doneHtml}
             </div>
           `;

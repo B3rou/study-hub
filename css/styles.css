@@ -3594,10 +3594,50 @@ body.wb-open .tour-help-fab {
 }
 
 /* ============================================================================
- *  MAT105 ULTRA-CLEAN MINIMALIST SIMULATOR (.story-minimal + .ms-*)
+ *  MAT105 CALM SINGLE-FOCUS SIMULATOR (.is-minimal + .ms-*)
  * ============================================================================ */
+.story-mode-view.is-minimal {
+  max-width: 860px;
+}
+
+.story-mode-view.is-minimal .story-mode-badge,
+.story-mode-view.is-minimal .story-chapter-rail,
+.story-mode-view.is-minimal .story-arrow-bridge,
+.story-mode-view.is-minimal .story-scene-stepper,
+.story-mode-view.is-minimal .story-stage-meta,
+.story-mode-view.is-minimal .story-sim-controls {
+  display: none !important;
+}
+
+.story-ch-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.story-min-progress {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.story-min-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
 .story-stage-card.story-minimal {
-  padding: 22px 26px;
+  padding: 26px 30px;
 }
 
 .story-stage-card.story-minimal .story-lead,
@@ -3607,22 +3647,20 @@ body.wb-open .tour-help-fab {
 }
 
 .story-stage-card.story-minimal .story-stage-grid {
-  gap: 10px;
+  gap: 14px;
 }
 
 .story-stage-card.story-minimal .story-text-col h2 {
-  margin: 0 0 4px;
-  font-size: 1.42rem;
+  margin: 0;
+  font-size: 1.38rem;
   font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.3;
+  line-height: 1.32;
   color: var(--text-main);
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
 }
 
 .story-stage-card.story-minimal .story-visual-col {
-  gap: 14px;
+  gap: 0;
 }
 
 .story-stage-card.story-minimal .story-visual-stage {
@@ -3637,67 +3675,59 @@ body.wb-open .tour-help-fab {
 
 .ms-flow {
   width: 100%;
-  max-width: 840px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   text-align: left;
 }
 
-.ms-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ms-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--primary);
-}
-
-.ms-eyebrow-ok {
-  color: var(--success);
-}
-
-.ms-meta-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-.ms-meta-strong {
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.ms-score-pill {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
-.ms-score-pill strong {
+.ms-prose {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.72;
   color: var(--text-main);
 }
 
-.ms-meta-actions {
+.ms-prose strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.ms-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ms-examples-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ms-examples ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.ms-examples li strong {
+  color: var(--text-main);
+}
+
+.ms-quiet-row {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
-.ms-muted {
-  color: var(--text-muted);
-}
-
-.ms-link-btn,
-.ms-text-btn {
+.ms-link-btn {
   background: none;
   border: none;
   padding: 0;
@@ -3708,201 +3738,45 @@ body.wb-open .tour-help-fab {
   cursor: pointer;
 }
 
-.ms-link-btn:hover,
-.ms-text-btn:hover {
+.ms-link-btn:hover {
   text-decoration: underline;
-}
-
-.ms-lead {
-  margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-.ms-lead strong {
-  color: var(--text-main);
 }
 
 .ms-question {
   font-size: 1.08rem;
   font-weight: 500;
-  line-height: 1.68;
+  line-height: 1.7;
   color: var(--text-main);
-  padding: 12px 16px;
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  border-left: 3.5px solid var(--primary);
+  padding-left: 14px;
+  border-left: 3px solid var(--primary);
 }
 
 .ms-prompt-img {
-  margin-top: 4px;
   padding: 12px 16px;
   border-radius: 6px;
   background: #ffffff;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
   max-width: 100%;
 }
 
 .ms-prompt-img img {
   max-width: 100%;
-  max-height: 120px;
+  max-height: 115px;
   width: auto;
   height: auto;
   display: block;
 }
 
-/* Structured Plan List (replaces dense markdown bullets) */
-.ms-plan-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.ms-plan-item {
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 12px;
-  align-items: start;
-}
-
-.ms-plan-idx {
-  height: 26px;
-  min-width: 32px;
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--primary);
-  background: var(--primary-soft);
-  margin-top: 1px;
-}
-
-.ms-plan-title {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.4;
-}
-
-.ms-plan-desc {
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-/* Crisp Rules List */
-.ms-rules {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ms-rule-item {
-  padding-left: 12px;
-  border-left: 2px solid var(--border-strong);
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.ms-rule-item strong {
-  color: var(--text-main);
-}
-
-/* Midterm Formula Sheet Tour */
-.ms-tour-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ms-tour-tab {
-  padding: 5px 11px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.14s, background 0.14s, color 0.14s;
-}
-
-.ms-tour-tab:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.ms-tour-tab.is-active {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: #fff;
-}
-
-.ms-tour-name {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 2px;
-}
-
-.ms-kv-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.ms-kv-row {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-left: 12px;
-  border-left: 2px solid var(--border-strong);
-}
-
-.ms-kv-k {
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-}
-
-.ms-kv-v {
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: var(--text-main);
-}
-
-.ms-verdict-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 10px 14px;
-  border-radius: 6px;
-  background: var(--success-soft);
-  border-left: 3px solid var(--success);
-}
-
 .ms-fb-body {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  flex: 1;
-  min-width: 200px;
+  gap: 4px;
 }
 
 .ms-fb-head {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 700;
 }
 
@@ -3919,7 +3793,8 @@ body.wb-open .tour-help-fab {
 }
 
 .ms-fb-hint {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
