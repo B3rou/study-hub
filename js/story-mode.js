@@ -2945,7 +2945,46 @@ window.StudyStory = (() => {
           badFields: {}, // `${taskIdx}-${fieldIdx}` -> true
           showSheet: false,
           hintHls: new Set(),
-          showAllHints: false
+          showAllHints: false,
+          guideOpen: {}
+        };
+
+        const stripFinalAnswer = (raw) => {
+          let s = String(raw || '').trim();
+          s = s.replace(/\s*\([^)]*=[^)]*\)\.?$/, '').replace(/\s*\(%[\d.,]+\)\.?$/, '');
+          s = s.replace(/\s*[=≈]\s*[+−\-~]?\d[\d.,]*\s*\.?$/, '');
+          return s.replace(/\.$/, '').trim();
+        };
+
+        const buildTaskGuide = (t) => {
+          if (t.guide) return t.guide;
+          const lines = [];
+          if (Array.isArray(t.fields) && t.fields.length) {
+            t.fields.forEach((f) => {
+              if (f.wrongHint) {
+                const method = stripFinalAnswer(f.wrongHint);
+                lines.push(`<li><strong>${f.label}:</strong> ${method}</li>`);
+              } else {
+                lines.push(`<li><strong>${f.label}:</strong> Sağdaki formül kâğıdından ilgili formülü açıp sorudaki verileri yerine koyarak hesapla.</li>`);
+              }
+            });
+          }
+          if (t.choice && Array.isArray(t.choice.options)) {
+            const joined = t.choice.options.join(' ');
+            if (/kuyruk/i.test(joined)) {
+              lines.push('<li><strong>Kuyruk yönü:</strong> Sorunun son cümlesine bak — "fazla / büyük / artmış" → sağ kuyruk, "az / küçük / düşmüş" → sol kuyruk, "farklı / değişmiş" → çift kuyruk.</li>');
+            } else if (/0 dışarıda/i.test(joined)) {
+              lines.push('<li><strong>Karar kuralı:</strong> Alt ve üst sınır aynı işaretliyse (ikisi de + veya ikisi de −) 0 dışarıdadır (Anlamlı / RED); biri eksi biri artıysa 0 içeridedir (Anlamsız).</li>');
+            } else if (/Model 1/i.test(joined)) {
+              lines.push('<li><strong>Model seçimi:</strong> Birden fazla model kıyaslanırken en yüksek belirlilik katsayısına (R²) sahip model seçilir.</li>');
+            } else {
+              lines.push('<li><strong>Karar kuralı:</strong> Hesapladığın test değerini sorudaki tablo sınırıyla kıyasla — sınırı aşıyorsa <strong>H₀ RED</strong>, sınırın içinde kalıyorsa <strong>H₀ REDDEDİLEMEZ</strong>.</li>');
+            }
+          }
+          if (!lines.length) {
+            return 'Sağdaki formül kâğıdından ilgili bloğu açıp sorudaki verileri yerine koyarak adım adım hesapla.';
+          }
+          return `<div class="ms-guide-title">Nasıl yapılır? (Şimdi hesap makinenle kendin çıkar)</div><ul class="ms-guide-list">${lines.join('')}</ul>`;
         };
 
         const parseNum = (raw) => {
@@ -3015,14 +3054,25 @@ window.StudyStory = (() => {
               inputsHtml += `<div class="ms-choices ms-choices-inline">${btns}</div>`;
             }
 
+            const guideBtnLabel = stateP.guideOpen[ti] ? 'Yol göstericiyi gizle' : 'Bulamadım (Nasıl yapılır?)';
             const actionsHtml = (!isSolved && Array.isArray(t.fields) && t.fields.length)
               ? `
                 <div class="ms-task-actions">
                   <button type="button" class="btn btn-primary btn-sm ms-check-btn" data-ti="${ti}">Kontrol Et</button>
+                  <button type="button" class="ms-link-btn ms-guide-btn" data-ti="${ti}">${guideBtnLabel}</button>
                   <button type="button" class="ms-link-btn ms-fill-btn" data-ti="${ti}">Doğrusunu doldur</button>
                 </div>
               `
-              : (!isSolved && t.choice ? `<div class="ms-task-actions"><button type="button" class="ms-link-btn ms-fill-btn" data-ti="${ti}">Cevabı göster</button></div>` : '');
+              : (!isSolved && t.choice ? `
+                <div class="ms-task-actions">
+                  <button type="button" class="ms-link-btn ms-guide-btn" data-ti="${ti}">${guideBtnLabel}</button>
+                  <button type="button" class="ms-link-btn ms-fill-btn" data-ti="${ti}">Cevabı göster</button>
+                </div>
+              ` : '');
+
+            const guideHtml = (!isSolved && stateP.guideOpen[ti])
+              ? `<div class="ms-guide-box">${buildTaskGuide(t)}</div>`
+              : '';
 
             const assistHtml = a
               ? `<div class="ms-assist ${a.kind === 'ok' ? 'is-ok' : 'is-err'}">${a.msg}</div>`
@@ -3040,6 +3090,7 @@ window.StudyStory = (() => {
                   ${formulaHtml}
                   ${inputsHtml}
                   ${actionsHtml}
+                  ${guideHtml}
                   ${assistHtml}
                   ${workHtml}
                 </div>
@@ -3193,6 +3244,20 @@ window.StudyStory = (() => {
 
           stage.querySelectorAll('.ms-check-btn').forEach((btn) => {
             btn.addEventListener('click', () => checkTask(Number(btn.dataset.ti)));
+          });
+
+          stage.querySelectorAll('.ms-guide-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const ti = Number(btn.dataset.ti);
+              stateP.guideOpen[ti] = !stateP.guideOpen[ti];
+              const t = tasks[ti];
+              if (stateP.guideOpen[ti] && t && Array.isArray(t.fields)) {
+                t.fields.forEach((f) => {
+                  if (f.hl) stateP.hintHls.add(f.hl);
+                });
+              }
+              renderPractice(stateP.guideOpen[ti] ? `input[data-ti="${ti}"][data-fi="0"]` : null);
+            });
           });
 
           stage.querySelectorAll('.ms-fill-btn').forEach((btn) => {

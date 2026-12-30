@@ -4450,3 +4450,35 @@ body.wb-open .tour-help-fab {
     max-width: 240px;
   }
 }
+
+/* MAT105 Practice "Bulamadım (Nasıl yapılır?)" method guide */
+.ms-guide-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 86, 210, 0.06);
+  border-left: 3px solid var(--primary);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ms-guide-title {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+}
+
+.ms-guide-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ms-guide-btn {
+  color: var(--primary);
+  font-weight: 600;
+}
