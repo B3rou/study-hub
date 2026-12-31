@@ -1683,24 +1683,25 @@ window.MAT105_STORY = (() => {
         scenes: [
           {
             tag: 'Formül 7/8',
-            title: '7. Blok — ANOVA Tablosu ve F Testi',
+            title: '7. Blok — ANOVA Tablosu ve F Testi (İyi / Kötü = F)',
             visual: 'mat-intro',
             intro: {
               name: '7. Blok: ANOVA & F Testi',
               pointsTitle: '',
-              lead: 'Şimdi 7. bloktayız. Hoca "kurduğun bu regresyon modeli gerçekten işe yarıyor mu, ANOVA tablosuyla test et" der — ya da boş hücreli bir tablo verip doldurmanı ister. Tablo kocaman görünür ama aslında <strong>basit bir toplama–bölme bulmacası</strong>:',
+              lead: '6. blokta bir doğru çizdin. Şimdi tek bir soru soruyoruz: <strong>"Bu doğru gerçekten işe yarıyor mu, yoksa çöp mü?"</strong> ANOVA tablosunun yaptığı tek şey verideki toplam oynaklığı <strong>İyi (doğrunun açıkladığı)</strong> ve <strong>Kötü (hata)</strong> diye ikiye ayırıp sonunda <strong>İyi / Kötü = F</strong> bulmak!',
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               points: [
-                '<strong>Kâğıttaki kısaltmalar ne demek?</strong> SS (Türkçesi KT) kareler toplamı demek: SST toplam değişkenlik, SSR modelin açıkladığı kısım, SSE açıklayamadığı hata. df serbestlik derecesi, MS (veya KO) kareler ortalaması. F de modelin açıkladığının hataya oranı.',
-                '<strong>Tablo nasıl doluyor?</strong> Toplam (SST) zaten 5. bloktaki S<sub>yy</sub>! Modelin açıkladığı (SSR) = B çarpı S<sub>xy</sub>. Farkı da hata (SSE). Serbestlik dereceleri hep sabit: Regresyon 1, Hata n − 2, Toplam n − 1.',
-                '<strong>Sağ sütun ve karar:</strong> Soldakini ortadakine bölüyorsun (MSR, MSE), üsttekini alttakine bölünce F geliyor. F tablosundaki (1, n − 2) değerinden büyükse <strong>H₀ RED (Model anlamlı!)</strong>. Birden fazla modelde en yüksek R² seçilir. Önce 5 verilik örneğimizde görelim, sonra ★ 17-b/c ve ★ 25 sende.'
+                '<strong>1. Sütun (Kareler Toplamı = SS):</strong> En alttaki <strong>Toplam (SST)</strong> zaten 5. bloktaki S<sub>yy</sub>\'dir. Bunun <strong>İyi (Regresyon = SSR)</strong> kısmı B çarpı S<sub>xy</sub>, geriye kalanı da <strong>Kötü (Hata = SSE)</strong> = Toplam − İyi.',
+                '<strong>2. Sütun (Serbestlik Derecesi = df):</strong> Her satırın böleni hep sabit: İyi satırı hep <strong>1</strong>, Kötü (Hata) satırı hep <strong>n − 2</strong>, Toplam satırı <strong>n − 1</strong>.',
+                '<strong>3. Sütun (Ortalama = MS):</strong> 1. sütundaki sayıyı hemen yanındaki 2. sütuna (df\'ye) bölüyorsun — hepsi bu! İyi\'yi 1\'e bölünce <strong>MSR</strong> (değişmiyor bile!), Kötü\'yü n − 2\'ye bölünce <strong>MSE</strong> (ortalama hata) çıkar.',
+                '<strong>4. Sütun (F) ve Karar:</strong> Son adımda <strong>İyi / Kötü</strong> yapıyorsun (MSR / MSE = F). F tablosundaki (üstten 1, soldan n − 2) sayıdan büyükse <strong>Model işe yarıyor (H₀ RED)!</strong> Birden fazla modelde de en yüksek R² (İyi / Toplam) olan kazanır.'
               ]
             }
           },
           {
             tag: 'Örnek 7A · ANOVA Tablosu',
-            title: 'Örnek 7A — ANOVA Tablosu ve F Testi',
+            title: 'Örnek 7A — ANOVA Tablosu (Adım Adım 3 Sütun)',
             visual: 'mat-demo',
             demo: {
               sheetBox: BOX.f7,
@@ -1708,15 +1709,20 @@ window.MAT105_STORY = (() => {
               question: '5 verilik örneğimizden <mark data-hl="n">n = 5</mark>, <mark data-hl="ss">S<sub>xx</sub> = 10, S<sub>yy</sub> = 20, S<sub>xy</sub> = 13, B = 1.30</mark>. <mark data-hl="ask">ANOVA tablosunu kurup modeli test edelim</mark> ($F_{0.05;\\; 1,\\; 3} = 10.13$).',
               steps: [
                 {
-                  highlights: ['n', 'ss'],
+                  highlights: ['ss'],
                   showSheet: true,
-                  text: 'Toplam değişkenlik zaten S<sub>yy</sub> = 20. Modelin açıkladığı 1.30 çarpı 13 = 16.9. Kalan 3.10 da hata:',
-                  calc: 'SST = Syy = 20.0\nSSR = B × Sxy = 1.30 × 13 = 16.9\nSSE = 20.0 - 16.9 = 3.10'
+                  text: '<strong>1. Sütun (Toplam, İyi, Kötü):</strong> Toplam oynaklık zaten 5. bloktaki S<sub>yy</sub> = 20. Doğrumuzun açıkladığı <strong>İyi kısım</strong> 1.30 çarpı 13 = 16.9. Geriye kalan 3.10 da <strong>Kötü (Hata)</strong>:',
+                  calc: 'Toplam (SST) = Syy = 20.0\nİyi    (SSR) = B × Sxy = 1.30 × 13 = 16.9\nKötü   (SSE) = 20.0 - 16.9 = 3.10'
                 },
                 {
-                  highlights: ['n', 'ask'],
-                  text: 'Satırları kendi serbestlik derecelerine (1 ve n − 2 = 3) bölüp F çıkarıyoruz — bak 5A\'da bulduğumuz 4.044\'ün karesi tam 16.35:',
-                  calc: 'MSR = 16.9 / 1 = 16.9\nMSE = 3.10 / 3 = 1.0333\nF   = 16.9 / 1.0333 = 16.35',
+                  highlights: ['n'],
+                  text: '<strong>2. ve 3. Sütun (Her satırı kendi df\'sine böl):</strong> İyi satırının df\'si hep 1, Kötü satırının df\'si hep n − 2 = 3. Soldaki sayıları yanındaki df\'ye bölüp ortalamaları (MSR ve MSE) çıkarıyoruz:',
+                  calc: 'İyi  ortalaması (MSR) = 16.9 / 1 = 16.9\nKötü ortalaması (MSE) = 3.10 / 3 = 1.0333'
+                },
+                {
+                  highlights: ['ask'],
+                  text: '<strong>4. Sütun (İyi / Kötü = F) ve Karar:</strong> İyi ortalamayı Kötü ortalamaya bölüyoruz: 16.35 geldi. F tablosundaki 10.13\'ten büyük → <strong>Model işe yarıyor (H₀ RED)!</strong> (Bak 5A\'daki 4.044\'ün karesi tam 16.35!)',
+                  calc: 'F = MSR / MSE = 16.9 / 1.0333 = 16.35',
                   table: 'F Tablosu (α = 0.05): Üstten v₁ = 1 (Pay / Regresyon) sütununu tut, soldan v₂ = n − 2 = 3 (Payda / Hata) satırına in → kesişim 10.13',
                   verdict: '16.35 > 10.13 → H₀ RED! Model anlamlıdır. Şimdi ★ 17-b/c ve ★ 25 sende!'
                 }
