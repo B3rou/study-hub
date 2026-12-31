@@ -15,6 +15,17 @@ window.StudyStory = (() => {
   let currentFullLead = '';
   let speedMode = 'normal'; // 'normal' (14ms), 'fast' (5ms), 'instant' (0ms)
   let keepPseudoOpen = false;
+  let parseMode = (() => {
+    try { return localStorage.getItem('studyhub_story_parse_mode') === '1'; } catch (_) { return false; }
+  })();
+
+  function setParseMode(on) {
+    parseMode = Boolean(on);
+    try {
+      if (parseMode) localStorage.setItem('studyhub_story_parse_mode', '1');
+      else localStorage.removeItem('studyhub_story_parse_mode');
+    } catch (_) {}
+  }
 
   // Interactive Simulation Controller State
   let simState = {
@@ -2996,7 +3007,12 @@ window.StudyStory = (() => {
           showSheet: false,
           hintHls: new Set(),
           showAllHints: false,
-          guideOpen: {}
+          guideOpen: {},
+          parseRevealed: false,
+          parseBlockOk: false,
+          parseWrong: null,
+          parseVals: {},
+          parseBad: {}
         };
 
         const stripFinalAnswer = (raw) => {
@@ -3156,30 +3172,184 @@ window.StudyStory = (() => {
           const pracSvgHtml = pr.diagramSvg ? `<div class="ms-svg-diagram">${pr.diagramSvg}</div>` : '';
           const pracImgHtml = pr.promptImg ? `<div class="ms-prompt-img"><img src="${esc(pr.promptImg)}" alt="Soru Görseli" /></div>` : '';
 
+          const parseToggleHtml = `<button type="button" class="ms-parse-toggle${parseMode ? ' is-on' : ''}">${parseMode ? '⚡ Hızlı Parse: AÇIK (Çözüm moduna dön)' : '⚡ Sadece Parse Et (Hızlı Geç)'}</button>`;
+
+          let bodyStreamHtml = `<div class="ms-stream">${tasksHtml}</div>${doneHtml}`;
+          if (parseMode) {
+            const mBlk = sb && sb.label ? String(sb.label).match(/Formül\s+(\d\/8)/) : null;
+            const expectedBlk = mBlk ? mBlk[1] : null;
+            const pFields = Array.isArray(pr.parseFields) ? pr.parseFields : [];
+            const blockChips = [
+              { id: '1/8', txt: '1/8 · SE / Sp²' },
+              { id: '2/8', txt: '2/8 · Tek Örn.' },
+              { id: '3/8', txt: '3/8 · İki Örn.' },
+              { id: '4/8', txt: '4/8 · İki Oran' },
+              { id: '5/8', txt: '5/8 · Korelasyon' },
+              { id: '6/8', txt: '6/8 · Regresyon' },
+              { id: '7/8', txt: '7/8 · ANOVA' },
+              { id: '8/8', txt: '8/8 · Katsayı & GA' }
+            ];
+            if (!stateP.parseRevealed) {
+              const needBlock = Boolean(expectedBlk) && !stateP.parseBlockOk;
+              if (needBlock) {
+                bodyStreamHtml = `
+                  <div class="ms-parse-card">
+                    <div class="ms-parse-q">1. Adım — Kâğıtta hangi formül bloğunu açarsın?</div>
+                    <div class="ms-parse-chips">
+                      ${blockChips.map((b) => `<button type="button" class="ms-choice-btn ms-choice-sm ms-parse-chip${stateP.parseWrong === b.id ? ' is-wrong' : ''}" data-blk="${b.id}">${b.txt}</button>`).join('')}
+                    </div>
+                    ${stateP.parseWrong ? `<div class="ms-assist is-err">Bu blok değil — sorudaki verilere ve istenene tekrar bak.</div>` : ''}
+                    <div class="ms-task-actions" style="margin-top:10px;">
+                      <button type="button" class="ms-link-btn ms-parse-reveal-btn">Direkt parse'ı aç</button>
+                    </div>
+                  </div>
+                `;
+              } else if (pFields.length > 0) {
+                const pfHtml = pFields.map((pf, pi) => {
+                  const v = stateP.parseVals[pi] ?? '';
+                  const cls = `ms-num-input${stateP.parseBad[pi] ? ' is-bad' : ''}`;
+                  return `
+                    <label class="ms-field">
+                      <span class="ms-field-lbl">${pf.label} =</span>
+                      <input type="text" inputmode="decimal" class="${cls} ms-parse-inp" data-pi="${pi}" value="${esc(v)}" placeholder="?" />
+                    </label>
+                  `;
+                }).join('');
+                const badCount = Object.keys(stateP.parseBad).length;
+                bodyStreamHtml = `
+                  <div class="ms-parse-card">
+                    <div class="ms-parse-q">${expectedBlk ? `✓ ${esc(sb.label)} · ` : ''}2. Adım — İşlem yapmadan sorudaki verileri yerine yaz:</div>
+                    <div class="ms-fields-row">${pfHtml}</div>
+                    ${badCount ? `<div class="ms-assist is-err">Kırmızı kutuları sorudaki sayılarla tekrar eşleştir (işlem yapma, soruda duranı yaz).</div>` : ''}
+                    <div class="ms-task-actions" style="margin-top:10px;">
+                      <button type="button" class="btn btn-primary btn-sm ms-parse-check-btn">Kontrol Et</button>
+                      <button type="button" class="ms-link-btn ms-parse-reveal-btn">Direkt parse'ı aç</button>
+                    </div>
+                  </div>
+                `;
+              } else {
+                bodyStreamHtml = `
+                  <div class="ms-parse-card">
+                    <div class="ms-parse-q">Sorudaki verileri kafanda eşleştirip tek tıkla kontrol et:</div>
+                    <div class="ms-task-actions" style="margin-top:10px;">
+                      <button type="button" class="btn btn-primary btn-sm ms-parse-reveal-btn">⚡ Parse'ı Aç</button>
+                    </div>
+                  </div>
+                `;
+              }
+            } else {
+              const parsedStepsHtml = tasks.map((t, ti) => {
+                const guideStr = buildTaskGuide(t);
+                const workStr = t.work ? `<pre class="ms-calc">${esc(t.work)}</pre>` : '';
+                return `
+                  <div class="ms-step-row is-past">
+                    <div class="ms-step-num">${ti + 1}</div>
+                    <div class="ms-step-content">
+                      <div class="ms-step-text">${t.prompt || ''}</div>
+                      <div class="ms-guide-box">${guideStr}</div>
+                      ${workStr}
+                    </div>
+                  </div>
+                `;
+              }).join('');
+              bodyStreamHtml = `
+                <div class="ms-parse-done-head">
+                  <span>✓ Parse Doğru!${sb && sb.label ? ` · ${esc(sb.label)}` : ''}</span>
+                  <button type="button" class="btn btn-primary btn-sm ms-next-scene">Sonraki Soru →</button>
+                </div>
+                <div class="ms-stream">${parsedStepsHtml}</div>
+                ${pr.verdict ? `<div class="ms-verdict-line">${pr.verdict}</div>` : ''}
+              `;
+            }
+          }
+
           stage.innerHTML = `
             <div class="ms-flow">
               <div class="ms-question" id="msPracQ">${pr.question || ''}</div>
               ${pracSvgHtml}
               ${pracImgHtml}
               <div class="ms-quiet-row">
+                ${parseToggleHtml}
                 ${hasSheet ? `<button type="button" class="ms-link-btn ms-toggle-sheet">${stateP.showSheet ? 'Kâğıdı gizle' : 'Kâğıtta yerini gör'}</button>` : ''}
-                <button type="button" class="ms-link-btn ms-toggle-hint">${stateP.showAllHints ? 'İpucunu gizle' : 'Verileri işaretle'}</button>
+                ${!parseMode ? `<button type="button" class="ms-link-btn ms-toggle-hint">${stateP.showAllHints ? 'İpucunu gizle' : 'Verileri işaretle'}</button>` : ''}
               </div>
               ${sheetBlock}
-              <div class="ms-stream">${tasksHtml}</div>
-              ${doneHtml}
+              ${bodyStreamHtml}
             </div>
           `;
 
-          // Apply highlights on demand or on mistake
+          // Apply highlights on demand, on mistake, or when Fast Parse is revealed
           stage.querySelectorAll('#msPracQ mark[data-hl]').forEach((m) => {
             const id = m.getAttribute('data-hl');
-            if (stateP.showAllHints || stateP.hintHls.has(id)) {
+            if ((parseMode && stateP.parseRevealed) || stateP.showAllHints || stateP.hintHls.has(id)) {
               m.classList.add('hl-active');
             }
           });
 
           // Bind listeners
+          stage.querySelector('.ms-parse-toggle')?.addEventListener('click', () => {
+            setParseMode(!parseMode);
+            stateP.parseRevealed = false;
+            stateP.parseBlockOk = false;
+            stateP.parseWrong = null;
+            stateP.parseVals = {};
+            stateP.parseBad = {};
+            renderPractice();
+          });
+          stage.querySelectorAll('.ms-parse-chip').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const picked = btn.dataset.blk;
+              const mBlk = sb && sb.label ? String(sb.label).match(/Formül\s+(\d\/8)/) : null;
+              const expectedBlk = mBlk ? mBlk[1] : null;
+              const pFields = Array.isArray(pr.parseFields) ? pr.parseFields : [];
+              if (!expectedBlk || picked === expectedBlk) {
+                stateP.parseBlockOk = true;
+                stateP.parseWrong = null;
+                if (!pFields.length) stateP.parseRevealed = true;
+                renderPractice(pFields.length ? '.ms-parse-inp[data-pi="0"]' : null);
+              } else {
+                stateP.parseWrong = picked;
+                renderPractice();
+              }
+            });
+          });
+          const checkParseFields = () => {
+            const pFields = Array.isArray(pr.parseFields) ? pr.parseFields : [];
+            let allOk = true;
+            stateP.parseBad = {};
+            pFields.forEach((pf, pi) => {
+              const num = parseNum(stateP.parseVals[pi] ?? '');
+              const tol = pf.tol !== undefined ? pf.tol : Math.max(0.01, Math.abs(pf.answer) * 0.005);
+              if (Number.isNaN(num) || Math.abs(num - pf.answer) > tol) {
+                allOk = false;
+                stateP.parseBad[pi] = true;
+              }
+            });
+            if (allOk) {
+              stateP.parseRevealed = true;
+              renderPractice();
+            } else {
+              renderPractice('.ms-parse-inp.is-bad');
+            }
+          };
+          stage.querySelectorAll('.ms-parse-inp').forEach((inp) => {
+            inp.addEventListener('input', () => {
+              stateP.parseVals[Number(inp.dataset.pi)] = inp.value;
+            });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                checkParseFields();
+              }
+            });
+          });
+          stage.querySelector('.ms-parse-check-btn')?.addEventListener('click', checkParseFields);
+          stage.querySelector('.ms-parse-reveal-btn')?.addEventListener('click', () => {
+            stateP.parseBlockOk = true;
+            stateP.parseRevealed = true;
+            stateP.parseWrong = null;
+            renderPractice();
+          });
           stage.querySelector('.ms-toggle-sheet')?.addEventListener('click', () => {
             stateP.showSheet = !stateP.showSheet;
             renderPractice();

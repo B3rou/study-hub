@@ -583,6 +583,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 1 — Pompalar',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'μ', answer: 13 }, { label: 'σ²', answer: 2 }, { label: 'n', answer: 14 }, { label: 'x̄', answer: 15 }],
               sheetBox: BOX.f1,
               zoomImg: IMG.f1,
               question: 'Bir fabrikada üretilen pompalar saatte <mark data-hl="mu">ortalama 13 ton</mark> su boşaltıyor. <mark data-hl="var">Varyansın önceden 2 olduğu</mark> biliniyor. <mark data-hl="n">14 yeni makine</mark> deneniyor. Denenen makinelerin boşalttıkları suyun <mark data-hl="ask">ortalama 15 tondan fazla olma olasılığı</mark> nedir?',
@@ -611,6 +612,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 2 — A Maddesi Oranı',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'P', answer: 0.5 }, { label: 'n', answer: 40 }, { label: 'p̂₁', answer: 0.2 }, { label: 'p̂₂', answer: 0.6 }],
               sheetBox: BOX.f1,
               zoomImg: IMG.f1,
               question: 'Bir fabrikada üretilen ürünlerde A maddesinin yüksek çıkma olasılığı <mark data-hl="p">P = 0.5</mark> olarak veriliyor. Bu ürünlerden <mark data-hl="n">40 tanesi</mark> rasgele seçiliyor. A maddesinin yüksek çıkma oranının <mark data-hl="ask">0.2 ile 0.6 arasında olma olasılığı</mark> nedir?',
@@ -640,6 +642,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 3 — A ve B Marka Ürünler',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'μ<sub>A</sub>', answer: 23.8 }, { label: 'σ<sub>A</sub>²', answer: 1.44 }, { label: 'n<sub>A</sub>', answer: 50 }, { label: 'μ<sub>B</sub>', answer: 24.1 }, { label: 'σ<sub>B</sub>²', answer: 1.64 }, { label: 'n<sub>B</sub>', answer: 40 }],
               sheetBox: BOX.f1,
               zoomImg: IMG.f1,
               question: 'A marka ürünün varyansı <mark data-hl="a">σ<sub>A</sub>² = 1.44, ortalaması μ<sub>A</sub> = 23.8</mark> ve seçilen örneklem hacmi <mark data-hl="a">n<sub>A</sub> = 50</mark>\'dir. B marka ürünün varyansı <mark data-hl="b">σ<sub>B</sub>² = 1.64, ortalaması μ<sub>B</sub> = 24.1</mark> ve seçilen örneklem hacmi <mark data-hl="b">n<sub>B</sub> = 40</mark>\'tır. Seçilen B marka ürünlerin örneklem ortalamasının, A marka ürünlerin örneklem ortalamasından büyük olma olasılığı nedir?',
@@ -668,6 +671,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 12 (Ön Adım) — İki Marka Pil',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n₁', answer: 12 }, { label: 's₁', answer: 3.8 }, { label: 'n₂', answer: 15 }, { label: 's₂', answer: 4.4 }],
               sheetBox: BOX.f1,
               zoomImg: IMG.f1,
               question: 'A markasından <mark data-hl="g1">n₁ = 12 pil, s₁ = 3.8 saat</mark>; B markasından <mark data-hl="g2">n₂ = 15 pil, s₂ = 4.4 saat</mark> ölçülmüştür. İki grubun birleştirilmiş varyansı S<sub>p</sub>² ve serbestlik derecesi sd kaçtır?',
@@ -815,6 +819,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 5 — Bilim Sınavı',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'μ₀', answer: 80 }, { label: 'σ', answer: 7 }, { label: 'n', answer: 25 }, { label: 'x̄', answer: 83 }],
               sheetBox: BOX.f2,
               zoomImg: IMG.f2,
               question: 'Bir standart bilim sınavında geçmiş yıllara dayanarak <mark data-hl="mu0">ortalama puan 80</mark>, <mark data-hl="sig">standart sapma 7</mark>\'dir. <mark data-hl="n">25 öğrencilik</mark> bir grubun sınavdaki <mark data-hl="xbar">ortalaması 83</mark> bulunmuş ise, <mark data-hl="h1">sonuçları değiştirmek için bir neden var mıdır?</mark> (α = 0.05, Z<sub>0.025</sub> = 1.96)',
@@ -838,6 +843,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 9 ★ — Pompalar',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'μ₀', answer: 13 }, { label: 'n', answer: 14 }, { label: 'x̄', answer: 13.3 }, { label: 's²', answer: 0.64 }],
               sheetBox: BOX.f2,
               zoomImg: IMG.f2,
               question: 'Pompalar saatte ortalama <mark data-hl="mu0">13 tondan fazla</mark> su boşaltabilirse yeni tesisat yapılacaktır. <mark data-hl="n">14 yeni makine</mark> deneniyor; ortalama <mark data-hl="xbar">13.3 ton</mark> ve <mark data-hl="s2">varyans 0.64</mark> bulunuyor. α = 0.25 anlamlılık düzeyinde ($t_{0.25,\\; 13} = 0.694$) yeni tesisat yapılması uygun mudur?',
@@ -870,6 +876,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 4 — Sigara Katranı',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'μ₀', answer: 14 }, { label: 'n', answer: 5 }],
               sheetBox: BOX.f2,
               zoomImg: IMG.f2,
               question: 'Bir sigara markasından rastgele seçilen beş sigaradaki katran miktarları <mark data-hl="raw">14.5, 14.2, 14.4, 14.3, 14.6</mark> mg olarak ölçülmüştür. α = 0.05 anlamlılık düzeyinde ortalama katran miktarının <mark data-hl="mu0">14.0 mg\'den farklı</mark> olup olmadığını araştırınız ($t_{0.025,\\; 4} = 2.776$).',
@@ -900,6 +907,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 7 — Bisküvi Paketleri',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'μ₀', answer: 8 }, { label: 'σ', answer: 0.16 }, { label: 'n', answer: 25 }, { label: 'x̄', answer: 8.091 }],
               sheetBox: BOX.f2,
               zoomImg: IMG.f2,
               question: '8 onsluk paketlerde satılan bisküvilerin ağırlıklarının standart sapması <mark data-hl="sig">0.16 ons</mark> olarak bilinmektedir. <mark data-hl="n">25 paketlik</mark> bir örneklemde ortalama ağırlık <mark data-hl="xbar">8.091 ons</mark> bulunmuştur. α = 0.01 anlamlılık düzeyinde (Z<sub>0.005</sub> = 2.576) üretimin denetim altında (μ = 8) olup olmadığını sınayınız.',
@@ -923,6 +931,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 8 — Araba Lastikleri',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'μ₀', answer: 22000 }, { label: 'n', answer: 100 }, { label: 'x̄', answer: 21819 }, { label: 's', answer: 1295 }],
               sheetBox: BOX.f2,
               zoomImg: IMG.f2,
               question: 'Denenen <mark data-hl="n">100 araba lastiği</mark> ortalama <mark data-hl="xbar">21819 mil</mark> dayanmış, standart sapma <mark data-hl="s">1295 mil</mark> bulunmuştur. Lastiklerin ortalama dayanma süresinin <mark data-hl="mu0">22000 milden az</mark> olduğu iddiasını α = 0.05 düzeyinde araştırınız (Z<sub>0.05</sub> = 1.645).',
@@ -1061,6 +1070,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 10 — İki Makine',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n₁', answer: 40 }, { label: 'x̄₁', answer: 82.4 }, { label: 'n₂', answer: 50 }, { label: 'x̄₂', answer: 79.1 }, { label: 'σ', answer: 4.5 }],
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               question: '<mark data-hl="g1">1. makineden 40 parça seçiliyor ve ortalama 82.4 mm</mark>; <mark data-hl="g2">2. makineden 50 parça seçiliyor ve ortalama 79.1 mm</mark> bulunuyor. Her iki makine için <mark data-hl="sig">kitle standart sapması σ = 4.5 mm</mark> biliniyor. α = 0.05 düzeyinde (Z<sub>0.025</sub> = 1.96) ortalama uzunluklar arasında fark var mıdır?',
@@ -1084,6 +1094,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 12 — İki Marka Pil',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n₁', answer: 12 }, { label: 'x̄₁', answer: 46.5 }, { label: 's₁', answer: 3.8 }, { label: 'n₂', answer: 15 }, { label: 'x̄₂', answer: 43.2 }, { label: 's₂', answer: 4.4 }],
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               question: '<mark data-hl="g1">A markasından 12 pilin ortalama ömrü 46.5 saat, standart sapması 3.8 saat</mark>; <mark data-hl="g2">B markasından 15 pilin ortalama ömrü 43.2 saat, standart sapması 4.4 saat</mark> bulunmuştur. α = 0.01 anlamlılık düzeyinde ($t_{0.005,\\; 25} = 2.787$) iki marka pilin ortalama ömürleri arasında fark var mıdır?',
@@ -1114,6 +1125,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 11 — Yöntem A ve Yöntem B',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n₁', answer: 8 }, { label: 'x̄₁', answer: 72.875 }, { label: 's₁²', answer: 21.268 }, { label: 'n₂', answer: 9 }, { label: 'x̄₂', answer: 66.333 }, { label: 's₂²', answer: 14.25 }],
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               question: 'İki farklı eğitim yöntemi ayrı öğrenci gruplarına uygulanmıştır. <mark data-hl="g1">Yöntem A (8 öğrenci): 72, 68, 75, 80, 66, 74, 71, 77</mark> (x̄₁ = 72.875, s₁² = 21.268). <mark data-hl="g2">Yöntem B (9 öğrenci): 65, 70, 63, 72, 60, 68, 66, 64, 69</mark> (x̄₂ = 66.333, s₂² = 14.25). α = 0.05 düzeyinde ($t_{0.05,\\; 15} = 1.753$) Yöntem A ortalamasının daha yüksek olup olmadığını test ediniz.',
@@ -1144,6 +1156,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 13 ★ — Diyet Programı',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 8 }, { label: 'α', answer: 0.05 }],
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               question: 'Aynı <mark data-hl="dep">8 kişi</mark> bir diyet programından önce ve sonra tartılmıştır (kg). Önce: <code>82, 90, 76, 88, 95, 79, 85, 91</code> · Sonra: <code>78, 86, 75, 83, 90, 80, 81, 85</code>. Farklar (D = Önce − Sonra): <mark data-hl="d">4, 4, 1, 5, 5, −1, 4, 6</mark>. α = 0.05 anlamlılık düzeyinde ($t_{0.05,\\; 7} = 1.895$) diyet programının ağırlığı azaltıp azaltmadığını test ediniz.',
@@ -1174,6 +1187,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 14 — Kafein ve Tepki Süresi',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'α', answer: 0.01 }],
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               question: 'Aynı <mark data-hl="dep">10 gönüllünün</mark> kafeinli ve kafeinsiz tepki süreleri (ms) ölçülmüş; farklar (D = Kafeinsiz − Kafeinli): <mark data-hl="d">12, 5, 8, 4, 15, 5, 9, 7, 3, 15</mark> bulunmuştur. α = 0.01 anlamlılık düzeyinde ($t_{0.005,\\; 9} = 3.250$) kafeinin ortalama tepki süresini değiştirip değiştirmediğini test ediniz.',
@@ -1264,6 +1278,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 15 ★ — Uyku Hapı ve Şekerli Hap',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'X₁', answer: 44 }, { label: 'X₂', answer: 81 }, { label: 'α', answer: 0.05 }],
               sheetBox: BOX.f4,
               zoomImg: IMG.f4,
               question: '<mark data-hl="g1">Uyku hapı alanlar: 44 iyi geldi, 10 iyi gelmedi</mark>. <mark data-hl="g2">Şekerli hap alanlar: 81 iyi geldi, 35 iyi gelmedi</mark>. Uyku hapları ile şekerli haplar arasında fark olmadığı hipotezini (p₁ = p₂) α = 0.05 düzeyinde (Z<sub>0.025</sub> = 1.96) inceleyiniz.',
@@ -1294,6 +1309,7 @@ window.MAT105_STORY = (() => {
             title: 'İki Şubede Müşteri Memnuniyeti',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n₁', answer: 60 }, { label: 'X₁', answer: 42 }, { label: 'n₂', answer: 40 }, { label: 'X₂', answer: 18 }],
               sheetBox: BOX.f4,
               zoomImg: IMG.f4,
               question: '<mark data-hl="g1">1. şubede 60 müşteriden 42\'si</mark>, <mark data-hl="g2">2. şubede 40 müşteriden 18\'i</mark> hizmetten memnun kalmıştır. α = 0.05 anlamlılık düzeyinde (Z<sub>0.025</sub> = 1.96) iki şubenin memnuniyet oranları farklı mıdır?',
@@ -1384,6 +1400,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 16 ★ — Sertlik ve Dayanıklılık',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: '∑X', answer: 70 }, { label: '∑Y', answer: 90 }, { label: '∑X²', answer: 514 }, { label: '∑Y²', answer: 852 }, { label: '∑XY', answer: 660 }],
               sheetBox: BOX.f5,
               zoomImg: IMG.f5,
               question: '<mark data-hl="n">n = 10</mark> ölçüm: X = <code>7,9,5,8,6,9,7,4,8,7</code>, Y = <code>10,12,6,9,8,11,10,5,10,9</code>. Toplamlar: <mark data-hl="sums">∑X = 70, ∑Y = 90, ∑X² = 514, ∑Y² = 852, ∑XY = 660</mark>. a) Korelasyon katsayısını bulunuz. b) %95 güvenle anlamlı mıdır? ($t_{0.025,\\; 8} = 2.306$)',
@@ -1416,6 +1433,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 24 — Akaryakıt Satışı',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: '∑x', answer: -50 }, { label: '∑x²', answer: 626 }, { label: '∑y', answer: 222 }, { label: '∑y²', answer: 6432 }, { label: '∑xy', answer: -1743 }],
               sheetBox: BOX.f5,
               zoomImg: IMG.f5,
               question: 'Günlük ortalama sıcaklık (X) ve gaz satışı (Y) için <mark data-hl="n">n = 10</mark> gün ölçülmüş ve şu toplamlar elde edilmiştir: <mark data-hl="sums">∑x = −50, ∑x² = 626, ∑y = 222, ∑y² = 6432, ∑xy = −1743</mark>. S<sub>xx</sub>, S<sub>yy</sub>, S<sub>xy</sub>, korelasyon katsayısı r ve belirlilik katsayısı R² değerlerini bulunuz.',
@@ -1447,6 +1465,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 22 — Matematik ve İstatistik Notları',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 8 }, { label: '∑X', answer: 48 }, { label: '∑Y', answer: 40 }, { label: '∑X²', answer: 336 }, { label: '∑Y²', answer: 252 }, { label: '∑XY', answer: 285 }],
               sheetBox: BOX.f5,
               zoomImg: IMG.f5,
               question: '<mark data-hl="n">n = 8</mark> öğrencinin Matematik (X) ve İstatistik (Y) notlarından şu toplamlar bulunmuştur: <mark data-hl="sums">∑X = 48, ∑Y = 40, ∑X² = 336, ∑Y² = 252, ∑XY = 285</mark>. Korelasyon katsayısını bulup α = 0.05 düzeyinde anlamlılığını test ediniz ($t_{0.025,\\; 6} = 2.447$).',
@@ -1479,6 +1498,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 19 — Kayın Tomrukları',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'S<sub>xx</sub>', answer: 5690 }, { label: 'S<sub>yy</sub>', answer: 22406.1 }, { label: 'S<sub>xy</sub>', answer: 10923 }],
               sheetBox: BOX.f5,
               zoomImg: IMG.f5,
               question: '<mark data-hl="n">n = 10</mark> kayın tomruğunun kalınlık (X) ve buharlaştırma süresi (Y) ölçümlerinden <mark data-hl="ss">S<sub>xx</sub> = 5690, S<sub>yy</sub> = 22406.1, S<sub>xy</sub> = 10923</mark> bulunmuştur. Korelasyon katsayısını hesaplayıp α = 0.05 düzeyinde anlamlılığını test ediniz ($t_{0.025,\\; 8} = 2.306$).',
@@ -1553,6 +1573,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 17-a ★ — Sertlik ve Dayanıklılık',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'S<sub>xx</sub>', answer: 24 }, { label: 'S<sub>xy</sub>', answer: 30 }, { label: 'x̄', answer: 7 }, { label: 'ȳ', answer: 9 }, { label: 'X', answer: 10 }],
               sheetBox: BOX.f6,
               zoomImg: IMG.f6,
               question: '16. sorudan <mark data-hl="ss">S<sub>xx</sub> = 24, S<sub>xy</sub> = 30</mark> ve <mark data-hl="means">x̄ = 7, ȳ = 9</mark> elde edilmişti. Regresyon denklemini bulup <mark data-hl="ask">x = 10</mark> için y değerini tahmin ediniz.',
@@ -1576,6 +1597,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 18 & 24 — Akaryakıt Tahmini',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'S<sub>xx</sub>', answer: 376 }, { label: 'S<sub>xy</sub>', answer: -633 }, { label: 'x̄', answer: -5 }, { label: 'ȳ', answer: 22.2 }, { label: 'X', answer: -5 }],
               sheetBox: BOX.f6,
               zoomImg: IMG.f6,
               question: 'Akaryakıt verilerinden <mark data-hl="ss">S<sub>xx</sub> = 376, S<sub>xy</sub> = −633</mark> ve <mark data-hl="means">x̄ = −5, ȳ = 22.2</mark> bulunmuştur. Regresyon denklemini kurup ortalama sıcaklığın <mark data-hl="pred">X = −5°C</mark> olduğu gün için gaz satışını tahmin ediniz.',
@@ -1605,6 +1627,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 22 — İstatistik Notu Tahmini',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'S<sub>xx</sub>', answer: 48 }, { label: 'S<sub>xy</sub>', answer: 45 }, { label: 'x̄', answer: 6 }, { label: 'ȳ', answer: 5 }, { label: 'X', answer: 9 }],
               sheetBox: BOX.f6,
               zoomImg: IMG.f6,
               question: 'Matematik (X) ve İstatistik (Y) verilerinden <mark data-hl="ss">S<sub>xx</sub> = 48, S<sub>xy</sub> = 45</mark> ve <mark data-hl="means">x̄ = 6, ȳ = 5</mark> bulunmuştur. Regresyon denklemini kurup Matematik notu <mark data-hl="pred">X = 9</mark> olan öğrencinin İstatistik notunu tahmin ediniz.',
@@ -1628,6 +1651,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 23 — Yağmur ve Hava Kirliliği',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 9 }, { label: 'S<sub>xx</sub>', answer: 19.26 }, { label: 'S<sub>xy</sub>', answer: -121.8 }, { label: 'x̄', answer: 5 }, { label: 'ȳ', answer: 121.556 }, { label: 'X', answer: 8.2 }],
               sheetBox: BOX.f6,
               zoomImg: IMG.f6,
               question: 'n = 9 günlük yağmur (X) ve hava kirliliği (Y) verisinden <mark data-hl="ss">S<sub>xx</sub> = 19.26, S<sub>xy</sub> = −121.8</mark> ve <mark data-hl="means">x̄ = 5.0, ȳ = 121.556</mark> bulunmuştur. Regresyon denklemini kurup yağmur miktarı <mark data-hl="pred">X = 8.2</mark> olduğunda parçacık miktarını tahmin ediniz.',
@@ -1704,6 +1728,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 17-b/c ★ — Sertlik ve Dayanıklılık ANOVA',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'S<sub>xx</sub>', answer: 24 }, { label: 'S<sub>yy</sub>', answer: 42 }, { label: 'S<sub>xy</sub>', answer: 30 }, { label: 'B', answer: 1.25 }],
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               question: '16–17. soru verisinden <mark data-hl="n">n = 10</mark>, <mark data-hl="ss">S<sub>xx</sub> = 24, S<sub>yy</sub> = 42, S<sub>xy</sub> = 30, B = 1.25</mark>. ANOVA tablosunu kurup modelin anlamlılığını test ediniz ($F_{0.05;\\; 1,\\; 8} = 5.32$).',
@@ -1729,6 +1754,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 25 ★ — Model Seçimi ve Eksik ANOVA',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'SSR', answer: 37.5 }, { label: 'SST', answer: 42 }],
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               question: 'Üç farklı regresyon modelinin belirlilik katsayıları <mark data-hl="m">Model 1: R² = 0.89, Model 2: R² = 0.82, Model 3: R² = 0.85</mark> olarak hesaplanmıştır (<mark data-hl="n">n = 10</mark>). Eksik ANOVA tablosunda <mark data-hl="ss">Regresyon SS = 37.5, Genel Toplam SS = 42</mark> verilmiştir. a) Hangi model seçilmelidir? b–c) Tabloyu tamamlayıp modelin geçerliliğini test ediniz ($F_{0.05;\\; 1,\\; 8} = 5.32$).',
@@ -1759,6 +1785,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 20 — Sıcaklık ve Verim',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 12 }, { label: 'S<sub>xx</sub>', answer: 37500 }, { label: 'S<sub>yy</sub>', answer: 513.12 }, { label: 'S<sub>xy</sub>', answer: 4370 }],
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               question: '<mark data-hl="n">n = 12</mark> ölçüm için <mark data-hl="ss">S<sub>xx</sub> = 37500, S<sub>yy</sub> = 513.12, S<sub>xy</sub> = 4370</mark> bulunmuştur. ANOVA tablosunu kurup modelin anlamlılığını α = 0.05 düzeyinde test ediniz ($F_{0.05;\\; 1,\\; 10} = 4.96$).',
@@ -1784,6 +1811,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 21 — Banka Çağrı Merkezi',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 14 }, { label: 'S<sub>xx</sub>', answer: 114 }, { label: 'S<sub>yy</sub>', answer: 27459.43 }, { label: 'S<sub>xy</sub>', answer: 1758 }],
               sheetBox: BOX.f7,
               zoomImg: IMG.f7,
               question: '<mark data-hl="n">n = 14</mark> temsilci için <mark data-hl="ss">S<sub>xx</sub> = 114, S<sub>yy</sub> = 27459.43, S<sub>xy</sub> = 1758</mark> bulunmuştur. ANOVA tablosunu kurup modelin anlamlılığını α = 0.05 düzeyinde test ediniz ($F_{0.05;\\; 1,\\; 12} = 4.75$).',
@@ -1862,6 +1890,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 17-d/e ★ — Sertlik & Dayanıklılık GA',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'B', answer: 1.25 }, { label: 'S<sub>xx</sub>', answer: 24 }, { label: 'MSE', answer: 0.5625 }],
               sheetBox: BOX.f8,
               zoomImg: IMG.f8,
               question: '17. sorudan <mark data-hl="all">n = 10, B = 1.25, A = 0.25, S<sub>xx</sub> = 24, ∑X² = 514, MSE = 0.5625</mark>. Eğim katsayısı β₁ için anlamlılık testini yapıp %95 güven aralığını bulunuz ($t_{0.025,\\; 8} = 2.306$).',
@@ -1894,6 +1923,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 18 — Akaryakıt Eğim Testi ve GA',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'B', answer: -1.6835 }, { label: 'S<sub>xx</sub>', answer: 376 }, { label: 'MSE', answer: 54.742 }],
               sheetBox: BOX.f8,
               zoomImg: IMG.f8,
               question: 'Akaryakıt regresyonundan <mark data-hl="all">n = 10, B = −1.6835, S<sub>xx</sub> = 376, MSE = 54.742</mark> elde edilmiştir. Eğim katsayısının anlamlılığını test edip %95 güven aralığını bulunuz ($t_{0.025,\\; 8} = 2.306$).',
@@ -1926,6 +1956,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 19-b — Kayın Tomruk Eğim Testi ve GA',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'B', answer: 1.9197 }, { label: 'S<sub>xx</sub>', answer: 5690 }, { label: 'MSE', answer: 179.674 }],
               sheetBox: BOX.f8,
               zoomImg: IMG.f8,
               question: 'Kayın tomruk regresyonundan <mark data-hl="all">n = 10, B = 1.9197, S<sub>xx</sub> = 5690, MSE = 179.674</mark> elde edilmiştir. Eğim için s<sub>β₁</sub>, t<sub>β₁</sub> ve %95 güven aralığını hesaplayınız ($t_{0.025,\\; 8} = 2.306$).',
@@ -1951,6 +1982,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 22 — Matematik & İstatistik Eğim Testi',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 8 }, { label: 'B', answer: 0.9375 }, { label: 'S<sub>xx</sub>', answer: 48 }, { label: 'MSE', answer: 1.6354 }],
               sheetBox: BOX.f8,
               zoomImg: IMG.f8,
               question: 'Matematik–İstatistik regresyonundan <mark data-hl="all">n = 8, B = 0.9375, S<sub>xx</sub> = 48, MSE = 1.6354</mark> elde edilmiştir. Eğim için s<sub>β₁</sub>, t<sub>β₁</sub> ve %95 güven aralığını hesaplayınız ($t_{0.025,\\; 6} = 2.447$).',
@@ -2015,6 +2047,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 12 — Pil Ömürleri (Makine Pratiği)',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n₁', answer: 12 }, { label: 'x̄₁', answer: 46.5 }, { label: 's₁', answer: 3.8 }, { label: 'n₂', answer: 15 }, { label: 'x̄₂', answer: 43.2 }, { label: 's₂', answer: 4.4 }],
               sheetBox: BOX.f3,
               zoomImg: IMG.f3,
               question: 'n₁=12, x̄₁=46.5, s₁=3.8 ve n₂=15, x̄₂=43.2, s₂=4.4. Formül kâğıdından bakarak elindeki hesap makinesiyle sırayla S<sub>p</sub>², Payda ve t<sub>H</sub> değerlerini çıkar:',
@@ -2038,6 +2071,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 15 ★ — Uyku Hapı (Makine Pratiği)',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'X₁', answer: 44 }, { label: 'n₁', answer: 54 }, { label: 'X₂', answer: 81 }, { label: 'n₂', answer: 116 }],
               sheetBox: BOX.f4,
               zoomImg: IMG.f4,
               question: 'Uyku hapı: X₁ = 44, n₁ = 54; Şekerli hap: X₂ = 81, n₂ = 116. Formül kâğıdından bakarak p̄, Payda ve Z<sub>H</sub> değerlerini hesapla:',
@@ -2061,6 +2095,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 16–17 ★ — Tam Zincir (Makine Pratiği)',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: 'S<sub>xx</sub>', answer: 24 }, { label: 'S<sub>yy</sub>', answer: 42 }, { label: 'S<sub>xy</sub>', answer: 30 }],
               sheetBox: BOX.f8,
               zoomImg: IMG.f8,
               question: 'n=10, S<sub>xx</sub>=24, S<sub>yy</sub>=42, S<sub>xy</sub>=30. Hesap makinenle r, F ve t<sub>β₁</sub> değerlerini çıkarıp t² = F sağlamasını kendin doğrula:',
@@ -2084,6 +2119,7 @@ window.MAT105_STORY = (() => {
             title: 'Çalışma Sorusu 24 — Akaryakıt (Makine Pratiği)',
             visual: 'mat-practice',
             practice: {
+              parseFields: [{ label: 'n', answer: 10 }, { label: '∑x', answer: -50 }, { label: '∑x²', answer: 626 }, { label: '∑y', answer: 222 }, { label: '∑xy', answer: -1743 }],
               sheetBox: BOX.f5,
               zoomImg: IMG.f5,
               question: 'n=10, ∑x=−50, ∑x²=626, ∑y=222, ∑xy=−1743. Hesap makinenle S<sub>xx</sub>, S<sub>xy</sub> ve eğim B değerlerini hesapla:',
